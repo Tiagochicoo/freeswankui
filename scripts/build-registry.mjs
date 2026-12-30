@@ -8,7 +8,7 @@ const categories = {
   component: ["AI agents", "AI chat", "Inputs", "Data display", "Charts", "Navigation", "Feedback", "Cards", "Buttons", "Layout", "Canvas", "Marketing", "Text effects", "Backgrounds", "Images", "Cursors", "Motion"],
   page: ["Analytics", "Tables", "Workflows", "Collaboration", "Projects", "Calendars", "Inbox", "AI chat", "AI agents", "Settings", "Profiles", "Logins", "Onboarding"],
 }
-categories.block = categories.component
+categories.block = ["Store", "Account", "Portfolio", ...categories.component]
 
 const files = Object.entries(folders)
   .flatMap(([kind, folder]) => (existsSync(folder) ? readdirSync(folder) : []).filter((f) => f.endsWith(".tsx")).map((f) => ({ kind, path: `${folder}/${f}` })))

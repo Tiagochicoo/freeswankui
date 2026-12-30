@@ -1426,7 +1426,7 @@
       "title": "Aisle Tiles",
       "description": "Category tiles in uneven sizes with product drawings that lean in on hover.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -1444,12 +1444,37 @@
       ]
     },
     {
+      "name": "alert-preferences",
+      "type": "registry:block",
+      "title": "Alert Preferences",
+      "description": "Grid of events and channels to switch per cell, row or column, with quiet hours.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/alert-preferences.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/alert-preferences.tsx"
+        }
+      ]
+    },
+    {
       "name": "bag-drawer",
       "type": "registry:block",
       "title": "Bag Drawer",
       "description": "Shopping bag with quantities, a bar toward free delivery, a voucher field, undo for removed items and the total.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -1471,12 +1496,88 @@
       ]
     },
     {
+      "name": "billing-desk",
+      "type": "registry:block",
+      "title": "Billing Desk",
+      "description": "Billing overview with the plan, usage against limits, the saved card and invoices that filter by year.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/billing-desk.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/billing-desk.tsx"
+        }
+      ]
+    },
+    {
+      "name": "call-booker",
+      "type": "registry:block",
+      "title": "Call Booker",
+      "description": "Meeting picker with length, day and time, a short form and a confirmed state.",
+      "categories": [
+        "Portfolio"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/call-booker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/call-booker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "career-path",
+      "type": "registry:block",
+      "title": "Career Path",
+      "description": "Work history on a line that fills while you scroll, with each role folding open for details.",
+      "categories": [
+        "Portfolio"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/career-path.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/career-path.tsx"
+        }
+      ]
+    },
+    {
       "name": "checkout-flow",
       "type": "registry:block",
       "title": "Checkout Flow",
       "description": "Checkout in three steps with checked fields, delivery options, a card form and a live order summary.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -1538,6 +1639,30 @@
           "path": "components/swank/blocks/cta-panel.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/cta-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "device-list",
+      "type": "registry:block",
+      "title": "Device List",
+      "description": "Signed-in devices with place and time, a warning for unknown ones and sign out for one or all others.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/device-list.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/device-list.tsx"
         }
       ]
     },
@@ -1721,6 +1846,32 @@
       ]
     },
     {
+      "name": "join-form",
+      "type": "registry:block",
+      "title": "Join Form",
+      "description": "Account creation in two parts: details with a live password check, then a code from the mail.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/otp-input",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/join-form.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/join-form.tsx"
+        }
+      ]
+    },
+    {
       "name": "journal-grid",
       "type": "registry:block",
       "title": "Journal Grid",
@@ -1738,6 +1889,33 @@
           "path": "components/swank/blocks/journal-grid.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/journal-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "key-vault",
+      "type": "registry:block",
+      "title": "Key Vault",
+      "description": "API keys with scopes and last use. A new key is shown once with copy, and removing one asks for its name.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/key-vault.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/key-vault.tsx"
         }
       ]
     },
@@ -1784,6 +1962,33 @@
           "path": "components/swank/blocks/mega-navbar.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/mega-navbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "member-roster",
+      "type": "registry:block",
+      "title": "Member Roster",
+      "description": "Team list with invites by mail, roles, search, seats used and undo for a removed person.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/menu-select"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/member-roster.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/member-roster.tsx"
         }
       ]
     },
@@ -1848,7 +2053,7 @@
       "title": "Offer Countdown",
       "description": "Sale banner with a live countdown, stock left and a product drawing. It switches to an ended state by itself.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -1870,7 +2075,7 @@
       "title": "Order Archive",
       "description": "Past orders with status, contents, search, a receipt link and buying the same again.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -1897,7 +2102,7 @@
       "title": "Parcel Tracker",
       "description": "Order status with a route drawing, stops with times, the items inside and help one click away.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -1935,6 +2140,29 @@
           "path": "components/swank/blocks/partner-orbit.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/partner-orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "portfolio-intro",
+      "type": "registry:block",
+      "title": "Portfolio Intro",
+      "description": "Personal opening with a large line, a small status, links and a drawn cover that shifts with the pointer.",
+      "categories": [
+        "Portfolio"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/cover-art"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/portfolio-intro.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/portfolio-intro.tsx"
         }
       ]
     },
@@ -1992,7 +2220,7 @@
       "title": "Product Shelf",
       "description": "Product grid with filters by type and price, sorting, saved items and a count of what is shown.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -2017,7 +2245,7 @@
       "title": "Product Showcase",
       "description": "Product page section with views, color and size choice, quantity, delivery notes and details that fold open.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -2043,7 +2271,7 @@
       "title": "Product Versus",
       "description": "Side by side comparison of products with a sticky first column, best values marked and a switch to hide equal rows.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -2060,6 +2288,56 @@
           "path": "components/swank/blocks/product-versus.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/product-versus.tsx"
+        }
+      ]
+    },
+    {
+      "name": "profile-settings",
+      "type": "registry:block",
+      "title": "Profile Settings",
+      "description": "Profile form with a cover to pick, a live preview card and a bar that appears when something is unsaved.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/cover-art",
+        "Tiagochicoo/freeswankui/spinner",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/profile-settings.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/profile-settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-stories",
+      "type": "registry:block",
+      "title": "Project Stories",
+      "description": "Project list where a large picture follows the row you point at or reach by keyboard, with a filter.",
+      "categories": [
+        "Portfolio"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/cover-art"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/project-stories.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/project-stories.tsx"
         }
       ]
     },
@@ -2139,7 +2417,7 @@
       "title": "Review Board",
       "description": "Ratings overview with bars that filter, sorted reviews, helpful votes and a form to add your own.",
       "categories": [
-        "Marketing"
+        "Store"
       ],
       "dependencies": [
         "lucide-react"
@@ -2177,6 +2455,27 @@
           "path": "components/swank/blocks/site-footer.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/site-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skill-shelf",
+      "type": "registry:block",
+      "title": "Skill Shelf",
+      "description": "Skills by group. Picking one lights up the projects that used it, with years of practice as a bar.",
+      "categories": [
+        "Portfolio"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/reaction-bar"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/skill-shelf.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/skill-shelf.tsx"
         }
       ]
     },
@@ -2242,6 +2541,32 @@
           "path": "components/swank/blocks/team-gallery.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/team-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "welcome-back",
+      "type": "registry:block",
+      "title": "Welcome Back",
+      "description": "Sign-in form beside a drawn scene, with checked fields, a mail link option and a sent state.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/cover-art",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/welcome-back.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/welcome-back.tsx"
         }
       ]
     },
