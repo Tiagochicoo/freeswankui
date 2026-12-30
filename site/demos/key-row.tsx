@@ -1,5 +1,5 @@
 import { KeyRow } from "@/components/swank/key-row"
 
 export default function Demo() {
-  return <KeyRow text="walnut" className="text-xl sm:text-2xl" />
+  return <KeyRow text="walnut" accents={[0, 5]} className="text-[17px] sm:text-[27px]" />
 }

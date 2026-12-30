@@ -1,17 +1,45 @@
 import * as React from "react"
-import { Pause, Play } from "lucide-react"
+import { Pause, Play, RotateCcw, RotateCw } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, "0")}`
-const flat = Array.from({ length: 56 }, () => 0.15)
+const flat = Array.from({ length: 64 }, () => 0.12)
+const speeds = [1, 1.5, 2, 0.75]
 
 /** An audio player with a waveform you can click, drag or move with the arrow keys. */
-export function WavePlayer({ src, title, by, peaks, className, ...props }: Omit<React.ComponentProps<"div">, "children" | "title"> & { src: string; title: string; by?: string; peaks?: number[] }) {
+export function WavePlayer({
+  src,
+  title,
+  by,
+  cover,
+  peaks,
+  skip = 10,
+  color = "#6366f1",
+  onEnded,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"div">, "children" | "title" | "onEnded"> & {
+  src: string
+  title: string
+  by?: string
+  /** Address of the artwork. */
+  cover?: string
+  peaks?: number[]
+  /** Seconds the two arrows jump. */
+  skip?: number
+  /** Color of the part that has played. */
+  color?: string
+  onEnded?: () => void
+}) {
   const audio = React.useRef<HTMLAudioElement>(null)
   const [read, setRead] = React.useState<number[] | null>(null)
+  const [failed, setFailed] = React.useState(false)
+  const [speed, setSpeed] = React.useState(1)
+  const [hover, setHover] = React.useState<number | null>(null)
   const [{ at, length, playing }, setState] = React.useState({ at: 0, length: 0, playing: false })
   React.useEffect(() => {
+    setFailed(false)
     if (peaks) return
     let live = true
     const load = async () => {
@@ -43,41 +71,83 @@ export function WavePlayer({ src, title, by, peaks, className, ...props }: Omit<
     })
     return () => cancelAnimationFrame(frame)
   }, [playing])
+  React.useEffect(() => {
+    audio.current!.playbackRate = speed
+  }, [speed, src])
+  const seek = (to: number) => {
+    const next = Math.max(0, Math.min(length, to))
+    audio.current!.currentTime = next
+    setState((now) => ({ ...now, at: next }))
+  }
   const bars = peaks ?? read ?? flat
   const done = length ? at / length : 0
+  const small = "flex size-9 items-center justify-center rounded-full text-foreground outline-none transition-colors hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-40"
+  /** The same bars twice: gray underneath, and in color up to where it has played. */
+  const wave = (className: string) => (
+    <span className={cn("absolute inset-0 flex gap-[2px]", className)}>
+      {bars.map((bar, i) => (
+        <span key={i} className="flex h-full min-w-px flex-1 flex-col">
+          <i className="flex h-[70%] items-end"><b className="w-full rounded-t-full bg-current transition-[height] duration-500" style={{ height: `${bar * 100}%` }} /></i>
+          <i className="mt-px flex h-[30%] items-start opacity-35"><b className="w-full rounded-b-full bg-current transition-[height] duration-500" style={{ height: `${bar * 80}%` }} /></i>
+        </span>
+      ))}
+    </span>
+  )
   return (
-    <div className={cn("flex w-full max-w-md items-center gap-4 rounded-2xl bg-card p-4 ring-1 ring-border", className)} {...props}>
-      <audio ref={audio} src={src} preload="metadata" onLoadedMetadata={update} onPlay={update} onPause={update} onEnded={update} onSeeked={update} />
-      <button
-        type="button"
-        aria-label={playing ? `Pause ${title}` : `Play ${title}`}
-        onClick={() => (audio.current!.paused ? audio.current!.play().catch(() => {}) : audio.current!.pause())}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-transform outline-none active:scale-95 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+    <div role="group" aria-label={by ? `${title} by ${by}` : title} className={cn("w-full max-w-md rounded-3xl bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_16px_32px_-16px_rgb(0_0_0/0.22)] ring-1 ring-border dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_16px_32px_-12px_black]", className)} {...props}>
+      <audio ref={audio} src={src} preload="metadata" onLoadedMetadata={update} onPlay={update} onPause={update} onSeeked={update} onError={() => setFailed(true)} onEnded={() => { update(); onEnded?.() }} />
+      <div className="flex items-center gap-4">
+        {cover && <img src={cover} alt="" className="size-20 shrink-0 rounded-2xl object-cover shadow-[0_1px_2px_rgb(0_0_0/0.2),0_8px_16px_-6px_rgb(0_0_0/0.35)]" />}
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-lg leading-tight font-semibold tracking-tight">{title}</p>
+          {by && <p className="mt-0.5 truncate text-sm text-muted-foreground">{by}</p>}
+        </div>
+        <button
+          type="button"
+          disabled={failed}
+          aria-label={playing ? `Pause ${title}` : `Play ${title}`}
+          onClick={() => (audio.current!.paused ? audio.current!.play().catch(() => {}) : audio.current!.pause())}
+          className="flex size-13 shrink-0 items-center justify-center rounded-full bg-primary bg-linear-to-b from-white/20 to-transparent text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.25),0_8px_16px_-6px_rgb(0_0_0/0.45)] transition-[scale,filter] outline-none hover:brightness-110 active:scale-94 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card disabled:opacity-40"
+        >
+          {playing ? <Pause aria-hidden className="size-5 fill-current" /> : <Play aria-hidden className="ml-0.5 size-5 fill-current" />}
+        </button>
+      </div>
+      <div
+        className="relative mt-4 h-16 rounded-md has-focus-visible:ring-2 has-focus-visible:ring-ring has-focus-visible:ring-offset-4 has-focus-visible:ring-offset-card"
+        onPointerMove={(event) => {
+          const box = event.currentTarget.getBoundingClientRect()
+          if (event.pointerType === "mouse") setHover(Math.max(0, Math.min(1, (event.clientX - box.left) / box.width)))
+        }}
+        onPointerLeave={() => setHover(null)}
       >
-        {playing ? <Pause aria-hidden className="size-4 fill-current" /> : <Play aria-hidden className="ml-0.5 size-4 fill-current" />}
-      </button>
-      <div className="min-w-0 flex-1">
-        <div className="flex items-baseline justify-between gap-3 text-sm">
-          <p className="truncate"><b className="font-medium">{title}</b>{by && <span className="text-muted-foreground"> · {by}</span>}</p>
-          <span className="shrink-0 text-xs text-muted-foreground tabular-nums">{clock(at)} / {clock(length)}</span>
-        </div>
-        <div className="relative mt-2 flex h-9 items-center gap-[2px] rounded has-focus-visible:ring-2 has-focus-visible:ring-ring">
-          {bars.map((bar, i) => <span key={i} aria-hidden className={cn("min-w-px flex-1 rounded-full transition-[height,background-color] duration-300", (i + 0.5) / bars.length <= done ? "bg-foreground" : "bg-muted-foreground/30")} style={{ height: `${bar * 100}%` }} />)}
-          <input
-            type="range"
-            aria-label={`Position in ${title}`}
-            aria-valuetext={`${clock(at)} of ${clock(length)}`}
-            min={0}
-            max={length || 1}
-            step={0.1}
-            value={at}
-            onChange={(event) => {
-              audio.current!.currentTime = Number(event.target.value)
-              setState((now) => ({ ...now, at: Number(event.target.value) }))
-            }}
-            className="absolute inset-0 size-full cursor-pointer opacity-0"
-          />
-        </div>
+        <span aria-hidden>
+          {wave("text-muted-foreground/40")}
+          {hover !== null && <span className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - hover * 100}% 0 0)` }}>{wave("text-muted-foreground/50")}</span>}
+          <span className="absolute inset-0" style={{ clipPath: `inset(0 ${100 - done * 100}% 0 0)`, color }}>{wave("")}</span>
+          {(done > 0 || playing) && <span className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full" style={{ left: `${done * 100}%`, background: color }} />}
+          {hover !== null && length > 0 && <span className="absolute -top-2 -translate-x-1/2 -translate-y-1/2 rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-medium text-background tabular-nums" style={{ left: `${Math.max(5, Math.min(95, hover * 100))}%` }}>{clock(hover * length)}</span>}
+        </span>
+        <input
+          type="range"
+          aria-label={`Position in ${title}`}
+          aria-valuetext={`${clock(at)} of ${clock(length)}`}
+          disabled={failed}
+          min={0}
+          max={length || 1}
+          step={0.1}
+          value={at}
+          onChange={(event) => seek(Number(event.target.value))}
+          className="absolute inset-0 size-full cursor-pointer opacity-0"
+        />
+      </div>
+      <div className="mt-2 grid grid-cols-[1fr_auto_1fr] items-center text-xs text-muted-foreground tabular-nums">
+        <span>{failed ? <span role="alert" className="text-red-700 dark:text-red-400">Can't play this file</span> : clock(at)}</span>
+        <span className="flex items-center gap-1">
+          <button type="button" aria-label={`Back ${skip} seconds`} disabled={failed} onClick={() => seek(at - skip)} className={small}><RotateCcw aria-hidden className="size-4" /></button>
+          <button type="button" aria-label={`Speed ${speed} times`} disabled={failed} onClick={() => setSpeed(speeds[(speeds.indexOf(speed) + 1) % speeds.length])} className={cn(small, "w-12 text-xs font-semibold")}>{speed}x</button>
+          <button type="button" aria-label={`Forward ${skip} seconds`} disabled={failed} onClick={() => seek(at + skip)} className={small}><RotateCw aria-hidden className="size-4" /></button>
+        </span>
+        <span className="text-right">{clock(length)}</span>
       </div>
     </div>
   )
