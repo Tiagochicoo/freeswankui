@@ -8575,7 +8575,7 @@
       "name": "summary-card",
       "type": "registry:component",
       "title": "Summary Card",
-      "description": "A short summary written by an assistant, with where it came from and a way to refresh it.",
+      "description": "The gist of a long thread in a few lines, with how many messages it covers and a button to write it again.",
       "categories": [
         "AI chat"
       ],

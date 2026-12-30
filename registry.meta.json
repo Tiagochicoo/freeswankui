@@ -376,7 +376,7 @@
   "task-card": { "title": "Task Card", "description": "A task with status, priority, a due date, subtasks that fold open, and who is on it.", "category": "Cards" },
   "conversation-list": { "title": "Conversation List", "description": "Threads grouped by pinned and recent, with status, source and an accent on the open one.", "category": "Navigation" },
   "mail-message": { "title": "Mail Message", "description": "One email in a thread, with sender details, a star, quick answers and attachments.", "category": "AI chat", "wide": true },
-  "summary-card": { "title": "Summary Card", "description": "A short summary written by an assistant, with where it came from and a way to refresh it.", "category": "AI chat" },
+  "summary-card": { "title": "Summary Card", "description": "The gist of a long thread in a few lines, with how many messages it covers and a button to write it again.", "category": "AI chat" },
   "task-suggestions": { "title": "Task Suggestions", "description": "Tasks an assistant found in a conversation, to add one by one or all together.", "category": "AI agents" },
   "rollout-plan": { "title": "Rollout Plan", "description": "New sites that all need the same crew: see which ones slip and why, rearrange the line, and compare ways to win time back.", "category": "Projects" },
   "task-board": { "title": "Task Board", "description": "A team's home for work: nested spaces, a board, list and month view of the same tasks, and an assistant that answers about them.", "category": "Projects" },
