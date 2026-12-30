@@ -1,0 +1,14 @@
+import { FactChain } from "@/components/swank/fact-chain"
+
+export default function Demo() {
+  return (
+    <FactChain
+      className="max-w-sm"
+      stops={[
+        { agent: "Baton", did: "Talked to Tom about a late order", passed: ["Order 4817", "Wants a refund"], lost: ["Prefers a call"] },
+        { agent: "Finch", did: "Found the parcel in Porto", passed: ["Arrives Friday", "Order 4817"], lost: ["Box is damaged"] },
+        { agent: "Nib", did: "Wrote the reply to Tom" },
+      ]}
+    />
+  )
+}

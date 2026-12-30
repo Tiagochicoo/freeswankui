@@ -2,7 +2,7 @@ import { Hand, Inbox, Mail, MessageSquare, Phone } from "lucide-react"
 
 import { AgentMark } from "@/components/swank/agent-mark"
 import { FlowCanvas } from "@/components/swank/flow-canvas"
-import { RollingNumber } from "@/components/swank/reaction-bar"
+import { RollingNumber } from "@/components/swank/like-row"
 import { cn } from "@/lib/utils"
 
 export type IncomingItem = { id: string; from: string; text: string; kind: "mail" | "chat" | "call" }

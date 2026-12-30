@@ -4,7 +4,7 @@ import * as React from "react"
 import { Check } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
-import { RollingNumber } from "@/components/swank/reaction-bar"
+import { RollingNumber } from "@/components/swank/like-row"
 import { SegmentedControl } from "@/components/swank/segmented-control"
 import { cn } from "@/lib/utils"
 

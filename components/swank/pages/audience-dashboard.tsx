@@ -6,7 +6,7 @@ import { ChartColumn, FileText, LayoutDashboard, Radio, TrendingUp } from "lucid
 import { ActivityHeatmap } from "@/components/swank/activity-heatmap"
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
 import { Badge } from "@/components/swank/badge"
-import { ChangeSummary } from "@/components/swank/change-summary"
+import { BeforeAfterList } from "@/components/swank/before-after-list"
 import { Gauge } from "@/components/swank/gauge"
 import { Panel, PanelHeader } from "@/components/swank/panel"
 import { PixelChart } from "@/components/swank/pixel-chart"
@@ -104,7 +104,7 @@ export function AudienceDashboard() {
             ))}
           </ul>
         </Panel>
-        <ChangeSummary
+        <BeforeAfterList
           className="lg:col-span-3"
           title="This week"
           since="Compared with last week"

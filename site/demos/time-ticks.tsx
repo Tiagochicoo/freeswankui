@@ -1,0 +1,16 @@
+import { TimeTicks } from "@/components/swank/time-ticks"
+
+export default function Demo() {
+  return (
+    <TimeTicks
+      className="w-full max-w-sm"
+      title="Finch today"
+      parts={[
+        { label: "Working", seconds: 5040 },
+        { label: "Using tools", seconds: 2820 },
+        { label: "Waiting on you", seconds: 1980 },
+        { label: "Idle", seconds: 1260 },
+      ]}
+    />
+  )
+}

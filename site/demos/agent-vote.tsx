@@ -1,0 +1,20 @@
+import { AgentVote } from "@/components/swank/agent-vote"
+import { useSteps } from "@/components/swank/elapsed-time"
+
+export default function Demo() {
+  const [tick] = useSteps(100000, 2200)
+  return (
+    <AgentVote
+      className="w-full max-w-md"
+      round={tick % 4}
+      question="Which mill should we pick?"
+      answers={["Cedar Mill", "River Mill", "Hill Farm"]}
+      voters={[
+        { agent: "Finch", votes: ["Cedar Mill"], why: "Cedar Mill delivers every Monday." },
+        { agent: "Tally", votes: ["Hill Farm", "Hill Farm", "Cedar Mill"], why: "Hill Farm is the closest one." },
+        { agent: "Nib", votes: ["River Mill", "Cedar Mill"], why: "River Mill has the best reviews." },
+        { agent: "Penny", votes: ["River Mill"], why: "River Mill is 8% cheaper if you order early." },
+      ]}
+    />
+  )
+}

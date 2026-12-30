@@ -4,6 +4,31 @@
   "homepage": "https://tiagochicoo.github.io/freeswankui/",
   "items": [
     {
+      "name": "access-prompt",
+      "type": "registry:component",
+      "title": "Access Prompt",
+      "description": "Access prompt with three durations to choose from. Granted access can be revoked.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/access-prompt.tsx",
+          "type": "registry:component",
+          "target": "components/swank/access-prompt.tsx"
+        }
+      ]
+    },
+    {
       "name": "action-link",
       "type": "registry:component",
       "title": "Action Link",
@@ -22,6 +47,35 @@
           "path": "components/swank/action-link.tsx",
           "type": "registry:component",
           "target": "components/swank/action-link.tsx"
+        }
+      ]
+    },
+    {
+      "name": "active-jobs",
+      "type": "registry:component",
+      "title": "Active Jobs",
+      "description": "Header button with a count of active jobs. Its panel lets you pause or resume each one.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/active-jobs.tsx",
+          "type": "registry:component",
+          "target": "components/swank/active-jobs.tsx"
         }
       ]
     },
@@ -47,10 +101,10 @@
       ]
     },
     {
-      "name": "agent-activity-log",
+      "name": "agent-cluster",
       "type": "registry:component",
-      "title": "Agent Activity Log",
-      "description": "Chronological record of a run. Subagent entries are indented and open questions can be answered in place.",
+      "title": "Agent Cluster",
+      "description": "Compact cluster of agent icons. Open it to list roles and latest updates.",
       "categories": [
         "AI agents"
       ],
@@ -60,198 +114,21 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/branch-graph",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card"
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
-          "path": "components/swank/agent-activity-log.tsx",
+          "path": "components/swank/agent-cluster.tsx",
           "type": "registry:component",
-          "target": "components/swank/agent-activity-log.tsx"
+          "target": "components/swank/agent-cluster.tsx"
         }
       ]
     },
     {
-      "name": "agent-board",
+      "name": "agent-columns",
       "type": "registry:component",
-      "title": "Agent Board",
-      "description": "Three-column diagram from agents to projects to deliverables. Hover to trace a path and approve results.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/flow-canvas"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-board.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-board.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-branches",
-      "type": "registry:component",
-      "title": "Agent Branches",
-      "description": "Commit-style graph of a parallel run, with durations beside each node.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/branch-graph",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-branches.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-branches.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-checkpoints",
-      "type": "registry:component",
-      "title": "Agent Checkpoints",
-      "description": "Saved points of a run. Restore one to begin a fresh attempt while the abandoned steps stay visible in gray.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/branch-graph",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-checkpoints.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-checkpoints.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-consensus",
-      "type": "registry:component",
-      "title": "Agent Consensus",
-      "description": "Voting diagram for a panel of agents. Lines move as votes change, and minority opinions are listed.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/collapse"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-consensus.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-consensus.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-crew",
-      "type": "registry:component",
-      "title": "Agent Crew",
-      "description": "Diagram of an orchestrator and its workers, including context usage and messages in transit.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/flow-canvas",
-        "Tiagochicoo/freeswankui/shimmer-text"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-crew.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-crew.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-findings",
-      "type": "registry:component",
-      "title": "Agent Findings",
-      "description": "Audit progress by agent, with issues listed as they are discovered and labelled by severity.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-findings.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-findings.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-flame-graph",
-      "type": "registry:component",
-      "title": "Agent Flame Graph",
-      "description": "Zoomable flame graph of a run. Width equals duration.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/time-lanes",
-        "Tiagochicoo/freeswankui/trace-waterfall"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-flame-graph.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-flame-graph.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-fleet",
-      "type": "registry:component",
-      "title": "Agent Fleet",
+      "title": "Agent Columns",
       "description": "Columns of agents where one is expanded at a time to show its subagents.",
       "categories": [
         "AI agents"
@@ -268,262 +145,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/agent-fleet.tsx",
+          "path": "components/swank/agent-columns.tsx",
           "type": "registry:component",
-          "target": "components/swank/agent-fleet.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-graph",
-      "type": "registry:component",
-      "title": "Agent Graph",
-      "description": "Node diagram of agents and integrations. Active connections animate and permission prompts appear below.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-graph.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-graph.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-group",
-      "type": "registry:component",
-      "title": "Agent Group",
-      "description": "Compact cluster of agent icons. Open it to list roles and latest updates.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-group.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-group.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-handoff",
-      "type": "registry:component",
-      "title": "Agent Handoff",
-      "description": "Vertical chain of agents. Badges between them list the facts that were kept and the facts that were dropped.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-handoff.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-handoff.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-health-card",
-      "type": "registry:component",
-      "title": "Agent Health Card",
-      "description": "Uptime bars for a group of agents. Expand to compare them individually.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/collapse"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-health-card.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-health-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-inbox",
-      "type": "registry:component",
-      "title": "Agent Inbox",
-      "description": "Filterable list of agent jobs by status, with inline details and buttons.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/segmented-control",
-        "Tiagochicoo/freeswankui/status-pill"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-inbox.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-inbox.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-incident-card",
-      "type": "registry:component",
-      "title": "Agent Incident Card",
-      "description": "Outage summary with an error rate graph, the suspected release and a revert button.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/collapse"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-incident-card.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-incident-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-island",
-      "type": "registry:component",
-      "title": "Agent Island",
-      "description": "Floating status capsule that resizes to its content. Expand it for recent actions and controls.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-island.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-island.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-lanes",
-      "type": "registry:component",
-      "title": "Agent Lanes",
-      "description": "Live schedule with one row per agent. Bars lengthen in real time and arrows mark handovers.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/time-lanes"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-lanes.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-lanes.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-ledger",
-      "type": "registry:component",
-      "title": "Agent Ledger",
-      "description": "Audit list of agent actions. Reverting one also reverts the actions that depend on it.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-ledger.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-ledger.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-loop",
-      "type": "registry:component",
-      "title": "Agent Loop",
-      "description": "Pipeline of stages with brackets showing how often work was sent back, and the reason.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-loop.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-loop.tsx"
+          "target": "components/swank/agent-columns.tsx"
         }
       ]
     },
@@ -548,10 +172,10 @@
       ]
     },
     {
-      "name": "agent-monitor",
+      "name": "agent-network",
       "type": "registry:component",
-      "title": "Agent Monitor",
-      "description": "Status card for a running agent: elapsed time, cost, latest action and a prompt for command approval.",
+      "title": "Agent Network",
+      "description": "Node diagram of agents and integrations. Active connections animate and permission prompts appear below.",
       "categories": [
         "AI agents"
       ],
@@ -562,18 +186,13 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/button"
       ],
       "files": [
         {
-          "path": "components/swank/agent-monitor.tsx",
+          "path": "components/swank/agent-network.tsx",
           "type": "registry:component",
-          "target": "components/swank/agent-monitor.tsx"
+          "target": "components/swank/agent-network.tsx"
         }
       ]
     },
@@ -602,219 +221,28 @@
       ]
     },
     {
-      "name": "agent-org-chart",
+      "name": "agent-question",
       "type": "registry:component",
-      "title": "Agent Org Chart",
-      "description": "Company tree that mixes staff and agents. Pending questions are highlighted up to the manager who can answer.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/flow-canvas"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-org-chart.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-org-chart.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-plan",
-      "type": "registry:component",
-      "title": "Agent Plan",
-      "description": "A plan you can rename, reorder and trim before it runs, then follow step by step with timers and retry.",
+      "title": "Agent Question",
+      "description": "Multiple-choice prompt from an agent. Press a number key to choose or type a different answer.",
       "categories": [
         "AI agents"
       ],
       "dependencies": [
         "lucide-react"
       ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-plan.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-plan.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-queue",
-      "type": "registry:component",
-      "title": "Agent Queue",
-      "description": "Worker pool overview: occupied slots, pending jobs and queue length over time.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/reaction-bar"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-queue.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-queue.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-recap",
-      "type": "registry:component",
-      "title": "Agent Recap",
-      "description": "Morning report with an hourly activity chart and columns to sort the outcomes.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-recap.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-recap.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-roadmap",
-      "type": "registry:component",
-      "title": "Agent Roadmap",
-      "description": "Gantt-style plan by team. Bars fill with progress and extend past their end date when delayed.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-roadmap.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-roadmap.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-router",
-      "type": "registry:component",
-      "title": "Agent Router",
-      "description": "Classifies a request, displays a confidence score per agent and falls back to a colleague below a threshold.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/flow-canvas"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-router.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-router.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-sequence",
-      "type": "registry:component",
-      "title": "Agent Sequence",
-      "description": "UML-style message chart between agents and services. Solid arrows are requests, dashed ones are responses.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/avatar"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-sequence.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-sequence.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-state-machine",
-      "type": "registry:component",
-      "title": "Agent State Machine",
-      "description": "Finite state diagram with transition counts. The active state is highlighted.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/flow-canvas"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-state-machine.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-state-machine.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-steering",
-      "type": "registry:component",
-      "title": "Agent Steering",
-      "description": "Step list with a message box. Send a note for later or interrupt immediately.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
+        "Tiagochicoo/freeswankui/kbd"
       ],
       "files": [
         {
-          "path": "components/swank/agent-steering.tsx",
+          "path": "components/swank/agent-question.tsx",
           "type": "registry:component",
-          "target": "components/swank/agent-steering.tsx"
+          "target": "components/swank/agent-question.tsx"
         }
       ]
     },
@@ -842,260 +270,49 @@
       ]
     },
     {
-      "name": "agent-swimlane-card",
+      "name": "agent-vote",
       "type": "registry:component",
-      "title": "Agent Swimlane Card",
-      "description": "Shared task in a small card. Expand it to follow the task between agents over time.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/time-lanes"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-swimlane-card.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-swimlane-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-task-card",
-      "type": "registry:component",
-      "title": "Agent Task Card",
-      "description": "Collapsible task with a progress count. Expanded, it lists subtasks, owners and repeated attempts.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-task-card.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-task-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-task-log",
-      "type": "registry:component",
-      "title": "Agent Task Log",
-      "description": "Kanban column whose cards print their newest output. Collapse it to save space.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-task-log.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-task-log.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-task-queue",
-      "type": "registry:component",
-      "title": "Agent Task Queue",
-      "description": "Upcoming jobs shown as a pile. Expand it and use the arrows to reprioritize.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-task-queue.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-task-queue.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-time-split",
-      "type": "registry:component",
-      "title": "Agent Time Split",
-      "description": "Proportional tick bar of a run's duration by activity, with a legend.",
+      "title": "Agent Vote",
+      "description": "Voting diagram for a panel of agents. Lines move as votes change, and minority opinions are listed.",
       "categories": [
         "AI agents"
       ],
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/elapsed-time"
+        "Tiagochicoo/freeswankui/collapse"
       ],
       "files": [
         {
-          "path": "components/swank/agent-time-split.tsx",
+          "path": "components/swank/agent-vote.tsx",
           "type": "registry:component",
-          "target": "components/swank/agent-time-split.tsx"
+          "target": "components/swank/agent-vote.tsx"
         }
       ]
     },
     {
-      "name": "agent-timing",
+      "name": "alert-pile",
       "type": "registry:component",
-      "title": "Agent Timing",
-      "description": "A run as signal lines, one per agent, that step up while it thinks or uses a tool.",
+      "title": "Alert Pile",
+      "description": "Pile of alert cards that you clear one by one.",
       "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/elapsed-time"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-timing.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-timing.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-trail",
-      "type": "registry:component",
-      "title": "Agent Trail",
-      "description": "The steps of one agent on a quiet line, with live sub-steps under the current one and a dashed ring for approvals.",
-      "categories": [
-        "AI agents"
+        "Feedback"
       ],
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
+        "Tiagochicoo/freeswankui/button"
       ],
       "files": [
         {
-          "path": "components/swank/agent-trail.tsx",
+          "path": "components/swank/alert-pile.tsx",
           "type": "registry:component",
-          "target": "components/swank/agent-trail.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-tree",
-      "type": "registry:component",
-      "title": "Agent Tree",
-      "description": "Hierarchy of spawned agents. Parent nodes total the cost and duration of their children.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/status-pill"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-tree.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-tree.tsx"
-        }
-      ]
-    },
-    {
-      "name": "agent-workbench",
-      "type": "registry:component",
-      "title": "Agent Workbench",
-      "description": "Hub view of a single task with its inputs on the left and tools on the right. The active one is highlighted.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/flow-canvas",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/status-pill"
-      ],
-      "files": [
-        {
-          "path": "components/swank/agent-workbench.tsx",
-          "type": "registry:component",
-          "target": "components/swank/agent-workbench.tsx"
-        }
-      ]
-    },
-    {
-      "name": "ai-answer",
-      "type": "registry:component",
-      "title": "AI Answer",
-      "description": "A streamed answer with numbered sources, previews on hover, actions and follow-up questions.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/hover-card",
-        "Tiagochicoo/freeswankui/message-actions"
-      ],
-      "files": [
-        {
-          "path": "components/swank/ai-answer.tsx",
-          "type": "registry:component",
-          "target": "components/swank/ai-answer.tsx"
+          "target": "components/swank/alert-pile.tsx"
         }
       ]
     },
@@ -1117,6 +334,103 @@
           "path": "components/swank/alignment-guides.tsx",
           "type": "registry:component",
           "target": "components/swank/alignment-guides.tsx"
+        }
+      ]
+    },
+    {
+      "name": "allowed-hours",
+      "type": "registry:component",
+      "title": "Allowed Hours",
+      "description": "Set the allowed hours for an agent by dragging the edges of a time block.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/allowed-hours.tsx",
+          "type": "registry:component",
+          "target": "components/swank/allowed-hours.tsx"
+        }
+      ]
+    },
+    {
+      "name": "answer-controls",
+      "type": "registry:component",
+      "title": "Answer Controls",
+      "description": "One bar with every control for a running answer: stop, resume, retry, steer it now or queue what comes next.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/answer-controls.tsx",
+          "type": "registry:component",
+          "target": "components/swank/answer-controls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "answer-tools",
+      "type": "registry:component",
+      "title": "Answer Tools",
+      "description": "The quiet row under an answer, with copy, a version switcher, read aloud and feedback that asks why.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/answer-tools.tsx",
+          "type": "registry:component",
+          "target": "components/swank/answer-tools.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-connector",
+      "type": "registry:component",
+      "title": "App Connector",
+      "description": "Search services on the left and connect the picked one on the right.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/app-connector.tsx",
+          "type": "registry:component",
+          "target": "components/swank/app-connector.tsx"
         }
       ]
     },
@@ -1145,57 +459,6 @@
       ]
     },
     {
-      "name": "approval-card",
-      "type": "registry:component",
-      "title": "Approval Card",
-      "description": "Confirmation prompt for a risky agent action. It expires on a timer unless you pause it.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/elapsed-time"
-      ],
-      "files": [
-        {
-          "path": "components/swank/approval-card.tsx",
-          "type": "registry:component",
-          "target": "components/swank/approval-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "approval-gates",
-      "type": "registry:component",
-      "title": "Approval Gates",
-      "description": "Deck of pending confirmations. Answering the first reveals the following one.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/approval-gates.tsx",
-          "type": "registry:component",
-          "target": "components/swank/approval-gates.tsx"
-        }
-      ]
-    },
-    {
       "name": "arc-gallery",
       "type": "registry:component",
       "title": "Arc Gallery",
@@ -1213,6 +476,60 @@
           "path": "components/swank/arc-gallery.tsx",
           "type": "registry:component",
           "target": "components/swank/arc-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ask-box",
+      "type": "registry:component",
+      "title": "Ask Box",
+      "description": "A prompt box with a model picker, voice notes, connected apps and a choice of when to ask first.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/model-picker",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ask-box.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ask-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "assign-tasks",
+      "type": "registry:component",
+      "title": "Assign Tasks",
+      "description": "Assign tasks by dragging them onto an agent, or use the menu on each card. Capacity per agent is shown.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/assign-tasks.tsx",
+          "type": "registry:component",
+          "target": "components/swank/assign-tasks.tsx"
         }
       ]
     },
@@ -1241,29 +558,6 @@
       ]
     },
     {
-      "name": "autonomy-dial",
-      "type": "registry:component",
-      "title": "Autonomy Dial",
-      "description": "Rotary control with three permission levels. The list below sorts actions into automatic and confirm-first.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/card"
-      ],
-      "files": [
-        {
-          "path": "components/swank/autonomy-dial.tsx",
-          "type": "registry:component",
-          "target": "components/swank/autonomy-dial.tsx"
-        }
-      ]
-    },
-    {
       "name": "avatar",
       "type": "registry:component",
       "title": "Avatar",
@@ -1284,28 +578,26 @@
       ]
     },
     {
-      "name": "away-summary",
+      "name": "backup-models",
       "type": "registry:component",
-      "title": "Away Summary",
-      "description": "Digest of everything since your last visit, sorted by whether you have to act.",
+      "title": "Backup Models",
+      "description": "Shows a request moving through backup models after errors, until one responds.",
       "categories": [
-        "AI chat"
+        "AI agents"
       ],
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/icon-button"
+        "Tiagochicoo/freeswankui/flow-canvas",
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
-          "path": "components/swank/away-summary.tsx",
+          "path": "components/swank/backup-models.tsx",
           "type": "registry:component",
-          "target": "components/swank/away-summary.tsx"
+          "target": "components/swank/backup-models.tsx"
         }
       ]
     },
@@ -1397,10 +689,31 @@
       ]
     },
     {
-      "name": "billing-schedule",
+      "name": "before-after-list",
       "type": "registry:component",
-      "title": "Billing Schedule",
-      "description": "Form for setting up subscription phases. The amount due updates as you edit.",
+      "title": "Before After List",
+      "description": "List of metrics with before and after values and a sparkline each.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "components/swank/before-after-list.tsx",
+          "type": "registry:component",
+          "target": "components/swank/before-after-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "best-pick",
+      "type": "registry:component",
+      "title": "Best Pick",
+      "description": "Proposes one choice with a confidence score. Accept it, compare the alternatives or undo.",
       "categories": [
         "Cards"
       ],
@@ -1409,16 +722,13 @@
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/date-picker",
-        "Tiagochicoo/freeswankui/menu-select",
-        "Tiagochicoo/freeswankui/number-input"
+        "Tiagochicoo/freeswankui/button"
       ],
       "files": [
         {
-          "path": "components/swank/billing-schedule.tsx",
+          "path": "components/swank/best-pick.tsx",
           "type": "registry:component",
-          "target": "components/swank/billing-schedule.tsx"
+          "target": "components/swank/best-pick.tsx"
         }
       ]
     },
@@ -2253,7 +1563,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/reaction-bar",
+        "Tiagochicoo/freeswankui/like-row",
         "Tiagochicoo/freeswankui/segmented-control"
       ],
       "files": [
@@ -2519,7 +1829,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/reaction-bar"
+        "Tiagochicoo/freeswankui/like-row"
       ],
       "files": [
         {
@@ -2706,29 +2016,6 @@
       ]
     },
     {
-      "name": "breakdown-chart",
-      "type": "registry:component",
-      "title": "Breakdown Chart",
-      "description": "Stacked bars with a measure picker, a linked table and shares per part.",
-      "categories": [
-        "Charts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/line-chart",
-        "Tiagochicoo/freeswankui/segmented-control",
-        "Tiagochicoo/freeswankui/stacked-bars"
-      ],
-      "files": [
-        {
-          "path": "components/swank/breakdown-chart.tsx",
-          "type": "registry:component",
-          "target": "components/swank/breakdown-chart.tsx"
-        }
-      ]
-    },
-    {
       "name": "browser-frame",
       "type": "registry:component",
       "title": "Browser Frame",
@@ -2747,6 +2034,32 @@
           "path": "components/swank/browser-frame.tsx",
           "type": "registry:component",
           "target": "components/swank/browser-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "browser-mirror",
+      "type": "registry:component",
+      "title": "Browser Mirror",
+      "description": "Browser mirror that shows where the agent clicks. Pause it to use the page yourself.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/browser-mirror.tsx",
+          "type": "registry:component",
+          "target": "components/swank/browser-mirror.tsx"
         }
       ]
     },
@@ -2773,9 +2086,9 @@
       ]
     },
     {
-      "name": "cache-flow",
+      "name": "cache-hits",
       "type": "registry:component",
-      "title": "Cache Flow",
+      "title": "Cache Hits",
       "description": "Diagram of request sources and cache hits. Only misses continue to a model.",
       "categories": [
         "AI agents"
@@ -2787,9 +2100,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/cache-flow.tsx",
+          "path": "components/swank/cache-hits.tsx",
           "type": "registry:component",
-          "target": "components/swank/cache-flow.tsx"
+          "target": "components/swank/cache-hits.tsx"
         }
       ]
     },
@@ -2818,6 +2131,53 @@
           "path": "components/swank/calendar.tsx",
           "type": "registry:component",
           "target": "components/swank/calendar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "call-diagram",
+      "type": "registry:component",
+      "title": "Call Diagram",
+      "description": "UML-style message chart between agents and services. Solid arrows are requests, dashed ones are responses.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar"
+      ],
+      "files": [
+        {
+          "path": "components/swank/call-diagram.tsx",
+          "type": "registry:component",
+          "target": "components/swank/call-diagram.tsx"
+        }
+      ]
+    },
+    {
+      "name": "call-scatter",
+      "type": "registry:component",
+      "title": "Call Scatter",
+      "description": "Scatter plot of call durations. Drag over a region to list the calls inside it.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/call-scatter.tsx",
+          "type": "registry:component",
+          "target": "components/swank/call-scatter.tsx"
         }
       ]
     },
@@ -3081,9 +2441,9 @@
       ]
     },
     {
-      "name": "case-model",
+      "name": "case-stages",
       "type": "registry:component",
-      "title": "Case Model",
+      "title": "Case Stages",
       "description": "Case management board in three phases, with locked, optional and active tasks and a goal per phase.",
       "categories": [
         "AI agents"
@@ -3099,9 +2459,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/case-model.tsx",
+          "path": "components/swank/case-stages.tsx",
           "type": "registry:component",
-          "target": "components/swank/case-model.tsx"
+          "target": "components/swank/case-stages.tsx"
         }
       ]
     },
@@ -3152,52 +2512,23 @@
       ]
     },
     {
-      "name": "change-summary",
+      "name": "certainty-slider",
       "type": "registry:component",
-      "title": "Change Summary",
-      "description": "List of metrics with before and after values and a sparkline each.",
+      "title": "Certainty Slider",
+      "description": "Slider that sets how certain an agent must be before acting alone, with past results split at that point.",
       "categories": [
-        "Data display"
+        "AI agents"
       ],
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/sparkline"
+        "Tiagochicoo/freeswankui/card"
       ],
       "files": [
         {
-          "path": "components/swank/change-summary.tsx",
+          "path": "components/swank/certainty-slider.tsx",
           "type": "registry:component",
-          "target": "components/swank/change-summary.tsx"
-        }
-      ]
-    },
-    {
-      "name": "chat-composer",
-      "type": "registry:component",
-      "title": "Chat Composer",
-      "description": "A prompt box with a model picker, voice notes, connected apps and a choice of when to ask first.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/dropdown-menu",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/model-picker",
-        "Tiagochicoo/freeswankui/popover",
-        "Tiagochicoo/freeswankui/prompt-composer",
-        "Tiagochicoo/freeswankui/switch"
-      ],
-      "files": [
-        {
-          "path": "components/swank/chat-composer.tsx",
-          "type": "registry:component",
-          "target": "components/swank/chat-composer.tsx"
+          "target": "components/swank/certainty-slider.tsx"
         }
       ]
     },
@@ -3216,7 +2547,7 @@
         "utils",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/message-actions"
+        "Tiagochicoo/freeswankui/answer-tools"
       ],
       "files": [
         {
@@ -3265,29 +2596,6 @@
           "path": "components/swank/choice-card.tsx",
           "type": "registry:component",
           "target": "components/swank/choice-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "cited-answer",
-      "type": "registry:component",
-      "title": "Cited Answer",
-      "description": "Text with numbered references. Hover a number to highlight the claim and read the matching excerpt.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/collapse"
-      ],
-      "files": [
-        {
-          "path": "components/swank/cited-answer.tsx",
-          "type": "registry:component",
-          "target": "components/swank/cited-answer.tsx"
         }
       ]
     },
@@ -3581,34 +2889,9 @@
       ]
     },
     {
-      "name": "comments-panel",
+      "name": "commit-list",
       "type": "registry:component",
-      "title": "Comments Panel",
-      "description": "A feed of comments with filters, resolving and a composer that takes commands.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/comment-thread",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/comments-panel.tsx",
-          "type": "registry:component",
-          "target": "components/swank/comments-panel.tsx"
-        }
-      ]
-    },
-    {
-      "name": "commit-trail",
-      "type": "registry:component",
-      "title": "Commit Trail",
+      "title": "Commit List",
       "description": "Commit list with type labels. Expand an entry to see its changed files.",
       "categories": [
         "AI agents"
@@ -3622,31 +2905,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/commit-trail.tsx",
+          "path": "components/swank/commit-list.tsx",
           "type": "registry:component",
-          "target": "components/swank/commit-trail.tsx"
-        }
-      ]
-    },
-    {
-      "name": "compact-breakdown",
-      "type": "registry:component",
-      "title": "Compact Breakdown",
-      "description": "Ranked list with share bars. Rows animate when the order changes.",
-      "categories": [
-        "Data display"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/compact-breakdown.tsx",
-          "type": "registry:component",
-          "target": "components/swank/compact-breakdown.tsx"
+          "target": "components/swank/commit-list.tsx"
         }
       ]
     },
@@ -3694,32 +2955,6 @@
       ]
     },
     {
-      "name": "computer-use",
-      "type": "registry:component",
-      "title": "Computer Use",
-      "description": "Browser mirror that shows where the agent clicks. Pause it to use the page yourself.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text"
-      ],
-      "files": [
-        {
-          "path": "components/swank/computer-use.tsx",
-          "type": "registry:component",
-          "target": "components/swank/computer-use.tsx"
-        }
-      ]
-    },
-    {
       "name": "confetti-trail",
       "type": "registry:component",
       "title": "Confetti Trail",
@@ -3741,72 +2976,51 @@
       ]
     },
     {
-      "name": "confidence-gate",
+      "name": "confirm-deck",
       "type": "registry:component",
-      "title": "Confidence Gate",
-      "description": "Slider that sets how certain an agent must be before acting alone, with past results split at that point.",
+      "title": "Confirm Deck",
+      "description": "Deck of pending confirmations. Answering the first reveals the following one.",
       "categories": [
         "AI agents"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/card"
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
       ],
       "files": [
         {
-          "path": "components/swank/confidence-gate.tsx",
+          "path": "components/swank/confirm-deck.tsx",
           "type": "registry:component",
-          "target": "components/swank/confidence-gate.tsx"
+          "target": "components/swank/confirm-deck.tsx"
         }
       ]
     },
     {
-      "name": "context-compaction",
+      "name": "connection-form",
       "type": "registry:component",
-      "title": "Context Compaction",
-      "description": "A memory bar that fills with turns and folds the old ones into one summary, by itself or on request.",
+      "title": "Connection Form",
+      "description": "Connection form for a third-party app that validates the URL and warns about unsaved edits.",
       "categories": [
-        "AI agents"
+        "Cards"
       ],
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/context-window"
+        "Tiagochicoo/freeswankui/select",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/text-field"
       ],
       "files": [
         {
-          "path": "components/swank/context-compaction.tsx",
+          "path": "components/swank/connection-form.tsx",
           "type": "registry:component",
-          "target": "components/swank/context-compaction.tsx"
-        }
-      ]
-    },
-    {
-      "name": "context-map",
-      "type": "registry:component",
-      "title": "Context Map",
-      "description": "Treemap of the prompt's contents that updates with each turn.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/context-window",
-        "Tiagochicoo/freeswankui/treemap"
-      ],
-      "files": [
-        {
-          "path": "components/swank/context-map.tsx",
-          "type": "registry:component",
-          "target": "components/swank/context-map.tsx"
+          "target": "components/swank/connection-form.tsx"
         }
       ]
     },
@@ -3828,31 +3042,6 @@
           "path": "components/swank/context-menu.tsx",
           "type": "registry:component",
           "target": "components/swank/context-menu.tsx"
-        }
-      ]
-    },
-    {
-      "name": "context-relay",
-      "type": "registry:component",
-      "title": "Context Relay",
-      "description": "Visualizes a long job split over several context windows, with the summary passed to each new one.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/context-relay.tsx",
-          "type": "registry:component",
-          "target": "components/swank/context-relay.tsx"
         }
       ]
     },
@@ -3879,27 +3068,6 @@
           "path": "components/swank/context-window.tsx",
           "type": "registry:component",
           "target": "components/swank/context-window.tsx"
-        }
-      ]
-    },
-    {
-      "name": "contribution-chart",
-      "type": "registry:component",
-      "title": "Contribution Chart",
-      "description": "A year of activity as a grid of days, or as raised bars.",
-      "categories": [
-        "Charts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/line-chart"
-      ],
-      "files": [
-        {
-          "path": "components/swank/contribution-chart.tsx",
-          "type": "registry:component",
-          "target": "components/swank/contribution-chart.tsx"
         }
       ]
     },
@@ -3949,30 +3117,6 @@
       ]
     },
     {
-      "name": "cost-waterfall",
-      "type": "registry:component",
-      "title": "Cost Waterfall",
-      "description": "What each step of a run cost, most expensive first, adding up to the total.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/context-window",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/cost-waterfall.tsx",
-          "type": "registry:component",
-          "target": "components/swank/cost-waterfall.tsx"
-        }
-      ]
-    },
-    {
       "name": "cover-art",
       "type": "registry:component",
       "title": "Cover Art",
@@ -4010,30 +3154,6 @@
           "path": "components/swank/cover-flow.tsx",
           "type": "registry:component",
           "target": "components/swank/cover-flow.tsx"
-        }
-      ]
-    },
-    {
-      "name": "critical-path",
-      "type": "registry:component",
-      "title": "Critical Path",
-      "description": "Schedule of dependent tasks that highlights the chain deciding the finish date. Finish a slow task sooner and see it shift.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/icon-button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/critical-path.tsx",
-          "type": "registry:component",
-          "target": "components/swank/critical-path.tsx"
         }
       ]
     },
@@ -4096,6 +3216,28 @@
           "path": "components/swank/curve-marquee.tsx",
           "type": "registry:component",
           "target": "components/swank/curve-marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "daily-usage",
+      "type": "registry:component",
+      "title": "Daily Usage",
+      "description": "Daily consumption chart where the current day is marked as unfinished.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/daily-usage.tsx",
+          "type": "registry:component",
+          "target": "components/swank/daily-usage.tsx"
         }
       ]
     },
@@ -4201,10 +3343,10 @@
       ]
     },
     {
-      "name": "decision-card",
+      "name": "deadline-chain",
       "type": "registry:component",
-      "title": "Decision Card",
-      "description": "Multiple-choice prompt from an agent. Press a number key to choose or type a different answer.",
+      "title": "Deadline Chain",
+      "description": "Schedule of dependent tasks that highlights the chain deciding the finish date. Finish a slow task sooner and see it shift.",
       "categories": [
         "AI agents"
       ],
@@ -4214,15 +3356,13 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/kbd"
+        "Tiagochicoo/freeswankui/icon-button"
       ],
       "files": [
         {
-          "path": "components/swank/decision-card.tsx",
+          "path": "components/swank/deadline-chain.tsx",
           "type": "registry:component",
-          "target": "components/swank/decision-card.tsx"
+          "target": "components/swank/deadline-chain.tsx"
         }
       ]
     },
@@ -4248,54 +3388,6 @@
       ]
     },
     {
-      "name": "decision-inbox",
-      "type": "registry:component",
-      "title": "Decision Inbox",
-      "description": "Queue of small questions you clear with one of two buttons.",
-      "categories": [
-        "Cards"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/decision-inbox.tsx",
-          "type": "registry:component",
-          "target": "components/swank/decision-inbox.tsx"
-        }
-      ]
-    },
-    {
-      "name": "decision-tree",
-      "type": "registry:component",
-      "title": "Decision Tree",
-      "description": "Branching questions with the taken route highlighted. Click any question to answer it differently.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/flow-canvas"
-      ],
-      "files": [
-        {
-          "path": "components/swank/decision-tree.tsx",
-          "type": "registry:component",
-          "target": "components/swank/decision-tree.tsx"
-        }
-      ]
-    },
-    {
       "name": "decode-text",
       "type": "registry:component",
       "title": "Decode Text",
@@ -4317,38 +3409,10 @@
       ]
     },
     {
-      "name": "deep-research-progress",
+      "name": "delivery-map",
       "type": "registry:component",
-      "title": "Deep Research Progress",
-      "description": "Two panels for a long research job: pages being read, and the draft being written.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/deep-research-progress.tsx",
-          "type": "registry:component",
-          "target": "components/swank/deep-research-progress.tsx"
-        }
-      ]
-    },
-    {
-      "name": "delegate-board",
-      "type": "registry:component",
-      "title": "Delegate Board",
-      "description": "Assign tasks by dragging them onto an agent, or use the menu on each card. Capacity per agent is shown.",
+      "title": "Delivery Map",
+      "description": "Three-column diagram from agents to projects to deliverables. Hover to trace a path and approve results.",
       "categories": [
         "AI agents"
       ],
@@ -4359,13 +3423,14 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/dropdown-menu"
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/flow-canvas"
       ],
       "files": [
         {
-          "path": "components/swank/delegate-board.tsx",
+          "path": "components/swank/delivery-map.tsx",
           "type": "registry:component",
-          "target": "components/swank/delegate-board.tsx"
+          "target": "components/swank/delivery-map.tsx"
         }
       ]
     },
@@ -4459,6 +3524,30 @@
       ]
     },
     {
+      "name": "document-check",
+      "type": "registry:component",
+      "title": "Document Check",
+      "description": "Check what an agent read from documents, see where each value came from, and turn mistakes into lessons.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/document-check.tsx",
+          "type": "registry:component",
+          "target": "components/swank/document-check.tsx"
+        }
+      ]
+    },
+    {
       "name": "domino-text",
       "type": "registry:component",
       "title": "Domino Text",
@@ -4522,6 +3611,30 @@
       ]
     },
     {
+      "name": "draft-knockout",
+      "type": "registry:component",
+      "title": "Draft Knockout",
+      "description": "Knockout comparison of several drafts. Each pairing shows both scores and the judge's reason.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/draft-knockout.tsx",
+          "type": "registry:component",
+          "target": "components/swank/draft-knockout.tsx"
+        }
+      ]
+    },
+    {
       "name": "draft-refiner",
       "type": "registry:component",
       "title": "Draft Refiner",
@@ -4543,6 +3656,31 @@
           "path": "components/swank/draft-refiner.tsx",
           "type": "registry:component",
           "target": "components/swank/draft-refiner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "draft-reply",
+      "type": "registry:component",
+      "title": "Draft Reply",
+      "description": "Editable message with tone presets, then send or delete. Both can be reversed for a few seconds.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/draft-reply.tsx",
+          "type": "registry:component",
+          "target": "components/swank/draft-reply.tsx"
         }
       ]
     },
@@ -4657,6 +3795,33 @@
       ]
     },
     {
+      "name": "editable-plan",
+      "type": "registry:component",
+      "title": "Editable Plan",
+      "description": "A plan you can rename, reorder and trim before it runs, then follow step by step with timers and retry.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/editable-plan.tsx",
+          "type": "registry:component",
+          "target": "components/swank/editable-plan.tsx"
+        }
+      ]
+    },
+    {
       "name": "elapsed-time",
       "type": "registry:component",
       "title": "Elapsed Time",
@@ -4673,31 +3838,6 @@
           "path": "components/swank/elapsed-time.tsx",
           "type": "registry:component",
           "target": "components/swank/elapsed-time.tsx"
-        }
-      ]
-    },
-    {
-      "name": "email-draft",
-      "type": "registry:component",
-      "title": "Email Draft",
-      "description": "Editable message with tone presets, then send or delete. Both can be reversed for a few seconds.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/menu-select",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/email-draft.tsx",
-          "type": "registry:component",
-          "target": "components/swank/email-draft.tsx"
         }
       ]
     },
@@ -4853,36 +3993,10 @@
       ]
     },
     {
-      "name": "experiment-card",
+      "name": "fact-chain",
       "type": "registry:component",
-      "title": "Experiment Card",
-      "description": "Compares test variants on a chosen metric, with confidence and a button to end the test.",
-      "categories": [
-        "Cards"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/segmented-control",
-        "Tiagochicoo/freeswankui/sparkline"
-      ],
-      "files": [
-        {
-          "path": "components/swank/experiment-card.tsx",
-          "type": "registry:component",
-          "target": "components/swank/experiment-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "extraction-review",
-      "type": "registry:component",
-      "title": "Extraction Review",
-      "description": "Check what an agent read from documents, see where each value came from, and turn mistakes into lessons.",
+      "title": "Fact Chain",
+      "description": "Vertical chain of agents. Badges between them list the facts that were kept and the facts that were dropped.",
       "categories": [
         "AI agents"
       ],
@@ -4891,38 +4005,14 @@
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button"
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
-          "path": "components/swank/extraction-review.tsx",
+          "path": "components/swank/fact-chain.tsx",
           "type": "registry:component",
-          "target": "components/swank/extraction-review.tsx"
-        }
-      ]
-    },
-    {
-      "name": "fallback-chain",
-      "type": "registry:component",
-      "title": "Fallback Chain",
-      "description": "Shows a request moving through backup models after errors, until one responds.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/flow-canvas",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/fallback-chain.tsx",
-          "type": "registry:component",
-          "target": "components/swank/fallback-chain.tsx"
+          "target": "components/swank/fact-chain.tsx"
         }
       ]
     },
@@ -4947,12 +4037,12 @@
       ]
     },
     {
-      "name": "fan-out-grid",
+      "name": "feedback-feed",
       "type": "registry:component",
-      "title": "Fan Out Grid",
-      "description": "Progress of hundreds of parallel jobs as small cells. Select a failed cell to read the error and run it again.",
+      "title": "Feedback Feed",
+      "description": "A feed of comments with filters, resolving and a composer that takes commands.",
       "categories": [
-        "AI agents"
+        "AI chat"
       ],
       "dependencies": [
         "lucide-react"
@@ -4960,39 +4050,14 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card"
+        "Tiagochicoo/freeswankui/comment-thread",
+        "Tiagochicoo/freeswankui/segmented-control"
       ],
       "files": [
         {
-          "path": "components/swank/fan-out-grid.tsx",
+          "path": "components/swank/feedback-feed.tsx",
           "type": "registry:component",
-          "target": "components/swank/fan-out-grid.tsx"
-        }
-      ]
-    },
-    {
-      "name": "feedback-memory",
-      "type": "registry:component",
-      "title": "Feedback Memory",
-      "description": "How corrections turn into rules an agent keeps, with new rules waiting for you to accept.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/icon-button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/feedback-memory.tsx",
-          "type": "registry:component",
-          "target": "components/swank/feedback-memory.tsx"
+          "target": "components/swank/feedback-feed.tsx"
         }
       ]
     },
@@ -5175,6 +4240,29 @@
       ]
     },
     {
+      "name": "footnote-text",
+      "type": "registry:component",
+      "title": "Footnote Text",
+      "description": "Text with numbered references. Hover a number to highlight the claim and read the matching excerpt.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/footnote-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/footnote-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "form-field",
       "type": "registry:component",
       "title": "Form Field",
@@ -5191,6 +4279,34 @@
           "path": "components/swank/form-field.tsx",
           "type": "registry:component",
           "target": "components/swank/form-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "function-call",
+      "type": "registry:component",
+      "title": "Function Call",
+      "description": "Collapsible row for a function call. Expand it to inspect the input and the output.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/code-block",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/function-call.tsx",
+          "type": "registry:component",
+          "target": "components/swank/function-call.tsx"
         }
       ]
     },
@@ -5212,6 +4328,28 @@
           "path": "components/swank/gauge.tsx",
           "type": "registry:component",
           "target": "components/swank/gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "generation-phases",
+      "type": "registry:component",
+      "title": "Generation Phases",
+      "description": "Phase timeline of a single generation: load, prompt, first token and output, with tokens per second.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/generation-phases.tsx",
+          "type": "registry:component",
+          "target": "components/swank/generation-phases.tsx"
         }
       ]
     },
@@ -5404,10 +4542,10 @@
       ]
     },
     {
-      "name": "guardrail-funnel",
+      "name": "grouped-run",
       "type": "registry:component",
-      "title": "Guardrail Funnel",
-      "description": "How many requests each safety check lets through, with the blocked ones and their reasons per check.",
+      "title": "Grouped Run",
+      "description": "Grouped run view for larger setups. It scrolls to the most recent activity until you scroll away.",
       "categories": [
         "AI agents"
       ],
@@ -5416,14 +4554,19 @@
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/collapse"
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner",
+        "Tiagochicoo/freeswankui/status-pill"
       ],
       "files": [
         {
-          "path": "components/swank/guardrail-funnel.tsx",
+          "path": "components/swank/grouped-run.tsx",
           "type": "registry:component",
-          "target": "components/swank/guardrail-funnel.tsx"
+          "target": "components/swank/grouped-run.tsx"
         }
       ]
     },
@@ -5532,33 +4675,6 @@
       ]
     },
     {
-      "name": "handoff-request",
-      "type": "registry:component",
-      "title": "Handoff Request",
-      "description": "An agent passes a conversation to a colleague with a summary, what was tried and a suggested next step. Take it or decline.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/collapse"
-      ],
-      "files": [
-        {
-          "path": "components/swank/handoff-request.tsx",
-          "type": "registry:component",
-          "target": "components/swank/handoff-request.tsx"
-        }
-      ]
-    },
-    {
       "name": "handover-lanes",
       "type": "registry:component",
       "title": "Handover Lanes",
@@ -5599,6 +4715,31 @@
           "path": "components/swank/helix-gallery.tsx",
           "type": "registry:component",
           "target": "components/swank/helix-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "helper-tree",
+      "type": "registry:component",
+      "title": "Helper Tree",
+      "description": "Hierarchy of spawned agents. Parent nodes total the cost and duration of their children.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/helper-tree.tsx",
+          "type": "registry:component",
+          "target": "components/swank/helper-tree.tsx"
         }
       ]
     },
@@ -5661,6 +4802,33 @@
           "path": "components/swank/hub-flow.tsx",
           "type": "registry:component",
           "target": "components/swank/hub-flow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "human-takeover",
+      "type": "registry:component",
+      "title": "Human Takeover",
+      "description": "An agent passes a conversation to a colleague with a summary, what was tried and a suggested next step. Take it or decline.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/human-takeover.tsx",
+          "type": "registry:component",
+          "target": "components/swank/human-takeover.tsx"
         }
       ]
     },
@@ -5765,35 +4933,13 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/flow-canvas",
-        "Tiagochicoo/freeswankui/reaction-bar"
+        "Tiagochicoo/freeswankui/like-row"
       ],
       "files": [
         {
           "path": "components/swank/inbox-dispatcher.tsx",
           "type": "registry:component",
           "target": "components/swank/inbox-dispatcher.tsx"
-        }
-      ]
-    },
-    {
-      "name": "inference-trace",
-      "type": "registry:component",
-      "title": "Inference Trace",
-      "description": "Phase timeline of a single generation: load, prompt, first token and output, with tokens per second.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card"
-      ],
-      "files": [
-        {
-          "path": "components/swank/inference-trace.tsx",
-          "type": "registry:component",
-          "target": "components/swank/inference-trace.tsx"
         }
       ]
     },
@@ -5863,73 +5009,25 @@
       ]
     },
     {
-      "name": "inline-diff",
+      "name": "issue-audit",
       "type": "registry:component",
-      "title": "Inline Diff",
-      "description": "Proposed text changes in place, marked as added or removed. Resolve each one or everything.",
+      "title": "Issue Audit",
+      "description": "Audit progress by agent, with issues listed as they are discovered and labelled by severity.",
       "categories": [
         "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/inline-diff.tsx",
-          "type": "registry:component",
-          "target": "components/swank/inline-diff.tsx"
-        }
-      ]
-    },
-    {
-      "name": "integration-picker",
-      "type": "registry:component",
-      "title": "Integration Picker",
-      "description": "Search services on the left and connect the picked one on the right.",
-      "categories": [
-        "Inputs"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/integration-picker.tsx",
-          "type": "registry:component",
-          "target": "components/swank/integration-picker.tsx"
-        }
-      ]
-    },
-    {
-      "name": "integration-settings",
-      "type": "registry:component",
-      "title": "Integration Settings",
-      "description": "Connection form for a third-party app that validates the URL and warns about unsaved edits.",
-      "categories": [
-        "Cards"
       ],
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/select",
-        "Tiagochicoo/freeswankui/switch",
-        "Tiagochicoo/freeswankui/text-field"
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card"
       ],
       "files": [
         {
-          "path": "components/swank/integration-settings.tsx",
+          "path": "components/swank/issue-audit.tsx",
           "type": "registry:component",
-          "target": "components/swank/integration-settings.tsx"
+          "target": "components/swank/issue-audit.tsx"
         }
       ]
     },
@@ -5960,10 +5058,10 @@
       ]
     },
     {
-      "name": "judge-bracket",
+      "name": "job-cells",
       "type": "registry:component",
-      "title": "Judge Bracket",
-      "description": "Knockout comparison of several drafts. Each pairing shows both scores and the judge's reason.",
+      "title": "Job Cells",
+      "description": "Progress of hundreds of parallel jobs as small cells. Select a failed cell to read the error and run it again.",
       "categories": [
         "AI agents"
       ],
@@ -5972,14 +5070,68 @@
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/flow-canvas"
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card"
       ],
       "files": [
         {
-          "path": "components/swank/judge-bracket.tsx",
+          "path": "components/swank/job-cells.tsx",
           "type": "registry:component",
-          "target": "components/swank/judge-bracket.tsx"
+          "target": "components/swank/job-cells.tsx"
+        }
+      ]
+    },
+    {
+      "name": "job-list",
+      "type": "registry:component",
+      "title": "Job List",
+      "description": "Filterable list of agent jobs by status, with inline details and buttons.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/job-list.tsx",
+          "type": "registry:component",
+          "target": "components/swank/job-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "job-pile",
+      "type": "registry:component",
+      "title": "Job Pile",
+      "description": "Upcoming jobs shown as a pile. Expand it and use the arrows to reprioritize.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/job-pile.tsx",
+          "type": "registry:component",
+          "target": "components/swank/job-pile.tsx"
         }
       ]
     },
@@ -6072,24 +5224,26 @@
       ]
     },
     {
-      "name": "latency-range",
+      "name": "launch-checklist",
       "type": "registry:component",
-      "title": "Latency Range",
-      "description": "How fast answers come hour by hour, as bars from typical to slow.",
+      "title": "Launch Checklist",
+      "description": "Sectioned to-do list for new accounts. Finished sections collapse by themselves.",
       "categories": [
-        "Charts"
+        "Feedback"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/line-chart"
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/tick-progress"
       ],
       "files": [
         {
-          "path": "components/swank/latency-range.tsx",
+          "path": "components/swank/launch-checklist.tsx",
           "type": "registry:component",
-          "target": "components/swank/latency-range.tsx"
+          "target": "components/swank/launch-checklist.tsx"
         }
       ]
     },
@@ -6112,6 +5266,32 @@
           "path": "components/swank/layers-panel.tsx",
           "type": "registry:component",
           "target": "components/swank/layers-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "learned-rules",
+      "type": "registry:component",
+      "title": "Learned Rules",
+      "description": "How corrections turn into rules an agent keeps, with new rules waiting for you to accept.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/learned-rules.tsx",
+          "type": "registry:component",
+          "target": "components/swank/learned-rules.tsx"
         }
       ]
     },
@@ -6198,6 +5378,28 @@
       ]
     },
     {
+      "name": "like-row",
+      "type": "registry:component",
+      "title": "Like Row",
+      "description": "Social buttons with animated counters.",
+      "categories": [
+        "Buttons"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/like-row.tsx",
+          "type": "registry:component",
+          "target": "components/swank/like-row.tsx"
+        }
+      ]
+    },
+    {
       "name": "line-chart",
       "type": "registry:component",
       "title": "Line Chart",
@@ -6214,26 +5416,6 @@
           "path": "components/swank/line-chart.tsx",
           "type": "registry:component",
           "target": "components/swank/line-chart.tsx"
-        }
-      ]
-    },
-    {
-      "name": "link-graph",
-      "type": "registry:component",
-      "title": "Link Graph",
-      "description": "A network of linked sites or pages, with hover focus.",
-      "categories": [
-        "Charts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/swank/link-graph.tsx",
-          "type": "registry:component",
-          "target": "components/swank/link-graph.tsx"
         }
       ]
     },
@@ -6255,6 +5437,31 @@
           "path": "components/swank/liquid-chrome.tsx",
           "type": "registry:component",
           "target": "components/swank/liquid-chrome.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-answer",
+      "type": "registry:component",
+      "title": "Live Answer",
+      "description": "Displays model output as it is generated. Includes stop, resume and retry after a failed request.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/live-answer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/live-answer.tsx"
         }
       ]
     },
@@ -6323,6 +5530,62 @@
       ]
     },
     {
+      "name": "live-schedule",
+      "type": "registry:component",
+      "title": "Live Schedule",
+      "description": "Live schedule with one row per agent. Bars lengthen in real time and arrows mark handovers.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/live-schedule.tsx",
+          "type": "registry:component",
+          "target": "components/swank/live-schedule.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-status",
+      "type": "registry:component",
+      "title": "Live Status",
+      "description": "Status card for a running agent: elapsed time, cost, latest action and a prompt for command approval.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/live-status.tsx",
+          "type": "registry:component",
+          "target": "components/swank/live-status.tsx"
+        }
+      ]
+    },
+    {
       "name": "living-star",
       "type": "registry:component",
       "title": "Living Star",
@@ -6340,33 +5603,6 @@
           "path": "components/swank/living-star.tsx",
           "type": "registry:component",
           "target": "components/swank/living-star.tsx"
-        }
-      ]
-    },
-    {
-      "name": "mail-compose",
-      "type": "registry:component",
-      "title": "Mail Compose",
-      "description": "An email that writes itself while you watch, with fill-in fields as tinted pills and contacts to pick from.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/dropdown-menu",
-        "Tiagochicoo/freeswankui/elapsed-time"
-      ],
-      "files": [
-        {
-          "path": "components/swank/mail-compose.tsx",
-          "type": "registry:component",
-          "target": "components/swank/mail-compose.tsx"
         }
       ]
     },
@@ -6437,9 +5673,58 @@
       ]
     },
     {
-      "name": "memory-graph",
+      "name": "memory-fit",
       "type": "registry:component",
-      "title": "Memory Graph",
+      "title": "Memory Fit",
+      "description": "Which local models fit in your computer's memory, recolored as you change how small they are packed.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/swank/memory-fit.tsx",
+          "type": "registry:component",
+          "target": "components/swank/memory-fit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "memory-fold",
+      "type": "registry:component",
+      "title": "Memory Fold",
+      "description": "A memory bar that fills with turns and folds the old ones into one summary, by itself or on request.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/context-window"
+      ],
+      "files": [
+        {
+          "path": "components/swank/memory-fold.tsx",
+          "type": "registry:component",
+          "target": "components/swank/memory-fold.tsx"
+        }
+      ]
+    },
+    {
+      "name": "memory-links",
+      "type": "registry:component",
+      "title": "Memory Links",
       "description": "An agent with its memories on one side and its tools on the other, each joined by a line.",
       "categories": [
         "AI agents"
@@ -6452,35 +5737,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/memory-graph.tsx",
+          "path": "components/swank/memory-links.tsx",
           "type": "registry:component",
-          "target": "components/swank/memory-graph.tsx"
-        }
-      ]
-    },
-    {
-      "name": "memory-panel",
-      "type": "registry:component",
-      "title": "Memory Panel",
-      "description": "Manage saved facts about the user. Edit or delete entries, or turn memory off for a while.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/switch"
-      ],
-      "files": [
-        {
-          "path": "components/swank/memory-panel.tsx",
-          "type": "registry:component",
-          "target": "components/swank/memory-panel.tsx"
+          "target": "components/swank/memory-links.tsx"
         }
       ]
     },
@@ -6509,57 +5768,6 @@
       ]
     },
     {
-      "name": "merge-queue",
-      "type": "registry:component",
-      "title": "Merge Queue",
-      "description": "Line of changes waiting to go out, each tested on top of the ones before it. A failure drops out and the rest retest.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/merge-queue.tsx",
-          "type": "registry:component",
-          "target": "components/swank/merge-queue.tsx"
-        }
-      ]
-    },
-    {
-      "name": "message-actions",
-      "type": "registry:component",
-      "title": "Message Actions",
-      "description": "The quiet row under an answer, with copy, a version switcher, read aloud and feedback that asks why.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/icon-button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/message-actions.tsx",
-          "type": "registry:component",
-          "target": "components/swank/message-actions.tsx"
-        }
-      ]
-    },
-    {
       "name": "meteor-shower",
       "type": "registry:component",
       "title": "Meteor Shower",
@@ -6577,28 +5785,6 @@
           "path": "components/swank/meteor-shower.tsx",
           "type": "registry:component",
           "target": "components/swank/meteor-shower.tsx"
-        }
-      ]
-    },
-    {
-      "name": "metering-chart",
-      "type": "registry:component",
-      "title": "Metering Chart",
-      "description": "Daily consumption chart where the current day is marked as unfinished.",
-      "categories": [
-        "Charts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/line-chart"
-      ],
-      "files": [
-        {
-          "path": "components/swank/metering-chart.tsx",
-          "type": "registry:component",
-          "target": "components/swank/metering-chart.tsx"
         }
       ]
     },
@@ -6624,9 +5810,58 @@
       ]
     },
     {
-      "name": "model-cascade",
+      "name": "mixed-team-chart",
       "type": "registry:component",
-      "title": "Model Cascade",
+      "title": "Mixed Team Chart",
+      "description": "Company tree that mixes staff and agents. Pending questions are highlighted up to the manager who can answer.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/mixed-team-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/mixed-team-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-download",
+      "type": "registry:component",
+      "title": "Model Download",
+      "description": "Download dialog for a local model with a progress bar per layer.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/model-download.tsx",
+          "type": "registry:component",
+          "target": "components/swank/model-download.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-ladder",
+      "type": "registry:component",
+      "title": "Model Ladder",
       "description": "Simulates escalation from a cheap model to stronger ones and counts how many requests each tier solved.",
       "categories": [
         "AI agents"
@@ -6641,33 +5876,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/model-cascade.tsx",
+          "path": "components/swank/model-ladder.tsx",
           "type": "registry:component",
-          "target": "components/swank/model-cascade.tsx"
-        }
-      ]
-    },
-    {
-      "name": "model-fit",
-      "type": "registry:component",
-      "title": "Model Fit",
-      "description": "Which local models fit in your computer's memory, recolored as you change how small they are packed.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/segmented-control",
-        "Tiagochicoo/freeswankui/slider"
-      ],
-      "files": [
-        {
-          "path": "components/swank/model-fit.tsx",
-          "type": "registry:component",
-          "target": "components/swank/model-fit.tsx"
+          "target": "components/swank/model-ladder.tsx"
         }
       ]
     },
@@ -6698,77 +5909,6 @@
       ]
     },
     {
-      "name": "model-pull",
-      "type": "registry:component",
-      "title": "Model Pull",
-      "description": "Download dialog for a local model with a progress bar per layer.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text"
-      ],
-      "files": [
-        {
-          "path": "components/swank/model-pull.tsx",
-          "type": "registry:component",
-          "target": "components/swank/model-pull.tsx"
-        }
-      ]
-    },
-    {
-      "name": "model-router",
-      "type": "registry:component",
-      "title": "Model Router",
-      "description": "Traffic shares per model. Choose speed, quality or price and the shares and bill update.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/model-router.tsx",
-          "type": "registry:component",
-          "target": "components/swank/model-router.tsx"
-        }
-      ]
-    },
-    {
-      "name": "model-usage",
-      "type": "registry:component",
-      "title": "Model Usage",
-      "description": "Stacked usage chart by provider. Toggle the unit between tokens, dollars and calls.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/context-window",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/model-usage.tsx",
-          "type": "registry:component",
-          "target": "components/swank/model-usage.tsx"
-        }
-      ]
-    },
-    {
       "name": "month-grid",
       "type": "registry:component",
       "title": "Month Grid",
@@ -6792,6 +5932,28 @@
       ]
     },
     {
+      "name": "morning-report",
+      "type": "registry:component",
+      "title": "Morning Report",
+      "description": "Morning report with an hourly activity chart and columns to sort the outcomes.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/morning-report.tsx",
+          "type": "registry:component",
+          "target": "components/swank/morning-report.tsx"
+        }
+      ]
+    },
+    {
       "name": "morph-text",
       "type": "registry:component",
       "title": "Morph Text",
@@ -6809,35 +5971,6 @@
           "path": "components/swank/morph-text.tsx",
           "type": "registry:component",
           "target": "components/swank/morph-text.tsx"
-        }
-      ]
-    },
-    {
-      "name": "multi-agent-run",
-      "type": "registry:component",
-      "title": "Multi Agent Run",
-      "description": "Grouped run view for larger setups. It scrolls to the most recent activity until you scroll away.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner",
-        "Tiagochicoo/freeswankui/status-pill"
-      ],
-      "files": [
-        {
-          "path": "components/swank/multi-agent-run.tsx",
-          "type": "registry:component",
-          "target": "components/swank/multi-agent-run.tsx"
         }
       ]
     },
@@ -7020,29 +6153,6 @@
       ]
     },
     {
-      "name": "notification-stack",
-      "type": "registry:component",
-      "title": "Notification Stack",
-      "description": "Pile of alert cards that you clear one by one.",
-      "categories": [
-        "Feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/notification-stack.tsx",
-          "type": "registry:component",
-          "target": "components/swank/notification-stack.tsx"
-        }
-      ]
-    },
-    {
       "name": "number-input",
       "type": "registry:component",
       "title": "Number Input",
@@ -7106,6 +6216,57 @@
           "path": "components/swank/otp-input.tsx",
           "type": "registry:component",
           "target": "components/swank/otp-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "outage-card",
+      "type": "registry:component",
+      "title": "Outage Card",
+      "description": "Outage summary with an error rate graph, the suspected release and a revert button.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/outage-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/outage-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "output-column",
+      "type": "registry:component",
+      "title": "Output Column",
+      "description": "Kanban column whose cards print their newest output. Collapse it to save space.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/output-column.tsx",
+          "type": "registry:component",
+          "target": "components/swank/output-column.tsx"
         }
       ]
     },
@@ -7248,7 +6409,7 @@
         "Tiagochicoo/freeswankui/activity-heatmap",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/change-summary",
+        "Tiagochicoo/freeswankui/before-after-list",
         "Tiagochicoo/freeswankui/gauge",
         "Tiagochicoo/freeswankui/panel",
         "Tiagochicoo/freeswankui/pixel-chart",
@@ -7937,7 +7098,7 @@
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/checkbox",
-        "Tiagochicoo/freeswankui/comments-panel",
+        "Tiagochicoo/freeswankui/feedback-feed",
         "Tiagochicoo/freeswankui/dropdown-menu",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/status-pill",
@@ -8548,28 +7709,49 @@
       ]
     },
     {
-      "name": "parallel-attempts",
+      "name": "parallel-run",
       "type": "registry:component",
-      "title": "Parallel Attempts",
-      "description": "Several solutions to one task compared by result, time, cost and size. Keep one and the others are closed.",
+      "title": "Parallel Run",
+      "description": "Commit-style graph of a parallel run, with durations beside each node.",
       "categories": [
         "AI agents"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/branch-graph",
+        "Tiagochicoo/freeswankui/card",
         "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/spinner"
+        "Tiagochicoo/freeswankui/shimmer-text"
       ],
       "files": [
         {
-          "path": "components/swank/parallel-attempts.tsx",
+          "path": "components/swank/parallel-run.tsx",
           "type": "registry:component",
-          "target": "components/swank/parallel-attempts.tsx"
+          "target": "components/swank/parallel-run.tsx"
+        }
+      ]
+    },
+    {
+      "name": "passage-links",
+      "type": "registry:component",
+      "title": "Passage Links",
+      "description": "Links extracted form values to the matching passage in the original text.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/passage-links.tsx",
+          "type": "registry:component",
+          "target": "components/swank/passage-links.tsx"
         }
       ]
     },
@@ -8590,31 +7772,6 @@
           "path": "components/swank/peek-word.tsx",
           "type": "registry:component",
           "target": "components/swank/peek-word.tsx"
-        }
-      ]
-    },
-    {
-      "name": "permission-request",
-      "type": "registry:component",
-      "title": "Permission Request",
-      "description": "Access prompt with three durations to choose from. Granted access can be revoked.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/permission-request.tsx",
-          "type": "registry:component",
-          "target": "components/swank/permission-request.tsx"
         }
       ]
     },
@@ -8828,6 +7985,34 @@
       ]
     },
     {
+      "name": "pocket-writer",
+      "type": "registry:component",
+      "title": "Pocket Writer",
+      "description": "Small assistant window with starter prompts and generated replies.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/chat-message",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/live-answer",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pocket-writer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pocket-writer.tsx"
+        }
+      ]
+    },
+    {
       "name": "pond-text",
       "type": "registry:component",
       "title": "Pond Text",
@@ -8866,6 +8051,32 @@
           "path": "components/swank/popover.tsx",
           "type": "registry:component",
           "target": "components/swank/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "price-phases",
+      "type": "registry:component",
+      "title": "Price Phases",
+      "description": "Form for setting up subscription phases. The amount due updates as you edit.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/date-picker",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/number-input"
+      ],
+      "files": [
+        {
+          "path": "components/swank/price-phases.tsx",
+          "type": "registry:component",
+          "target": "components/swank/price-phases.tsx"
         }
       ]
     },
@@ -8983,6 +8194,27 @@
       ]
     },
     {
+      "name": "prompt-blanks",
+      "type": "registry:component",
+      "title": "Prompt Blanks",
+      "description": "Saved prompts with blanks you fill in the sentence, ready to use.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/prompt-blanks.tsx",
+          "type": "registry:component",
+          "target": "components/swank/prompt-blanks.tsx"
+        }
+      ]
+    },
+    {
       "name": "prompt-composer",
       "type": "registry:component",
       "title": "Prompt Composer",
@@ -9029,9 +8261,33 @@
       ]
     },
     {
-      "name": "prompt-history",
+      "name": "prompt-treemap",
       "type": "registry:component",
-      "title": "Prompt History",
+      "title": "Prompt Treemap",
+      "description": "Treemap of the prompt's contents that updates with each turn.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/context-window",
+        "Tiagochicoo/freeswankui/treemap"
+      ],
+      "files": [
+        {
+          "path": "components/swank/prompt-treemap.tsx",
+          "type": "registry:component",
+          "target": "components/swank/prompt-treemap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-versions",
+      "type": "registry:component",
+      "title": "Prompt Versions",
       "description": "Version tree for prompts. Edit an earlier one and switch between the resulting branches.",
       "categories": [
         "AI chat"
@@ -9046,37 +8302,88 @@
       ],
       "files": [
         {
-          "path": "components/swank/prompt-history.tsx",
+          "path": "components/swank/prompt-versions.tsx",
           "type": "registry:component",
-          "target": "components/swank/prompt-history.tsx"
+          "target": "components/swank/prompt-versions.tsx"
         }
       ]
     },
     {
-      "name": "prompt-library",
+      "name": "provider-usage",
       "type": "registry:component",
-      "title": "Prompt Library",
-      "description": "Saved prompts with blanks you fill in the sentence, ready to use.",
+      "title": "Provider Usage",
+      "description": "Stacked usage chart by provider. Toggle the unit between tokens, dollars and calls.",
       "categories": [
-        "AI chat"
+        "AI agents"
       ],
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/button"
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/context-window",
+        "Tiagochicoo/freeswankui/segmented-control"
       ],
       "files": [
         {
-          "path": "components/swank/prompt-library.tsx",
+          "path": "components/swank/provider-usage.tsx",
           "type": "registry:component",
-          "target": "components/swank/prompt-library.tsx"
+          "target": "components/swank/provider-usage.tsx"
         }
       ]
     },
     {
-      "name": "rate-limit-planner",
+      "name": "question-paths",
       "type": "registry:component",
-      "title": "Rate Limit Planner",
+      "title": "Question Paths",
+      "description": "Branching questions with the taken route highlighted. Click any question to answer it differently.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/question-paths.tsx",
+          "type": "registry:component",
+          "target": "components/swank/question-paths.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quick-calls",
+      "type": "registry:component",
+      "title": "Quick Calls",
+      "description": "Queue of small questions you clear with one of two buttons.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/quick-calls.tsx",
+          "type": "registry:component",
+          "target": "components/swank/quick-calls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quota-planner",
+      "type": "registry:component",
+      "title": "Quota Planner",
       "description": "Plan when agents run so the day stays under a rate limit. Drag runs, or spread them out in one click.",
       "categories": [
         "AI agents"
@@ -9092,9 +8399,31 @@
       ],
       "files": [
         {
-          "path": "components/swank/rate-limit-planner.tsx",
+          "path": "components/swank/quota-planner.tsx",
           "type": "registry:component",
-          "target": "components/swank/rate-limit-planner.tsx"
+          "target": "components/swank/quota-planner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ranked-shares",
+      "type": "registry:component",
+      "title": "Ranked Shares",
+      "description": "Ranked list with share bars. Rows animate when the order changes.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ranked-shares.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ranked-shares.tsx"
         }
       ]
     },
@@ -9121,47 +8450,29 @@
       ]
     },
     {
-      "name": "reaction-bar",
+      "name": "reasoning-panel",
       "type": "registry:component",
-      "title": "Reaction Bar",
-      "description": "Social buttons with animated counters.",
+      "title": "Reasoning Panel",
+      "description": "Progress panel for a reasoning model, listing steps and sites visited. Collapses at the end.",
       "categories": [
-        "Buttons"
+        "AI chat"
       ],
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/swank/reaction-bar.tsx",
-          "type": "registry:component",
-          "target": "components/swank/reaction-bar.tsx"
-        }
-      ]
-    },
-    {
-      "name": "reasoning-summary",
-      "type": "registry:component",
-      "title": "Reasoning Summary",
-      "description": "A small card on how the time for one answer was spent, with a bar per step, the models and the sources.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/elapsed-time"
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
-          "path": "components/swank/reasoning-summary.tsx",
+          "path": "components/swank/reasoning-panel.tsx",
           "type": "registry:component",
-          "target": "components/swank/reasoning-summary.tsx"
+          "target": "components/swank/reasoning-panel.tsx"
         }
       ]
     },
@@ -9206,6 +8517,33 @@
       ]
     },
     {
+      "name": "release-line",
+      "type": "registry:component",
+      "title": "Release Line",
+      "description": "Line of changes waiting to go out, each tested on top of the ones before it. A failure drops out and the rest retest.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/release-line.tsx",
+          "type": "registry:component",
+          "target": "components/swank/release-line.tsx"
+        }
+      ]
+    },
+    {
       "name": "reorder-queue",
       "type": "registry:component",
       "title": "Reorder Queue",
@@ -9228,10 +8566,10 @@
       ]
     },
     {
-      "name": "rerank-list",
+      "name": "request-inspector",
       "type": "registry:component",
-      "title": "Rerank List",
-      "description": "Search results before and after scoring. Results under the cutoff are dimmed.",
+      "title": "Request Inspector",
+      "description": "Request inspector like the one in browser dev tools, for models and tools.",
       "categories": [
         "AI agents"
       ],
@@ -9241,15 +8579,67 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/code-block",
         "Tiagochicoo/freeswankui/segmented-control"
       ],
       "files": [
         {
-          "path": "components/swank/rerank-list.tsx",
+          "path": "components/swank/request-inspector.tsx",
           "type": "registry:component",
-          "target": "components/swank/rerank-list.tsx"
+          "target": "components/swank/request-inspector.tsx"
+        }
+      ]
+    },
+    {
+      "name": "request-sorter",
+      "type": "registry:component",
+      "title": "Request Sorter",
+      "description": "Classifies a request, displays a confidence score per agent and falls back to a colleague below a threshold.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/request-sorter.tsx",
+          "type": "registry:component",
+          "target": "components/swank/request-sorter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "research-desk",
+      "type": "registry:component",
+      "title": "Research Desk",
+      "description": "Two panels for a long research job: pages being read, and the draft being written.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/research-desk.tsx",
+          "type": "registry:component",
+          "target": "components/swank/research-desk.tsx"
         }
       ]
     },
@@ -9298,34 +8688,9 @@
       ]
     },
     {
-      "name": "response-stream",
+      "name": "retry-forks",
       "type": "registry:component",
-      "title": "Response Stream",
-      "description": "Displays model output as it is generated. Includes stop, resume and retry after a failed request.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text"
-      ],
-      "files": [
-        {
-          "path": "components/swank/response-stream.tsx",
-          "type": "registry:component",
-          "target": "components/swank/response-stream.tsx"
-        }
-      ]
-    },
-    {
-      "name": "rewind-branches",
-      "type": "registry:component",
-      "title": "Rewind Branches",
+      "title": "Retry Forks",
       "description": "A run drawn from left to right, where rewinding to a dot forks a new attempt beside the old one.",
       "categories": [
         "AI agents"
@@ -9333,14 +8698,39 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/agent-checkpoints",
+        "Tiagochicoo/freeswankui/save-points",
         "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
-          "path": "components/swank/rewind-branches.tsx",
+          "path": "components/swank/retry-forks.tsx",
           "type": "registry:component",
-          "target": "components/swank/rewind-branches.tsx"
+          "target": "components/swank/retry-forks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rework-loop",
+      "type": "registry:component",
+      "title": "Rework Loop",
+      "description": "Pipeline of stages with brackets showing how often work was sent back, and the reason.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/rework-loop.tsx",
+          "type": "registry:component",
+          "target": "components/swank/rework-loop.tsx"
         }
       ]
     },
@@ -9474,6 +8864,32 @@
       ]
     },
     {
+      "name": "risk-prompt",
+      "type": "registry:component",
+      "title": "Risk Prompt",
+      "description": "Confirmation prompt for a risky agent action. It expires on a timer unless you pause it.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/risk-prompt.tsx",
+          "type": "registry:component",
+          "target": "components/swank/risk-prompt.tsx"
+        }
+      ]
+    },
+    {
       "name": "rounded-pie",
       "type": "registry:component",
       "title": "Rounded Pie",
@@ -9539,34 +8955,6 @@
       ]
     },
     {
-      "name": "run-controls",
-      "type": "registry:component",
-      "title": "Run Controls",
-      "description": "One bar with every control for a running answer: stop, resume, retry, steer it now or queue what comes next.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/prompt-composer",
-        "Tiagochicoo/freeswankui/segmented-control",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/run-controls.tsx",
-          "type": "registry:component",
-          "target": "components/swank/run-controls.tsx"
-        }
-      ]
-    },
-    {
       "name": "run-file-browser",
       "type": "registry:component",
       "title": "Run File Browser",
@@ -9586,6 +8974,59 @@
           "path": "components/swank/run-file-browser.tsx",
           "type": "registry:component",
           "target": "components/swank/run-file-browser.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-flames",
+      "type": "registry:component",
+      "title": "Run Flames",
+      "description": "Zoomable flame graph of a run. Width equals duration.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/time-lanes",
+        "Tiagochicoo/freeswankui/span-viewer"
+      ],
+      "files": [
+        {
+          "path": "components/swank/run-flames.tsx",
+          "type": "registry:component",
+          "target": "components/swank/run-flames.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-journal",
+      "type": "registry:component",
+      "title": "Run Journal",
+      "description": "Chronological record of a run. Subagent entries are indented and open questions can be answered in place.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/branch-graph",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/run-journal.tsx",
+          "type": "registry:component",
+          "target": "components/swank/run-journal.tsx"
         }
       ]
     },
@@ -9611,79 +9052,6 @@
       ]
     },
     {
-      "name": "run-transit",
-      "type": "registry:component",
-      "title": "Run Transit",
-      "description": "Journey-style progress card with a departure, a destination and an estimated finish.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/status-pill"
-      ],
-      "files": [
-        {
-          "path": "components/swank/run-transit.tsx",
-          "type": "registry:component",
-          "target": "components/swank/run-transit.tsx"
-        }
-      ]
-    },
-    {
-      "name": "run-window",
-      "type": "registry:component",
-      "title": "Run Window",
-      "description": "Set the allowed hours for an agent by dragging the edges of a time block.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/status-pill"
-      ],
-      "files": [
-        {
-          "path": "components/swank/run-window.tsx",
-          "type": "registry:component",
-          "target": "components/swank/run-window.tsx"
-        }
-      ]
-    },
-    {
-      "name": "running-now",
-      "type": "registry:component",
-      "title": "Running Now",
-      "description": "Header button with a count of active jobs. Its panel lets you pause or resume each one.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/popover",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/running-now.tsx",
-          "type": "registry:component",
-          "target": "components/swank/running-now.tsx"
-        }
-      ]
-    },
-    {
       "name": "rush-text",
       "type": "registry:component",
       "title": "Rush Text",
@@ -9700,6 +9068,30 @@
           "path": "components/swank/rush-text.tsx",
           "type": "registry:component",
           "target": "components/swank/rush-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "safety-checks",
+      "type": "registry:component",
+      "title": "Safety Checks",
+      "description": "How many requests each safety check lets through, with the blocked ones and their reasons per check.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/safety-checks.tsx",
+          "type": "registry:component",
+          "target": "components/swank/safety-checks.tsx"
         }
       ]
     },
@@ -9726,6 +9118,58 @@
       ]
     },
     {
+      "name": "save-points",
+      "type": "registry:component",
+      "title": "Save Points",
+      "description": "Saved points of a run. Restore one to begin a fresh attempt while the abandoned steps stay visible in gray.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/branch-graph",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/save-points.tsx",
+          "type": "registry:component",
+          "target": "components/swank/save-points.tsx"
+        }
+      ]
+    },
+    {
+      "name": "saved-facts",
+      "type": "registry:component",
+      "title": "Saved Facts",
+      "description": "Manage saved facts about the user. Edit or delete entries, or turn memory off for a while.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/swank/saved-facts.tsx",
+          "type": "registry:component",
+          "target": "components/swank/saved-facts.tsx"
+        }
+      ]
+    },
+    {
       "name": "scatter-text",
       "type": "registry:component",
       "title": "Scatter Text",
@@ -9747,23 +9191,28 @@
       ]
     },
     {
-      "name": "scheduled-runs",
+      "name": "score-cutoff",
       "type": "registry:component",
-      "title": "Scheduled Runs",
-      "description": "Week grid that packs agent jobs into free slots and divides jobs that are too long.",
+      "title": "Score Cutoff",
+      "description": "Search results before and after scoring. Results under the cutoff are dimmed.",
       "categories": [
         "AI agents"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge"
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/segmented-control"
       ],
       "files": [
         {
-          "path": "components/swank/scheduled-runs.tsx",
+          "path": "components/swank/score-cutoff.tsx",
           "type": "registry:component",
-          "target": "components/swank/scheduled-runs.tsx"
+          "target": "components/swank/score-cutoff.tsx"
         }
       ]
     },
@@ -9958,6 +9407,33 @@
       ]
     },
     {
+      "name": "self-writing-email",
+      "type": "registry:component",
+      "title": "Self Writing Email",
+      "description": "An email that writes itself while you watch, with fill-in fields as tinted pills and contacts to pick from.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/self-writing-email.tsx",
+          "type": "registry:component",
+          "target": "components/swank/self-writing-email.tsx"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:component",
       "title": "Separator",
@@ -9974,30 +9450,6 @@
           "path": "components/swank/separator.tsx",
           "type": "registry:component",
           "target": "components/swank/separator.tsx"
-        }
-      ]
-    },
-    {
-      "name": "setup-guide",
-      "type": "registry:component",
-      "title": "Setup Guide",
-      "description": "Sectioned to-do list for new accounts. Finished sections collapse by themselves.",
-      "categories": [
-        "Feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/checkbox",
-        "Tiagochicoo/freeswankui/tick-progress"
-      ],
-      "files": [
-        {
-          "path": "components/swank/setup-guide.tsx",
-          "type": "registry:component",
-          "target": "components/swank/setup-guide.tsx"
         }
       ]
     },
@@ -10065,6 +9517,33 @@
           "path": "components/swank/shape-ripple.tsx",
           "type": "registry:component",
           "target": "components/swank/shape-ripple.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shared-task",
+      "type": "registry:component",
+      "title": "Shared Task",
+      "description": "Shared task in a small card. Expand it to follow the task between agents over time.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/shared-task.tsx",
+          "type": "registry:component",
+          "target": "components/swank/shared-task.tsx"
         }
       ]
     },
@@ -10183,6 +9662,28 @@
       ]
     },
     {
+      "name": "signal-lines",
+      "type": "registry:component",
+      "title": "Signal Lines",
+      "description": "A run as signal lines, one per agent, that step up while it thinks or uses a tool.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/signal-lines.tsx",
+          "type": "registry:component",
+          "target": "components/swank/signal-lines.tsx"
+        }
+      ]
+    },
+    {
       "name": "signature-pad",
       "type": "registry:component",
       "title": "Signature Pad",
@@ -10222,6 +9723,52 @@
           "path": "components/swank/silk-folds.tsx",
           "type": "registry:component",
           "target": "components/swank/silk-folds.tsx"
+        }
+      ]
+    },
+    {
+      "name": "since-last-visit",
+      "type": "registry:component",
+      "title": "Since Last Visit",
+      "description": "Digest of everything since your last visit, sorted by whether you have to act.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/since-last-visit.tsx",
+          "type": "registry:component",
+          "target": "components/swank/since-last-visit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-web",
+      "type": "registry:component",
+      "title": "Site Web",
+      "description": "A network of linked sites or pages, with hover focus.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/site-web.tsx",
+          "type": "registry:component",
+          "target": "components/swank/site-web.tsx"
         }
       ]
     },
@@ -10328,29 +9875,6 @@
       ]
     },
     {
-      "name": "smart-recommendation",
-      "type": "registry:component",
-      "title": "Smart Recommendation",
-      "description": "Proposes one choice with a confidence score. Accept it, compare the alternatives or undo.",
-      "categories": [
-        "Cards"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/smart-recommendation.tsx",
-          "type": "registry:component",
-          "target": "components/swank/smart-recommendation.tsx"
-        }
-      ]
-    },
-    {
       "name": "soft-spectrum",
       "type": "registry:component",
       "title": "Soft Spectrum",
@@ -10372,23 +9896,79 @@
       ]
     },
     {
-      "name": "source-map",
+      "name": "solution-race",
       "type": "registry:component",
-      "title": "Source Map",
-      "description": "Links extracted form values to the matching passage in the original text.",
+      "title": "Solution Race",
+      "description": "Several solutions to one task compared by result, time, cost and size. Keep one and the others are closed.",
       "categories": [
         "AI agents"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge"
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
-          "path": "components/swank/source-map.tsx",
+          "path": "components/swank/solution-race.tsx",
           "type": "registry:component",
-          "target": "components/swank/source-map.tsx"
+          "target": "components/swank/solution-race.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sourced-answer",
+      "type": "registry:component",
+      "title": "Sourced Answer",
+      "description": "A streamed answer with numbered sources, previews on hover, actions and follow-up questions.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/hover-card",
+        "Tiagochicoo/freeswankui/answer-tools"
+      ],
+      "files": [
+        {
+          "path": "components/swank/sourced-answer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/sourced-answer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "span-viewer",
+      "type": "registry:component",
+      "title": "Span Viewer",
+      "description": "Span viewer for debugging a run. Shows nesting, duration and cost, and flags the longest span.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/span-viewer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/span-viewer.tsx"
         }
       ]
     },
@@ -10430,6 +10010,28 @@
           "path": "components/swank/sparkline.tsx",
           "type": "registry:component",
           "target": "components/swank/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "speed-bars",
+      "type": "registry:component",
+      "title": "Speed Bars",
+      "description": "How fast answers come hour by hour, as bars from typical to slow.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/speed-bars.tsx",
+          "type": "registry:component",
+          "target": "components/swank/speed-bars.tsx"
         }
       ]
     },
@@ -10491,6 +10093,29 @@
           "path": "components/swank/spiral-galaxy.tsx",
           "type": "registry:component",
           "target": "components/swank/spiral-galaxy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-bars",
+      "type": "registry:component",
+      "title": "Split Bars",
+      "description": "Stacked bars with a measure picker, a linked table and shares per part.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/stacked-bars"
+      ],
+      "files": [
+        {
+          "path": "components/swank/split-bars.tsx",
+          "type": "registry:component",
+          "target": "components/swank/split-bars.tsx"
         }
       ]
     },
@@ -10710,6 +10335,30 @@
       ]
     },
     {
+      "name": "state-diagram",
+      "type": "registry:component",
+      "title": "State Diagram",
+      "description": "Finite state diagram with transition counts. The active state is highlighted.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/state-diagram.tsx",
+          "type": "registry:component",
+          "target": "components/swank/state-diagram.tsx"
+        }
+      ]
+    },
+    {
       "name": "static-text",
       "type": "registry:component",
       "title": "Static text",
@@ -10730,6 +10379,32 @@
       ]
     },
     {
+      "name": "status-capsule",
+      "type": "registry:component",
+      "title": "Status Capsule",
+      "description": "Floating status capsule that resizes to its content. Expand it for recent actions and controls.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/status-capsule.tsx",
+          "type": "registry:component",
+          "target": "components/swank/status-capsule.tsx"
+        }
+      ]
+    },
+    {
       "name": "status-pill",
       "type": "registry:component",
       "title": "Status Pill",
@@ -10746,6 +10421,33 @@
           "path": "components/swank/status-pill.tsx",
           "type": "registry:component",
           "target": "components/swank/status-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steer-run",
+      "type": "registry:component",
+      "title": "Steer Run",
+      "description": "Step list with a message box. Send a note for later or interrupt immediately.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/steer-run.tsx",
+          "type": "registry:component",
+          "target": "components/swank/steer-run.tsx"
         }
       ]
     },
@@ -10776,6 +10478,30 @@
       ]
     },
     {
+      "name": "step-costs",
+      "type": "registry:component",
+      "title": "Step Costs",
+      "description": "What each step of a run cost, most expensive first, adding up to the total.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/context-window",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/step-costs.tsx",
+          "type": "registry:component",
+          "target": "components/swank/step-costs.tsx"
+        }
+      ]
+    },
+    {
       "name": "step-palette",
       "type": "registry:component",
       "title": "Step Palette",
@@ -10795,6 +10521,33 @@
           "path": "components/swank/step-palette.tsx",
           "type": "registry:component",
           "target": "components/swank/step-palette.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-path",
+      "type": "registry:component",
+      "title": "Step Path",
+      "description": "The steps of one agent on a quiet line, with live sub-steps under the current one and a dashed ring for approvals.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/step-path.tsx",
+          "type": "registry:component",
+          "target": "components/swank/step-path.tsx"
         }
       ]
     },
@@ -10883,6 +10636,34 @@
           "path": "components/swank/streamer-trail.tsx",
           "type": "registry:component",
           "target": "components/swank/streamer-trail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "subtask-card",
+      "type": "registry:component",
+      "title": "Subtask Card",
+      "description": "Collapsible task with a progress count. Expanded, it lists subtasks, owners and repeated attempts.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/subtask-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/subtask-card.tsx"
         }
       ]
     },
@@ -11022,6 +10803,33 @@
       ]
     },
     {
+      "name": "task-hub",
+      "type": "registry:component",
+      "title": "Task Hub",
+      "description": "Hub view of a single task with its inputs on the left and tools on the right. The active one is highlighted.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/flow-canvas",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/task-hub.tsx",
+          "type": "registry:component",
+          "target": "components/swank/task-hub.tsx"
+        }
+      ]
+    },
+    {
       "name": "task-suggestions",
       "type": "registry:component",
       "title": "Task Suggestions",
@@ -11041,6 +10849,51 @@
           "path": "components/swank/task-suggestions.tsx",
           "type": "registry:component",
           "target": "components/swank/task-suggestions.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-diagram",
+      "type": "registry:component",
+      "title": "Team Diagram",
+      "description": "Diagram of an orchestrator and its workers, including context usage and messages in transit.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/flow-canvas",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/team-diagram.tsx",
+          "type": "registry:component",
+          "target": "components/swank/team-diagram.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-gantt",
+      "type": "registry:component",
+      "title": "Team Gantt",
+      "description": "Gantt-style plan by team. Bars fill with progress and extend past their end date when delayed.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "components/swank/team-gantt.tsx",
+          "type": "registry:component",
+          "target": "components/swank/team-gantt.tsx"
         }
       ]
     },
@@ -11094,6 +10947,32 @@
       ]
     },
     {
+      "name": "test-results",
+      "type": "registry:component",
+      "title": "Test Results",
+      "description": "Compares test variants on a chosen metric, with confidence and a button to end the test.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "components/swank/test-results.tsx",
+          "type": "registry:component",
+          "target": "components/swank/test-results.tsx"
+        }
+      ]
+    },
+    {
       "name": "text-area",
       "type": "registry:component",
       "title": "Text Area",
@@ -11114,6 +10993,30 @@
           "path": "components/swank/text-area.tsx",
           "type": "registry:component",
           "target": "components/swank/text-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-edits",
+      "type": "registry:component",
+      "title": "Text Edits",
+      "description": "Proposed text changes in place, marked as added or removed. Resolve each one or everything.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/text-edits.tsx",
+          "type": "registry:component",
+          "target": "components/swank/text-edits.tsx"
         }
       ]
     },
@@ -11165,9 +11068,9 @@
       ]
     },
     {
-      "name": "thinking-loader",
+      "name": "thought-chip",
       "type": "registry:component",
-      "title": "Thinking Loader",
+      "title": "Thought Chip",
       "description": "Inline status chip that cycles through your labels and ends with a checkmark.",
       "categories": [
         "AI chat"
@@ -11180,36 +11083,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/thinking-loader.tsx",
+          "path": "components/swank/thought-chip.tsx",
           "type": "registry:component",
-          "target": "components/swank/thinking-loader.tsx"
-        }
-      ]
-    },
-    {
-      "name": "thinking-state",
-      "type": "registry:component",
-      "title": "Thinking State",
-      "description": "Progress panel for a reasoning model, listing steps and sites visited. Collapses at the end.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/thinking-state.tsx",
-          "type": "registry:component",
-          "target": "components/swank/thinking-state.tsx"
+          "target": "components/swank/thought-chip.tsx"
         }
       ]
     },
@@ -11362,9 +11238,55 @@
       ]
     },
     {
-      "name": "tips-panel",
+      "name": "time-receipt",
       "type": "registry:component",
-      "title": "Tips Panel",
+      "title": "Time Receipt",
+      "description": "A small card on how the time for one answer was spent, with a bar per step, the models and the sources.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/time-receipt.tsx",
+          "type": "registry:component",
+          "target": "components/swank/time-receipt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-ticks",
+      "type": "registry:component",
+      "title": "Time Ticks",
+      "description": "Proportional tick bar of a run's duration by activity, with a legend.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/time-ticks.tsx",
+          "type": "registry:component",
+          "target": "components/swank/time-ticks.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tip-cards",
+      "type": "registry:component",
+      "title": "Tip Cards",
       "description": "Suggestion cards with a button each. Completed ones switch to a checked look.",
       "categories": [
         "Cards"
@@ -11378,9 +11300,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/tips-panel.tsx",
+          "path": "components/swank/tip-cards.tsx",
           "type": "registry:component",
-          "target": "components/swank/tips-panel.tsx"
+          "target": "components/swank/tip-cards.tsx"
         }
       ]
     },
@@ -11430,74 +11352,6 @@
       ]
     },
     {
-      "name": "token-budget",
-      "type": "registry:component",
-      "title": "Token Budget",
-      "description": "How many tokens each run takes against a limit, with the part above it marked.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/context-window"
-      ],
-      "files": [
-        {
-          "path": "components/swank/token-budget.tsx",
-          "type": "registry:component",
-          "target": "components/swank/token-budget.tsx"
-        }
-      ]
-    },
-    {
-      "name": "token-flow",
-      "type": "registry:component",
-      "title": "Token Flow",
-      "description": "Sankey diagram of token spend, from input type to model to outcome.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/context-window",
-        "Tiagochicoo/freeswankui/sankey",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/token-flow.tsx",
-          "type": "registry:component",
-          "target": "components/swank/token-flow.tsx"
-        }
-      ]
-    },
-    {
-      "name": "token-forecast",
-      "type": "registry:component",
-      "title": "Token Forecast",
-      "description": "Weekly usage history followed by a projection with two confidence bands.",
-      "categories": [
-        "Charts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/line-chart"
-      ],
-      "files": [
-        {
-          "path": "components/swank/token-forecast.tsx",
-          "type": "registry:component",
-          "target": "components/swank/token-forecast.tsx"
-        }
-      ]
-    },
-    {
       "name": "token-game-net",
       "type": "registry:component",
       "title": "Token Game Net",
@@ -11519,9 +11373,78 @@
       ]
     },
     {
-      "name": "tool-access-map",
+      "name": "token-limit",
       "type": "registry:component",
-      "title": "Tool Access Map",
+      "title": "Token Limit",
+      "description": "How many tokens each run takes against a limit, with the part above it marked.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/context-window"
+      ],
+      "files": [
+        {
+          "path": "components/swank/token-limit.tsx",
+          "type": "registry:component",
+          "target": "components/swank/token-limit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "token-paths",
+      "type": "registry:component",
+      "title": "Token Paths",
+      "description": "Sankey diagram of token spend, from input type to model to outcome.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/context-window",
+        "Tiagochicoo/freeswankui/sankey",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/token-paths.tsx",
+          "type": "registry:component",
+          "target": "components/swank/token-paths.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool-heatmap",
+      "type": "registry:component",
+      "title": "Tool Heatmap",
+      "description": "Heatmap of tool usage, one row per tool and one column per day.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tool-heatmap.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tool-heatmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tool-hub",
+      "type": "registry:component",
+      "title": "Tool Hub",
       "description": "Hub diagram of the integrations available to an agent. Select one to read its recent calls.",
       "categories": [
         "AI agents"
@@ -11537,107 +11460,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/tool-access-map.tsx",
+          "path": "components/swank/tool-hub.tsx",
           "type": "registry:component",
-          "target": "components/swank/tool-access-map.tsx"
-        }
-      ]
-    },
-    {
-      "name": "tool-activity",
-      "type": "registry:component",
-      "title": "Tool Activity",
-      "description": "Heatmap of tool usage, one row per tool and one column per day.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/card"
-      ],
-      "files": [
-        {
-          "path": "components/swank/tool-activity.tsx",
-          "type": "registry:component",
-          "target": "components/swank/tool-activity.tsx"
-        }
-      ]
-    },
-    {
-      "name": "tool-call-card",
-      "type": "registry:component",
-      "title": "Tool Call Card",
-      "description": "Collapsible row for a function call. Expand it to inspect the input and the output.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/code-block",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/tool-call-card.tsx",
-          "type": "registry:component",
-          "target": "components/swank/tool-call-card.tsx"
-        }
-      ]
-    },
-    {
-      "name": "tool-call-lens",
-      "type": "registry:component",
-      "title": "Tool Call Lens",
-      "description": "Scatter plot of call durations. Drag over a region to list the calls inside it.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge"
-      ],
-      "files": [
-        {
-          "path": "components/swank/tool-call-lens.tsx",
-          "type": "registry:component",
-          "target": "components/swank/tool-call-lens.tsx"
-        }
-      ]
-    },
-    {
-      "name": "tool-calls-network",
-      "type": "registry:component",
-      "title": "Tool Calls Network",
-      "description": "Request inspector like the one in browser dev tools, for models and tools.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/code-block",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/tool-calls-network.tsx",
-          "type": "registry:component",
-          "target": "components/swank/tool-calls-network.tsx"
+          "target": "components/swank/tool-hub.tsx"
         }
       ]
     },
@@ -11664,26 +11489,24 @@
       ]
     },
     {
-      "name": "trace-waterfall",
+      "name": "traffic-mixer",
       "type": "registry:component",
-      "title": "Trace Waterfall",
-      "description": "Span viewer for debugging a run. Shows nesting, duration and cost, and flags the longest span.",
+      "title": "Traffic Mixer",
+      "description": "Traffic shares per model. Choose speed, quality or price and the shares and bill update.",
       "categories": [
         "AI agents"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/line-chart"
+        "Tiagochicoo/freeswankui/segmented-control"
       ],
       "files": [
         {
-          "path": "components/swank/trace-waterfall.tsx",
+          "path": "components/swank/traffic-mixer.tsx",
           "type": "registry:component",
-          "target": "components/swank/trace-waterfall.tsx"
+          "target": "components/swank/traffic-mixer.tsx"
         }
       ]
     },
@@ -11751,6 +11574,51 @@
           "path": "components/swank/trend-chart.tsx",
           "type": "registry:component",
           "target": "components/swank/trend-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trip-progress",
+      "type": "registry:component",
+      "title": "Trip Progress",
+      "description": "Journey-style progress card with a departure, a destination and an estimated finish.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/trip-progress.tsx",
+          "type": "registry:component",
+          "target": "components/swank/trip-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trust-knob",
+      "type": "registry:component",
+      "title": "Trust Knob",
+      "description": "Rotary control with three permission levels. The list below sorts actions into automatic and confirm-first.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/trust-knob.tsx",
+          "type": "registry:component",
+          "target": "components/swank/trust-knob.tsx"
         }
       ]
     },
@@ -11882,6 +11750,55 @@
       ]
     },
     {
+      "name": "undo-log",
+      "type": "registry:component",
+      "title": "Undo Log",
+      "description": "Audit list of agent actions. Reverting one also reverts the actions that depend on it.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/undo-log.tsx",
+          "type": "registry:component",
+          "target": "components/swank/undo-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "uptime-group",
+      "type": "registry:component",
+      "title": "Uptime Group",
+      "description": "Uptime bars for a group of agents. Expand to compare them individually.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/uptime-group.tsx",
+          "type": "registry:component",
+          "target": "components/swank/uptime-group.tsx"
+        }
+      ]
+    },
+    {
       "name": "usage-meter",
       "type": "registry:component",
       "title": "Usage Meter",
@@ -11900,6 +11817,27 @@
           "path": "components/swank/usage-meter.tsx",
           "type": "registry:component",
           "target": "components/swank/usage-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-outlook",
+      "type": "registry:component",
+      "title": "Usage Outlook",
+      "description": "Weekly usage history followed by a projection with two confidence bands.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/usage-outlook.tsx",
+          "type": "registry:component",
+          "target": "components/swank/usage-outlook.tsx"
         }
       ]
     },
@@ -11948,6 +11886,31 @@
       ]
     },
     {
+      "name": "voice-call",
+      "type": "registry:component",
+      "title": "Voice Call",
+      "description": "Voice call screen with audio levels, a running transcript and latency.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/voice-call.tsx",
+          "type": "registry:component",
+          "target": "components/swank/voice-call.tsx"
+        }
+      ]
+    },
+    {
       "name": "voice-orb",
       "type": "registry:component",
       "title": "Voice Orb",
@@ -11965,31 +11928,6 @@
           "path": "components/swank/voice-orb.tsx",
           "type": "registry:component",
           "target": "components/swank/voice-orb.tsx"
-        }
-      ]
-    },
-    {
-      "name": "voice-session",
-      "type": "registry:component",
-      "title": "Voice Session",
-      "description": "Voice call screen with audio levels, a running transcript and latency.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/icon-button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/voice-session.tsx",
-          "type": "registry:component",
-          "target": "components/swank/voice-session.tsx"
         }
       ]
     },
@@ -12039,6 +11977,27 @@
       ]
     },
     {
+      "name": "week-slots",
+      "type": "registry:component",
+      "title": "Week Slots",
+      "description": "Week grid that packs agent jobs into free slots and divides jobs that are too long.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/week-slots.tsx",
+          "type": "registry:component",
+          "target": "components/swank/week-slots.tsx"
+        }
+      ]
+    },
+    {
       "name": "whirlpool",
       "type": "registry:component",
       "title": "Whirlpool",
@@ -12056,6 +12015,31 @@
           "path": "components/swank/whirlpool.tsx",
           "type": "registry:component",
           "target": "components/swank/whirlpool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "window-chain",
+      "type": "registry:component",
+      "title": "Window Chain",
+      "description": "Visualizes a long job split over several context windows, with the summary passed to each new one.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/window-chain.tsx",
+          "type": "registry:component",
+          "target": "components/swank/window-chain.tsx"
         }
       ]
     },
@@ -12126,9 +12110,32 @@
       ]
     },
     {
-      "name": "workflow-run-timeline",
+      "name": "worker-pool",
       "type": "registry:component",
-      "title": "Workflow Run Timeline",
+      "title": "Worker Pool",
+      "description": "Worker pool overview: occupied slots, pending jobs and queue length over time.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/like-row"
+      ],
+      "files": [
+        {
+          "path": "components/swank/worker-pool.tsx",
+          "type": "registry:component",
+          "target": "components/swank/worker-pool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workflow-history",
+      "type": "registry:component",
+      "title": "Workflow History",
       "description": "Run history of a workflow, one row per run, including time spent waiting for approval.",
       "categories": [
         "AI agents"
@@ -12144,37 +12151,30 @@
       ],
       "files": [
         {
-          "path": "components/swank/workflow-run-timeline.tsx",
+          "path": "components/swank/workflow-history.tsx",
           "type": "registry:component",
-          "target": "components/swank/workflow-run-timeline.tsx"
+          "target": "components/swank/workflow-history.tsx"
         }
       ]
     },
     {
-      "name": "writing-assistant",
+      "name": "year-grid",
       "type": "registry:component",
-      "title": "Writing Assistant",
-      "description": "Small assistant window with starter prompts and generated replies.",
+      "title": "Year Grid",
+      "description": "A year of activity as a grid of days, or as raised bars.",
       "categories": [
-        "AI chat"
+        "Charts"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/chat-message",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/prompt-composer",
-        "Tiagochicoo/freeswankui/response-stream",
-        "Tiagochicoo/freeswankui/shimmer-text"
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
-          "path": "components/swank/writing-assistant.tsx",
+          "path": "components/swank/year-grid.tsx",
           "type": "registry:component",
-          "target": "components/swank/writing-assistant.tsx"
+          "target": "components/swank/year-grid.tsx"
         }
       ]
     }

@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { RollingNumber } from "@/components/swank/reaction-bar"
+import { RollingNumber } from "@/components/swank/like-row"
 import { cn } from "@/lib/utils"
 
 export type ShelfSkill = { name: string; group: string; years: number; projects: string[] }

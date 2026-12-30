@@ -5,7 +5,7 @@ import { Pencil } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { IconButton } from "@/components/swank/icon-button"
-import { CopyAction } from "@/components/swank/message-actions"
+import { CopyAction } from "@/components/swank/answer-tools"
 import { cn } from "@/lib/utils"
 
 export type ChatMessageProps = Omit<React.ComponentProps<"div">, "children"> & {

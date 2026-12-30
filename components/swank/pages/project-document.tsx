@@ -23,7 +23,7 @@ import { Breadcrumb } from "@/components/swank/app-shell"
 import { AvatarStack } from "@/components/swank/avatar"
 import { SwankButton } from "@/components/swank/button"
 import { Checkbox } from "@/components/swank/checkbox"
-import { CommentsPanel, type PanelComment } from "@/components/swank/comments-panel"
+import { FeedbackFeed, type PanelComment } from "@/components/swank/feedback-feed"
 import { DropdownMenu } from "@/components/swank/dropdown-menu"
 import { IconButton } from "@/components/swank/icon-button"
 import { StatusPill } from "@/components/swank/status-pill"
@@ -336,7 +336,7 @@ export function ProjectDocument() {
         </main>
         {panel && (
           <aside className="w-80 shrink-0 border-l border-border/70 max-lg:absolute max-lg:inset-y-0 max-lg:right-0 max-lg:z-30 max-lg:bg-background max-lg:shadow-xl max-sm:w-full">
-            <CommentsPanel
+            <FeedbackFeed
               className="h-full rounded-none bg-transparent shadow-none ring-0"
               comments={comments}
               onResolve={(id, resolved) => setComments(comments.map((comment) => (comment.id === id ? { ...comment, resolved } : comment)))}
