@@ -6,8 +6,10 @@ import { brandColors, presets, toRegistryItem } from "../site/studio/theme.ts"
 const repo = "Tiagochicoo/freeswankui"
 const meta = JSON.parse(readFileSync("registry.meta.json", "utf8"))
 const folders = { component: "components/swank", block: "components/swank/blocks", page: "components/swank/pages" }
+/** Pieces made for one line of work. They get their own section on the site. */
+const industries = ["Healthcare", "Restaurants", "Travel and hotels", "Events", "Property", "Logistics", "Factories and energy", "Farming", "Cars", "Education", "Finance", "Legal", "Science", "Sport and fitness", "Music and video"]
 const categories = {
-  component: ["AI agents", "AI chat", "Inputs", "Data display", "Charts", "Navigation", "Feedback", "Cards", "Buttons", "Layout", "Canvas", "Marketing", "Text effects", "Backgrounds", "Images", "Cursors", "Motion"],
+  component: ["AI agents", "AI chat", "Inputs", "Data display", "Charts", "Navigation", "Feedback", "Cards", "Buttons", "Layout", "Canvas", "Marketing", "Text effects", "Backgrounds", "Images", "Cursors", "Motion", ...industries],
   page: ["Analytics", "Tables", "Workflows", "Collaboration", "Projects", "Calendars", "Inbox", "AI chat", "AI agents", "Settings", "Profiles", "Logins", "Onboarding"],
 }
 categories.block = ["Store", "Account", "Portfolio", ...categories.component]

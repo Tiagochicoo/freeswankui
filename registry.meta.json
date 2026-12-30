@@ -526,5 +526,11 @@
   "card-number-field": { "title": "Card Number Field", "description": "Card number, expiry date and code in one tidy field, with a drawn card that turns over. For looks and typing only: taking real payments needs a payment provider.", "category": "Inputs" },
   "mention-field": { "title": "Mention Field", "description": "A text box that suggests people after an @ and topics after a #. Mentions stay marked, and one backspace removes a whole name.", "category": "Inputs" },
   "playlist-player": { "title": "Playlist Player", "description": "Plays an album or a series from start to end, with shuffle, repeat, volume and a list you can jump around in. Works with the media keys.", "category": "Motion" },
-  "waitlist-section": { "title": "Waitlist Section", "description": "Collects emails before you open, then hands out a numbered ticket and a link that moves people up the line.", "category": "Marketing" }
+  "waitlist-section": { "title": "Waitlist Section", "description": "Collects emails before you open, then hands out a numbered ticket and a link that moves people up the line.", "category": "Marketing" },
+  "tooth-chart": { "title": "Tooth Chart", "description": "A full set of teeth to record findings on. Pick a finding, press the part of the tooth it is on, and mark it as done or planned.", "category": "Healthcare", "wide": true },
+  "medication-round": { "title": "Medication Round", "description": "Every dose of the day in one grid. Press a dose to record it as given, refused or held, with who did it and when.", "category": "Healthcare", "wide": true },
+  "vital-signs": { "title": "Vital Signs", "description": "A bedside monitor with moving traces and large numbers. Values outside their limits stand out, and each limit can be changed.", "category": "Healthcare", "wide": true },
+  "body-map": { "title": "Body Map", "description": "A figure to show where it hurts, front and back. Pick a part, say how strong it is and what it feels like.", "category": "Healthcare" },
+  "table-plan": { "title": "Table Plan", "description": "The floor of a restaurant with who sits where and for how long. Seat a waiting party at a table that fits, or move the tables around.", "category": "Restaurants", "wide": true },
+  "kitchen-tickets": { "title": "Kitchen Tickets", "description": "Orders for the cooks, oldest first, with a timer that changes color. Tick off dishes, send a finished ticket away and bring it back.", "category": "Restaurants", "wide": true }
 }

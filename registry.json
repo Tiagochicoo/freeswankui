@@ -2094,6 +2094,30 @@
       ]
     },
     {
+      "name": "body-map",
+      "type": "registry:component",
+      "title": "Body Map",
+      "description": "A figure to show where it hurts, front and back. Pick a part, say how strong it is and what it feels like.",
+      "categories": [
+        "Healthcare"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/swank/body-map.tsx",
+          "type": "registry:component",
+          "target": "components/swank/body-map.tsx"
+        }
+      ]
+    },
+    {
       "name": "bottom-bar",
       "type": "registry:component",
       "title": "Bottom Bar",
@@ -5517,6 +5541,30 @@
       ]
     },
     {
+      "name": "kitchen-tickets",
+      "type": "registry:component",
+      "title": "Kitchen Tickets",
+      "description": "Orders for the cooks, oldest first, with a timer that changes color. Tick off dishes, send a finished ticket away and bring it back.",
+      "categories": [
+        "Restaurants"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/kitchen-tickets.tsx",
+          "type": "registry:component",
+          "target": "components/swank/kitchen-tickets.tsx"
+        }
+      ]
+    },
+    {
       "name": "kpi-chart",
       "type": "registry:component",
       "title": "KPI Chart",
@@ -5965,6 +6013,32 @@
           "path": "components/swank/marquee.tsx",
           "type": "registry:component",
           "target": "components/swank/marquee.tsx"
+        }
+      ]
+    },
+    {
+      "name": "medication-round",
+      "type": "registry:component",
+      "title": "Medication Round",
+      "description": "Every dose of the day in one grid. Press a dose to record it as given, refused or held, with who did it and when.",
+      "categories": [
+        "Healthcare"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/medication-round.tsx",
+          "type": "registry:component",
+          "target": "components/swank/medication-round.tsx"
         }
       ]
     },
@@ -11352,6 +11426,31 @@
       ]
     },
     {
+      "name": "table-plan",
+      "type": "registry:component",
+      "title": "Table Plan",
+      "description": "The floor of a restaurant with who sits where and for how long. Seat a waiting party at a table that fits, or move the tables around.",
+      "categories": [
+        "Restaurants"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/table-plan.tsx",
+          "type": "registry:component",
+          "target": "components/swank/table-plan.tsx"
+        }
+      ]
+    },
+    {
       "name": "tag-input",
       "type": "registry:component",
       "title": "Tag Input",
@@ -12100,6 +12199,31 @@
       ]
     },
     {
+      "name": "tooth-chart",
+      "type": "registry:component",
+      "title": "Tooth Chart",
+      "description": "A full set of teeth to record findings on. Pick a finding, press the part of the tooth it is on, and mark it as done or planned.",
+      "categories": [
+        "Healthcare"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tooth-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tooth-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "traffic-mixer",
       "type": "registry:component",
       "title": "Traffic Mixer",
@@ -12525,6 +12649,32 @@
           "path": "components/swank/video-player.tsx",
           "type": "registry:component",
           "target": "components/swank/video-player.tsx"
+        }
+      ]
+    },
+    {
+      "name": "vital-signs",
+      "type": "registry:component",
+      "title": "Vital Signs",
+      "description": "A bedside monitor with moving traces and large numbers. Values outside their limits stand out, and each limit can be changed.",
+      "categories": [
+        "Healthcare"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/number-input",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/vital-signs.tsx",
+          "type": "registry:component",
+          "target": "components/swank/vital-signs.tsx"
         }
       ]
     },

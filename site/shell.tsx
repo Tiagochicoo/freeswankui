@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Bot, ChartColumn, Component, Frame, LayoutGrid, LayoutTemplate, Menu, PanelsTopLeft, Search, WandSparkles, Waves, X, type LucideIcon } from "lucide-react"
+import { Bot, BriefcaseBusiness, ChartColumn, Component, Frame, LayoutGrid, LayoutTemplate, Menu, PanelsTopLeft, Search, WandSparkles, Waves, X, type LucideIcon } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { cn } from "@/lib/utils"
@@ -14,6 +14,7 @@ const icons: Record<string, LucideIcon> = {
   blocks: LayoutTemplate,
   ai: Bot,
   components: Component,
+  industries: BriefcaseBusiness,
   canvas: Frame,
   charts: ChartColumn,
   effects: WandSparkles,
@@ -69,7 +70,7 @@ function SectionTabs({ value, onValueChange }: { value?: string; onValueChange: 
 
 /** Splits a section by category, unless that would leave groups of one or two. */
 function groupsOf(section: ItemSection) {
-  if (section.categories.length < 2 || section.items.length < section.categories.length * 3) return [{ label: undefined, items: section.items }]
+  if (!section.grouped && (section.categories.length < 2 || section.items.length < section.categories.length * 3)) return [{ label: undefined, items: section.items }]
   return section.categories.map((label) => ({ label, items: section.items.filter((item) => item.category === label) }))
 }
 
@@ -297,7 +298,7 @@ export function DocsShell({ current, params, children }: { current: string; para
       >
         <div className="min-h-full space-y-6 px-6 py-6">{tabs}<Navigation current={current} section={section} /></div>
       </dialog>
-      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-10">
         <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] flex-col pt-6 lg:flex">
           {tabs}
           <div

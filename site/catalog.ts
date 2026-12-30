@@ -39,11 +39,17 @@ export const items: Item[] = Object.entries(sources)
   .sort((a, b) => a.title.localeCompare(b.title))
 
 /** The parts of the sidebar and the browse page, in order. An item lands in one through its folder and category. */
-const sectionList: { id: string; label: string; categories?: string[]; kind?: Kind }[] = [
+const sectionList: { id: string; label: string; categories?: string[]; kind?: Kind; /** Always lists its items by category in the sidebar. */ grouped?: boolean }[] = [
   { id: "pages", label: "Pages", kind: "page" },
   { id: "blocks", label: "Blocks", kind: "block" },
   { id: "ai", label: "AI", categories: ["AI agents", "AI chat"] },
   { id: "components", label: "Components" },
+  {
+    id: "industries",
+    label: "Industries",
+    grouped: true,
+    categories: ["Healthcare", "Restaurants", "Travel and hotels", "Events", "Property", "Logistics", "Factories and energy", "Farming", "Cars", "Education", "Finance", "Legal", "Science", "Sport and fitness", "Music and video"],
+  },
   { id: "canvas", label: "Canvas", categories: ["Canvas"] },
   { id: "charts", label: "Charts", categories: ["Charts"] },
   { id: "effects", label: "Effects", categories: ["Text effects", "Images", "Cursors", "Motion"] },
@@ -54,11 +60,11 @@ export const sectionOf = (item: Item) =>
     ? sectionList.find((section) => section.categories?.includes(item.category)) ?? sectionList.find((section) => section.id === "components")
     : sectionList.find((section) => section.kind === item.kind))!
 
-export type Section = { id: string; label: string; items: Item[]; categories: string[] }
+export type Section = { id: string; label: string; grouped?: boolean; items: Item[]; categories: string[] }
 export const sections: Section[] = sectionList
-  .map(({ id, label }) => {
+  .map(({ id, label, grouped }) => {
     const list = items.filter((item) => sectionOf(item).id === id)
-    return { id, label, items: list, categories: [...new Set(list.map((item) => item.category))].sort() }
+    return { id, label, grouped, items: list, categories: [...new Set(list.map((item) => item.category))].sort() }
   })
   .filter((section) => section.items.length > 0)
 
