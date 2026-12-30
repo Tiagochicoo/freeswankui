@@ -3,7 +3,7 @@ import { RidgeLines } from "@/components/swank/ridge-lines"
 export default function Demo() {
   return (
     <section className="relative flex h-96 w-full overflow-hidden rounded-2xl ring-1 ring-border">
-      <RidgeLines className="left-[24%]! [mask-image:linear-gradient(80deg,transparent_4%,#000_40%)]" />
+      <RidgeLines className="max-sm:h-[58%]! max-sm:[mask-image:linear-gradient(#000_60%,transparent)] sm:left-[24%]! sm:[mask-image:linear-gradient(80deg,transparent_4%,#000_40%)]" />
       <div className="relative flex size-full flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-sm">
           <span className="font-semibold tracking-[-0.02em]">Low Cloud</span>

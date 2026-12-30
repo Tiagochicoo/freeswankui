@@ -20,9 +20,9 @@ export function SpiralGalaxy({ colors = ["#fcd34d", "#c084fc", "#60a5fa"], speed
       for (let i = 0; i < 3000; i++) {
         const r = rand(i) ** 1.35
         const loose = (rand(i + 2000) + rand(i + 4000) + rand(i + 5000) - 1.5) * (0.95 - r * 0.45)
-        const angle = (i % 2) * Math.PI + Math.log(r + 0.12) * 3 + loose + time * speed * (0.03 + 0.03 / (r + 0.3))
+        const angle = (i % 2) * Math.PI + Math.log(r + 0.12) * 3 + loose + time * speed * 0.06 + Math.sin(time * speed * 0.2 + i) * 0.03
         const lift = (rand(i + 6000) - 0.5) * 30 * Math.exp(-r * 5)
-        const twinkle = 0.75 + 0.25 * Math.sin(time * 1.5 + i)
+        const twinkle = 0.75 + 0.25 * Math.sin(time * speed * 1.5 + i)
         const big = rand(i + 8000) ** 14
         ctx.fillStyle = r < 0.16 ? colors[0] : dark && i % 7 === 0 ? "white" : colors[i % 5 < 3 ? 2 : 1]
         ctx.globalAlpha = (0.3 + rand(i + 7000) * 0.6) * (1 - r * 0.55) * twinkle

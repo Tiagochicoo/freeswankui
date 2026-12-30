@@ -9,7 +9,7 @@ export function RingGallery({ inside = false, flat = false, className, imageClas
       drift={0.5}
       dragWidth={90}
       className={className}
-      imageClassName={cn("size-28 rounded-full", imageClassName)}
+      imageClassName={cn("size-20 rounded-full sm:size-28", imageClassName)}
       pose={(offset, count, { width, height }) => {
         const angle = (offset / count) * Math.PI * 2
         const near = (Math.cos(angle) + 1) / 2

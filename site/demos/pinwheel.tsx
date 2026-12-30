@@ -3,9 +3,9 @@ import { Pinwheel } from "@/components/swank/pinwheel"
 export default function Demo() {
   return (
     <section className="relative flex h-96 w-full overflow-hidden rounded-2xl ring-1 ring-border">
-      <Pinwheel className="left-[34%]! [mask-image:linear-gradient(to_right,transparent,#000_30%)]" />
+      <Pinwheel className="max-sm:h-3/5! max-sm:[mask-image:linear-gradient(#000_60%,transparent)] sm:left-[34%]! sm:[mask-image:linear-gradient(to_right,transparent,#000_30%)]" />
       <div className="relative flex size-full flex-col justify-between p-6 sm:p-8">
-        <div className="mt-auto max-w-xs mb-auto">
+        <div className="mt-auto max-w-xs sm:mb-auto">
           <h2 className="text-3xl sm:text-4xl leading-[1.05] font-semibold tracking-[-0.045em] text-balance">Turn a pile into a plan</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-balance text-muted-foreground">Drop in notes, links and half thoughts. It sorts them while you make tea.</p>
           <div className="mt-6 flex flex-wrap gap-2.5">

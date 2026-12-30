@@ -16,7 +16,7 @@ export function GlyphRain({ colors = ["#16a34a", "#22c55e", "#86efac"], speed = 
         for (let i = 0; i < tail; i++) {
           const row = Math.floor(head) - i
           if (row < 0 || row > rows) continue
-          const pick = rand(row * 31 + col * 7 + Math.floor(time * 2 * rand(row + col)))
+          const pick = rand(row * 31 + col * 7 + Math.floor(time * speed * 2 * rand(row + col)))
           ctx.fillStyle = i ? colors[i < 3 ? 2 : i < 8 ? 1 : 0] : color
           ctx.globalAlpha = depth * (1 - i / tail)
           ctx.fillText(glyphs[Math.floor(pick * glyphs.length)], (col + 0.5) * size, (row + 1) * size)

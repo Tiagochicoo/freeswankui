@@ -3,7 +3,7 @@ import { BeamCore } from "@/components/swank/beam-core"
 export default function Demo() {
   return (
     <section className="relative flex h-96 w-full overflow-hidden rounded-2xl ring-1 ring-border">
-      <BeamCore className="left-[30%]! [mask-image:linear-gradient(to_right,transparent,#000_30%)]" />
+      <BeamCore className="max-sm:h-[68%]! max-sm:[mask-image:linear-gradient(#000_65%,transparent)] sm:left-[30%]! sm:[mask-image:linear-gradient(to_right,transparent,#000_30%)]" />
       <div className="relative flex size-full flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-sm">
           <span className="font-semibold tracking-[-0.02em]">Pinpoint</span>

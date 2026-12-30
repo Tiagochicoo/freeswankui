@@ -10,7 +10,7 @@ export function StarTrails({ colors = ["#818cf8", "#c4b5fd", "#fcd34d"], speed =
       ctx.lineCap = "round"
       for (let i = 0; i < count; i++) {
         const radius = Math.sqrt((i + rand(i)) / count) * reach
-        const head = rand(i + 200) * Math.PI * 2 + time * speed * 0.035
+        const head = rand(i + 200) * Math.PI * 2 + time * speed * 0.05
         const length = 0.35 + rand(i + 400) * 0.75
         const bright = rand(i + 700) ** 2
         ctx.strokeStyle = colors[i % 9 === 0 ? 2 : i % 2]

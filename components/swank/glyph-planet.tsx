@@ -1,4 +1,4 @@
-import { CanvasStage, type BackdropProps, type Draw } from "@/components/swank/canvas-stage"
+import { CanvasStage, rand, type BackdropProps, type Draw } from "@/components/swank/canvas-stage"
 
 /** A shaded, turning planet typed out in characters. */
 export function GlyphPlanet({ colors = ["#94a3b8", "#10b981", "#3b82f6"], speed = 1, className }: BackdropProps) {
@@ -27,10 +27,12 @@ export function GlyphPlanet({ colors = ["#94a3b8", "#10b981", "#3b82f6"], speed 
           const light = Math.max(0, (u * sun.x + v * sun.y + z * 0.75) / long)
           const rim = (1 - z) ** 3 * light
           const shade = light ** 1.15 * (land > 0.25 ? 1 : 0.5) + rim * 0.5
+          // Each cell changes its character at its own moment, or whole rows would flicker at once.
+          const grit = rand(Math.round(x / w) * 57 + Math.round(y / h) * 131) - 0.5
           const ice = Math.abs(v) > 0.86 + Math.sin(around * 4) * 0.03
           ctx.fillStyle = colors[ice ? 0 : land > 0.25 ? 1 : 2]
           ctx.globalAlpha = 0.14 + Math.min(1, shade * 1.15) * 0.86
-          ctx.fillText(shades[Math.min(13, 1 + Math.floor(shade * 13))], width / 2 + x, height / 2 + y + 4)
+          ctx.fillText(shades[Math.min(13, 1 + Math.floor(shade * 13 + grit))], width / 2 + x, height / 2 + y + 4)
         }
       }
     }

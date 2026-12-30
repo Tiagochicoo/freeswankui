@@ -21,7 +21,7 @@ export function NightRoad({ colors = ["#fff7ed", "#fbbf24", "#f43f5e"], speed = 
         const away = i % 2 === 0
         const row = Math.floor(rand(i) * 4)
         const lane = (away ? 1 : -1) * (0.14 + row * 0.2 + rand(i + 9) * 0.1)
-        const life = (rand(i + 70) + time * speed * (0.03 + rand(i + 20) * 0.03)) % 1
+        const life = (rand(i + 70) + time * speed * (0.055 + rand(i + 20) * 0.06)) % 1
         const long = 0.42 + rand(i + 33) * 0.5
         const head = away ? 1.2 + long - life * (1.3 + long) : life * (1.3 + long) - 0.1
         ctx.strokeStyle = away ? colors[2] : dark ? colors[rand(i + 40) > 0.55 ? 1 : 0] : colors[1]

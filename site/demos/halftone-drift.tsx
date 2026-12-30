@@ -3,7 +3,7 @@ import { HalftoneDrift } from "@/components/swank/halftone-drift"
 export default function Demo() {
   return (
     <section className="relative flex h-96 w-full overflow-hidden rounded-2xl ring-1 ring-border">
-      <HalftoneDrift className="[mask-image:linear-gradient(25deg,transparent_34%,#000_78%)]" />
+      <HalftoneDrift className="max-sm:[mask-image:linear-gradient(#000_20%,transparent_56%)] sm:[mask-image:linear-gradient(25deg,transparent_34%,#000_78%)]" />
       <div className="relative flex size-full flex-col justify-between p-6 sm:p-8">
         <div className="mt-auto max-w-md">
           <h2 className="text-4xl sm:text-5xl leading-[1.05] font-semibold tracking-[-0.045em] text-balance">Issue 14: Weather</h2>

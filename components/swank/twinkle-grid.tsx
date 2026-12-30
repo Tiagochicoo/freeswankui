@@ -10,7 +10,7 @@ export function TwinkleGrid({ colors = ["#6366f1", "#8b5cf6", "#d946ef"], speed 
           const seed = row * 197 + col
           const side = (col * gap) / width
           if (rand(seed) > side ** 1.4 * 1.1) continue
-          const blink = Math.sin(time * speed * (0.5 + rand(seed + 9) * 1.6) + rand(seed + 5) * 40)
+          const blink = Math.sin(time * speed * (0.4 + rand(seed + 9) * 1.1) + rand(seed + 5) * 40)
           if (blink < -0.2) continue
           ctx.fillStyle = colors[Math.floor(rand(seed + 3) * 3)]
           ctx.globalAlpha = (0.15 + blink * 0.85 + 0.05) * (0.3 + side * 0.7)

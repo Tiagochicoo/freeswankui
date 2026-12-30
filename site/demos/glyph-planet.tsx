@@ -3,9 +3,9 @@ import { GlyphPlanet } from "@/components/swank/glyph-planet"
 export default function Demo() {
   return (
     <section className="relative flex h-96 w-full overflow-hidden rounded-2xl ring-1 ring-border">
-      <GlyphPlanet className="left-[38%]!" />
+      <GlyphPlanet className="max-sm:top-3! max-sm:h-1/2! sm:left-[38%]!" />
       <div className="relative flex size-full flex-col justify-between p-6 sm:p-8">
-        <div className="mt-auto max-w-xs mb-auto">
+        <div className="mt-auto max-w-xs sm:mb-auto">
           <h2 className="text-3xl sm:text-4xl leading-[1.05] font-semibold tracking-[-0.045em] text-balance">Still online, still plain</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-balance text-muted-foreground">A network of 212 text-only sites that load on any phone ever made.</p>
           <div className="mt-6 flex flex-wrap gap-2.5">

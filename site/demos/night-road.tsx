@@ -3,13 +3,13 @@ import { NightRoad } from "@/components/swank/night-road"
 export default function Demo() {
   return (
     <section className="relative flex h-96 w-full overflow-hidden rounded-2xl dark bg-background text-foreground ring-1 ring-border">
-      <NightRoad className="left-[22%]!" />
+      <NightRoad className="max-sm:h-[58%]! max-sm:[mask-image:linear-gradient(#000_70%,transparent)] sm:left-[22%]!" />
       <div className="relative flex size-full flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-sm">
           <span className="font-semibold tracking-[-0.02em]">Backroad</span>
           <span className="text-muted-foreground">38 min to home</span>
         </div>
-        <div className="mt-auto max-w-xs mb-auto mt-8">
+        <div className="mt-auto max-w-xs sm:mt-8 sm:mb-auto">
           <h2 className="text-3xl sm:text-4xl leading-[1.05] font-semibold tracking-[-0.045em] text-balance">Home before the news</h2>
           <p className="mt-3 text-[15px] leading-relaxed text-balance text-muted-foreground">Live traffic for people who drive the same road every day.</p>
           <div className="mt-6 flex flex-wrap gap-2.5">

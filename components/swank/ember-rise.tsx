@@ -22,7 +22,7 @@ export function EmberRise({ colors = ["#f97316", "#fbbf24", "#ef4444"], speed = 
         const y = height * (1.06 - life * (0.75 + near * 0.5))
         // Small sparks stay sharp. The few close ones are out of focus.
         const size = 0.7 + rand(i + 250) * 1.1 + near * 9
-        const alpha = Math.sin(Math.min(1, life * 1.15) * Math.PI) * (0.7 + 0.3 * Math.sin(time * 4 + i * 2)) * (1 - near * 0.65)
+        const alpha = Math.sin(Math.min(1, life * 1.15) * Math.PI) * (0.7 + 0.3 * Math.sin(t * 4 + i * 2)) * (1 - near * 0.65)
         const glow = size * (near > 0.12 ? 2 : 6)
         ctx.globalAlpha = Math.max(0, alpha) * (dark ? 0.75 : 0.6)
         ctx.drawImage(glows[i % 3], x - glow, y - glow, glow * 2, glow * 2)

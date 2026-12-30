@@ -3,12 +3,16 @@ import { ShaderCanvas, type BackdropProps } from "@/components/swank/shader-canv
 const fragment = /* glsl */ `
 vec4 draw(vec2 uv, vec2 p) {
   float sum = 0., tint = 0., px = 2. / min(uSize.x, uSize.y), x = p.x / uSize.x * min(uSize.x, uSize.y) * 1.6;
+  float one = sin(x * 1.1 + uTime * .22) * .4, two = sin(x * 1.45 + uTime * .12 + 2.4) * .4;
   for (float i = 0.; i < 36.; i++) {
-    float k = i < 18. ? 0. : 1., j = mod(i, 18.) / 17.;
-    float y = sin(x * (1.1 + k * .35) + uTime * (.22 - k * .1) + k * 2.4) * .4
+    float k = i < 18. ? 0. : 1., j = mod(i, 18.) / 17., mid = k < .5 ? one : two;
+    // Threads out of reach add nothing, and skipping them is most of the speed.
+    if (abs(p.y - mid) > .68) continue;
+    float y = mid
       + sin(x * 2.1 - uTime * .19 + j * 1.5 + k) * .32 * (j - .5) * 2.
       + (j - .5) * .22;
     float d = abs(p.y - y);
+    if (d > .25) continue;
     float l = exp(-pow(d / px, 2.) * .7) * (.35 + .5 * abs(j - .5) * 2.) + exp(-d * 22.) * .05;
     sum += l; tint += l * (k * .5 + j * .5);
   }
