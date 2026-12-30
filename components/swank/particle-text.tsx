@@ -1,0 +1,64 @@
+import * as React from "react"
+
+import { CanvasStage, rand, type Draw } from "@/components/swank/canvas-stage"
+import { cn } from "@/lib/utils"
+
+/** The filled pixels of a word, as points with their distance from the left. */
+function sample(text: string, font: string, width: number, height: number, gap: number) {
+  const canvas = Object.assign(document.createElement("canvas"), { width: Math.max(1, width), height: Math.max(1, height) })
+  const ctx = canvas.getContext("2d", { willReadFrequently: true })!
+  const [, size, family] = font.match(/([\d.]+)px (.*)/) ?? ["", "64", "sans-serif"]
+  ctx.font = `700 ${size}px ${family}`
+  const fit = Math.min(1, (width * 0.92) / ctx.measureText(text).width)
+  ctx.font = `700 ${Number(size) * fit}px ${family}`
+  ctx.textAlign = "center"
+  ctx.textBaseline = "middle"
+  ctx.fillText(text, width / 2, height / 2)
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data
+  const points: [number, number][] = []
+  for (let y = 0; y < height; y += gap) for (let x = 0; x < width; x += gap) if (data[(Math.floor(y) * canvas.width + Math.floor(x)) * 4 + 3] > 120) points.push([x, y])
+  return points
+}
+
+/** A word made of grains that part around the pointer and flow back. */
+export function ParticleText({ text, colors = ["#6366f1", "#ec4899"], grain = 4, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; colors?: [string, string]; grain?: number }) {
+  const create = (): Draw => {
+    let key = ""
+    let grains: { hx: number; hy: number; x: number; y: number; vx: number; vy: number; color: string }[] = []
+    return ({ ctx, width, height, delta, pointer, still }) => {
+      const now = [width, height].join()
+      if (key !== now) {
+        key = now
+        const style = getComputedStyle(ctx.canvas)
+        grains = sample(text, `${style.fontSize} ${style.fontFamily}`, width, height, grain).map(([hx, hy], i) => {
+          const angle = rand(i) * 7
+          const from = still ? 0 : 60 + rand(i + 9) * 160
+          return { hx, hy, x: hx + Math.cos(angle) * from, y: hy + Math.sin(angle) * from, vx: 0, vy: 0, color: `color-mix(in oklab, ${colors[1]} ${Math.round((hx / width) * 20) * 5}%, ${colors[0]})` }
+        })
+      }
+      const pace = delta * 60
+      for (const g of grains) {
+        if (pointer.over) {
+          const [dx, dy] = [g.x - pointer.x, g.y - pointer.y]
+          const far = Math.hypot(dx, dy) || 1
+          if (far < 70) {
+            const push = (1 - far / 70) * 3.2 * pace
+            g.vx += (dx / far) * push
+            g.vy += (dy / far) * push
+          }
+        }
+        g.vx = (g.vx + (g.hx - g.x) * 0.045 * pace) * 0.86 ** pace
+        g.vy = (g.vy + (g.hy - g.y) * 0.045 * pace) * 0.86 ** pace
+        g.x += g.vx * pace
+        g.y += g.vy * pace
+        ctx.fillStyle = g.color
+        ctx.fillRect(g.x, g.y, grain * 0.62, grain * 0.62)
+      }
+    }
+  }
+  return (
+    <div role="img" aria-label={text} className={cn("relative h-48 w-full text-8xl", className)} {...props}>
+      <CanvasStage key={[text, grain, ...colors].join()} create={create} />
+    </div>
+  )
+}

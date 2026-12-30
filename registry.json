@@ -710,6 +710,46 @@
       ]
     },
     {
+      "name": "crowd-text",
+      "type": "registry:component",
+      "title": "Crowd Text",
+      "description": "Named cursors that wander around a word like people in a shared document.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/crowd-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/crowd-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "curve-marquee",
+      "type": "registry:component",
+      "title": "Curve Marquee",
+      "description": "Text that runs along a wave, bare or printed on a ribbon.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/curve-marquee.tsx",
+          "type": "registry:component",
+          "target": "components/swank/curve-marquee.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:component",
       "title": "Data Table",
@@ -810,6 +850,27 @@
       ]
     },
     {
+      "name": "decode-text",
+      "type": "registry:component",
+      "title": "Decode Text",
+      "description": "A line that settles out of random characters.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/decode-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/decode-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",
@@ -850,6 +911,27 @@
           "path": "components/swank/dither-dunes.tsx",
           "type": "registry:component",
           "target": "components/swank/dither-dunes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "domino-text",
+      "type": "registry:component",
+      "title": "Domino Text",
+      "description": "Letters that knock each other over, then stand back up.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/domino-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/domino-text.tsx"
         }
       ]
     },
@@ -940,6 +1022,26 @@
           "path": "components/swank/dropzone.tsx",
           "type": "registry:component",
           "target": "components/swank/dropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "drum-text",
+      "type": "registry:component",
+      "title": "Drum Text",
+      "description": "Lines printed on a drum that turns as you scroll, or on its own.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/drum-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/drum-text.tsx"
         }
       ]
     },
@@ -1101,6 +1203,26 @@
       ]
     },
     {
+      "name": "flip-text",
+      "type": "registry:component",
+      "title": "Flip Text",
+      "description": "Letters that roll over to a second face on hover.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/flip-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/flip-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "flow-canvas",
       "type": "registry:component",
       "title": "Flow Canvas",
@@ -1146,6 +1268,27 @@
       ]
     },
     {
+      "name": "focus-highlight",
+      "type": "registry:component",
+      "title": "Focus Highlight",
+      "description": "A paragraph that comes into focus, then marks its key phrases.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/focus-highlight.tsx",
+          "type": "registry:component",
+          "target": "components/swank/focus-highlight.tsx"
+        }
+      ]
+    },
+    {
       "name": "form-field",
       "type": "registry:component",
       "title": "Form Field",
@@ -1182,6 +1325,26 @@
           "path": "components/swank/gauge.tsx",
           "type": "registry:component",
           "target": "components/swank/gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glitch-text",
+      "type": "registry:component",
+      "title": "Glitch Text",
+      "description": "Text that tears and splits its colors on hover, or all the time.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/glitch-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/glitch-text.tsx"
         }
       ]
     },
@@ -1571,6 +1734,26 @@
       ]
     },
     {
+      "name": "letters",
+      "type": "registry:component",
+      "title": "Letters",
+      "description": "Splits text into letters you can animate, without breaking words or screen readers.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/letters.tsx",
+          "type": "registry:component",
+          "target": "components/swank/letters.tsx"
+        }
+      ]
+    },
+    {
       "name": "light-shafts",
       "type": "registry:component",
       "title": "Light Shafts",
@@ -1674,6 +1857,26 @@
       ]
     },
     {
+      "name": "marquee",
+      "type": "registry:component",
+      "title": "Marquee",
+      "description": "A row of anything that scrolls forever and pauses on hover.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/marquee.tsx",
+          "type": "registry:component",
+          "target": "components/swank/marquee.tsx"
+        }
+      ]
+    },
+    {
       "name": "menu-select",
       "type": "registry:component",
       "title": "Menu Select",
@@ -1739,6 +1942,27 @@
       ]
     },
     {
+      "name": "mist-text",
+      "type": "registry:component",
+      "title": "Mist Text",
+      "description": "Letters that gather out of a drifting haze.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/mist-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/mist-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "month-grid",
       "type": "registry:component",
       "title": "Month Grid",
@@ -1758,6 +1982,48 @@
           "path": "components/swank/month-grid.tsx",
           "type": "registry:component",
           "target": "components/swank/month-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "morph-text",
+      "type": "registry:component",
+      "title": "Morph Text",
+      "description": "Words that change into each other, with shared letters sliding into place.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/morph-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/morph-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "neon-text",
+      "type": "registry:component",
+      "title": "Neon Text",
+      "description": "A sign that flickers on, tube by tube.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/neon-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/neon-text.tsx"
         }
       ]
     },
@@ -2398,6 +2664,27 @@
       ]
     },
     {
+      "name": "particle-text",
+      "type": "registry:component",
+      "title": "Particle Text",
+      "description": "A word made of grains that part around the pointer.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/particle-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/particle-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "pinwheel",
       "type": "registry:component",
       "title": "Pinwheel",
@@ -2456,6 +2743,27 @@
           "path": "components/swank/pixel-fall.tsx",
           "type": "registry:component",
           "target": "components/swank/pixel-fall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pond-text",
+      "type": "registry:component",
+      "title": "Pond Text",
+      "description": "A block of type that ripples like water under the pointer.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pond-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pond-text.tsx"
         }
       ]
     },
@@ -2723,6 +3031,47 @@
       ]
     },
     {
+      "name": "rush-text",
+      "type": "registry:component",
+      "title": "Rush Text",
+      "description": "A value that races to the next one in a blur.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/rush-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/rush-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scatter-text",
+      "type": "registry:component",
+      "title": "Scatter Text",
+      "description": "Letters that burst apart on hover and fall back into the line.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/scatter-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/scatter-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:component",
       "title": "Scroll Area",
@@ -2873,6 +3222,27 @@
       ]
     },
     {
+      "name": "shatter-text",
+      "type": "registry:component",
+      "title": "Shatter Text",
+      "description": "A word of glass. Click it and it breaks, then pieces itself together.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/shatter-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/shatter-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",
@@ -2951,6 +3321,27 @@
           "path": "components/swank/slant-rays.tsx",
           "type": "registry:component",
           "target": "components/swank/slant-rays.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slot-text",
+      "type": "registry:component",
+      "title": "Slot Text",
+      "description": "Letters that spin like reels and stop one after the other.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/slot-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/slot-text.tsx"
         }
       ]
     },
@@ -3060,6 +3451,26 @@
       ]
     },
     {
+      "name": "spotlight-text",
+      "type": "registry:component",
+      "title": "Spotlight Text",
+      "description": "Dim text with a light that drifts over it, or follows the pointer.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/spotlight-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/spotlight-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "spreadsheet",
       "type": "registry:component",
       "title": "Spreadsheet",
@@ -3076,6 +3487,27 @@
           "path": "components/swank/spreadsheet.tsx",
           "type": "registry:component",
           "target": "components/swank/spreadsheet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spring-text",
+      "type": "registry:component",
+      "title": "Spring Text",
+      "description": "Letters on springs that get out of the pointer's way and wobble back.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/spring-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/spring-text.tsx"
         }
       ]
     },
@@ -3097,6 +3529,27 @@
           "path": "components/swank/stacked-bars.tsx",
           "type": "registry:component",
           "target": "components/swank/stacked-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stagger-text",
+      "type": "registry:component",
+      "title": "Stagger Text",
+      "description": "Text that comes in piece by piece, by letter, word or line.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/stagger-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/stagger-text.tsx"
         }
       ]
     },
@@ -3226,6 +3679,27 @@
           "path": "components/swank/stepper-form.tsx",
           "type": "registry:component",
           "target": "components/swank/stepper-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "suggest-text",
+      "type": "registry:component",
+      "title": "Suggest Text",
+      "description": "A line that types itself, with a grey suggestion it accepts.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/suggest-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/suggest-text.tsx"
         }
       ]
     },
@@ -3627,6 +4101,27 @@
       ]
     },
     {
+      "name": "type-globe",
+      "type": "registry:component",
+      "title": "Type Globe",
+      "description": "A turning globe wrapped in rings of words. Drag to spin it.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/type-globe.tsx",
+          "type": "registry:component",
+          "target": "components/swank/type-globe.tsx"
+        }
+      ]
+    },
+    {
       "name": "usage-meter",
       "type": "registry:component",
       "title": "Usage Meter",
@@ -3666,6 +4161,26 @@
           "path": "components/swank/whirlpool.tsx",
           "type": "registry:component",
           "target": "components/swank/whirlpool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "word-cube",
+      "type": "registry:component",
+      "title": "Word Cube",
+      "description": "A cube with type on every side that leans toward the pointer.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/word-cube.tsx",
+          "type": "registry:component",
+          "target": "components/swank/word-cube.tsx"
         }
       ]
     }

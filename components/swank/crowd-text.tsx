@@ -1,0 +1,37 @@
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+const keyframes = `
+@keyframes swank-crowd { 0%, 100% { translate: 0 0 } 20% { translate: 0.35em -0.18em } 45% { translate: -0.25em 0.2em } 70% { translate: 0.2em 0.28em } }
+@keyframes swank-crowd-select { 0%, 12%, 88%, 100% { background-size: 0% 100% } 30%, 70% { background-size: 100% 100% } }`
+const crew = [{ name: "Ines", color: "#6366f1" }, { name: "Tom", color: "#f43f5e" }, { name: "Aiko", color: "#10b981" }, { name: "Sam", color: "#f59e0b" }]
+
+/** Named cursors that wander around a word like people in a shared document. */
+export function CrowdText({ text, people = crew, className, style, ...props }: Omit<React.ComponentProps<"span">, "children"> & { text: string; people?: { name: string; color: string }[] }) {
+  return (
+    <span className={cn("relative inline-block px-[0.15em]", className)} style={style} {...props}>
+      <style href="swank-crowd" precedence="default">{keyframes}</style>
+      <span
+        className="rounded-[0.08em] bg-no-repeat motion-safe:animate-[swank-crowd-select_7s_ease-in-out_infinite]"
+        style={{ backgroundImage: `linear-gradient(${people[0]?.color}40, ${people[0]?.color}40)`, backgroundSize: "0% 100%" }}
+      >
+        {text}
+      </span>
+      {people.map(({ name, color }, i) => {
+        const angle = (i / people.length) * Math.PI * 2 + 0.5
+        return (
+          <span
+            key={name}
+            aria-hidden
+            className="pointer-events-none absolute motion-safe:animate-[swank-crowd_ease-in-out_infinite]"
+            style={{ left: `${50 + Math.cos(angle) * 52}%`, top: `${46 + Math.sin(angle) * 78}%`, animationDuration: `${5 + i * 1.3}s`, animationDelay: `${-i * 1.7}s` }}
+          >
+            <svg viewBox="0 0 16 16" className="size-4" style={{ color }}><path d="M2 1.500 13.500 7 8.400 8.700 6 14Z" fill="currentColor" stroke="white" strokeWidth="1" strokeLinejoin="round" /></svg>
+            <span className="ml-3 block w-max rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium tracking-normal text-white" style={{ background: `color-mix(in oklab, ${color}, black 18%)` }}>{name}</span>
+          </span>
+        )
+      })}
+    </span>
+  )
+}
