@@ -1,13 +1,15 @@
 "use client"
 
 import * as React from "react"
-import { ArrowRight, Briefcase, CalendarDays, CalendarPlus, Globe, Plus, Sprout, Star, Users, X } from "lucide-react"
+import { ArrowRight, Briefcase, CalendarDays, CalendarPlus, Globe, Plus, Search, SearchX, Sprout, Star, Users, X } from "lucide-react"
 
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
 import { SwankAvatar } from "@/components/swank/avatar"
 import { Badge } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { Dialog } from "@/components/swank/dialog"
+import { EmptyState } from "@/components/swank/empty-state"
+import { FilterMenu, type Filters } from "@/components/swank/filter-menu"
 import { IconButton } from "@/components/swank/icon-button"
 import { KanbanBoard, type KanbanColumn } from "@/components/swank/kanban-board"
 import { Rating } from "@/components/swank/rating"
@@ -56,11 +58,19 @@ const first: Person[] = [
   row(1, "applied", "Sofia Marino", 0, "Lisbon", 0, 1, "Website", ["Figma", "Research"]),
   row(2, "applied", "Noah Clarke", 1, "Leeds", 0, 2, "Job board", ["React", "Accessibility"]),
   row(3, "applied", "Aiko Sato", 2, "Remote", 0, 3, "Referral", ["Writing", "Coaching"]),
+  row(10, "applied", "Hugo Lindqvist", 1, "Malmö", 0, 4, "Website", ["Node", "Databases"]),
+  row(11, "applied", "Farah Aziz", 0, "Remote", 0, 6, "Job board", ["Illustration", "Figma"]),
   row(4, "screen", "Anton Berg", 1, "Oslo", 4, 4, "Referral", ["TypeScript", "Animation"], {
     interviews: [{ title: "First call", with: "Ryo Tanabe", when: "Today, 14:00" }],
   }),
   row(5, "screen", "Maya Cohen", 0, "Berlin", 3, 5, "Website", ["Prototyping"], {
     interviews: [{ title: "First call", with: "Leela Varma", when: "Tomorrow, 10:00" }],
+  }),
+  row(12, "screen", "Tessa Vroom", 2, "Utrecht", 0, 6, "Referral", ["Onboarding", "Dutch"], {
+    interviews: [{ title: "First call", with: "Mina Okoye", when: "January 5, 09:30" }],
+  }),
+  row(13, "screen", "Bruno Sala", 1, "Turin", 3, 7, "Job board", ["CSS", "React"], {
+    interviews: [{ title: "First call", with: "Ryo Tanabe", when: "December 28", result: "Maybe" }],
   }),
   row(6, "task", "Diego Ramos", 0, "Madrid", 5, 9, "Referral", ["Systems", "Figma", "Motion"], {
     notes: [{ who: "Leela Varma", text: "Best portfolio so far. Asked sharp questions about how we ship." }],
@@ -72,10 +82,23 @@ const first: Person[] = [
   row(7, "task", "Yuna Kim", 1, "Seoul", 4, 8, "Job board", ["React", "Testing"], {
     interviews: [{ title: "First call", with: "Ryo Tanabe", when: "December 20", result: "Yes" }],
   }),
+  row(14, "task", "Ivana Petrov", 2, "Sofia", 4, 10, "Website", ["Writing", "Help center"], {
+    interviews: [
+      { title: "First call", with: "Mina Okoye", when: "December 19", result: "Yes" },
+      { title: "Work sample review", with: "Tom Reed", when: "Tomorrow, 13:00" },
+    ],
+  }),
   row(8, "team", "Leo Dubois", 2, "Lyon", 4, 14, "Website", ["Support", "Spanish"], {
     interviews: [
       { title: "First call", with: "Mina Okoye", when: "December 14", result: "Yes" },
       { title: "Work sample review", with: "Tom Reed", when: "December 18", result: "Maybe" },
+      { title: "Team day", with: "Everyone", when: "Today, 10:00" },
+    ],
+  }),
+  row(15, "team", "Nadia Haq", 0, "Leeds", 5, 16, "Referral", ["Research", "Figma"], {
+    interviews: [
+      { title: "First call", with: "Leela Varma", when: "December 12", result: "Yes" },
+      { title: "Team day", with: "Ana Beck", when: "January 6, 10:00" },
     ],
   }),
   row(9, "offer", "Amara Diallo", 1, "Paris", 5, 21, "Referral", ["React", "Leadership"], {
@@ -87,7 +110,7 @@ const sections: NavSection[] = [
   {
     items: [
       { label: "Candidates", icon: Users },
-      { label: "Interviews", icon: CalendarDays, badge: 3 },
+      { label: "Interviews", icon: CalendarDays, badge: 7 },
       { label: "Open roles", icon: Briefcase },
       { label: "Careers page", icon: Globe },
     ],
@@ -101,8 +124,20 @@ export function HiringPipeline() {
   const [open, setOpen] = React.useState<string>()
   const [adding, setAdding] = React.useState<{ name: string; role: string }>()
   const [tab, setTab] = React.useState<"Interviews" | "Notes">("Interviews")
+  const [query, setQuery] = React.useState("")
+  const [filters, setFilters] = React.useState<Filters>({})
   const role = roles.includes(active) ? active : undefined
-  const shown = people.filter((person) => !role || person.role === role)
+  const words = query.trim().toLowerCase()
+  const shown = people.filter(
+    (person) =>
+      (!role || person.role === role) &&
+      `${person.name} ${person.skills.join(" ")} ${person.from}`.toLowerCase().includes(words) &&
+      (!filters.Role?.length || filters.Role.includes(person.role)) &&
+      (!filters.Source?.length || filters.Source.includes(person.source)) &&
+      (!filters.Score?.length || filters.Score.includes(person.rating ? `${person.rating} stars` : "Not scored"))
+  )
+  const board = active === "Candidates" || Boolean(role)
+  const next = (person: Person) => person.interviews.find((entry) => !entry.result)
   const current = people.find((person) => person.id === open)
   const patch = (id: string, change: Partial<Person>) =>
     setPeople((old) => old.map((person) => (person.id === id ? { ...person, ...change } : person)))
@@ -111,6 +146,8 @@ export function HiringPipeline() {
     if (!adding?.name.trim()) return
     setPeople([row(Date.now(), "applied", adding.name.trim(), roles.indexOf(adding.role), "Unknown", 0, 0, "Added by hand", []), ...people])
     setAdding(undefined)
+    setQuery("")
+    setFilters({})
     toast("Candidate added", { tone: "success" })
   }
   return (
@@ -135,7 +172,17 @@ export function HiringPipeline() {
         </>
       }
     >
-      <div className="flex h-full">
+      {!board && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<Users />}
+            title={`${active} goes here`}
+            description="This screen shows the candidates. Put your own page behind this link."
+            action={<SwankButton onClick={() => setActive("Candidates")}>Back to candidates</SwankButton>}
+          />
+        </div>
+      )}
+      <div className={cn("flex h-full", !board && "hidden")}>
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex flex-wrap items-end justify-between gap-4 p-4 sm:px-6 sm:pt-6">
             <div>
@@ -157,8 +204,52 @@ export function HiringPipeline() {
               ))}
             </dl>
           </div>
+          <div className="flex flex-wrap items-center gap-2 px-4 pb-3 sm:px-6">
+            <label className="flex h-8 items-center gap-2 rounded-lg bg-background px-2.5 text-[13px] shadow-xs ring-1 ring-border ring-inset focus-within:ring-2 focus-within:ring-ring max-sm:h-10 max-sm:min-w-0 max-sm:flex-1 sm:w-60 dark:bg-input/30">
+              <Search aria-hidden className="size-3.5 text-muted-foreground" />
+              <input
+                type="search"
+                aria-label="Find a candidate"
+                placeholder="Name, skill or city"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground max-sm:text-base"
+              />
+            </label>
+            <FilterMenu
+              className="max-sm:contents max-sm:[&>button]:h-10"
+              groups={[
+                ...(role ? [] : [{ name: "Role", options: roles }]),
+                { name: "Source", options: ["Website", "Job board", "Referral", "Added by hand"] },
+                { name: "Score", options: ["5 stars", "4 stars", "3 stars", "Not scored"] },
+              ]}
+              value={filters}
+              onValueChange={setFilters}
+            />
+          </div>
+          {shown.length === 0 && (
+            <EmptyState
+              className="flex-1 justify-center"
+              icon={<SearchX />}
+              title="Nobody matches"
+              description="Try fewer filters, or a different word."
+              action={
+                <SwankButton
+                  onClick={() => {
+                    setQuery("")
+                    setFilters({})
+                  }}
+                >
+                  Show everyone
+                </SwankButton>
+              }
+            />
+          )}
           <KanbanBoard
-            className="min-h-0 flex-1 px-4 pb-4 sm:px-6"
+            className={cn(
+              "min-h-0 flex-1 px-4 pb-4 [&>section]:h-max [&>section]:min-h-full [&>section>header]:sticky [&>section>header]:top-0 [&>section>header]:z-10 [&>section>header]:shrink-0 [&>section>header]:rounded-lg [&>section>header]:bg-[color-mix(in_oklab,var(--foreground)_3%,var(--background))] max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 sm:px-6 max-sm:[&>section]:min-w-[82%] max-sm:[&>section]:snap-start",
+              shown.length === 0 && "hidden"
+            )}
             label="Candidates"
             columns={stages}
             cards={shown}
@@ -173,7 +264,7 @@ export function HiringPipeline() {
               <button
                 type="button"
                 onClick={() => setOpen(person.id)}
-                className="block w-full rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="block w-full cursor-[inherit] rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="flex items-center gap-2.5">
                   <SwankAvatar name={person.name} className="size-8" />
@@ -187,7 +278,18 @@ export function HiringPipeline() {
                     <Badge key={skill}>{skill}</Badge>
                   ))}
                 </span>
-                <span className="mt-3 flex items-center justify-between text-xs text-muted-foreground">
+                {next(person) && (
+                  <span
+                    className={cn(
+                      "mt-2.5 flex items-center gap-1.5 text-xs",
+                      next(person)!.when.startsWith("Today") ? "font-medium text-blue-700 dark:text-blue-300" : "text-muted-foreground"
+                    )}
+                  >
+                    <CalendarDays aria-hidden className="size-3.5 shrink-0" />
+                    <span className="truncate">{next(person)!.when}</span>
+                  </span>
+                )}
+                <span className="mt-2.5 flex items-center justify-between border-t border-border/60 pt-2.5 text-xs text-muted-foreground">
                   {person.rating ? (
                     <span className="flex items-center gap-1 text-foreground">
                       <Star aria-hidden className="size-3 fill-amber-400 text-amber-400" />
