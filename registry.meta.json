@@ -406,5 +406,13 @@
   "live-panels": { "title": "Live Panels", "description": "Accordion of monitoring panels. Each header shows its key figure while closed.", "category": "AI agents" },
   "work-conflicts": { "title": "Work Conflicts", "description": "Lists clashes between agents by urgency and highlights the ones involved. Mark each as resolved.", "category": "AI agents", "wide": true },
   "evidence-line": { "title": "Evidence Line", "description": "Charts confidence in a yes or no question after each piece of evidence.", "category": "AI agents", "wide": true },
-  "waiting-time": { "title": "Waiting Time", "description": "Timeline that marks when agents were idle because of an open question, with a total and answer buttons.", "category": "AI agents", "wide": true }
+  "waiting-time": { "title": "Waiting Time", "description": "Timeline that marks when agents were idle because of an open question, with a total and answer buttons.", "category": "AI agents", "wide": true },
+  "slider": { "title": "Slider", "description": "Pick a number by dragging, with a filled track, a label and the value beside it.", "category": "Inputs" },
+  "split-button": { "title": "Split Button", "description": "A main action with a small menu attached for the other ways to do it.", "category": "Buttons" },
+  "step-palette": { "title": "Step Palette", "description": "A searchable grid of small tiles for building blocks. Click one to add it, or drag it onto a canvas.", "category": "Inputs" },
+  "prompt-editor": { "title": "Prompt Editor", "description": "Write a prompt with variables in it. Known variables are highlighted, unknown ones are flagged, and a menu adds one at the cursor.", "category": "AI agents" },
+  "output-fields": { "title": "Output Fields", "description": "List the fields a step has to return, with a name, a type and whether each one is required.", "category": "AI agents" },
+  "resource-group": { "title": "Resource Group", "description": "A folding group of the things an agent can use. Rows show what is in use now, what is done and what was not needed.", "category": "AI agents" },
+  "agent-node": { "title": "Agent Node", "description": "The card for one agent on a canvas: what it is for, whether it is running, and how its runs have gone.", "category": "AI agents" },
+  "attached-notice": { "title": "Attached Notice", "description": "A quiet message tucked behind the top edge of a card or a composer.", "category": "Feedback" }
 }

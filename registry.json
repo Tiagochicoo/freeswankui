@@ -547,6 +547,30 @@
       ]
     },
     {
+      "name": "agent-node",
+      "type": "registry:component",
+      "title": "Agent Node",
+      "description": "The card for one agent on a canvas: what it is for, whether it is running, and how its runs have gone.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-node.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-node.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-org-chart",
       "type": "registry:component",
       "title": "Agent Org Chart",
@@ -1154,6 +1178,30 @@
           "path": "components/swank/arc-gallery.tsx",
           "type": "registry:component",
           "target": "components/swank/arc-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "attached-notice",
+      "type": "registry:component",
+      "title": "Attached Notice",
+      "description": "A quiet message tucked behind the top edge of a card or a composer.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/attached-notice.tsx",
+          "type": "registry:component",
+          "target": "components/swank/attached-notice.tsx"
         }
       ]
     },
@@ -5326,6 +5374,30 @@
       ]
     },
     {
+      "name": "output-fields",
+      "type": "registry:component",
+      "title": "Output Fields",
+      "description": "List the fields a step has to return, with a name, a type and whether each one is required.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/output-fields.tsx",
+          "type": "registry:component",
+          "target": "components/swank/output-fields.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-chat",
       "type": "registry:block",
       "title": "AI Agent Chat",
@@ -6678,6 +6750,29 @@
       ]
     },
     {
+      "name": "prompt-editor",
+      "type": "registry:component",
+      "title": "Prompt Editor",
+      "description": "Write a prompt with variables in it. Known variables are highlighted, unknown ones are flagged, and a menu adds one at the cursor.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/prompt-editor.tsx",
+          "type": "registry:component",
+          "target": "components/swank/prompt-editor.tsx"
+        }
+      ]
+    },
+    {
       "name": "prompt-history",
       "type": "registry:component",
       "title": "Prompt History",
@@ -6919,6 +7014,30 @@
           "path": "components/swank/resizable.tsx",
           "type": "registry:component",
           "target": "components/swank/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "resource-group",
+      "type": "registry:component",
+      "title": "Resource Group",
+      "description": "A folding group of the things an agent can use. Rows show what is in use now, what is done and what was not needed.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/resource-group.tsx",
+          "type": "registry:component",
+          "target": "components/swank/resource-group.tsx"
         }
       ]
     },
@@ -7768,6 +7887,26 @@
       ]
     },
     {
+      "name": "slider",
+      "type": "registry:component",
+      "title": "Slider",
+      "description": "Pick a number by dragging, with a filled track, a label and the value beside it.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/slider.tsx",
+          "type": "registry:component",
+          "target": "components/swank/slider.tsx"
+        }
+      ]
+    },
+    {
       "name": "slot-text",
       "type": "registry:component",
       "title": "Slot Text",
@@ -7952,6 +8091,30 @@
           "path": "components/swank/spiral-galaxy.tsx",
           "type": "registry:component",
           "target": "components/swank/spiral-galaxy.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-button",
+      "type": "registry:component",
+      "title": "Split Button",
+      "description": "A main action with a small menu attached for the other ways to do it.",
+      "categories": [
+        "Buttons"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/split-button.tsx",
+          "type": "registry:component",
+          "target": "components/swank/split-button.tsx"
         }
       ]
     },
@@ -8181,6 +8344,28 @@
           "path": "components/swank/status-pill.tsx",
           "type": "registry:component",
           "target": "components/swank/status-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-palette",
+      "type": "registry:component",
+      "title": "Step Palette",
+      "description": "A searchable grid of small tiles for building blocks. Click one to add it, or drag it onto a canvas.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/step-palette.tsx",
+          "type": "registry:component",
+          "target": "components/swank/step-palette.tsx"
         }
       ]
     },
