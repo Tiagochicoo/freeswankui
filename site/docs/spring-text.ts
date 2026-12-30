@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { SpringText } from "@/components/swank/spring-text"
 
-<SpringText text="Made with care" />`,
+<SpringText text="Bouncy castle" />`,
   api: [
     {
       component: "SpringText",

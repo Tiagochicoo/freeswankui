@@ -7,7 +7,7 @@ const keyframes = `
 @keyframes swank-mist { from { opacity: 0; filter: blur(0.45em); transform: translate(var(--swank-x), 0.45em) scale(1.6) rotate(8deg) } 60% { opacity: 0.9; filter: blur(0.08em) } to { opacity: 1; filter: blur(0); transform: none } }
 @keyframes swank-mist-loop { 0% { opacity: 0; filter: blur(0.45em); transform: translate(var(--swank-x), 0.45em) scale(1.6) rotate(8deg) } 28%, 68% { opacity: 1; filter: blur(0); transform: none } 100% { opacity: 0; filter: blur(0.45em); transform: translate(0.5em, -0.6em) scale(1.7) rotate(-8deg) } }`
 
-/** Letters that gather out of a drifting haze. */
+/** Text that starts as fog and slowly becomes sharp. */
 export function MistText({ text, loop = false, className, ...props }: Omit<React.ComponentProps<"span">, "children"> & { text: string; loop?: boolean }) {
   const [ref, seen] = useSeen<HTMLSpanElement>()
   return (

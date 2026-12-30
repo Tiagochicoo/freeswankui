@@ -12,7 +12,7 @@ vec4 draw(vec2 uv, vec2 p) {
   return glow(ramp(near), exp(-edge * 50.) * (.12 + near * 1.6) + exp(-edge * 9.) * near * .3 + cell * .3 + twinkle);
 }`
 
-/** A honeycomb that lights up around the pointer. */
+/** Dark hexagon tiles with a lamp behind them that goes where the mouse goes. */
 export function HexLamp({ colors = ["#6366f1", "#818cf8", "#c7d2fe"], ...props }: BackdropProps) {
   return <ShaderCanvas fragment={fragment} colors={colors} {...props} />
 }

@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** A short list where new rows spring in at the top and the others make room. */
+/** Keeps the latest few events on view. Each new one pushes in at the top and the oldest leaves. */
 export function LiveFeed({ items, max = 4, className, ...props }: Omit<React.ComponentProps<"ul">, "children"> & { items: { id: string | number; content: React.ReactNode }[]; max?: number }) {
   const list = React.useRef<HTMLUListElement>(null)
   const places = React.useRef(new Map<string, number>())

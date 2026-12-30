@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 
 const keyframes = "@keyframes swank-spotlight { from { --swank-x: 0% } to { --swank-x: 100% } } @property --swank-x { syntax: '<percentage>'; inherits: true; initial-value: 50% }"
 
-/** Dim text with a light that drifts over it, or follows the pointer. */
+/** Keeps a sentence nearly dark and lets a small lamp pass over it, steered by the mouse if there is one. */
 export function SpotlightText({ text, size = "9rem", className, style, ...props }: Omit<React.ComponentProps<"span">, "children"> & { text: string; size?: string }) {
   const light = React.useRef<HTMLSpanElement>(null)
   return (

@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { TypeGlobe } from "@/components/swank/type-globe"
 
-<TypeGlobe text="Made with care" />`,
+<TypeGlobe text="OSLO LIMA ACCRA PERTH " />`,
   api: [
     {
       component: "TypeGlobe",

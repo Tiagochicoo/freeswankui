@@ -1,12 +1,12 @@
 import type { Doc } from "../doc-types"
 
 export default {
-  usage: `import { HoverPreview } from "@/components/swank/hover-preview"
+  usage: `import { PeekWord } from "@/components/swank/peek-word"
 
-<p>We spent a week by the <HoverPreview src="/lake.jpg" alt="The lake at dawn">lake</HoverPreview>.</p>`,
+<p>We spent a week by the <PeekWord src="/lake.jpg" alt="The lake at dawn">lake</PeekWord>.</p>`,
   api: [
     {
-      component: "HoverPreview",
+      component: "PeekWord",
       props: [
         { name: "src", type: "string", description: "The picture." },
         { name: "alt", type: "string", description: "Describes the picture." },

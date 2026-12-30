@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { FlipText } from "@/components/swank/flip-text"
 
-<FlipText text="Made with care" />`,
+<FlipText text="Heads or tails" />`,
   api: [
     {
       component: "FlipText",

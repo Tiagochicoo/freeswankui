@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** A field of pictures you can drag in any direction without reaching an end. */
+/** Pan across a wall of pictures that repeats forever, whichever way you go. */
 export function EndlessGrid({ images, cell = [170, 210], label = "Gallery", className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { images: { src: string; alt: string }[]; cell?: [number, number]; label?: string }) {
   const area = React.useRef<HTMLDivElement>(null)
   const [grid, setGrid] = React.useState({ cols: 0, rows: 0 })

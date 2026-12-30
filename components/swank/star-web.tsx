@@ -1,6 +1,6 @@
 import { CanvasStage, rand, type BackdropProps, type Draw } from "@/components/swank/canvas-stage"
 
-/** Drifting points that link up with their neighbors and the pointer. */
+/** Slow dots with thin lines drawn between any two that pass near each other. */
 export function StarWeb({ colors = ["#6366f1", "#a855f7", "#38bdf8"], speed = 1, className }: BackdropProps) {
   const create = (): Draw => {
     return ({ ctx, width, height, time, pointer }) => {

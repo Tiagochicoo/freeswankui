@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 const keyframes = "@keyframes swank-neon { 0%, 8%, 22%, 41% { opacity: 0.12; text-shadow: none } 5%, 18%, 30%, 55%, 100% { opacity: 1 } }"
 
-/** A sign that flickers on, tube by tube, when it reaches the screen. */
+/** Glass tube lettering that buzzes, blinks and then stays lit. */
 export function NeonText({ text, color = "#d946ef", className, style, ...props }: Omit<React.ComponentProps<"span">, "children"> & { text: string; color?: string }) {
   const [ref, seen] = useSeen<HTMLSpanElement>()
   return (

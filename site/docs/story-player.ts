@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { StoryPlayer } from "@/components/swank/story-player"
 
-<StoryPlayer stories={[{ src: "/one.jpg", alt: "The harbor", title: "Day one" }]} />`,
+<StoryPlayer stories={[{ src: "/one.jpg", alt: "Boats at low tide", title: "Day one" }]} />`,
   api: [
     {
       component: "StoryPlayer",

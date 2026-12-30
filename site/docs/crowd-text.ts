@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { CrowdText } from "@/components/swank/crowd-text"
 
-<CrowdText text="Made with care" />`,
+<CrowdText text="Draft four" />`,
   api: [
     {
       component: "CrowdText",

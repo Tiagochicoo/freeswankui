@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { SlotText } from "@/components/swank/slot-text"
 
-<SlotText text="Made with care" />`,
+<SlotText text="Pancakes on Sunday" />`,
   api: [
     {
       component: "SlotText",

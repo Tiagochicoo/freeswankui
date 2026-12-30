@@ -1,12 +1,12 @@
 import type { Doc } from "../doc-types"
 
 export default {
-  usage: `import { GlitchText } from "@/components/swank/glitch-text"
+  usage: `import { StaticText } from "@/components/swank/static-text"
 
-<GlitchText text="Made with care" />`,
+<StaticText text="Channel nine" />`,
   api: [
     {
-      component: "GlitchText",
+      component: "StaticText",
       props: [
         { name: "text", type: "string", description: "The words to show. Screen readers get them as plain text." },
         { name: "always", type: "boolean", default: "false", description: "Glitches without a pointer." },

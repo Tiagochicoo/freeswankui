@@ -1,15 +1,15 @@
 import type { Doc } from "../doc-types"
 
 export default {
-  usage: `import { ScrollStack } from "@/components/swank/scroll-stack"
+  usage: `import { PileUp } from "@/components/swank/pile-up"
 
-<ScrollStack>
+<PileUp>
   <section className="h-80 rounded-3xl bg-card">One</section>
   <section className="h-80 rounded-3xl bg-card">Two</section>
-</ScrollStack>`,
+</PileUp>`,
   api: [
     {
-      component: "ScrollStack",
+      component: "PileUp",
       props: [
         { name: "children", type: "React.ReactNode", description: "One element per card." },
         { name: "top", type: "number", default: "24", description: "Pixels between the top of the scroll area and the pile." },

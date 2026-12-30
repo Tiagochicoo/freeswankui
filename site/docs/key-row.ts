@@ -1,12 +1,12 @@
 import type { Doc } from "../doc-types"
 
 export default {
-  usage: `import { Keycaps } from "@/components/swank/keycaps"
+  usage: `import { KeyRow } from "@/components/swank/key-row"
 
-<Keycaps text="hello" />`,
+<KeyRow text="hello" />`,
   api: [
     {
-      component: "Keycaps",
+      component: "KeyRow",
       props: [
         { name: "text", type: "string", description: "One key per letter." },
         { name: "auto", type: "boolean", default: "true", description: "Types on its own." },

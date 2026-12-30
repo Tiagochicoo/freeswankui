@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 type Shard = { points: [number, number][]; cx: number; cy: number; x: number; y: number; turn: number; vx: number; vy: number; vt: number }
 
-/** A word of glass. Click it, or press Enter, and it breaks, then pieces itself together. */
+/** Lettering that cracks into shards when clicked and mends itself a moment later. */
 export function ShatterText({ text, className, ...props }: Omit<React.ComponentProps<"button">, "children"> & { text: string }) {
   const hit = React.useRef<{ x: number; y: number } | null>(null)
   const create = (): Draw => {

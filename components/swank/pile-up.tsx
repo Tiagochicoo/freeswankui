@@ -2,8 +2,8 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** Sections that pin to the top and pile up as you scroll. Covered cards shrink back a little. */
-export function ScrollStack({ top = 24, step = 14, className, children, ...props }: React.ComponentProps<"div"> & { top?: number; step?: number }) {
+/** Holds each section in place while the next one slides over it, leaving a thin edge of the ones below. */
+export function PileUp({ top = 24, step = 14, className, children, ...props }: React.ComponentProps<"div"> & { top?: number; step?: number }) {
   const box = React.useRef<HTMLDivElement>(null)
   const cards = React.Children.toArray(children)
   React.useEffect(() => {

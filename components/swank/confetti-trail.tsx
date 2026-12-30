@@ -1,6 +1,6 @@
 import { CanvasStage, rand, wander, type Draw } from "@/components/swank/canvas-stage"
 
-/** Paper confetti that spills from the pointer and bursts on a click. */
+/** Leaves scraps of colored paper along the path of the mouse, and throws a handful on click. */
 export function ConfettiTrail({ colors = ["#f43f5e", "#f59e0b", "#10b981", "#3b82f6", "#a855f7"], idle = false, className }: { colors?: string[]; idle?: boolean; className?: string }) {
   const create = (): Draw => {
     const paper: { x: number; y: number; vx: number; vy: number; turn: number; spin: number; flip: number; life: number; color: string }[] = []

@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { StaggerText } from "@/components/swank/stagger-text"
 
-<StaggerText text="Made with care" />`,
+<StaggerText text="Bread takes its time" />`,
   api: [
     {
       component: "StaggerText",

@@ -10,7 +10,7 @@ const hidden = {
   scale: "scale-50 opacity-0",
 }
 
-/** Text that comes in piece by piece when it reaches the screen. */
+/** Brings in a heading in small parts. You choose the parts and the side they come from. */
 export function StaggerText({
   text,
   by = "letter",

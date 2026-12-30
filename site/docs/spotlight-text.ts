@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { SpotlightText } from "@/components/swank/spotlight-text"
 
-<SpotlightText text="Made with care" />`,
+<SpotlightText text="The ovens are lit at four." />`,
   api: [
     {
       component: "SpotlightText",

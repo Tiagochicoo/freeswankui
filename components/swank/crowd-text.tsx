@@ -7,7 +7,7 @@ const keyframes = `
 @keyframes swank-crowd-select { 0%, 12%, 88%, 100% { background-size: 0% 100% } 30%, 70% { background-size: 100% 100% } }`
 const crew = [{ name: "Ines", color: "#6366f1" }, { name: "Tom", color: "#f43f5e" }, { name: "Aiko", color: "#10b981" }, { name: "Sam", color: "#f59e0b" }]
 
-/** Named cursors that wander around a word like people in a shared document. */
+/** A heading with a few busy teammates: their labeled pointers roam over it. */
 export function CrowdText({ text, people = crew, className, style, ...props }: Omit<React.ComponentProps<"span">, "children"> & { text: string; people?: { name: string; color: string }[] }) {
   return (
     <span className={cn("relative inline-block px-[0.15em]", className)} style={style} {...props}>

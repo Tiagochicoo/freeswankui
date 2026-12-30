@@ -11,7 +11,7 @@ vec4 draw(vec2 uv, vec2 p) {
   return glow(ramp(1. - r * .7), sum);
 }`
 
-/** Thin rings that spread from the middle and fade. */
+/** Fine circles, like a stone dropped in still water, growing until they are gone. */
 export function RippleRings({ colors = ["#0ea5e9", "#22d3ee", "#a5f3fc"], ...props }: BackdropProps) {
   return <ShaderCanvas fragment={fragment} colors={colors} {...props} />
 }

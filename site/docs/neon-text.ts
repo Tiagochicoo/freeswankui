@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { NeonText } from "@/components/swank/neon-text"
 
-<NeonText text="Made with care" />`,
+<NeonText text="Noodles till two" />`,
   api: [
     {
       component: "NeonText",

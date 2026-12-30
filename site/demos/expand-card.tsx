@@ -1,7 +1,7 @@
 import { ExpandCard } from "@/components/swank/expand-card"
 
 const places = [
-  { name: "Old harbor", color: "from-sky-400 to-indigo-600", text: "Go before eight, when the boats come in and the cafe on the pier opens its shutters." },
+  { name: "Fish market", color: "from-sky-400 to-indigo-600", text: "Go before eight, when the boats come in and the cafe on the pier opens its shutters." },
   { name: "Cedar hill", color: "from-emerald-400 to-teal-700", text: "The path is steep for ten minutes and flat for an hour. Bring water." },
 ]
 

@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { ScatterText } from "@/components/swank/scatter-text"
 
-<ScatterText text="Made with care" />`,
+<ScatterText text="Loose marbles" />`,
   api: [
     {
       component: "ScatterText",

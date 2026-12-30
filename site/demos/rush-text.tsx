@@ -3,7 +3,7 @@ import * as React from "react"
 import { useEvery } from "@/components/swank/letters"
 import { RushText } from "@/components/swank/rush-text"
 
-const values = ["1,204", "8,930", "12,500", "20,000"]
+const values = ["318", "4,762", "17,085", "61,449"]
 
 export default function Demo() {
   const [index, setIndex] = React.useState(0)

@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { PondText } from "@/components/swank/pond-text"
 
-<PondText text="Made with care" />`,
+<PondText text="Skipping stones" />`,
   api: [
     {
       component: "PondText",

@@ -3,7 +3,7 @@ import * as React from "react"
 import { CanvasStage, type Draw } from "@/components/swank/canvas-stage"
 import { cn } from "@/lib/utils"
 
-/** A turning globe wrapped in rings of words. Drag to spin it. */
+/** A ball made only of repeated words, which you can turn by hand. */
 export function TypeGlobe({ text, rings = 9, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; rings?: number }) {
   const create = (): Draw => {
     let [turn, pace, lastX, held] = [0.4, 0.35, 0, false]

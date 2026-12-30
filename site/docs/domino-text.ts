@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { DominoText } from "@/components/swank/domino-text"
 
-<DominoText text="Made with care" />`,
+<DominoText text="Mind the step" />`,
   api: [
     {
       component: "DominoText",

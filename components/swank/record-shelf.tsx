@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** Album sleeves with a record that slides out and spins under the pointer. */
+/** Shows albums as cardboard covers. Point at one and the vinyl comes halfway out, turning. */
 export function RecordShelf({ albums, className, ...props }: Omit<React.ComponentProps<"ul">, "children"> & { albums: { src: string; title: string; by: string; onSelect?: () => void }[] }) {
   return (
     <ul className={cn("flex flex-wrap justify-center gap-x-16 gap-y-8 pr-12", className)} {...props}>

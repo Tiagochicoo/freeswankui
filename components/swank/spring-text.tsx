@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 type Body = { node: HTMLElement; x: number; y: number; turn: number; vx: number; vy: number; vt: number; hx: number; hy: number }
 
-/** Letters on springs that get out of the pointer's way and wobble back. */
+/** Letters that duck away from the mouse and bounce when they return. */
 export function SpringText({ text, reach = 110, strength = 1, className, ...props }: Omit<React.ComponentProps<"span">, "children"> & { text: string; reach?: number; strength?: number }) {
   const box = React.useRef<HTMLSpanElement>(null)
   React.useEffect(() => {

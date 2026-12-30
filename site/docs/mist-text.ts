@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { MistText } from "@/components/swank/mist-text"
 
-<MistText text="Made with care" />`,
+<MistText text="Early ferry" />`,
   api: [
     {
       component: "MistText",

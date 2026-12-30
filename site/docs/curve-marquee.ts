@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { CurveMarquee } from "@/components/swank/curve-marquee"
 
-<CurveMarquee text="Made with care" />`,
+<CurveMarquee text="Take the long way home" />`,
   api: [
     {
       component: "CurveMarquee",

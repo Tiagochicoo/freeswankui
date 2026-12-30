@@ -2,8 +2,8 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** A word that shows a picture while you point at it or focus it. The picture leans with the pointer. */
-export function HoverPreview({ src, alt, href, className, children, ...props }: React.ComponentProps<"a"> & { src: string; alt: string }) {
+/** Lets a word in running text open a small photo above it on hover or focus. */
+export function PeekWord({ src, alt, href, className, children, ...props }: React.ComponentProps<"a"> & { src: string; alt: string }) {
   const card = React.useRef<HTMLSpanElement>(null)
   return (
     <a

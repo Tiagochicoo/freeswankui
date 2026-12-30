@@ -3,8 +3,8 @@ import * as React from "react"
 import { useEvery } from "@/components/swank/letters"
 import { cn } from "@/lib/utils"
 
-/** Chunky keys that spell a word. They press themselves in turn, under the pointer and as the visitor types. */
-export function Keycaps({ text, auto = true, listen = true, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; auto?: boolean; listen?: boolean }) {
+/** Spells a word on big keyboard keys that go down one by one, or when you type. */
+export function KeyRow({ text, auto = true, listen = true, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; auto?: boolean; listen?: boolean }) {
   const keys = [...text]
   const [turn, setTurn] = React.useState(-1)
   const [typed, setTyped] = React.useState<string | null>(null)

@@ -1,12 +1,12 @@
 import type { Doc } from "../doc-types"
 
 export default {
-  usage: `import { ParticleText } from "@/components/swank/particle-text"
+  usage: `import { GrainText } from "@/components/swank/grain-text"
 
-<ParticleText text="Made with care" />`,
+<GrainText text="pollen" />`,
   api: [
     {
-      component: "ParticleText",
+      component: "GrainText",
       props: [
         { name: "text", type: "string", description: "The words to show. Screen readers get them as plain text." },
         { name: "colors", type: "[string, string]", default: "[\"#6366f1\", \"#ec4899\"]", description: "The grains go from the first color to the second, left to right." },

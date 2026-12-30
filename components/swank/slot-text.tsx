@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 const reel = "aegmrsunkoth"
 
-/** Letters that spin like reels when they reach the screen. */
+/** Rolls every letter through the alphabet like a fruit machine until your text lines up. */
 export function SlotText({ text, turns = 8, className, ...props }: Omit<React.ComponentProps<"span">, "children"> & { text: string; turns?: number }) {
   const [ref, seen] = useSeen<HTMLSpanElement>()
   return (

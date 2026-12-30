@@ -5,8 +5,8 @@ import { cn } from "@/lib/utils"
 type Body = { node: HTMLElement; x: number; y: number; px: number; py: number; turn: number; spin: number; w: number; h: number; radius: number; balls: number[] }
 
 /**
- * Things that fall in, pile up and can be thrown around. Each one is a row of balls joined together,
- * which is enough for pills, cards and round pictures without a physics package.
+ * Drops your tags or pictures into a box with gravity, where people can pick them up and toss them.
+ * Each one is a row of balls joined together, so no physics package is needed.
  */
 export function TumbleBox({ gravity = 1, className, children, ...props }: React.ComponentProps<"div"> & { gravity?: number }) {
   const box = React.useRef<HTMLDivElement>(null)

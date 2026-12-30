@@ -13,7 +13,7 @@ function named(word: string) {
   })
 }
 
-/** Words that change into each other. Letters that both words have slide to their new place. */
+/** Swaps one word for the next. Letters the two words have in common travel to their new spot. */
 export function MorphText({ words, hold = 2200, className, ...props }: Omit<React.ComponentProps<"span">, "children"> & { words: string[]; hold?: number }) {
   const [index, setIndex] = React.useState(0)
   const word = words[index % words.length] ?? ""

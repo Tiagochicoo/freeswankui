@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 const noise = "abcdefghkmnopqrstuvxyz0123456789#%&*+=?/"
 
-/** Text that settles out of random characters, left to right. */
+/** Shows scrambled characters first and fixes them from left to right until your text can be read. */
 export function DecodeText({
   text,
   pace = 45,

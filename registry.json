@@ -1902,7 +1902,7 @@
       "name": "confetti-trail",
       "type": "registry:component",
       "title": "Confetti Trail",
-      "description": "Paper confetti that spills from the pointer and bursts on a click.",
+      "description": "Leaves scraps of colored paper along the path of the mouse, and throws a handful on click.",
       "categories": [
         "Cursors"
       ],
@@ -2130,7 +2130,7 @@
       "name": "crowd-text",
       "type": "registry:component",
       "title": "Crowd Text",
-      "description": "Named cursors that wander around a word like people in a shared document.",
+      "description": "A heading with a few busy teammates: their labeled pointers roam over it.",
       "categories": [
         "Text effects"
       ],
@@ -2316,7 +2316,7 @@
       "name": "decode-text",
       "type": "registry:component",
       "title": "Decode Text",
-      "description": "A line that settles out of random characters.",
+      "description": "Shows scrambled characters first and fixes them from left to right until your text can be read.",
       "categories": [
         "Text effects"
       ],
@@ -2686,7 +2686,7 @@
       "name": "endless-grid",
       "type": "registry:component",
       "title": "Endless Grid",
-      "description": "A field of pictures you can drag in any direction without reaching an end.",
+      "description": "Pan across a wall of pictures that repeats forever, whichever way you go.",
       "categories": [
         "Images"
       ],
@@ -2892,7 +2892,7 @@
       "name": "first-light",
       "type": "registry:component",
       "title": "First Light",
-      "description": "The sun coming up behind the curve of a planet.",
+      "description": "Dawn from orbit: a thin bright arc with the glow building up behind it.",
       "categories": [
         "Backgrounds"
       ],
@@ -2999,7 +2999,7 @@
       "name": "focus-highlight",
       "type": "registry:component",
       "title": "Focus Highlight",
-      "description": "A paragraph that comes into focus, then marks its key phrases.",
+      "description": "Starts a paragraph blurred, sharpens it, then runs a marker pen over the phrases you choose.",
       "categories": [
         "Text effects"
       ],
@@ -3053,26 +3053,6 @@
           "path": "components/swank/gauge.tsx",
           "type": "registry:component",
           "target": "components/swank/gauge.tsx"
-        }
-      ]
-    },
-    {
-      "name": "glitch-text",
-      "type": "registry:component",
-      "title": "Glitch Text",
-      "description": "Text that tears and splits its colors on hover, or all the time.",
-      "categories": [
-        "Text effects"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/swank/glitch-text.tsx",
-          "type": "registry:component",
-          "target": "components/swank/glitch-text.tsx"
         }
       ]
     },
@@ -3223,10 +3203,31 @@
       ]
     },
     {
+      "name": "grain-text",
+      "type": "registry:component",
+      "title": "Grain text",
+      "description": "Pours a word out of colored sand. The mouse pushes a gap in it that closes again.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/grain-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/grain-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "grid-floor",
       "type": "registry:component",
       "title": "Grid Floor",
-      "description": "A lit grid that runs away to the horizon.",
+      "description": "Neon floor tiles in perspective, sliding toward the viewer under a dark sky.",
       "categories": [
         "Backgrounds"
       ],
@@ -3351,7 +3352,7 @@
       "name": "hex-lamp",
       "type": "registry:component",
       "title": "Hex Lamp",
-      "description": "A honeycomb that lights up around the pointer.",
+      "description": "Dark hexagon tiles with a lamp behind them that goes where the mouse goes.",
       "categories": [
         "Backgrounds"
       ],
@@ -3390,30 +3391,10 @@
       ]
     },
     {
-      "name": "hover-preview",
-      "type": "registry:component",
-      "title": "Hover Preview",
-      "description": "Words in a sentence that show a picture when you point at them.",
-      "categories": [
-        "Images"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/swank/hover-preview.tsx",
-          "type": "registry:component",
-          "target": "components/swank/hover-preview.tsx"
-        }
-      ]
-    },
-    {
       "name": "hub-flow",
       "type": "registry:component",
       "title": "Hub Flow",
-      "description": "Apps joined to a center, with pulses running along the lines.",
+      "description": "Shows your product in the middle and the tools it talks to on both sides, with light traveling between them.",
       "categories": [
         "Motion"
       ],
@@ -3697,10 +3678,10 @@
       ]
     },
     {
-      "name": "keycaps",
+      "name": "key-row",
       "type": "registry:component",
-      "title": "Keycaps",
-      "description": "Chunky keys that spell a word and press themselves in turn.",
+      "title": "Key row",
+      "description": "Spells a word on big keyboard keys that go down one by one, or when you type.",
       "categories": [
         "Motion"
       ],
@@ -3711,9 +3692,9 @@
       ],
       "files": [
         {
-          "path": "components/swank/keycaps.tsx",
+          "path": "components/swank/key-row.tsx",
           "type": "registry:component",
-          "target": "components/swank/keycaps.tsx"
+          "target": "components/swank/key-row.tsx"
         }
       ]
     },
@@ -3947,7 +3928,7 @@
       "name": "live-feed",
       "type": "registry:component",
       "title": "Live Feed",
-      "description": "A short list where new rows spring in and old ones make room.",
+      "description": "Keeps the latest few events on view. Each new one pushes in at the top and the oldest leaves.",
       "categories": [
         "Motion"
       ],
@@ -4194,7 +4175,7 @@
       "name": "mist-text",
       "type": "registry:component",
       "title": "Mist Text",
-      "description": "Letters that gather out of a drifting haze.",
+      "description": "Text that starts as fog and slowly becomes sharp.",
       "categories": [
         "Text effects"
       ],
@@ -4383,7 +4364,7 @@
       "name": "morph-text",
       "type": "registry:component",
       "title": "Morph Text",
-      "description": "Words that change into each other, with shared letters sliding into place.",
+      "description": "Swaps one word for the next. Letters the two words have in common travel to their new spot.",
       "categories": [
         "Text effects"
       ],
@@ -4451,7 +4432,7 @@
       "name": "neon-text",
       "type": "registry:component",
       "title": "Neon Text",
-      "description": "A sign that flickers on, tube by tube.",
+      "description": "Glass tube lettering that buzzes, blinks and then stays lit.",
       "categories": [
         "Text effects"
       ],
@@ -5497,23 +5478,22 @@
       ]
     },
     {
-      "name": "particle-text",
+      "name": "peek-word",
       "type": "registry:component",
-      "title": "Particle Text",
-      "description": "A word made of grains that part around the pointer.",
+      "title": "Peek word",
+      "description": "Lets a word in running text open a small photo above it on hover or focus.",
       "categories": [
-        "Text effects"
+        "Images"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/canvas-stage"
+        "utils"
       ],
       "files": [
         {
-          "path": "components/swank/particle-text.tsx",
+          "path": "components/swank/peek-word.tsx",
           "type": "registry:component",
-          "target": "components/swank/particle-text.tsx"
+          "target": "components/swank/peek-word.tsx"
         }
       ]
     },
@@ -5583,10 +5563,30 @@
       ]
     },
     {
+      "name": "pile-up",
+      "type": "registry:component",
+      "title": "Pile up",
+      "description": "Holds each section in place while the next one slides over it, leaving a thin edge of the ones below.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pile-up.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pile-up.tsx"
+        }
+      ]
+    },
+    {
       "name": "pin-board",
       "type": "registry:component",
       "title": "Pin Board",
-      "description": "A board of pins that push out a word, and sink under the pointer.",
+      "description": "Your word raised in rows of small pins. Pressing on the pins leaves a dent.",
       "categories": [
         "Motion"
       ],
@@ -6025,7 +6025,7 @@
       "name": "record-shelf",
       "type": "registry:component",
       "title": "Record Shelf",
-      "description": "Album sleeves with a record that slides out and spins on hover.",
+      "description": "Shows albums as cardboard covers. Point at one and the vinyl comes halfway out, turning.",
       "categories": [
         "Images"
       ],
@@ -6222,7 +6222,7 @@
       "name": "ripple-rings",
       "type": "registry:component",
       "title": "Ripple Rings",
-      "description": "Thin rings that spread from the middle and fade.",
+      "description": "Fine circles, like a stone dropped in still water, growing until they are gone.",
       "categories": [
         "Backgrounds"
       ],
@@ -6427,7 +6427,7 @@
       "name": "scatter-text",
       "type": "registry:component",
       "title": "Scatter Text",
-      "description": "Letters that burst apart on hover and fall back into the line.",
+      "description": "Hover it and the letters fly off in all directions. Leave and they line up again.",
       "categories": [
         "Text effects"
       ],
@@ -6502,26 +6502,6 @@
           "path": "components/swank/scroll-area.tsx",
           "type": "registry:component",
           "target": "components/swank/scroll-area.tsx"
-        }
-      ]
-    },
-    {
-      "name": "scroll-stack",
-      "type": "registry:component",
-      "title": "Scroll Stack",
-      "description": "Sections that pin to the top and pile up as you scroll.",
-      "categories": [
-        "Motion"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/swank/scroll-stack.tsx",
-          "type": "registry:component",
-          "target": "components/swank/scroll-stack.tsx"
         }
       ]
     },
@@ -6769,7 +6749,7 @@
       "name": "shatter-text",
       "type": "registry:component",
       "title": "Shatter Text",
-      "description": "A word of glass. Click it and it breaks, then pieces itself together.",
+      "description": "Lettering that cracks into shards when clicked and mends itself a moment later.",
       "categories": [
         "Text effects"
       ],
@@ -6912,7 +6892,7 @@
       "name": "slot-text",
       "type": "registry:component",
       "title": "Slot Text",
-      "description": "Letters that spin like reels and stop one after the other.",
+      "description": "Rolls every letter through the alphabet like a fruit machine until your text lines up.",
       "categories": [
         "Text effects"
       ],
@@ -7100,7 +7080,7 @@
       "name": "spotlight-text",
       "type": "registry:component",
       "title": "Spotlight Text",
-      "description": "Dim text with a light that drifts over it, or follows the pointer.",
+      "description": "Keeps a sentence nearly dark and lets a small lamp pass over it, steered by the mouse if there is one.",
       "categories": [
         "Text effects"
       ],
@@ -7140,7 +7120,7 @@
       "name": "spring-text",
       "type": "registry:component",
       "title": "Spring Text",
-      "description": "Letters on springs that get out of the pointer's way and wobble back.",
+      "description": "Letters that duck away from the mouse and bounce when they return.",
       "categories": [
         "Text effects"
       ],
@@ -7182,7 +7162,7 @@
       "name": "stagger-text",
       "type": "registry:component",
       "title": "Stagger Text",
-      "description": "Text that comes in piece by piece, by letter, word or line.",
+      "description": "Brings in a heading in small parts. You choose the parts and the side they come from.",
       "categories": [
         "Text effects"
       ],
@@ -7245,7 +7225,7 @@
       "name": "star-web",
       "type": "registry:component",
       "title": "Star Web",
-      "description": "Drifting points that link up with their neighbors and the pointer.",
+      "description": "Slow dots with thin lines drawn between any two that pass near each other.",
       "categories": [
         "Backgrounds"
       ],
@@ -7282,6 +7262,26 @@
           "path": "components/swank/stat-card.tsx",
           "type": "registry:component",
           "target": "components/swank/stat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "static-text",
+      "type": "registry:component",
+      "title": "Static text",
+      "description": "A bad antenna signal for your heading: slices jump sideways and the colors come apart.",
+      "categories": [
+        "Text effects"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/static-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/static-text.tsx"
         }
       ]
     },
@@ -7418,7 +7418,7 @@
       "name": "swell",
       "type": "registry:component",
       "title": "Swell",
-      "description": "One glowing wave that rolls across the frame.",
+      "description": "A single bright crest that rises and sinks from one side to the other.",
       "categories": [
         "Backgrounds"
       ],
@@ -8101,7 +8101,7 @@
       "name": "tumble-box",
       "type": "registry:component",
       "title": "Tumble Box",
-      "description": "Tags or pictures that fall in, pile up and can be thrown around.",
+      "description": "Drops your tags or pictures into a box with gravity, where people can pick them up and toss them.",
       "categories": [
         "Motion"
       ],
@@ -8162,7 +8162,7 @@
       "name": "type-globe",
       "type": "registry:component",
       "title": "Type Globe",
-      "description": "A turning globe wrapped in rings of words. Drag to spin it.",
+      "description": "A ball made only of repeated words, which you can turn by hand.",
       "categories": [
         "Text effects"
       ],

@@ -15,7 +15,7 @@ vec4 draw(vec2 uv, vec2 p) {
   return glow(ramp(uv.x), line * fade * 1.6 + sky * .5 * exp(-p.x * p.x * .4) + exp(-abs(p.y + .05) * 120.) * .7);
 }`
 
-/** A lit grid that runs away to the horizon. */
+/** Neon floor tiles in perspective, sliding toward the viewer under a dark sky. */
 export function GridFloor({ colors = ["#ec4899", "#a855f7", "#818cf8"], ...props }: BackdropProps) {
   return <ShaderCanvas fragment={fragment} colors={colors} {...props} />
 }

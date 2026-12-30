@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 const rand = (n: number) => Math.abs((Math.sin(n * 91.7 + 4.1) * 43758.5) % 1)
 
-/** Letters that burst apart on hover and fall back into the line. */
+/** Hover it and the letters fly off in all directions. Leave and they line up again. */
 export function ScatterText({ text, spread = 1.6, className, ...props }: Omit<React.ComponentProps<"span">, "children"> & { text: string; spread?: number }) {
   return (
     <span className={cn("group/scatter inline-block cursor-default select-none", className)} {...props}>

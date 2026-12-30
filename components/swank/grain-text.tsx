@@ -20,8 +20,8 @@ function sample(text: string, font: string, width: number, height: number, gap: 
   return points
 }
 
-/** A word made of grains that part around the pointer and flow back. */
-export function ParticleText({ text, colors = ["#6366f1", "#ec4899"], grain = 4, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; colors?: [string, string]; grain?: number }) {
+/** Pours a word out of colored sand. The mouse pushes a gap in it that closes again. */
+export function GrainText({ text, colors = ["#6366f1", "#ec4899"], grain = 4, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; colors?: [string, string]; grain?: number }) {
   const create = (): Draw => {
     let key = ""
     let grains: { hx: number; hy: number; x: number; y: number; vx: number; vy: number; color: string }[] = []

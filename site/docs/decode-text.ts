@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { DecodeText } from "@/components/swank/decode-text"
 
-<DecodeText text="Made with care" />`,
+<DecodeText text="Meet me by the clock" />`,
   api: [
     {
       component: "DecodeText",

@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { ShatterText } from "@/components/swank/shatter-text"
 
-<ShatterText text="Made with care" />`,
+<ShatterText text="Fragile" />`,
   api: [
     {
       component: "ShatterText",

@@ -12,7 +12,7 @@ vec4 draw(vec2 uv, vec2 p) {
   return glow(ramp(near * exp(-abs(d) * 4.)), rim + air + haze);
 }`
 
-/** The sun coming up behind the curve of a planet. */
+/** Dawn from orbit: a thin bright arc with the glow building up behind it. */
 export function FirstLight({ colors = ["#4f46e5", "#a78bfa", "#fde68a"], ...props }: BackdropProps) {
   return <ShaderCanvas fragment={fragment} colors={colors} {...props} />
 }

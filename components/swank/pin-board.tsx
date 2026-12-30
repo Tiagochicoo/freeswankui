@@ -3,7 +3,7 @@ import * as React from "react"
 import { CanvasStage, toRgb, type Draw } from "@/components/swank/canvas-stage"
 import { cn } from "@/lib/utils"
 
-/** A board of pins that push out a word. The pointer presses its own dent. */
+/** Your word raised in rows of small pins. Pressing on the pins leaves a dent. */
 export function PinBoard({ text, colors = ["#71717a", "#6366f1"], className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; colors?: [string, string] }) {
   const create = (): Draw => {
     const gap = 9

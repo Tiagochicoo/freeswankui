@@ -8,7 +8,7 @@ vec4 draw(vec2 uv, vec2 p) {
   return glow(ramp(exp(-abs(d) * 9.)), light);
 }`
 
-/** One glowing wave that rolls across the frame. */
+/** A single bright crest that rises and sinks from one side to the other. */
 export function Swell({ colors = ["#6366f1", "#93c5fd", "#eff6ff"], ...props }: BackdropProps) {
   return <ShaderCanvas fragment={fragment} colors={colors} {...props} />
 }

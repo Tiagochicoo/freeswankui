@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 type Spot = { label: string; icon: React.ReactNode }
 const keyframes = "@keyframes swank-pulse-run { from { stroke-dashoffset: 1.15 } to { stroke-dashoffset: -0.15 } }"
 
-/** Apps joined to a center, with pulses running along the lines. */
+/** Shows your product in the middle and the tools it talks to on both sides, with light traveling between them. */
 export function HubFlow({ center, left, right, color = "#6366f1", className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { center: React.ReactNode; left: Spot[]; right: Spot[]; color?: string }) {
   const y = (i: number, count: number) => ((i + 0.5) / count) * 100
   const lines = [
