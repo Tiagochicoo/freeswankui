@@ -7125,7 +7125,7 @@
       "name": "partner-crm",
       "type": "registry:block",
       "title": "Partner CRM",
-      "description": "A dense partner table with priority, stage, value and bulk actions.",
+      "description": "A dense partner table with totals by stage, priority, next steps and bulk actions.",
       "categories": [
         "Tables"
       ],
@@ -7136,12 +7136,19 @@
         "utils",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/data-table",
         "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/filter-menu",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/theme-toggle"
+        "Tiagochicoo/freeswankui/number-input",
+        "Tiagochicoo/freeswankui/select",
+        "Tiagochicoo/freeswankui/side-sheet",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
       ],
       "files": [
         {
@@ -7486,7 +7493,7 @@
       "name": "social-overview",
       "type": "registry:block",
       "title": "Social Overview",
-      "description": "Social accounts at a glance, with reach, followers, age groups and the best posts.",
+      "description": "Social accounts side by side, with reach, followers, the best posts and a schedule for new ones.",
       "categories": [
         "Analytics"
       ],
@@ -7497,10 +7504,18 @@
         "utils",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/cover-art",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/kpi-chart",
+        "Tiagochicoo/freeswankui/line-chart",
         "Tiagochicoo/freeswankui/panel",
         "Tiagochicoo/freeswankui/segmented-control",
-        "Tiagochicoo/freeswankui/theme-toggle"
+        "Tiagochicoo/freeswankui/select",
+        "Tiagochicoo/freeswankui/sparkline",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
       ],
       "files": [
         {
@@ -7550,7 +7565,7 @@
       "name": "spreadsheet-history",
       "type": "registry:block",
       "title": "Spreadsheet History",
-      "description": "A spreadsheet with saved versions, changed cells marked, and restore.",
+      "description": "A budget sheet that adds itself up, with saved versions, changed cells marked, and restore.",
       "categories": [
         "Tables"
       ],
@@ -7562,8 +7577,12 @@
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/spreadsheet",
-        "Tiagochicoo/freeswankui/theme-toggle"
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
       ],
       "files": [
         {
@@ -7588,6 +7607,7 @@
         "utils",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/line-chart",
         "Tiagochicoo/freeswankui/panel",
         "Tiagochicoo/freeswankui/prompt-composer",
