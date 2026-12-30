@@ -44,6 +44,33 @@
       ]
     },
     {
+      "name": "agent-plan",
+      "type": "registry:component",
+      "title": "Agent Plan",
+      "description": "A plan you can rename, reorder and trim before it runs, then follow step by step with timers and retry.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-plan.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-plan.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-steps",
       "type": "registry:component",
       "title": "Agent Steps",
@@ -63,6 +90,33 @@
           "path": "components/swank/agent-steps.tsx",
           "type": "registry:component",
           "target": "components/swank/agent-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-answer",
+      "type": "registry:component",
+      "title": "AI Answer",
+      "description": "A streamed answer with numbered sources, previews on hover, actions and follow-up questions.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/hover-card",
+        "Tiagochicoo/freeswankui/message-actions"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ai-answer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ai-answer.tsx"
         }
       ]
     },
@@ -87,6 +141,57 @@
           "path": "components/swank/app-shell.tsx",
           "type": "registry:component",
           "target": "components/swank/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "approval-card",
+      "type": "registry:component",
+      "title": "Approval Card",
+      "description": "An agent asks before it acts, with the risk, a preview, a countdown that can wait and one-line results.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/approval-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/approval-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "approval-gates",
+      "type": "registry:component",
+      "title": "Approval Gates",
+      "description": "A stack of approval requests with the one to decide on top, where the next rises when you answer.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/approval-gates.tsx",
+          "type": "registry:component",
+          "target": "components/swank/approval-gates.tsx"
         }
       ]
     },
@@ -376,6 +481,35 @@
       ]
     },
     {
+      "name": "chat-composer",
+      "type": "registry:component",
+      "title": "Chat Composer",
+      "description": "A prompt box with a model picker, voice notes, connected apps and a choice of when to ask first.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/model-picker",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/swank/chat-composer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/chat-composer.tsx"
+        }
+      ]
+    },
+    {
       "name": "chat-message",
       "type": "registry:component",
       "title": "Chat Message",
@@ -441,6 +575,27 @@
       ]
     },
     {
+      "name": "cited-answer",
+      "type": "registry:component",
+      "title": "Cited Answer",
+      "description": "An answer wired to its sources, where pointing at a citation lights up the sentence and the quoted passage.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cited-answer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cited-answer.tsx"
+        }
+      ]
+    },
+    {
       "name": "code-block",
       "type": "registry:component",
       "title": "Code Block",
@@ -460,6 +615,28 @@
           "path": "components/swank/code-block.tsx",
           "type": "registry:component",
           "target": "components/swank/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collapse",
+      "type": "registry:component",
+      "title": "Collapse",
+      "description": "A smooth open and close wrapper, and a row that folds its details away.",
+      "categories": [
+        "Layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/collapse.tsx",
+          "type": "registry:component",
+          "target": "components/swank/collapse.tsx"
         }
       ]
     },
@@ -644,6 +821,32 @@
           "path": "components/swank/compass-field.tsx",
           "type": "registry:component",
           "target": "components/swank/compass-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "computer-use",
+      "type": "registry:component",
+      "title": "Computer Use",
+      "description": "An agent working in a browser while you watch its cursor, with a button to take over the screen.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/computer-use.tsx",
+          "type": "registry:component",
+          "target": "components/swank/computer-use.tsx"
         }
       ]
     },
@@ -867,6 +1070,32 @@
       ]
     },
     {
+      "name": "decision-card",
+      "type": "registry:component",
+      "title": "Decision Card",
+      "description": "A question from an agent with numbered options, a preview for each and a row for your own words.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/kbd"
+      ],
+      "files": [
+        {
+          "path": "components/swank/decision-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/decision-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "decision-inbox",
       "type": "registry:component",
       "title": "Decision Inbox",
@@ -908,6 +1137,33 @@
           "path": "components/swank/decode-text.tsx",
           "type": "registry:component",
           "target": "components/swank/decode-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "deep-research-progress",
+      "type": "registry:component",
+      "title": "Deep Research Progress",
+      "description": "An agent researching a question, with sources on one side and the report taking shape on the other.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/deep-research-progress.tsx",
+          "type": "registry:component",
+          "target": "components/swank/deep-research-progress.tsx"
         }
       ]
     },
@@ -1104,6 +1360,26 @@
           "path": "components/swank/dust-trail.tsx",
           "type": "registry:component",
           "target": "components/swank/dust-trail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elapsed-time",
+      "type": "registry:component",
+      "title": "Elapsed Time",
+      "description": "A running clock for work in progress, plus the helpers other pieces use to count and format time.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/elapsed-time.tsx",
+          "type": "registry:component",
+          "target": "components/swank/elapsed-time.tsx"
         }
       ]
     },
@@ -1708,6 +1984,30 @@
       ]
     },
     {
+      "name": "inline-diff",
+      "type": "registry:component",
+      "title": "Inline Diff",
+      "description": "Suggested edits shown inside the text, which you accept or reject one by one or all at once.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/inline-diff.tsx",
+          "type": "registry:component",
+          "target": "components/swank/inline-diff.tsx"
+        }
+      ]
+    },
+    {
       "name": "integration-picker",
       "type": "registry:component",
       "title": "Integration Picker",
@@ -2004,6 +2304,33 @@
       ]
     },
     {
+      "name": "mail-compose",
+      "type": "registry:component",
+      "title": "Mail Compose",
+      "description": "An email that writes itself while you watch, with fill-in fields as tinted pills and contacts to pick from.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/mail-compose.tsx",
+          "type": "registry:component",
+          "target": "components/swank/mail-compose.tsx"
+        }
+      ]
+    },
+    {
       "name": "marquee",
       "type": "registry:component",
       "title": "Marquee",
@@ -2043,6 +2370,30 @@
           "path": "components/swank/menu-select.tsx",
           "type": "registry:component",
           "target": "components/swank/menu-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:component",
+      "title": "Message Actions",
+      "description": "The quiet row under an answer, with copy, a version switcher, read aloud and feedback that asks why.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/message-actions.tsx",
+          "type": "registry:component",
+          "target": "components/swank/message-actions.tsx"
         }
       ]
     },
@@ -2106,6 +2457,33 @@
           "path": "components/swank/mist-text.tsx",
           "type": "registry:component",
           "target": "components/swank/mist-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model Picker",
+      "description": "A model menu that shows speed, quality and cost for the model you point at, with an extended thinking switch.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/swank/model-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/model-picker.tsx"
         }
       ]
     },
@@ -2992,6 +3370,31 @@
       ]
     },
     {
+      "name": "permission-request",
+      "type": "registry:component",
+      "title": "Permission Request",
+      "description": "An agent asks for one exact right, which you allow once, for an hour or always, and can take back.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/permission-request.tsx",
+          "type": "registry:component",
+          "target": "components/swank/permission-request.tsx"
+        }
+      ]
+    },
+    {
       "name": "pinwheel",
       "type": "registry:component",
       "title": "Pinwheel",
@@ -3211,6 +3614,30 @@
       ]
     },
     {
+      "name": "prompt-history",
+      "type": "registry:component",
+      "title": "Prompt History",
+      "description": "Your prompts on a rail like a git graph, where editing one starts a new branch and keeps the old one.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/prompt-history.tsx",
+          "type": "registry:component",
+          "target": "components/swank/prompt-history.tsx"
+        }
+      ]
+    },
+    {
       "name": "prompt-library",
       "type": "registry:component",
       "title": "Prompt Library",
@@ -3276,6 +3703,29 @@
       ]
     },
     {
+      "name": "reasoning-summary",
+      "type": "registry:component",
+      "title": "Reasoning Summary",
+      "description": "A small card on how the time for one answer was spent, with a bar per step, the models and the sources.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/reasoning-summary.tsx",
+          "type": "registry:component",
+          "target": "components/swank/reasoning-summary.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",
@@ -3292,6 +3742,31 @@
           "path": "components/swank/resizable.tsx",
           "type": "registry:component",
           "target": "components/swank/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "response-stream",
+      "type": "registry:component",
+      "title": "Response Stream",
+      "description": "An answer that arrives word by word and can be stopped, continued from the exact word, or retried after an error.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/response-stream.tsx",
+          "type": "registry:component",
+          "target": "components/swank/response-stream.tsx"
         }
       ]
     },
@@ -3397,6 +3872,34 @@
           "path": "components/swank/ruler-cursor.tsx",
           "type": "registry:component",
           "target": "components/swank/ruler-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-controls",
+      "type": "registry:component",
+      "title": "Run Controls",
+      "description": "One bar with every control for a running answer: stop, resume, retry, steer it now or queue what comes next.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/run-controls.tsx",
+          "type": "registry:component",
+          "target": "components/swank/run-controls.tsx"
         }
       ]
     },
@@ -4251,6 +4754,55 @@
       ]
     },
     {
+      "name": "thinking-loader",
+      "type": "registry:component",
+      "title": "Thinking Loader",
+      "description": "A small working pill with an eight-ray spinner and a label that moves through phases and settles on a check.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/thinking-loader.tsx",
+          "type": "registry:component",
+          "target": "components/swank/thinking-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thinking-state",
+      "type": "registry:component",
+      "title": "Thinking State",
+      "description": "A working panel with a live timer, where steps and searched sources appear one by one and fold away when done.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/thinking-state.tsx",
+          "type": "registry:component",
+          "target": "components/swank/thinking-state.tsx"
+        }
+      ]
+    },
+    {
       "name": "thread-ribbons",
       "type": "registry:component",
       "title": "Thread Ribbons",
@@ -4425,6 +4977,34 @@
       ]
     },
     {
+      "name": "tool-call-card",
+      "type": "registry:component",
+      "title": "Tool Call Card",
+      "description": "A tool call on one line with a timer, status and summary, which unfolds to what went in and what came back.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/code-block",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tool-call-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tool-call-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:component",
       "title": "Tooltip",
@@ -4556,6 +5136,31 @@
       ]
     },
     {
+      "name": "voice-session",
+      "type": "registry:component",
+      "title": "Voice Session",
+      "description": "A live call with an agent, with both voices as waves, the words as they are spoken and the reply delay.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/voice-session.tsx",
+          "type": "registry:component",
+          "target": "components/swank/voice-session.tsx"
+        }
+      ]
+    },
+    {
       "name": "whirlpool",
       "type": "registry:component",
       "title": "Whirlpool",
@@ -4593,6 +5198,33 @@
           "path": "components/swank/word-cube.tsx",
           "type": "registry:component",
           "target": "components/swank/word-cube.tsx"
+        }
+      ]
+    },
+    {
+      "name": "writing-assistant",
+      "type": "registry:component",
+      "title": "Writing Assistant",
+      "description": "A chat card with a soft glow, quick suggestions and replies that stream in.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/chat-message",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/response-stream",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/writing-assistant.tsx",
+          "type": "registry:component",
+          "target": "components/swank/writing-assistant.tsx"
         }
       ]
     }
