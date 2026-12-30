@@ -6055,6 +6055,34 @@
       ]
     },
     {
+      "name": "care-rounds",
+      "type": "registry:block",
+      "title": "Care Rounds",
+      "description": "A day of home visits, one row for each nurse. See the gaps and the drives, and hand an open visit to whoever fits it best.",
+      "categories": [
+        "Calendars"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/care-rounds.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/care-rounds.tsx"
+        }
+      ]
+    },
+    {
       "name": "change-review",
       "type": "registry:block",
       "title": "Change Review",
@@ -6280,6 +6308,39 @@
           "path": "components/swank/pages/first-steps.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/first-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flow-monitor",
+      "type": "registry:block",
+      "title": "Flow Monitor",
+      "description": "See at a glance which automations are healthy. Every run is a bar, failures are grouped by cause, and a fix can be retried for all of them.",
+      "categories": [
+        "Analytics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/bar-chart",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/empty-state",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/stat-card",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/flow-monitor.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/flow-monitor.tsx"
         }
       ]
     },
@@ -6541,6 +6602,37 @@
       ]
     },
     {
+      "name": "post-studio",
+      "type": "registry:block",
+      "title": "Post Studio",
+      "description": "Write one message, shape it for each place it goes, see how it will look, and drop it on the week.",
+      "categories": [
+        "Collaboration"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/phone-frame",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/post-studio.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/post-studio.tsx"
+        }
+      ]
+    },
+    {
       "name": "project-document",
       "type": "registry:block",
       "title": "Project Document",
@@ -6666,6 +6758,35 @@
           "path": "components/swank/pages/rollout-plan.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/rollout-plan.tsx"
+        }
+      ]
+    },
+    {
+      "name": "room-planner",
+      "type": "registry:block",
+      "title": "Room Planner",
+      "description": "Lay out a room to scale. Drag and turn the furniture, or tell an assistant what you need and let it move things for you.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/room-planner.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/room-planner.tsx"
         }
       ]
     },

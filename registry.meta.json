@@ -451,5 +451,9 @@
   "code-tiles": { "title": "Code Tiles", "description": "Codebase as tiles sized by lines, colored by how much agents changed. Open a folder to see its files.", "category": "AI agents", "wide": true },
   "sign-off-desk": { "title": "Sign Off Desk", "description": "Work from every agent waiting for your approval in one place, with a preview, notes and next and previous keys.", "category": "AI agents", "wide": true },
   "cause-finder": { "title": "Cause Finder", "description": "Nested questions that lead from a symptom to its cause. Ruled-out causes are struck through and the culprit is marked.", "category": "AI agents" },
-  "risk-grid": { "title": "Risk Grid", "description": "Risk grid of likelihood against damage. Select a threat to read the defense, then mark it as handled.", "category": "AI agents", "wide": true }
+  "risk-grid": { "title": "Risk Grid", "description": "Risk grid of likelihood against damage. Select a threat to read the defense, then mark it as handled.", "category": "AI agents", "wide": true },
+  "room-planner": { "title": "Room Planner", "description": "Lay out a room to scale. Drag and turn the furniture, or tell an assistant what you need and let it move things for you.", "category": "AI agents" },
+  "post-studio": { "title": "Post Studio", "description": "Write one message, shape it for each place it goes, see how it will look, and drop it on the week.", "category": "Collaboration" },
+  "care-rounds": { "title": "Care Rounds", "description": "A day of home visits, one row for each nurse. See the gaps and the drives, and hand an open visit to whoever fits it best.", "category": "Calendars" },
+  "flow-monitor": { "title": "Flow Monitor", "description": "See at a glance which automations are healthy. Every run is a bar, failures are grouped by cause, and a fix can be retried for all of them.", "category": "Analytics" }
 }
