@@ -41,7 +41,7 @@ export function search(list: Item[], query: string) {
 
 /** One button per section. Picking one leaves only that section in the list. */
 function SectionTabs({ value, onValueChange }: { value?: string; onValueChange: (value?: string) => void }) {
-  const tabs = [{ id: undefined, label: "Everything", count: items.length, Icon: LayoutGrid }, ...sections.map((s) => ({ id: s.id, label: s.label, count: s.items.length, Icon: icons[s.id] }))]
+  const tabs = [{ id: undefined, label: "Everything", count: items.length, Icon: LayoutGrid }, ...sections.map((s) => ({ id: s.id, label: s.label, count: s.items.length, Icon: icons[s.id] ?? Component }))]
   return (
     <div role="group" aria-label="Show in the list" className="flex rounded-xl bg-muted p-1">
       {tabs.map(({ id, label, count, Icon }) => (

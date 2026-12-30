@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 
 import { demos, find, pages } from "./catalog"
 import { useRoute } from "./router"
+import { Stage, stages } from "./stage"
 import { Boundary, LinkButton, ThemeProvider } from "./ui"
 import "./index.css"
 
@@ -32,6 +33,7 @@ function Screen() {
     const Page = pages[item.name]
     if (Page) return <Page />
     const Demo = demos[item.name]
+    if (params.has("open") && stages[item.name]) return <Stage name={item.name}><React.Suspense><Demo /></React.Suspense></Stage>
     return <div className="flex min-h-dvh items-center justify-center p-4 sm:p-8"><Demo /></div>
   }
   const content =
@@ -56,6 +58,18 @@ function Screen() {
   }
   return <Landing />
 }
+
+// A tab left open for days can ask for files that a newer version has replaced. Reloading gets the new version.
+addEventListener("vite:preloadError", (event) => {
+  try {
+    if (Date.now() - Number(sessionStorage.getItem("reloaded")) < 30_000) return
+    sessionStorage.setItem("reloaded", String(Date.now()))
+  } catch {
+    return
+  }
+  event.preventDefault()
+  location.reload()
+})
 
 createRoot(document.getElementById("root")!).render(
   <Boundary>

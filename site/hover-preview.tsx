@@ -2,9 +2,9 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 import { find, sectionOf, type Item } from "./catalog"
-import { ScaledDemo, ScaledFrame, useTheme } from "./ui"
+import { Preview } from "./ui"
 
-const width = 320
+const width = 400
 const openDelay = 250
 const switchDelay = 70
 const closeDelay = 120
@@ -16,7 +16,6 @@ type Shown = { layers: { id: number; item: Item }[]; left: number; top: number; 
  * Opens for a mouse or for keyboard focus. Touch has no hover, so it is left alone.
  */
 export function HoverPreview({ list }: { list: React.RefObject<HTMLElement | null> }) {
-  const { theme } = useTheme()
   const card = React.useRef<HTMLDivElement>(null)
   const [shown, setShown] = React.useState<Shown | null>(null)
 
@@ -29,7 +28,7 @@ export function HoverPreview({ list }: { list: React.RefObject<HTMLElement | nul
 
     const place = (target: HTMLElement) => {
       const row = target.getBoundingClientRect()
-      const height = card.current?.offsetHeight || 244
+      const height = card.current?.offsetHeight || 291
       return {
         left: node.getBoundingClientRect().right + 8,
         top: Math.max(64, Math.min(row.top + row.height / 2 - height / 2, innerHeight - height - 12)),
@@ -123,7 +122,7 @@ export function HoverPreview({ list }: { list: React.RefObject<HTMLElement | nul
                 if (event.target === event.currentTarget) setShown((now) => now && { ...now, layers: now.layers.slice(-1) })
               }}
             >
-              {layer.item.kind === "page" ? <ScaledFrame name={layer.item.name} title="" theme={theme} /> : <ScaledDemo item={layer.item} />}
+              <Preview item={layer.item} />
             </div>
           ))}
         </div>

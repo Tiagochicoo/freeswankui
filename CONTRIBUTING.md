@@ -18,6 +18,8 @@ npm run dev
 
 The demo site picks up new items on its own. The folder and the category decide the sidebar section: Pages, Blocks, AI, Components, Canvas, Charts, Effects or Backgrounds. A new category goes in the list in `scripts/build-registry.mjs`, and in `sectionList` in `site/catalog.ts` if it belongs outside Components.
 
+Each item shows its demo in a small card, on the grid and when you point at its name in the sidebar. If it shows little until someone opens it, like a menu or a dialog, add it to `site/stage.tsx`. `node scripts/check-previews.mjs` finds previews that are blank, broken or cut off. It runs on every push, in Chromium and in Safari's engine.
+
 ## Rules
 
 - Write it yourself. Don't copy code, text, images or logos from paid or closed libraries.

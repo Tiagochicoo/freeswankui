@@ -4,6 +4,7 @@ import { Check, Copy, Moon, Sun } from "lucide-react"
 import { SwankButton } from "@/components/swank/button"
 import { cn } from "@/lib/utils"
 import { demos, type Item } from "./catalog"
+import { stages, type StageEvent } from "./stage"
 
 export const repo = "Tiagochicoo/freeswankui"
 export const managers = ["npm", "pnpm", "yarn", "bun"] as const
@@ -136,14 +137,17 @@ export const previewUrl = (name: string, theme: Theme) => `./?frame=${theme}-${n
 export function ScaledFrame({ name, title, theme, width = 1440 }: { name: string; title: string; theme: Theme; width?: number }) {
   const [box, size] = useSize<HTMLDivElement>()
   const scale = size.width / width
+  const [loaded, setLoaded] = React.useState<Theme>()
   return (
     <div ref={box} className="absolute inset-0 overflow-hidden bg-background">
+      {loaded !== theme && loading}
       {scale > 0 && (
         <iframe
           key={theme}
           title={title}
           tabIndex={-1}
           src={previewUrl(name, theme)}
+          onLoad={() => setLoaded(theme)}
           className="pointer-events-none absolute top-0 left-0 origin-top-left"
           style={{ width, height: size.height / scale, transform: `scale(${scale})` }}
         />
@@ -152,21 +156,66 @@ export function ScaledFrame({ name, title, theme, width = 1440 }: { name: string
   )
 }
 
-/** A demo scaled to fit its box. Demos taller than the box are cut off at the bottom. */
+const loading = <div aria-hidden className="absolute inset-0 animate-pulse bg-muted/60 motion-reduce:animate-none" />
+
+/** An iframe with a demo in its open state. It reports how much room it needs. */
+function StagedDemo({ item }: { item: Item }) {
+  const { theme } = useTheme()
+  const [box, size] = useSize<HTMLDivElement>()
+  const [ready, setReady] = React.useState<{ theme: Theme; width: number }>()
+  const attach = React.useCallback(
+    (frame: HTMLIFrameElement | null) => {
+      const onStage = (event: Event) => setReady({ theme, width: (event as StageEvent).detail })
+      frame?.addEventListener("stage", onStage)
+      return () => frame?.removeEventListener("stage", onStage)
+    },
+    [theme]
+  )
+  const shown = ready?.theme === theme
+  const width = shown ? ready.width : 800
+  const scale = Math.min(1, size.width / width)
+  return (
+    <div ref={box} inert className="absolute inset-0 overflow-hidden">
+      {!shown && loading}
+      {scale > 0 && (
+        <iframe
+          key={theme}
+          ref={attach}
+          title={`${item.title} preview`}
+          tabIndex={-1}
+          src={`${previewUrl(item.name, theme)}&open`}
+          className={cn("pointer-events-none absolute top-1/2 left-1/2 transition-opacity duration-200", !shown && "opacity-0")}
+          style={{ width, height: width / 1.6, transform: `translate(-50%, -50%) scale(${scale})` }}
+        />
+      )}
+    </div>
+  )
+}
+
+/** Any item, all of it, scaled to fit its box. */
+export function Preview({ item }: { item: Item }) {
+  const { theme } = useTheme()
+  if (item.kind === "page") return <ScaledFrame name={item.name} title={`${item.title} preview`} theme={theme} />
+  return stages[item.name] ? <StagedDemo item={item} /> : <ScaledDemo item={item} />
+}
+
+/** A demo scaled to fit its box. */
 export function ScaledDemo({ item }: { item: Item }) {
   const [box, outer] = useSize<HTMLDivElement>()
   const [content, inner] = useSize<HTMLDivElement>()
   const Demo = demos[item.name]
   const width = item.wide ? 760 : 440
-  const fit = Math.min(1, (outer.width - 32) / width)
-  const scale = Math.max(Math.min(fit, inner.height ? (outer.height - 32) / inner.height : fit), fit * 0.7)
-  const top = Math.max(16, (outer.height - inner.height * scale) / 2)
+  const pad = 12
+  const scale = Math.min(1, (outer.width - pad * 2) / width, inner.height ? (outer.height - pad * 2) / inner.height : 1)
+  const top = Math.max(pad, (outer.height - inner.height * scale) / 2)
+  const ready = Boolean(inner.height && outer.width)
   return (
     <div ref={box} inert className="absolute inset-0 overflow-hidden">
+      {!ready && loading}
       <div
         ref={content}
         className="absolute left-1/2 flex origin-top justify-center"
-        style={{ width, top, transform: `translateX(-50%) scale(${scale > 0 ? scale : 1})`, visibility: inner.height && outer.width ? "visible" : "hidden" }}
+        style={{ width, top, transform: `translateX(-50%) scale(${scale > 0 ? scale : 1})`, visibility: ready ? "visible" : "hidden" }}
       >
         <Boundary>
           <React.Suspense>{Demo && <Demo />}</React.Suspense>
@@ -178,13 +227,12 @@ export function ScaledDemo({ item }: { item: Item }) {
 
 /** A grid card. The preview loads when the card comes near the screen. */
 export function ItemCard({ item, className }: { item: Item; className?: string }) {
-  const { theme } = useTheme()
   const [ref, near] = useNear<HTMLDivElement>()
   const [copied, copy] = useCopy()
   return (
     <article className={cn("group relative min-w-0 rounded-2xl bg-card p-1.5 ring-1 ring-border/70 transition-shadow duration-200 hover:shadow-lg hover:ring-border dark:hover:shadow-none", className)}>
       <div ref={ref} className="relative aspect-[16/10] overflow-hidden rounded-xl bg-muted/50 ring-1 ring-border/50 dark:bg-background">
-        {near && (item.kind === "page" ? <ScaledFrame name={item.name} title={`${item.title} preview`} theme={theme} /> : <ScaledDemo item={item} />)}
+        {near && <Preview item={item} />}
       </div>
       <div className="flex items-center gap-3 px-2.5 pt-2.5 pb-1.5">
         <div className="min-w-0 flex-1">
