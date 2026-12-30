@@ -13,6 +13,7 @@ export default function Demo() {
     <div className="w-full max-w-md">
       <p className="mb-2 min-h-12 text-sm leading-6">{list[version - 1]}</p>
       <MessageActions
+        className="-ml-2"
         text={list[version - 1]}
         version={version}
         versions={list.length}

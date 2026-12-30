@@ -2018,7 +2018,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/button"
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/message-actions"
       ],
       "files": [
         {
@@ -5394,7 +5396,6 @@
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/popover",
         "Tiagochicoo/freeswankui/segmented-control",
