@@ -9,12 +9,32 @@ on:
 permissions:
   contents: read
 
+# Runs wait their turn. Without the queue GitHub cancels all but the last one, and sends an email for each.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  queue: max
 
 jobs:
+  latest:
+    # A newer push replaces this one, so an outdated run ends here without an error.
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.tip.outputs.run }}
+    steps:
+      - id: tip
+        env:
+          TIP_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          run=true
+          if [ "$GITHUB_REF" = refs/heads/master ]; then
+            tip=$(git ls-remote "$TIP_URL" refs/heads/master | cut -f1)
+            if [ -n "$tip" ] && [ "$tip" != "$GITHUB_SHA" ]; then run=false; echo "::notice::Skipped, because $tip is newer"; fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: latest
+    if: needs.latest.outputs.run == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7

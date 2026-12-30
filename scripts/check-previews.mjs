@@ -36,7 +36,9 @@ function inspect(name) {
       if (visible || style.overflow === "visible") visit(child, style.overflow === "visible" ? clip : seen)
     }
   }
-  visit(box.querySelector("[inert] > div"), { left: -1e9, right: 1e9, top: -1e9, bottom: 1e9 })
+  const demo = box.querySelector("[inert] > div")
+  if (!demo) return "never finished loading"
+  visit(demo, { left: -1e9, right: 1e9, top: -1e9, bottom: 1e9 })
   return over > 6 ? `cut off by ${Math.round(over)}px` : ""
 }
 
@@ -54,31 +56,53 @@ const ink = (page, image) =>
     return marks / (px.length / 4)
   }, `data:image/png;base64,${image.toString("base64")}`)
 
-async function run(theme, part) {
+/** Rejects when a preview freezes the page, which would otherwise hold up the whole check. */
+const within = (ms, work) => {
+  let timer
+  return Promise.race([work, new Promise((_, reject) => (timer = setTimeout(() => reject(new Error("froze the page")), ms)))]).finally(() => clearTimeout(timer))
+}
+
+async function open(theme) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme })
-  let errors = []
+  const errors = []
   page.on("pageerror", (error) => errors.push(error.message))
   await page.goto(`http://localhost:${process.env.PORT ?? 4178}/#/docs/theming`)
   const links = page.locator("aside a[data-preview]")
   await links.first().waitFor()
-  const names = await links.evaluateAll((all) => all.map((link) => link.dataset.preview))
+  return { page, errors, links }
+}
+
+async function look({ page, errors, links }, i, name, wait) {
+  errors.length = 0
+  await links.nth(i).scrollIntoViewIfNeeded({ timeout: 8000 })
+  await links.nth(i).hover({ timeout: 8000 })
+  await page.waitForTimeout(wait)
+  let problem = await page.evaluate(inspect, name)
+  let image
+  if (problem !== "did not open") {
+    image = await page.locator("[data-hover-preview] .fade-in").last().screenshot({ timeout: 8000 })
+    if (!problem && (await ink(page, image)) < 0.0015) problem = "blank"
+  }
+  if (errors.length) problem = `error: ${errors[0]}`
+  return { problem, image }
+}
+
+async function run(theme, part) {
+  let tab = await open(theme)
+  const names = await tab.links.evaluateAll((all) => all.map((link) => link.dataset.preview))
   for (const [i, name] of names.entries()) {
     if (i % shards !== shard - 1 || Math.floor(i / shards) % workers !== part || (only.length && !only.includes(name))) continue
     let problem
     let image
     // Some effects start empty, so a preview gets three looks before it counts as blank.
     for (const wait of [900, 1500, 3000]) {
-      errors = []
-      await links.nth(i).scrollIntoViewIfNeeded()
-      await links.nth(i).hover()
-      await page.waitForTimeout(wait)
-      problem = await page.evaluate(inspect, name)
-      const box = page.locator("[data-hover-preview] .fade-in").last()
-      if (problem !== "did not open") {
-        image = await box.screenshot()
-        if (!problem && (await ink(page, image)) < 0.0015) problem = "blank"
+      try {
+        ;({ problem, image } = await within(20_000, look(tab, i, name, wait)))
+      } catch (error) {
+        problem = error.message.split("\n")[0]
+        tab.page.close().catch(() => {})
+        tab = await open(theme)
       }
-      if (errors.length) problem = `error: ${errors[0]}`
       if (!problem) break
     }
     if (!problem) continue
@@ -88,7 +112,7 @@ async function run(theme, part) {
     mkdirSync("preview-failures", { recursive: true })
     if (image) writeFileSync(`preview-failures/${name}-${theme}.png`, image)
   }
-  await page.close()
+  await tab.page.close()
   return names.length
 }
 

@@ -20,6 +20,8 @@ The demo site picks up new items on its own. The folder and the category decide 
 
 Each item shows its demo in a small card, on the grid and when you point at its name in the sidebar. If it shows little until someone opens it, like a menu or a dialog, add it to `site/stage.tsx`. `node scripts/check-previews.mjs` finds previews that are blank, broken or cut off. It runs on every push, in Chromium and in Safari's engine.
 
+Commit, then run `npm run check` before you push. It runs what the deploy runs, and catches files you forgot to commit.
+
 ## Rules
 
 - Write it yourself. Don't copy code, text, images or logos from paid or closed libraries.
