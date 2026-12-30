@@ -24,8 +24,9 @@ await Promise.all(
     await page.locator("article iframe").nth(2).waitFor()
     await page.waitForTimeout(1500)
     await page.screenshot({ path: `docs/library-${theme}.png` })
-    await page.setViewportSize({ width: 810, height: 432 })
     for (const name of components) {
+      // The app shell shows its sidebar from 1024px.
+      await page.setViewportSize(name === "app-shell" ? { width: 1080, height: 400 } : { width: 810, height: 432 })
       await page.goto(`${url}?p=${name}#/preview/${name}?theme=${theme}`)
       await page.waitForTimeout(300)
       await page.screenshot({ path: `docs/${name}-${theme}.png` })
