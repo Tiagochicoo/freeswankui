@@ -1,18 +1,22 @@
 import * as React from "react"
-import { Menu, Search } from "lucide-react"
+import { Bot, ChartColumn, Component, LayoutGrid, LayoutTemplate, Menu, PanelsTopLeft, Search, WandSparkles, Waves, type LucideIcon } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { cn } from "@/lib/utils"
-import { items, type Item, type Kind } from "./catalog"
+import { find, items, sectionOf, sections, type Item, type Section as ItemSection } from "./catalog"
+import { HoverPreview } from "./hover-preview"
+import { setParams } from "./router"
 import { LinkButton, Logo, repo, ThemeButton } from "./ui"
 
-export const kinds: { kind: Kind; label: string }[] = (
-  [
-    { kind: "page", label: "Pages" },
-    { kind: "block", label: "Blocks" },
-    { kind: "component", label: "Components" },
-  ] as const
-).filter(({ kind }) => items.some((item) => item.kind === kind))
+const icons: Record<string, LucideIcon> = {
+  pages: PanelsTopLeft,
+  blocks: LayoutTemplate,
+  ai: Bot,
+  components: Component,
+  charts: ChartColumn,
+  effects: WandSparkles,
+  backgrounds: Waves,
+}
 
 const guides = [
   { title: "Installation", href: "#/docs/installation" },
@@ -34,14 +38,46 @@ export function search(list: Item[], query: string) {
     .map((result) => result.item)
 }
 
-function Navigation({ current }: { current: string }) {
-  const link = (href: string, title: string) => (
-    <li key={href}>
+/** One button per section. Picking one leaves only that section in the list. */
+function SectionTabs({ value, onValueChange }: { value?: string; onValueChange: (value?: string) => void }) {
+  const tabs = [{ id: undefined, label: "Everything", count: items.length, Icon: LayoutGrid }, ...sections.map((s) => ({ id: s.id, label: s.label, count: s.items.length, Icon: icons[s.id] }))]
+  return (
+    <div role="group" aria-label="Show in the list" className="flex rounded-xl bg-muted p-1">
+      {tabs.map(({ id, label, count, Icon }) => (
+        <button
+          key={label}
+          type="button"
+          aria-label={`${label}, ${count}`}
+          aria-pressed={id === value}
+          title={`${label} (${count})`}
+          onClick={() => onValueChange(id)}
+          className={cn(
+            "flex h-7 min-w-0 flex-1 items-center justify-center rounded-lg outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+            id === value ? "bg-background text-foreground shadow-xs dark:bg-accent" : "text-muted-foreground"
+          )}
+        >
+          <Icon aria-hidden className="size-3.5" />
+        </button>
+      ))}
+    </div>
+  )
+}
+
+/** Splits a section by category, unless that would leave groups of one or two. */
+function groupsOf(section: ItemSection) {
+  if (section.categories.length < 2 || section.items.length < section.categories.length * 3) return [{ label: undefined, items: section.items }]
+  return section.categories.map((label) => ({ label, items: section.items.filter((item) => item.category === label) }))
+}
+
+function Navigation({ current, section }: { current: string; section?: string }) {
+  const link = (href: string, title: string, preview?: string) => (
+    <li key={href} className="relative">
       <a
         href={href}
+        data-preview={preview}
         aria-current={href === current ? "page" : undefined}
         className={cn(
-          "-ml-2.5 flex h-8 w-fit max-w-full items-center rounded-lg px-2.5 text-[13px] font-medium outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          "-ml-2.5 flex h-8 w-fit max-w-full items-center rounded-lg px-2.5 text-[13px] font-medium outline-none transition-colors after:absolute after:inset-0 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
           href === current ? "bg-muted text-foreground" : "text-muted-foreground"
         )}
       >
@@ -50,16 +86,23 @@ function Navigation({ current }: { current: string }) {
     </li>
   )
   return (
-    <nav aria-label="Docs" className="space-y-7">
+    <nav aria-label="Docs" className="space-y-5">
       <div>
-        <h2 className="pb-1.5 text-xs text-muted-foreground">Get started</h2>
+        <h2 className="pb-1.5 text-[13px] font-semibold">Get started</h2>
         <ul>{guides.map((guide) => link(guide.href, guide.title))}</ul>
       </div>
-      {kinds.map(({ kind, label }) => (
-        <div key={kind}>
-          <h2 className="pb-1.5 text-xs text-muted-foreground">{label}</h2>
-          <ul>{items.filter((item) => item.kind === kind).map((item) => link(`#/components/${item.name}`, item.title))}</ul>
-        </div>
+      {sections.filter((s) => !section || s.id === section).map((s) => (
+        <section key={s.id} aria-label={s.label} className="border-t border-border/70 pt-5">
+          <h2 className="flex items-baseline gap-1.5 pb-1.5 text-[13px] font-semibold">
+            {s.label} <span className="text-xs font-normal text-muted-foreground tabular-nums">{s.items.length}</span>
+          </h2>
+          {groupsOf(s).map((group) => (
+            <div key={group.label ?? ""} className="not-first-of-type:pt-3">
+              {group.label && <h3 className="pt-1 pb-1 text-xs text-muted-foreground/80">{group.label}</h3>}
+              <ul>{group.items.map((item) => link(`#/components/${item.name}`, item.title, item.name))}</ul>
+            </div>
+          ))}
+        </section>
       ))}
     </nav>
   )
@@ -186,9 +229,23 @@ export function Header({ menu, className }: { menu?: React.ReactNode; className?
 }
 
 /** Header, the list of every item on the left, and the page. `current` is the hash of the page shown. */
-export function DocsShell({ current, children }: { current: string; children: React.ReactNode }) {
+export function DocsShell({ current, params, children }: { current: string; params: URLSearchParams; children: React.ReactNode }) {
   const drawer = React.useRef<HTMLDialogElement>(null)
-  const aside = React.useRef<HTMLElement>(null)
+  const aside = React.useRef<HTMLDivElement>(null)
+
+  // On the browse page the address holds the section. Other pages keep the last one, unless the item shown is outside it.
+  const browsing = current === "#/components"
+  const fromAddress = sections.find((s) => s.id === params.get("section"))?.id
+  const [kept, setKept] = React.useState(fromAddress)
+  if (browsing && kept !== fromAddress) setKept(fromAddress)
+  const item = find(current.split("/").at(-1)!)
+  const section = !browsing && item && sectionOf(item).id !== kept ? undefined : kept
+  const pick = (id?: string) => {
+    setKept(id)
+    if (browsing) setParams({ section: id, category: undefined })
+    aside.current?.scrollTo(0, 0)
+  }
+  const tabs = <SectionTabs value={section} onValueChange={pick} />
 
   // Bring the current item into view without moving the page itself.
   React.useEffect(() => {
@@ -215,15 +272,19 @@ export function DocsShell({ current, children }: { current: string; children: Re
         onClick={(event) => (event.target === drawer.current || (event.target as Element).closest("a")) && drawer.current?.close()}
         className="m-0 h-dvh max-h-none w-72 max-w-none bg-background text-foreground shadow-2xl backdrop:bg-black/40 lg:hidden"
       >
-        <div className="min-h-full px-6 py-6"><Navigation current={current} /></div>
+        <div className="min-h-full space-y-6 px-6 py-6">{tabs}<Navigation current={current} section={section} /></div>
       </dialog>
-      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:grid lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-10">
-        <aside
-          ref={aside}
-          className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] overflow-y-auto pt-8 pb-16 pl-2.5 [mask-image:linear-gradient(to_bottom,transparent,black_2rem,black_calc(100%-4rem),transparent)] [scrollbar-width:none] lg:block"
-        >
-          <Navigation current={current} />
+      <div className="mx-auto max-w-[90rem] px-4 sm:px-6 lg:grid lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-10">
+        <aside className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] flex-col pt-6 lg:flex">
+          {tabs}
+          <div
+            ref={aside}
+            className="min-h-0 flex-1 overflow-y-auto pt-6 pb-16 pl-2.5 [mask-image:linear-gradient(to_bottom,transparent,black_1.5rem,black_calc(100%-4rem),transparent)] [scrollbar-width:none]"
+          >
+            <Navigation current={current} section={section} />
+          </div>
         </aside>
+        <HoverPreview list={aside} />
         <main className="min-w-0">{children}</main>
       </div>
     </div>

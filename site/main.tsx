@@ -41,7 +41,7 @@ function Screen() {
     : null
   if (content) {
     return (
-      <DocsShell current={`#/${path.join("/")}`}>
+      <DocsShell current={`#/${path.join("/")}`} params={params}>
         <Boundary key={name}><React.Suspense>{content}</React.Suspense></Boundary>
       </DocsShell>
     )

@@ -1,68 +1,91 @@
+import * as React from "react"
+
 import { SwankButton } from "@/components/swank/button"
-import { MenuSelect } from "@/components/swank/menu-select"
-import { SegmentedControl } from "@/components/swank/segmented-control"
-import { items, type Item } from "./catalog"
+import { cn } from "@/lib/utils"
+import { items, sections } from "./catalog"
 import { setParams } from "./router"
-import { kinds, PageTitle, search } from "./shell"
+import { PageTitle, search } from "./shell"
 import { ItemCard } from "./ui"
 
-const categoriesOf = (list: Item[]) => [...new Set(list.map((item) => item.category))].sort()
-const everything = "All categories"
+function Chip({ active, count, className, ...props }: React.ComponentProps<"button"> & { active: boolean; count: number }) {
+  return (
+    <button
+      type="button"
+      aria-pressed={active}
+      className={cn(
+        "inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[13px] font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+        active ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground hover:text-foreground",
+        className
+      )}
+      {...props}
+    >
+      {props.children}
+      <span className="text-xs font-normal tabular-nums opacity-70">{count}</span>
+    </button>
+  )
+}
 
 /** Every item with a live preview. The filters live in the address, so a filtered view can be shared. */
 export function Browse({ params }: { params: URLSearchParams }) {
-  const kind = kinds.find((k) => k.kind === params.get("kind"))?.kind
-  const category = params.get("category") ?? undefined
+  const section = sections.find((s) => s.id === params.get("section"))
+  const category = section?.categories.find((c) => c === params.get("category"))
   const query = params.get("q") ?? ""
-  const pool = items.filter((item) => !kind || item.kind === kind)
-  const results = search(pool.filter((item) => !category || item.category === category), query)
+  const groups = (section ? [section] : sections)
+    .map((s) => ({ ...s, items: search(s.items.filter((item) => !category || item.category === category), query) }))
+    .filter((s) => s.items.length > 0)
 
   return (
     <div className="pt-8 pb-24 lg:pt-10">
-      <PageTitle title="Components">Everything you can add to your project, with live previews in light and dark.</PageTitle>
-      <div className="mb-8 flex flex-wrap items-center gap-2">
+      <PageTitle title={section?.label ?? "Components"}>Everything you can add to your project, with live previews in light and dark.</PageTitle>
+      <div className="mb-8 space-y-2">
         <input
           type="search"
           value={query}
           aria-label="Filter the list"
-          placeholder={`Filter ${items.length} items`}
+          placeholder={`Filter ${section?.items.length ?? items.length} items`}
           onChange={(event) => setParams({ q: event.target.value })}
-          className="h-8 w-full rounded-lg bg-background px-3 text-[13px] shadow-xs ring-1 ring-border outline-none ring-inset placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring sm:w-56 dark:bg-input/30"
+          className="mb-3 h-9 w-full rounded-lg bg-background px-3 text-[13px] shadow-xs ring-1 ring-border outline-none ring-inset placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring sm:max-w-sm dark:bg-input/30"
         />
-        <SegmentedControl
-          label="Type"
-          value={kind ?? "all"}
-          onValueChange={(value) => setParams({ kind: value === "all" ? undefined : value, category: undefined })}
-          options={[{ value: "all", label: "All" }, ...kinds.map((k) => ({ value: k.kind, label: k.label }))]}
-        />
-        <MenuSelect
-          label="Category"
-          options={[everything, ...categoriesOf(pool)]}
-          value={category && categoriesOf(pool).includes(category) ? category : everything}
-          onValueChange={(value) => setParams({ category: value === everything ? undefined : value })}
-        />
+        <div role="group" aria-label="Section" className="flex flex-wrap gap-1.5">
+          <Chip active={!section} count={items.length} onClick={() => setParams({ section: undefined, category: undefined })}>All</Chip>
+          {sections.map((s) => (
+            <Chip key={s.id} active={s === section} count={s.items.length} onClick={() => setParams({ section: s.id, category: undefined })}>{s.label}</Chip>
+          ))}
+        </div>
+        {section && section.categories.length > 1 && (
+          <div role="group" aria-label="Category" className="flex flex-wrap gap-1.5">
+            {section.categories.map((c) => (
+              <Chip
+                key={c}
+                active={c === category}
+                count={section.items.filter((item) => item.category === c).length}
+                className="h-7 px-2.5 text-xs"
+                onClick={() => setParams({ category: c === category ? undefined : c })}
+              >
+                {c}
+              </Chip>
+            ))}
+          </div>
+        )}
       </div>
-      <p role="status" className="sr-only">{results.length} results</p>
+      <p role="status" className="sr-only">{groups.reduce((sum, group) => sum + group.items.length, 0)} results</p>
       <div className="space-y-12">
-        {kinds.map((group) => {
-          const list = results.filter((item) => item.kind === group.kind)
-          return list.length ? (
-            <section key={group.kind} aria-labelledby={`group-${group.kind}`}>
-              <h2 id={`group-${group.kind}`} className="mb-4 text-lg font-semibold tracking-[-0.02em]">
-                {group.label} <span className="ml-1 text-sm font-normal text-muted-foreground tabular-nums">{list.length}</span>
-              </h2>
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                {list.map((item) => <ItemCard key={item.name} item={item} />)}
-              </div>
-            </section>
-          ) : null
-        })}
+        {groups.map((group) => (
+          <section key={group.id} aria-labelledby={`group-${group.id}`}>
+            <h2 id={`group-${group.id}`} className="mb-4 text-lg font-semibold tracking-[-0.02em]">
+              {group.label} <span className="ml-1 text-sm font-normal text-muted-foreground tabular-nums">{group.items.length}</span>
+            </h2>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {group.items.map((item) => <ItemCard key={item.name} item={item} />)}
+            </div>
+          </section>
+        ))}
       </div>
-      {results.length === 0 && (
+      {groups.length === 0 && (
         <div className="flex flex-col items-center py-24 text-center">
           <p className="font-medium">No matches</p>
           <p className="mt-1 text-sm text-muted-foreground">Try another word, or look through everything.</p>
-          <SwankButton className="mt-4" onClick={() => setParams({ q: undefined, kind: undefined, category: undefined })}>Show everything</SwankButton>
+          <SwankButton className="mt-4" onClick={() => setParams({ q: undefined, section: undefined, category: undefined })}>Show everything</SwankButton>
         </div>
       )}
     </div>

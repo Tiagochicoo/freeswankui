@@ -118,12 +118,12 @@ export function useSize<T extends HTMLElement>() {
   return [ref, size] as const
 }
 
-/** True once the element has come near the screen. */
+/** True while the element is near the screen, so a long grid only runs the previews around you. */
 export function useNear<T extends HTMLElement>() {
   const ref = React.useRef<T>(null)
   const [near, setNear] = React.useState(false)
   React.useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "400px" })
+    const observer = new IntersectionObserver(([entry]) => setNear(entry.isIntersecting), { rootMargin: "300px" })
     observer.observe(ref.current!)
     return () => observer.disconnect()
   }, [])

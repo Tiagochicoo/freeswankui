@@ -16,7 +16,7 @@ npm run dev
 4. Optional: write its docs in `site/docs/<name>.ts` and add examples in `site/examples/<name>/`. `status-pill` shows the format.
 5. Run `npm run registry` to update `registry.json`, then `npm run build`.
 
-The demo site picks up new items on its own.
+The demo site picks up new items on its own. The folder and the category decide the sidebar section: Pages, Blocks, AI, Components, Charts, Effects or Backgrounds. A new category goes in the list in `scripts/build-registry.mjs`, and in `sectionList` in `site/catalog.ts` if it belongs outside Components.
 
 ## Rules
 
