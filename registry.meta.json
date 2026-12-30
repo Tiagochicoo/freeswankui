@@ -483,5 +483,16 @@
   "steps-path": { "title": "Steps Path", "description": "How it works in three or four numbered steps on a line that fills up while the page scrolls.", "category": "Marketing", "wide": true },
   "journal-grid": { "title": "Journal Grid", "description": "Article previews with one large lead story, topic filters and reading times.", "category": "Marketing", "wide": true },
   "partner-orbit": { "title": "Partner Orbit", "description": "Integrations shown as tiles on slow rings around your own mark, with text and a link beside them.", "category": "Marketing", "wide": true },
-  "release-notes": { "title": "Release Notes", "description": "Changelog with versions on a side rail, tags for new, better and fixed, and a filter.", "category": "Marketing", "wide": true }
+  "release-notes": { "title": "Release Notes", "description": "Changelog with versions on a side rail, tags for new, better and fixed, and a filter.", "category": "Marketing", "wide": true },
+  "shop-card": { "title": "Shop Card", "description": "Product tile with color dots, a price, a save button and an add button that confirms in place.", "category": "Cards" },
+  "product-shelf": { "title": "Product Shelf", "description": "Product grid with filters by type and price, sorting, saved items and a count of what is shown.", "category": "Marketing", "wide": true },
+  "product-showcase": { "title": "Product Showcase", "description": "Product page section with views, color and size choice, quantity, delivery notes and details that fold open.", "category": "Marketing", "wide": true },
+  "bag-drawer": { "title": "Bag Drawer", "description": "Shopping bag with quantities, a bar toward free delivery, a voucher field, undo for removed items and the total.", "category": "Marketing", "wide": true },
+  "checkout-flow": { "title": "Checkout Flow", "description": "Checkout in three steps with checked fields, delivery options, a card form and a live order summary.", "category": "Marketing", "wide": true },
+  "parcel-tracker": { "title": "Parcel Tracker", "description": "Order status with a route drawing, stops with times, the items inside and help one click away.", "category": "Marketing", "wide": true },
+  "review-board": { "title": "Review Board", "description": "Ratings overview with bars that filter, sorted reviews, helpful votes and a form to add your own.", "category": "Marketing", "wide": true },
+  "aisle-tiles": { "title": "Aisle Tiles", "description": "Category tiles in uneven sizes with product drawings that lean in on hover.", "category": "Marketing", "wide": true },
+  "offer-countdown": { "title": "Offer Countdown", "description": "Sale banner with a live countdown, stock left and a product drawing. It switches to an ended state by itself.", "category": "Marketing", "wide": true },
+  "product-versus": { "title": "Product Versus", "description": "Side by side comparison of products with a sticky first column, best values marked and a switch to hide equal rows.", "category": "Marketing", "wide": true },
+  "order-archive": { "title": "Order Archive", "description": "Past orders with status, contents, search, a receipt link and buying the same again.", "category": "Marketing", "wide": true }
 }

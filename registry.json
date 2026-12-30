@@ -1421,6 +1421,82 @@
       ]
     },
     {
+      "name": "aisle-tiles",
+      "type": "registry:block",
+      "title": "Aisle Tiles",
+      "description": "Category tiles in uneven sizes with product drawings that lean in on hover.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/product-art"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/aisle-tiles.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/aisle-tiles.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bag-drawer",
+      "type": "registry:block",
+      "title": "Bag Drawer",
+      "description": "Shopping bag with quantities, a bar toward free delivery, a voucher field, undo for removed items and the total.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/product-art",
+        "Tiagochicoo/freeswankui/shop-card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/bag-drawer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/bag-drawer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkout-flow",
+      "type": "registry:block",
+      "title": "Checkout Flow",
+      "description": "Checkout in three steps with checked fields, delivery options, a card form and a live order summary.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/product-art",
+        "Tiagochicoo/freeswankui/shop-card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/checkout-flow.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/checkout-flow.tsx"
+        }
+      ]
+    },
+    {
       "name": "contact-split",
       "type": "registry:block",
       "title": "Contact Split",
@@ -1767,6 +1843,80 @@
       ]
     },
     {
+      "name": "offer-countdown",
+      "type": "registry:block",
+      "title": "Offer Countdown",
+      "description": "Sale banner with a live countdown, stock left and a product drawing. It switches to an ended state by itself.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/product-art"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/offer-countdown.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/offer-countdown.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-archive",
+      "type": "registry:block",
+      "title": "Order Archive",
+      "description": "Past orders with status, contents, search, a receipt link and buying the same again.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/product-art",
+        "Tiagochicoo/freeswankui/shop-card",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/order-archive.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/order-archive.tsx"
+        }
+      ]
+    },
+    {
+      "name": "parcel-tracker",
+      "type": "registry:block",
+      "title": "Parcel Tracker",
+      "description": "Order status with a route drawing, stops with times, the items inside and help one click away.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/product-art",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/parcel-tracker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/parcel-tracker.tsx"
+        }
+      ]
+    },
+    {
       "name": "partner-orbit",
       "type": "registry:block",
       "title": "Partner Orbit",
@@ -1837,6 +1987,83 @@
       ]
     },
     {
+      "name": "product-shelf",
+      "type": "registry:block",
+      "title": "Product Shelf",
+      "description": "Product grid with filters by type and price, sorting, saved items and a count of what is shown.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/shop-card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/product-shelf.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/product-shelf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-showcase",
+      "type": "registry:block",
+      "title": "Product Showcase",
+      "description": "Product page section with views, color and size choice, quantity, delivery notes and details that fold open.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/product-art",
+        "Tiagochicoo/freeswankui/shop-card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/product-showcase.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/product-showcase.tsx"
+        }
+      ]
+    },
+    {
+      "name": "product-versus",
+      "type": "registry:block",
+      "title": "Product Versus",
+      "description": "Side by side comparison of products with a sticky first column, best values marked and a switch to hide equal rows.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/product-art",
+        "Tiagochicoo/freeswankui/shop-card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/product-versus.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/product-versus.tsx"
+        }
+      ]
+    },
+    {
       "name": "quote-spotlight",
       "type": "registry:block",
       "title": "Quote Spotlight",
@@ -1903,6 +2130,31 @@
           "path": "components/swank/blocks/release-notes.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/release-notes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "review-board",
+      "type": "registry:block",
+      "title": "Review Board",
+      "description": "Ratings overview with bars that filter, sorted reviews, helpful votes and a form to add your own.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/review-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/review-board.tsx"
         }
       ]
     },
@@ -9410,6 +9662,29 @@
           "path": "components/swank/shimmer-text.tsx",
           "type": "registry:component",
           "target": "components/swank/shimmer-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shop-card",
+      "type": "registry:component",
+      "title": "Shop Card",
+      "description": "Product tile with color dots, a price, a save button and an add button that confirms in place.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/product-art"
+      ],
+      "files": [
+        {
+          "path": "components/swank/shop-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/shop-card.tsx"
         }
       ]
     },
