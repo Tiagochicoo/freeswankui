@@ -1,9 +1,9 @@
-import { SlantRays } from "@/components/swank/slant-rays"
+import { LightShafts } from "@/components/swank/light-shafts"
 
-export default function Demo() {
+export default function Example() {
   return (
     <section className="relative flex h-96 w-full overflow-hidden rounded-2xl ring-1 ring-border">
-      <SlantRays />
+      <LightShafts slanted />
       <div className="relative flex size-full flex-col justify-between p-6 sm:p-8">
         <div className="flex items-center justify-between text-sm">
           <span className="font-semibold tracking-[-0.02em]">Rota</span>

@@ -4639,7 +4639,7 @@
       "name": "halftone-drift",
       "type": "registry:component",
       "title": "Halftone Drift",
-      "description": "A print screen whose dots grow and shrink as clouds pass.",
+      "description": "A print screen whose dots grow and shrink as clouds pass, or turn in a spiral.",
       "categories": [
         "Backgrounds"
       ],
@@ -4674,27 +4674,6 @@
           "path": "components/swank/halftone-image.tsx",
           "type": "registry:component",
           "target": "components/swank/halftone-image.tsx"
-        }
-      ]
-    },
-    {
-      "name": "halftone-spin",
-      "type": "registry:component",
-      "title": "Halftone Spin",
-      "description": "Spiral arms drawn with a turning screen of dots.",
-      "categories": [
-        "Backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/shader-canvas"
-      ],
-      "files": [
-        {
-          "path": "components/swank/halftone-spin.tsx",
-          "type": "registry:component",
-          "target": "components/swank/halftone-spin.tsx"
         }
       ]
     },
@@ -5404,7 +5383,7 @@
       "name": "light-shafts",
       "type": "registry:component",
       "title": "Light Shafts",
-      "description": "Wide, soft rays that fan out from an edge.",
+      "description": "Soft rays that fan out from an edge, or slide past in slanted strips.",
       "categories": [
         "Backgrounds"
       ],
@@ -6217,27 +6196,6 @@
           "path": "components/swank/number-input.tsx",
           "type": "registry:component",
           "target": "components/swank/number-input.tsx"
-        }
-      ]
-    },
-    {
-      "name": "orbit-gallery",
-      "type": "registry:component",
-      "title": "Orbit Gallery",
-      "description": "Round pictures circling a point on a tilted plane.",
-      "categories": [
-        "Images"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/spin-stage"
-      ],
-      "files": [
-        {
-          "path": "components/swank/orbit-gallery.tsx",
-          "type": "registry:component",
-          "target": "components/swank/orbit-gallery.tsx"
         }
       ]
     },
@@ -8868,7 +8826,7 @@
       "name": "ring-gallery",
       "type": "registry:component",
       "title": "Ring Gallery",
-      "description": "Pictures on the inside or outside of a turning ring.",
+      "description": "Pictures on the inside or outside of a turning ring, or round ones on a flat orbit.",
       "categories": [
         "Images"
       ],
@@ -9900,27 +9858,6 @@
           "path": "components/swank/skeleton.tsx",
           "type": "registry:component",
           "target": "components/swank/skeleton.tsx"
-        }
-      ]
-    },
-    {
-      "name": "slant-rays",
-      "type": "registry:component",
-      "title": "Slant Rays",
-      "description": "Diagonal strips of light that slide past at their own pace.",
-      "categories": [
-        "Backgrounds"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/shader-canvas"
-      ],
-      "files": [
-        {
-          "path": "components/swank/slant-rays.tsx",
-          "type": "registry:component",
-          "target": "components/swank/slant-rays.tsx"
         }
       ]
     },
