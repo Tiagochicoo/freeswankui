@@ -247,25 +247,24 @@ export function TaskBoard() {
         <p className="text-[13px] text-muted-foreground">
           Opening night is January 30. {tasks.filter((entry) => entry.state !== "Done").length} jobs to go before the curtain.
         </p>
-        {notice && (
-          <NoticeBar
-            className="mt-5"
-            tag={
-              <>
-                <Sparkles />
-                Just added
-              </>
-            }
-            onClose={() => setNotice(false)}
-            action={
-              <SwankButton size="sm" variant="primary" onClick={() => setAsking(true)}>
-                Open it
-              </SwankButton>
-            }
-          >
-            <strong>Bunting can look things up.</strong> Ask what has to happen first, what is urgent, or what one person is building.
-          </NoticeBar>
-        )}
+        <NoticeBar
+          open={notice}
+          className="mt-5"
+          tag={
+            <>
+              <Sparkles />
+              Just added
+            </>
+          }
+          onClose={() => setNotice(false)}
+          action={
+            <SwankButton size="sm" variant="primary" onClick={() => setAsking(true)}>
+              Open it
+            </SwankButton>
+          }
+        >
+          <strong>Bunting can look things up.</strong> Ask what has to happen first, what is urgent, or what one person is building.
+        </NoticeBar>
         <UnderlineTabs
           className="mt-4 max-sm:flex-wrap max-sm:pb-2"
           label="View"

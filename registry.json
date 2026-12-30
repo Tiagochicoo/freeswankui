@@ -554,30 +554,6 @@
       ]
     },
     {
-      "name": "attached-notice",
-      "type": "registry:component",
-      "title": "Attached Notice",
-      "description": "A quiet message tucked behind the top edge of a card or a composer.",
-      "categories": [
-        "Feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button"
-      ],
-      "files": [
-        {
-          "path": "components/swank/attached-notice.tsx",
-          "type": "registry:component",
-          "target": "components/swank/attached-notice.tsx"
-        }
-      ]
-    },
-    {
       "name": "avatar",
       "type": "registry:component",
       "title": "Avatar",
@@ -5245,30 +5221,6 @@
       ]
     },
     {
-      "name": "launch-checklist",
-      "type": "registry:component",
-      "title": "Launch Checklist",
-      "description": "Sectioned to-do list for new accounts. Finished sections collapse by themselves.",
-      "categories": [
-        "Feedback"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/checkbox",
-        "Tiagochicoo/freeswankui/tick-progress"
-      ],
-      "files": [
-        {
-          "path": "components/swank/launch-checklist.tsx",
-          "type": "registry:component",
-          "target": "components/swank/launch-checklist.tsx"
-        }
-      ]
-    },
-    {
       "name": "layers-panel",
       "type": "registry:component",
       "title": "Layers Panel",
@@ -6152,7 +6104,7 @@
       "name": "notice-bar",
       "type": "registry:component",
       "title": "Notice Bar",
-      "description": "A one-line announcement with a tag, an action and a way to close it.",
+      "description": "A one-line announcement with a tag, an action and a way to close it. It can also tuck behind the top edge of a card or a composer.",
       "categories": [
         "Feedback"
       ],
@@ -6308,7 +6260,6 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-node",
         "Tiagochicoo/freeswankui/app-shell",
-        "Tiagochicoo/freeswankui/attached-notice",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/dialog",
@@ -6316,6 +6267,7 @@
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/infinite-canvas",
         "Tiagochicoo/freeswankui/node-links",
+        "Tiagochicoo/freeswankui/notice-bar",
         "Tiagochicoo/freeswankui/prompt-composer",
         "Tiagochicoo/freeswankui/resource-group",
         "Tiagochicoo/freeswankui/shimmer-text",
@@ -8190,13 +8142,17 @@
       "name": "progress-tracker",
       "type": "registry:component",
       "title": "Progress Tracker",
-      "description": "Getting-started list that shows how many steps are complete and links to the next one.",
+      "description": "Getting-started list that shows how many steps are complete and points to the next one. Longer lists fold into sections.",
       "categories": [
         "Feedback"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/tick-progress"
       ],
       "files": [
         {

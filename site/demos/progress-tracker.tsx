@@ -12,7 +12,7 @@ export default function Demo() {
       steps={[
         { id: "a", label: "Create your workspace" },
         { id: "b", label: "Invite a teammate" },
-        { id: "c", label: "Connect your inbox", detail: "Takes about a minute" },
+        { id: "c", label: "Connect your inbox", detail: "Takes about a minute", action: { label: "Connect", onClick: () => setDone([...done, "c"]) } },
         { id: "d", label: "Send a first reply", detail: "Try it on a test message" },
       ]}
     />

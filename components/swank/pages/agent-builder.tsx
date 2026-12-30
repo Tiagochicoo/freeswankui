@@ -41,7 +41,6 @@ import {
 
 import { AgentNode } from "@/components/swank/agent-node"
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
-import { AttachedNotice } from "@/components/swank/attached-notice"
 import { tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { Dialog } from "@/components/swank/dialog"
@@ -49,6 +48,7 @@ import { DropdownMenu } from "@/components/swank/dropdown-menu"
 import { IconButton } from "@/components/swank/icon-button"
 import { type CanvasView, InfiniteCanvas, zoomAt } from "@/components/swank/infinite-canvas"
 import { NodeLinks } from "@/components/swank/node-links"
+import { NoticeBar } from "@/components/swank/notice-bar"
 import { PromptComposer } from "@/components/swank/prompt-composer"
 import { type Resource, ResourceGroup, resourceGroupHeight } from "@/components/swank/resource-group"
 import { ShimmerText } from "@/components/swank/shimmer-text"
@@ -463,18 +463,15 @@ export function AgentBuilder() {
             })}
           </div>
           <div className="px-3 pb-3">
-            {notice ? (
-              <AttachedNotice
-                icon={<ChartPie />}
-                message="Four fifths of this month’s tokens are gone."
-                action={{ label: "See where", onClick: () => toast("Most went to the review reader") }}
-                onClose={() => setNotice(false)}
-              >
-                {composer}
-              </AttachedNotice>
-            ) : (
-              composer
-            )}
+            <NoticeBar
+              open={notice}
+              icon={<ChartPie />}
+              action={{ label: "See where", onClick: () => toast("Most went to the review reader") }}
+              onClose={() => setNotice(false)}
+              attachTo={composer}
+            >
+              Four fifths of this month’s tokens are gone.
+            </NoticeBar>
           </div>
         </section>
         <section aria-label="How it is set up" className={cn("min-w-0 flex-1 p-2 lg:pl-0", chat && "max-lg:hidden", !chat && "lg:pl-2")}>
