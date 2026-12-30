@@ -29,6 +29,27 @@
       ]
     },
     {
+      "name": "accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "Rows that open to show more, one at a time or several. Move between them with the arrow keys.",
+      "categories": [
+        "Layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/accordion.tsx",
+          "type": "registry:component",
+          "target": "components/swank/accordion.tsx"
+        }
+      ]
+    },
+    {
       "name": "action-link",
       "type": "registry:component",
       "title": "Action Link",
@@ -3948,6 +3969,29 @@
       ]
     },
     {
+      "name": "event-timeline",
+      "type": "registry:component",
+      "title": "Event Timeline",
+      "description": "What happened and what comes next, on one line down the page. Folds long histories and can place events on both sides.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/event-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/swank/event-timeline.tsx"
+        }
+      ]
+    },
+    {
       "name": "evidence-line",
       "type": "registry:component",
       "title": "Evidence Line",
@@ -7776,6 +7820,30 @@
       ]
     },
     {
+      "name": "phone-field",
+      "type": "registry:component",
+      "title": "Phone Field",
+      "description": "Phone numbers for 56 countries. It spaces digits as you type and picks the country from a pasted number.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/phone-field.tsx",
+          "type": "registry:component",
+          "target": "components/swank/phone-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "phone-frame",
       "type": "registry:component",
       "title": "Phone Frame",
@@ -8143,6 +8211,26 @@
           "path": "components/swank/profile-menu.tsx",
           "type": "registry:component",
           "target": "components/swank/profile-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-ring",
+      "type": "registry:component",
+      "title": "Progress Ring",
+      "description": "A circle that fills as work gets done. It can also spin while the end is unknown, or hold several goals inside each other.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/progress-ring.tsx",
+          "type": "registry:component",
+          "target": "components/swank/progress-ring.tsx"
         }
       ]
     },
@@ -9634,6 +9722,29 @@
           "path": "components/swank/shop-nav.tsx",
           "type": "registry:component",
           "target": "components/swank/shop-nav.tsx"
+        }
+      ]
+    },
+    {
+      "name": "side-sheet",
+      "type": "registry:component",
+      "title": "Side Sheet",
+      "description": "A panel that slides in from the left, the right or the bottom. Drag its header to put it away.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/side-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/swank/side-sheet.tsx"
         }
       ]
     },
@@ -11507,6 +11618,30 @@
           "path": "components/swank/traffic-mixer.tsx",
           "type": "registry:component",
           "target": "components/swank/traffic-mixer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-select",
+      "type": "registry:component",
+      "title": "Tree Select",
+      "description": "Choose from groups inside groups. Tick a whole branch at once, or search for one entry.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tree-select.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tree-select.tsx"
         }
       ]
     },

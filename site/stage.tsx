@@ -24,8 +24,10 @@ export const stages: Record<string, (root: HTMLElement) => unknown> = {
   "filter-menu": press("[popovertarget]"),
   "hover-card": point("a"),
   "menu-select": (root) => root.querySelectorAll<HTMLElement>("[popovertarget], [aria-haspopup]")[1]?.click(),
+  "phone-field": press("[popovertarget]"),
   popover: press("[popovertarget]"),
   select: press("[popovertarget]"),
+  "side-sheet": press("button"),
   "time-picker": press("input"),
   toaster: (root) => {
     root.querySelectorAll<HTMLElement>("button").forEach((button) => button.click())
@@ -33,6 +35,7 @@ export const stages: Record<string, (root: HTMLElement) => unknown> = {
     return () => clearInterval(timer)
   },
   tooltip: point("button"),
+  "tree-select": press("[popovertarget]"),
 }
 
 /** Tells the frame around this page how wide it must be for a 16:10 box to hold everything. */
