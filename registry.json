@@ -5146,7 +5146,7 @@
       "name": "folder-nav",
       "type": "registry:component",
       "title": "Folder Nav",
-      "description": "Sidebar with a workspace switcher, a filter, folders that nest and new items typed in place.",
+      "description": "Folders inside folders, beside your pages. Type to narrow them down, or press the plus on a row to name something new.",
       "categories": [
         "Navigation"
       ],
