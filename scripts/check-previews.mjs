@@ -66,6 +66,7 @@ async function open(theme) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme })
   const errors = []
   page.on("pageerror", (error) => errors.push(error.message))
+  page.on("requestfailed", (request) => console.log(`Could not fetch ${request.url()}: ${request.failure()?.errorText}`))
   await page.goto(`http://localhost:${process.env.PORT ?? 4178}/#/docs/theming`)
   const links = page.locator("aside a[data-preview]")
   await links.first().waitFor()
