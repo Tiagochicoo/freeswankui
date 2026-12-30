@@ -109,7 +109,9 @@ function PortButton({
   onCancel: () => void
 }) {
   const moving = React.useRef(false)
+  const size = Math.min(2, Math.max(1, 0.8 / zoom))
   const drag = useCanvasDrag({
+    ownScale: size,
     onMove: (dx, dy) => {
       if (!moving.current) onStart()
       moving.current = true
@@ -122,7 +124,6 @@ function PortButton({
       else onPress()
     },
   })
-  const size = Math.min(2, Math.max(1, 0.8 / zoom))
   return (
     <button
       type="button"
@@ -246,7 +247,6 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
       <div className="pointer-events-none absolute top-0 left-0 z-10">
         {lines.map((line) => {
           const [x, y] = [(line.a.x + line.b.x) / 2, (line.a.y + line.b.y) / 2]
-          const names = `${line.a.nodeLabel} to ${line.b.nodeLabel}`
           const button =
             "flex size-6 items-center justify-center text-muted-foreground outline-none first:rounded-l-full last:rounded-r-full hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground [&_svg]:size-3.5"
           return (
@@ -286,7 +286,7 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
                   {onInsert && (
                     <button
                       type="button"
-                      aria-label={`Add a step between ${names}`}
+                      aria-label={`Add a step between ${line.a.nodeLabel} and ${line.b.nodeLabel}`}
                       onClick={() => onInsert(line.id, Math.round(x), Math.round(y))}
                       className={button}
                     >
@@ -294,7 +294,12 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
                     </button>
                   )}
                   {onRemove && (
-                    <button type="button" aria-label={`Remove the line from ${names}`} onClick={() => onRemove(line.id)} className={button}>
+                    <button
+                      type="button"
+                      aria-label={`Remove the line from ${line.a.nodeLabel} to ${line.b.nodeLabel}`}
+                      onClick={() => onRemove(line.id)}
+                      className={button}
+                    >
                       <Scissors />
                     </button>
                   )}

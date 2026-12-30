@@ -79,14 +79,14 @@ export function CanvasShape({
       label={`${kind[0].toUpperCase()}${kind.slice(1)}${text ? `: ${text}` : ""}`}
       width={width}
       height={height}
-      data-selected={selected || undefined}
+      selected={selected}
       onDoubleClick={edit}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget || event.key !== "Enter") return
         event.preventDefault()
         edit()
       }}
-      className={cn("group rounded-none focus-visible:ring-0", className)}
+      className={cn("group rounded-none ring-0 focus-visible:ring-0", className)}
       {...props}
     >
       <svg aria-hidden width={width} height={height} strokeLinejoin="round" className="absolute inset-0 overflow-visible">

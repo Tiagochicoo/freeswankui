@@ -65,10 +65,17 @@ function resize(rect: CanvasRect, handle: Handle, dx: number, dy: number, angle:
   return { x: Math.round(middleX - width / 2), y: Math.round(middleY - height / 2), width: Math.round(width), height: Math.round(height) }
 }
 
-function ResizeHandle({ handle, box }: { handle: Handle; box: Required<Pick<SelectionBoxProps, "rect" | "onResize" | "angle" | "minSize">> }) {
-  const { rect, onResize, angle, minSize } = box
+function ResizeHandle({
+  handle,
+  box,
+}: {
+  handle: Handle
+  box: Required<Pick<SelectionBoxProps, "rect" | "onResize" | "angle" | "minSize" | "zoom">>
+}) {
+  const { rect, onResize, angle, minSize, zoom } = box
   const from = React.useRef(rect)
   const drag = useCanvasDrag({
+    ownScale: 1 / zoom,
     onStart: () => {
       from.current = rect
     },
@@ -129,7 +136,7 @@ export function SelectionBox({ rect, onResize, angle = 0, onRotate, zoom = 1, mi
       }}
     >
       <div className="absolute inset-0 ring-[1.5px] ring-blue-500" />
-      {onResize && handles.map((handle) => <ResizeHandle key={handle.name} handle={handle} box={{ rect, onResize, angle, minSize }} />)}
+      {onResize && handles.map((handle) => <ResizeHandle key={handle.name} handle={handle} box={{ rect, onResize, angle, minSize, zoom }} />)}
       {onRotate && (
         <button
           type="button"

@@ -44,6 +44,7 @@ export function CommentPin({
   const pin = React.useRef<HTMLButtonElement>(null)
   const dragged = React.useRef(false)
   const drag = useCanvasDrag({
+    ownScale: 1 / zoom,
     onStart: () => {
       from.current = { x, y }
       dragged.current = false

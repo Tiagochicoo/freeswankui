@@ -52,6 +52,7 @@ export function CanvasFrame({
   const [draft, setDraft] = React.useState<string>()
   const from = React.useRef({ x, y })
   const drag = useCanvasDrag({
+    ownScale: 1 / zoom,
     onStart: (event) => {
       from.current = { x, y }
       onSelect?.(event.shiftKey)

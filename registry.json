@@ -972,6 +972,79 @@
       ]
     },
     {
+      "name": "node-editor",
+      "type": "registry:block",
+      "title": "Node Editor",
+      "description": "A flow builder where people add steps, join them, set them up and watch a test run.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/canvas-minimap",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/infinite-canvas",
+        "Tiagochicoo/freeswankui/node-card",
+        "Tiagochicoo/freeswankui/node-links",
+        "Tiagochicoo/freeswankui/node-picker",
+        "Tiagochicoo/freeswankui/selection-box",
+        "Tiagochicoo/freeswankui/selection-toolbar"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/node-editor.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/node-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "whiteboard",
+      "type": "registry:block",
+      "title": "Whiteboard",
+      "description": "A shared board with notes, shapes, arrows, a pen, comments and live cursors, ready to use.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/alignment-guides",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/canvas-arrow",
+        "Tiagochicoo/freeswankui/canvas-minimap",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/canvas-shape",
+        "Tiagochicoo/freeswankui/canvas-toolbar",
+        "Tiagochicoo/freeswankui/collaborator-bar",
+        "Tiagochicoo/freeswankui/comment-pin",
+        "Tiagochicoo/freeswankui/comment-thread",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/infinite-canvas",
+        "Tiagochicoo/freeswankui/ink-layer",
+        "Tiagochicoo/freeswankui/live-cursor",
+        "Tiagochicoo/freeswankui/marquee-select",
+        "Tiagochicoo/freeswankui/selection-box",
+        "Tiagochicoo/freeswankui/selection-toolbar",
+        "Tiagochicoo/freeswankui/sticky-note"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/whiteboard.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/whiteboard.tsx"
+        }
+      ]
+    },
+    {
       "name": "branch-graph",
       "type": "registry:component",
       "title": "Branch Graph",

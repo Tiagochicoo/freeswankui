@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-
 import { cn } from "@/lib/utils"
 
 export type CanvasRect = { x: number; y: number; width: number; height: number }
@@ -31,10 +30,12 @@ export type CanvasDrag = {
   /** `moved` is false for a plain press. */
   onEnd?: (moved: boolean, event: React.PointerEvent<HTMLElement>) => void
   disabled?: boolean
+  /** The scale the element sets on itself to keep its size on screen, such as 1 / zoom. */
+  ownScale?: number
 }
 
 /** Pointer handlers for dragging inside a zoomed canvas. The canvas under the element does not pan. */
-export function useCanvasDrag({ onStart, onMove, onEnd, disabled }: CanvasDrag) {
+export function useCanvasDrag({ onStart, onMove, onEnd, disabled, ownScale = 1 }: CanvasDrag) {
   const start = React.useRef<{ x: number; y: number; scale: number; moved: boolean } | null>(null)
   const end = (event: React.PointerEvent<HTMLElement>) => {
     if (!start.current) return
@@ -48,7 +49,7 @@ export function useCanvasDrag({ onStart, onMove, onEnd, disabled }: CanvasDrag) 
       if (disabled || event.button !== 0 || (control && control !== event.currentTarget && event.currentTarget.contains(control))) return
       event.stopPropagation()
       event.currentTarget.setPointerCapture(event.pointerId)
-      start.current = { x: event.clientX, y: event.clientY, scale: scaleOf(event.currentTarget), moved: false }
+      start.current = { x: event.clientX, y: event.clientY, scale: scaleOf(event.currentTarget) / ownScale, moved: false }
       onStart?.(event)
     },
     onPointerMove: (event: React.PointerEvent<HTMLElement>) => {

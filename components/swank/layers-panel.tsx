@@ -64,7 +64,7 @@ export function LayersPanel({ label = "Layers", layers, onLayersChange, selected
             key={layer.id}
             className={cn(
               "group relative flex items-center gap-0.5 rounded-lg pr-1",
-              on ? "bg-blue-500/12" : "hover:bg-foreground/5",
+              !held && (on ? "bg-blue-500/12" : "hover:bg-foreground/5"),
               held && "z-10 bg-popover shadow-lg ring-1 ring-border",
               drag?.moved && !held && "transition-transform duration-150 motion-reduce:transition-none"
             )}

@@ -380,5 +380,7 @@
   "task-suggestions": { "title": "Task Suggestions", "description": "Tasks an assistant found in a conversation, to add one by one or all together.", "category": "AI agents" },
   "rollout-plan": { "title": "Rollout Plan", "description": "New sites that all need the same crew: see which ones slip and why, rearrange the line, and compare ways to win time back.", "category": "Projects" },
   "task-board": { "title": "Task Board", "description": "A team's home for work: nested spaces, a board, list and month view of the same tasks, and an assistant that answers about them.", "category": "Projects" },
-  "smart-inbox": { "title": "Smart Inbox", "description": "Email, chat and calls in one place, with the full thread, a short summary and to-dos pulled from what people wrote.", "category": "Inbox" }
+  "smart-inbox": { "title": "Smart Inbox", "description": "Email, chat and calls in one place, with the full thread, a short summary and to-dos pulled from what people wrote.", "category": "Inbox" },
+  "whiteboard": { "title": "Whiteboard", "description": "A shared board with notes, shapes, arrows, a pen, comments and live cursors, ready to use.", "category": "Canvas", "wide": true },
+  "node-editor": { "title": "Node Editor", "description": "A flow builder where people add steps, join them, set them up and watch a test run.", "category": "Canvas", "wide": true }
 }
