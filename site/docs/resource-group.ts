@@ -16,6 +16,7 @@ export default {
         { name: "options", type: "MenuItem[]", description: "Things that can be added. Leave out for a fixed group." },
         { name: "onRemove", type: "(id: string) => void", description: "Called when the person removes it." },
         { name: "inUse", type: "boolean", description: "Draws a dashed blue frame, for groups the current run touches." },
+        { name: "roomy", type: "boolean", description: "Taller rows with the remove button always in view, for phones." },
       ],
     },
   ],
