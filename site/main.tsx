@@ -60,14 +60,21 @@ function Screen() {
 }
 
 // A tab left open for days can ask for files that a newer version has replaced. Reloading gets the new version.
-addEventListener("vite:preloadError", (event) => {
+// Three a minute at most, so it never goes round in circles.
+addEventListener("vite:preloadError", async (event) => {
   try {
-    if (Date.now() - Number(sessionStorage.getItem("reloaded")) < 30_000) return
-    sessionStorage.setItem("reloaded", String(Date.now()))
+    const recent = (JSON.parse(sessionStorage.getItem("reloads") ?? "[]") as number[]).filter((time) => Date.now() - time < 60_000)
+    if (recent.length >= 3) return
+    sessionStorage.setItem("reloads", JSON.stringify([...recent, Date.now()]))
   } catch {
     return
   }
   event.preventDefault()
+  // Safari remembers a file that failed, even after a reload, until something else fetches it. Files that arrived have a timing entry.
+  const arrived = new Set(performance.getEntriesByType("resource").map((entry) => entry.name))
+  const links = document.querySelectorAll<HTMLLinkElement>("link[rel=modulepreload]")
+  const missing = [...links].map((link) => link.href).filter((href) => !arrived.has(href))
+  await Promise.race([Promise.allSettled(missing.map((href) => fetch(href))), new Promise((done) => setTimeout(done, 3000))])
   location.reload()
 })
 

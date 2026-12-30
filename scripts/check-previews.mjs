@@ -104,6 +104,11 @@ async function run(theme, part) {
         tab = await open(theme)
       }
       if (!problem) break
+      // Safari's engine keeps failing a file that was dropped once, so a fresh tab tells that apart from a broken component.
+      if (problem === "crashed") {
+        tab.page.close().catch(() => {})
+        tab = await open(theme)
+      }
     }
     if (!problem) continue
     const failure = `${name} (${theme}): ${problem}`
