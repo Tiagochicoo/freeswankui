@@ -70,6 +70,26 @@
       ]
     },
     {
+      "name": "badge",
+      "type": "registry:component",
+      "title": "Badge",
+      "description": "A small label in six soft tones, with an icon, a live dot or a count.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/badge.tsx",
+          "type": "registry:component",
+          "target": "components/swank/badge.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-chart",
       "type": "registry:component",
       "title": "Bar Chart",
@@ -90,6 +110,29 @@
       ]
     },
     {
+      "name": "breadcrumb",
+      "type": "registry:component",
+      "title": "Breadcrumb",
+      "description": "Where a page sits, with a long middle folded into a menu.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/breadcrumb.tsx",
+          "type": "registry:component",
+          "target": "components/swank/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",
@@ -106,6 +149,26 @@
           "path": "components/swank/button.tsx",
           "type": "registry:component",
           "target": "components/swank/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:component",
+      "title": "Card",
+      "description": "The base card, with a header, content and footer, that can be clicked or selected.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/card.tsx"
         }
       ]
     },
@@ -174,6 +237,29 @@
       ]
     },
     {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code Block",
+      "description": "Code to read and copy, with a file name, line numbers and highlighted lines.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/code-block.tsx",
+          "type": "registry:component",
+          "target": "components/swank/code-block.tsx"
+        }
+      ]
+    },
+    {
       "name": "color-picker",
       "type": "registry:component",
       "title": "Color Picker",
@@ -216,6 +302,50 @@
           "path": "components/swank/combobox.tsx",
           "type": "registry:component",
           "target": "components/swank/combobox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "command-menu",
+      "type": "registry:component",
+      "title": "Command Menu",
+      "description": "Search and run anything from one field, with groups and shortcuts.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/kbd"
+      ],
+      "files": [
+        {
+          "path": "components/swank/command-menu.tsx",
+          "type": "registry:component",
+          "target": "components/swank/command-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:component",
+      "title": "Context Menu",
+      "description": "The menu a right-click opens at the pointer, also by long press or Shift F10.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/context-menu.tsx",
+          "type": "registry:component",
+          "target": "components/swank/context-menu.tsx"
         }
       ]
     },
@@ -296,6 +426,54 @@
       ]
     },
     {
+      "name": "dialog",
+      "type": "registry:component",
+      "title": "Dialog",
+      "description": "A modal window with a fixed header and footer, and a confirm version.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/dialog.tsx",
+          "type": "registry:component",
+          "target": "components/swank/dialog.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:component",
+      "title": "Dropdown Menu",
+      "description": "Actions and choices behind a trigger, with icons, shortcuts, checks and submenus.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/kbd",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "components/swank/dropdown-menu.tsx"
+        }
+      ]
+    },
+    {
       "name": "dropzone",
       "type": "registry:component",
       "title": "Dropzone",
@@ -315,6 +493,26 @@
           "path": "components/swank/dropzone.tsx",
           "type": "registry:component",
           "target": "components/swank/dropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:component",
+      "title": "Empty State",
+      "description": "What a list or panel shows while it has nothing yet.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/empty-state.tsx",
+          "type": "registry:component",
+          "target": "components/swank/empty-state.tsx"
         }
       ]
     },
@@ -364,6 +562,69 @@
       ]
     },
     {
+      "name": "hover-card",
+      "type": "registry:component",
+      "title": "Hover Card",
+      "description": "A preview of what a link or name points to, on hover or keyboard focus.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/hover-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-button",
+      "type": "registry:component",
+      "title": "Icon Button",
+      "description": "A square button that is only an icon, with its label as the tooltip.",
+      "categories": [
+        "Buttons"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/swank/icon-button.tsx",
+          "type": "registry:component",
+          "target": "components/swank/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:component",
+      "title": "Kbd",
+      "description": "A key chip for shortcuts, with the right modifier for Mac and everyone else.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/kbd.tsx",
+          "type": "registry:component",
+          "target": "components/swank/kbd.tsx"
+        }
+      ]
+    },
+    {
       "name": "menu-select",
       "type": "registry:component",
       "title": "Menu Select",
@@ -406,6 +667,29 @@
           "path": "components/swank/month-grid.tsx",
           "type": "registry:component",
           "target": "components/swank/month-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notification-stack",
+      "type": "registry:component",
+      "title": "Notification Stack",
+      "description": "Notices stacked behind each other. Dismiss the front one to see the next.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/notification-stack.tsx",
+          "type": "registry:component",
+          "target": "components/swank/notification-stack.tsx"
         }
       ]
     },
@@ -550,6 +834,30 @@
       ]
     },
     {
+      "name": "pagination",
+      "type": "registry:component",
+      "title": "Pagination",
+      "description": "Page numbers for a long list, with the range you see and rows per page.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/menu-select"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pagination.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pagination.tsx"
+        }
+      ]
+    },
+    {
       "name": "panel",
       "type": "registry:component",
       "title": "Panel",
@@ -587,6 +895,50 @@
           "path": "components/swank/popover.tsx",
           "type": "registry:component",
           "target": "components/swank/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "profile-menu",
+      "type": "registry:component",
+      "title": "Profile Menu",
+      "description": "An account card with menu actions and how complete the profile is.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/profile-menu.tsx",
+          "type": "registry:component",
+          "target": "components/swank/profile-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress-tracker",
+      "type": "registry:component",
+      "title": "Progress Tracker",
+      "description": "An onboarding checklist with a progress bar and ticks that draw themselves.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/progress-tracker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/progress-tracker.tsx"
         }
       ]
     },
@@ -636,6 +988,46 @@
       ]
     },
     {
+      "name": "resizable",
+      "type": "registry:component",
+      "title": "Resizable",
+      "description": "Two panes with a line between them you can drag, with limits, folding and keys.",
+      "categories": [
+        "Layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/resizable.tsx",
+          "type": "registry:component",
+          "target": "components/swank/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:component",
+      "title": "Scroll Area",
+      "description": "Native scrolling with a slim scrollbar and soft fades at the edges.",
+      "categories": [
+        "Layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/scroll-area.tsx",
+          "type": "registry:component",
+          "target": "components/swank/scroll-area.tsx"
+        }
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:component",
       "title": "Segmented Control",
@@ -680,6 +1072,70 @@
       ]
     },
     {
+      "name": "separator",
+      "type": "registry:component",
+      "title": "Separator",
+      "description": "A thin line between groups, across or upright, with an optional word in the middle.",
+      "categories": [
+        "Layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/separator.tsx",
+          "type": "registry:component",
+          "target": "components/swank/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "setup-guide",
+      "type": "registry:component",
+      "title": "Setup Guide",
+      "description": "Setup tasks in groups that fold and strike through when done.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/tick-progress"
+      ],
+      "files": [
+        {
+          "path": "components/swank/setup-guide.tsx",
+          "type": "registry:component",
+          "target": "components/swank/setup-guide.tsx"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:component",
+      "title": "Skeleton",
+      "description": "Gray shapes in the size of the content, shown late so fast loads never flash.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/skeleton.tsx",
+          "type": "registry:component",
+          "target": "components/swank/skeleton.tsx"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:component",
       "title": "Sparkline",
@@ -696,6 +1152,26 @@
           "path": "components/swank/sparkline.tsx",
           "type": "registry:component",
           "target": "components/swank/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spinner",
+      "type": "registry:component",
+      "title": "Spinner",
+      "description": "A small turning arc for work that runs right now.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/spinner.tsx",
+          "type": "registry:component",
+          "target": "components/swank/spinner.tsx"
         }
       ]
     },
@@ -924,6 +1400,53 @@
       ]
     },
     {
+      "name": "tips-panel",
+      "type": "registry:component",
+      "title": "Tips Panel",
+      "description": "Short tips with one action each, which turn into a done state.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tips-panel.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tips-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toaster",
+      "type": "registry:component",
+      "title": "Toaster",
+      "description": "Toasts from anywhere, with promises, undo and a stack that fans out on hover.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/toaster.tsx",
+          "type": "registry:component",
+          "target": "components/swank/toaster.tsx"
+        }
+      ]
+    },
+    {
       "name": "toggle-group",
       "type": "registry:component",
       "title": "Toggle Group",
@@ -940,6 +1463,72 @@
           "path": "components/swank/toggle-group.tsx",
           "type": "registry:component",
           "target": "components/swank/toggle-group.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "A small label for a control, on hover after a short wait and at once on keyboard focus.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/kbd",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tooltip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tree-view",
+      "type": "registry:component",
+      "title": "Tree View",
+      "description": "Nested folders and files with indent guides, arrow keys and type-ahead.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tree-view.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tree-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:component",
+      "title": "Usage Meter",
+      "description": "Plan usage by category, with a daily trend and a button that speaks up near the limit.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "components/swank/usage-meter.tsx",
+          "type": "registry:component",
+          "target": "components/swank/usage-meter.tsx"
         }
       ]
     }
