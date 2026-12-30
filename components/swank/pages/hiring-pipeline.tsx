@@ -247,7 +247,9 @@ export function HiringPipeline() {
           )}
           <KanbanBoard
             className={cn(
-              "min-h-0 flex-1 px-4 pb-4 [&>section]:h-max [&>section]:min-h-full [&>section>header]:sticky [&>section>header]:top-0 [&>section>header]:z-10 [&>section>header]:shrink-0 [&>section>header]:rounded-lg [&>section>header]:bg-[color-mix(in_oklab,var(--foreground)_3%,var(--background))] max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-px-4 sm:px-6 max-sm:[&>section]:min-w-[82%] max-sm:[&>section]:snap-start",
+              "grid min-h-0 flex-1 auto-cols-[minmax(13rem,1fr)] grid-flow-col px-4 pb-4 max-sm:snap-x max-sm:snap-mandatory max-sm:auto-cols-[82%] max-sm:scroll-px-4 sm:px-6 [&>section]:max-sm:snap-start",
+              // The stage names stay in view while the cards scroll under them.
+              "[&>section>header]:sticky [&>section>header]:top-0 [&>section>header]:z-10 [&>section>header]:rounded-lg [&>section>header]:bg-[color-mix(in_oklab,var(--foreground)_3%,var(--background))]",
               shown.length === 0 && "hidden"
             )}
             label="Candidates"
