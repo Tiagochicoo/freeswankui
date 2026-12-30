@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Check, Plus, X } from "lucide-react"
+import { Check, ChevronsUpDown, Plus, X } from "lucide-react"
 
 import { fieldClass, FormField } from "@/components/swank/form-field"
 import { floating } from "@/components/swank/popover"
@@ -19,6 +19,9 @@ export type ComboboxProps = {
   /** Adds a "Create" row for text that matches nothing. */
   onCreate?: (text: string) => void
   placeholder?: string
+  hint?: string
+  error?: string
+  disabled?: boolean
   className?: string
 }
 
@@ -34,7 +37,7 @@ function Match({ text, query }: { text: string; query: string }) {
   )
 }
 
-export function Combobox({ label, options, value, onValueChange, multiple, onCreate, placeholder = "Search...", className }: ComboboxProps) {
+export function Combobox({ label, options, value, onValueChange, multiple, onCreate, placeholder = "Search...", hint, error, disabled, className }: ComboboxProps) {
   const id = React.useId()
   const list = React.useRef<HTMLUListElement>(null)
   const input = React.useRef<HTMLInputElement>(null)
@@ -51,6 +54,15 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
     else list.current?.hidePopover()
   }, [open])
 
+  const go = (index: number) => {
+    setCursor(index)
+    document.getElementById(`${id}-${index}`)?.scrollIntoView({ block: "nearest" })
+  }
+  const show = () => {
+    if (open || disabled) return
+    setCursor(Math.max(0, multiple ? 0 : options.findIndex((option) => option.value === value[0])))
+    setOpen(true)
+  }
   const choose = (index: number) => {
     const option = found[index]
     if (!option) {
@@ -58,24 +70,27 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
       onCreate?.(query.trim())
     } else if (multiple) onValueChange(value.includes(option.value) ? value.filter((v) => v !== option.value) : [...value, option.value])
     else onValueChange([option.value])
+    // The list grows back to full length, so keep the mark on the option just pressed.
+    if (multiple) setCursor(Math.max(0, options.indexOf(option)))
     setQuery("")
     if (!multiple) setOpen(false)
   }
 
   return (
-    <FormField label={label} className={className}>
+    <FormField label={label} hint={hint} error={error} className={className}>
       {(control) => (
         <>
-          <div className={cn(fieldClass, "flex-wrap gap-1.5 px-2 py-1")} onClick={() => input.current?.focus()}>
+          <div className={cn(fieldClass, "relative cursor-text flex-wrap gap-1.5 py-1 pr-9 pl-1.5")} onClick={() => input.current?.focus()}>
             {multiple &&
               picked.map((option) => (
-                <span key={option.value} className="inline-flex h-6 items-center gap-1 rounded-md bg-muted pr-0.5 pl-2 text-xs font-medium">
+                <span key={option.value} className="inline-flex h-6 items-center gap-0.5 rounded-[5px] bg-foreground/7 pr-0.5 pl-2 text-xs font-medium transition-[scale,opacity] duration-200 dark:bg-white/12 starting:scale-90 starting:opacity-0 motion-reduce:transition-none">
                   {option.label}
                   <button
                     type="button"
                     aria-label={`Remove ${option.label}`}
                     onClick={() => onValueChange(value.filter((v) => v !== option.value))}
-                    className="rounded p-0.5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    disabled={disabled}
+                    className="relative rounded p-0.5 text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <X aria-hidden className="size-3" />
                   </button>
@@ -87,11 +102,12 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
               role="combobox"
               aria-expanded={open}
               aria-controls={`${id}-list`}
-              aria-activedescendant={open ? `${id}-${cursor}` : undefined}
+              aria-activedescendant={open && count ? `${id}-${cursor}` : undefined}
               autoComplete="off"
               placeholder={multiple && picked.length ? "" : placeholder}
               value={open || multiple ? query : (picked[0]?.label ?? "")}
-              onClick={() => setOpen(true)}
+              disabled={disabled}
+              onClick={show}
               onBlur={() => {
                 setOpen(false)
                 setQuery("")
@@ -106,15 +122,16 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
                 else if (event.key === "Escape" || event.key === "Tab") setOpen(false)
                 else if (event.key === "ArrowDown" || event.key === "ArrowUp") {
                   event.preventDefault()
-                  setOpen(true)
-                  if (open) setCursor((cursor + (event.key === "ArrowDown" ? 1 : -1) + count) % Math.max(1, count))
+                  if (!open) show()
+                  else if (count) go((cursor + (event.key === "ArrowDown" ? 1 : -1) + count) % count)
                 } else if (event.key === "Enter" && open) {
                   event.preventDefault()
                   choose(cursor)
                 }
               }}
-              className="h-7 min-w-20 flex-1 bg-transparent px-1 outline-none placeholder:text-muted-foreground"
+              className="h-7 min-w-16 flex-1 truncate bg-transparent px-1.5 outline-none placeholder:text-muted-foreground"
             />
+            <ChevronsUpDown aria-hidden className="pointer-events-none absolute top-1/2 right-2.5 size-3.5 -translate-y-1/2 text-muted-foreground" />
           </div>
           <ul
             ref={list}
@@ -124,12 +141,12 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
             aria-label={label}
             aria-multiselectable={multiple}
             onPointerDown={(event) => event.preventDefault()}
-            className={cn(floating(), "max-h-72 w-72 overflow-auto p-1")}
+            className={cn(floating(), "max-h-72 w-[anchor-size(width)] min-w-56 overflow-y-auto overscroll-contain p-1")}
           >
             {found.map((option, i) => (
               <React.Fragment key={option.value}>
                 {option.group && option.group !== found[i - 1]?.group && (
-                  <li role="presentation" className="px-2 pt-2 pb-1 text-[11px] text-muted-foreground">
+                  <li role="presentation" className="px-2 pt-2 pb-1 text-[11px] leading-4 text-muted-foreground">
                     {option.group}
                   </li>
                 )}
@@ -139,13 +156,13 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
                   aria-selected={value.includes(option.value)}
                   onPointerMove={() => setCursor(i)}
                   onClick={() => choose(i)}
-                  className={cn("flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2", i === cursor && "bg-accent text-accent-foreground")}
+                  className={cn("flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2 pointer-coarse:h-10", i === cursor && "bg-accent text-accent-foreground")}
                 >
-                  <span className="font-medium">
+                  <span className="font-medium whitespace-nowrap">
                     <Match text={option.label} query={query} />
                   </span>
                   <span className="min-w-0 truncate text-xs text-muted-foreground">{option.detail}</span>
-                  {value.includes(option.value) && <Check aria-hidden className="ml-auto size-3.5" />}
+                  {value.includes(option.value) && <Check aria-hidden strokeWidth={2.5} className="ml-auto size-3.5 shrink-0" />}
                 </li>
               </React.Fragment>
             ))}
@@ -156,7 +173,7 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
                 aria-selected={false}
                 onPointerMove={() => setCursor(found.length)}
                 onClick={() => choose(found.length)}
-                className={cn("flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2", cursor === found.length && "bg-accent")}
+                className={cn("flex h-8 cursor-pointer items-center gap-2 rounded-lg px-2 pointer-coarse:h-10", cursor === found.length && "bg-accent", found.length > 0 && "mt-1")}
               >
                 <Plus aria-hidden className="size-3.5" />
                 Create "{query.trim()}"

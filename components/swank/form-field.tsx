@@ -14,7 +14,7 @@ export const fieldClass =
   "has-[[aria-invalid=true]]:ring-red-500 has-[[aria-invalid=true]:focus]:outline-red-500/20 aria-invalid:ring-red-500 aria-invalid:focus-visible:outline-red-500/20",
   "has-[:is(input,textarea):disabled]:bg-muted/60 has-[:is(input,textarea):disabled]:opacity-60 has-[:is(input,textarea):disabled]:shadow-none disabled:bg-muted/60 disabled:opacity-60 disabled:shadow-none",
   // Under 16px iOS zooms into a field when it gets focus.
-  "motion-reduce:transition-none pointer-coarse:min-h-10 pointer-coarse:[&_:is(input,textarea)]:text-base"
+  "motion-reduce:transition-none pointer-coarse:min-h-10 pointer-coarse:text-base"
 )
 
 export type ControlProps = { id: string; "aria-describedby"?: string; "aria-invalid"?: true; required?: boolean }

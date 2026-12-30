@@ -34,6 +34,8 @@ export type MonthGridProps = {
   weekStart?: 0 | 1
   previous?: boolean
   next?: boolean
+  /** Puts the keyboard on the chosen day right away. */
+  autoFocus?: boolean
   className?: string
 }
 
@@ -51,6 +53,7 @@ export function MonthGrid({
   weekStart = 1,
   previous = true,
   next = true,
+  autoFocus,
   className,
 }: MonthGridProps) {
   const grid = React.useRef<HTMLDivElement>(null)
@@ -67,12 +70,16 @@ export function MonthGrid({
     if (focus) grid.current?.querySelector<HTMLElement>("[tabindex='0']")?.focus()
   }, [focus])
 
+  React.useEffect(() => {
+    if (autoFocus) grid.current?.querySelector<HTMLElement>("[tabindex='0']")?.focus()
+  }, [autoFocus])
+
   const move = (date: Date) => {
     if (!inMonth(date)) onMonthChange(date)
     setFocus(date)
   }
   return (
-    <div className={cn("w-60 text-[13px]", className)}>
+    <div className={cn("w-63 max-w-full text-[13px]", className)}>
       <div className="mb-2 flex h-7 items-center justify-between">
         <SwankButton
           variant="ghost"
@@ -106,6 +113,8 @@ export function MonthGrid({
             ArrowRight: addDays(stop, 1),
             ArrowUp: addDays(stop, -7),
             ArrowDown: addDays(stop, 7),
+            Home: addDays(stop, -((stop.getDay() - weekStart + 7) % 7)),
+            End: addDays(stop, 6 - ((stop.getDay() - weekStart + 7) % 7)),
             PageUp: addMonths(stop, -1),
             PageDown: addMonths(stop, 1),
           }
@@ -123,7 +132,7 @@ export function MonthGrid({
         </div>
         {weeks.map((week) => (
           <div key={week[0].getTime()} role="row" className="grid grid-cols-7">
-            {week.map((date) => {
+            {week.map((date, column) => {
               if (!inMonth(date)) return <span key={date.getTime()} role="gridcell" className="h-8" />
               const edge = sameDay(date, selected) || sameDay(date, range?.start) || sameDay(date, range?.end)
               const inside = range && daysBetween(range.start, date) >= 0 && daysBetween(date, range.end) >= 0
@@ -134,23 +143,28 @@ export function MonthGrid({
                   aria-selected={edge || inside}
                   className={cn(
                     "py-px",
-                    inside && "bg-muted",
-                    sameDay(date, range?.start) && "rounded-l-lg",
-                    sameDay(date, range?.end) && "rounded-r-lg"
+                    inside && "bg-foreground/6 bg-clip-content dark:bg-white/9",
+                    // The band is rounded wherever it starts or stops, also at the end of a week or a month.
+                    (sameDay(date, range?.start) || column === 0 || date.getDate() === 1) && "rounded-l-lg",
+                    (sameDay(date, range?.end) || column === 6 || !inMonth(addDays(date, 1))) && "rounded-r-lg"
                   )}
                 >
                   <button
                     type="button"
                     tabIndex={sameDay(date, stop) ? 0 : -1}
-                    disabled={off(date)}
+                    aria-disabled={off(date) || undefined}
                     aria-label={date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
                     aria-current={sameDay(date, today) ? "date" : undefined}
-                    onClick={() => onSelect(date)}
+                    onClick={() => {
+                      if (off(date)) return
+                      setFocus(undefined)
+                      onSelect(date)
+                    }}
                     onPointerEnter={() => onHover?.(date)}
                     className={cn(
-                      "relative flex h-7.5 w-full items-center justify-center rounded-lg tabular-nums outline-none hover:bg-foreground/8 focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:text-muted-foreground/50 disabled:line-through",
-                      edge && "bg-primary font-medium text-primary-foreground hover:bg-primary",
-                      sameDay(date, today) && "after:absolute after:bottom-1 after:size-1 after:rounded-full after:bg-current"
+                      "relative flex h-7.5 w-full cursor-pointer items-center justify-center rounded-lg tabular-nums transition-colors duration-100 hover:bg-foreground/8 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring aria-disabled:cursor-default aria-disabled:text-muted-foreground/45 aria-disabled:hover:bg-transparent",
+                      edge && "bg-primary bg-linear-to-b from-white/13 to-white/0 font-medium text-primary-foreground shadow-[0_1px_3px_rgb(0_0_0/0.25)] hover:bg-primary dark:from-white/70",
+                      sameDay(date, today) && "font-semibold after:absolute after:bottom-[3px] after:h-0.5 after:w-2.5 after:rounded-full after:bg-blue-500"
                     )}
                   >
                     {date.getDate()}

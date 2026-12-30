@@ -2271,10 +2271,13 @@
       "categories": [
         "Inputs"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/form-field",
         "Tiagochicoo/freeswankui/popover"
       ],
       "files": [
@@ -9408,7 +9411,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/form-field"
       ],
       "files": [
         {

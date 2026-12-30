@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Search } from "lucide-react"
 
+import { fieldClass } from "@/components/swank/form-field"
 import { cn } from "@/lib/utils"
 
 export type PaletteStep = { id: string; label: string; icon: React.ReactNode; /** Shown as a tooltip and searched too. */ hint?: string }
@@ -31,7 +32,7 @@ export function StepPalette({ title = "Steps", groups, onAdd, className }: StepP
           <h3 className="font-medium">{title}</h3>
           <span className="text-xs text-muted-foreground">Click, or drag it in</span>
         </div>
-        <label className="flex h-9 items-center gap-2 rounded-xl bg-muted/60 px-3 focus-within:ring-2 focus-within:ring-ring">
+        <label className={fieldClass}>
           <Search aria-hidden className="size-3.5 text-muted-foreground" />
           <input
             aria-label={`Find in ${title.toLowerCase()}`}
@@ -57,9 +58,9 @@ export function StepPalette({ title = "Steps", groups, onAdd, className }: StepP
                     event.dataTransfer.setData(stepDataType, step.id)
                     event.dataTransfer.effectAllowed = "copy"
                   }}
-                  className="flex h-9 w-full cursor-grab items-center gap-2 rounded-xl bg-card px-1.5 text-left shadow-xs ring-1 ring-border/80 outline-none transition-[background-color,scale] hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] motion-reduce:transition-none"
+                  className="flex h-9 w-full cursor-grab items-center gap-2 rounded-[10px] bg-card px-1.5 text-left shadow-[0_1px_2px_rgb(0_0_0/0.06)] ring-1 ring-border outline-none transition-[background-color,box-shadow,scale] duration-150 hover:ring-foreground/20 hover:shadow-[0_2px_6px_-1px_rgb(0_0_0/0.1)] active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] motion-reduce:transition-none"
                 >
-                  <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-muted [&_svg]:size-3.5">
+                  <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground/6 [&_svg]:size-3.5 dark:bg-white/10">
                     {step.icon}
                   </span>
                   <span className="truncate">{step.label}</span>

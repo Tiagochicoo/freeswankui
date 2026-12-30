@@ -5,7 +5,7 @@ import { CalendarIcon } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { addDays, addMonths, daysBetween, MonthGrid, sameDay } from "@/components/swank/month-grid"
-import { floating } from "@/components/swank/popover"
+import { aim, floating } from "@/components/swank/popover"
 import { SegmentedControl } from "@/components/swank/segmented-control"
 import { cn } from "@/lib/utils"
 
@@ -49,21 +49,30 @@ export function DateRangePanel({
   const [draft, setDraft] = React.useState(value)
   const [anchor, setAnchor] = React.useState<Date>()
   const [month, setMonth] = React.useState(() => addMonths(value.end, -1))
+  const [preset, setPreset] = React.useState<string>()
   const [comparison, setComparison] = React.useState<Comparison>("Off")
   const span = (a: Date, b: Date) => (daysBetween(a, b) < 0 ? { start: b, end: a } : { start: a, end: b })
   const select = (date: Date) => {
     setDraft(anchor ? span(anchor, date) : { start: date, end: date })
     setAnchor(anchor ? undefined : date)
+    setPreset(undefined)
   }
   const today = new Date()
+  // Two presets can cover the same days, so the one that was pressed wins.
+  const current =
+    preset ??
+    presets.find(([, make]) => {
+      const range = make(today)
+      return !anchor && sameDay(range.start, draft.start) && sameDay(range.end, draft.end)
+    })?.[0]
   const shared = { range: draft, onSelect: select, onHover: (date: Date) => anchor && setDraft(span(anchor, date)) }
   return (
-    <div className={cn("w-fit max-w-full overflow-hidden rounded-xl bg-popover text-[13px] text-popover-foreground", className)}>
+    <div className={cn("w-fit max-w-full min-w-0 overflow-hidden rounded-xl bg-popover text-[13px] text-popover-foreground max-sm:w-72", className)}>
       <div className="flex max-sm:flex-col">
-        <ul className="shrink-0 border-border/70 p-2 max-sm:flex max-sm:overflow-x-auto max-sm:border-b sm:w-32 sm:border-r">
+        <ul className="shrink-0 space-y-px border-foreground/8 p-2 max-sm:flex max-sm:gap-1 max-sm:overflow-x-auto max-sm:border-b max-sm:[scrollbar-width:none] sm:w-34 sm:border-r">
           {presets.map(([name, make]) => {
             const range = make(today)
-            const active = !anchor && sameDay(range.start, draft.start) && sameDay(range.end, draft.end)
+            const active = name === current
             return (
               <li key={name}>
                 <button
@@ -71,12 +80,13 @@ export function DateRangePanel({
                   aria-pressed={active}
                   onClick={() => {
                     setDraft(range)
+                    setPreset(name)
                     setAnchor(undefined)
                     setMonth(addMonths(range.end, -1))
                   }}
                   className={cn(
-                    "h-8 w-full rounded-lg px-2.5 text-left whitespace-nowrap outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
-                    active && "bg-muted font-medium"
+                    "h-8 w-full cursor-pointer rounded-lg px-2.5 text-left whitespace-nowrap text-muted-foreground transition-colors outline-none hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                    active && "bg-foreground/7 font-medium text-foreground"
                   )}
                 >
                   {name}
@@ -85,22 +95,25 @@ export function DateRangePanel({
             )
           })}
         </ul>
-        <div className="flex gap-6 p-3">
+        <div className="flex justify-center gap-6 p-3">
           <MonthGrid {...shared} month={month} onMonthChange={setMonth} next={false} className="max-sm:hidden" />
-          <MonthGrid {...shared} month={addMonths(month, 1)} onMonthChange={(next) => setMonth(addMonths(next, -1))} previous={false} />
+          <MonthGrid {...shared} month={addMonths(month, 1)} onMonthChange={(next) => setMonth(addMonths(next, -1))} previous={false} className="max-sm:hidden" />
+          {/* One month on a phone, with both arrows. */}
+          <MonthGrid {...shared} month={addMonths(month, 1)} onMonthChange={(next) => setMonth(addMonths(next, -1))} className="sm:hidden" />
         </div>
       </div>
-      <div className="flex flex-wrap items-center gap-2 border-t border-border/70 p-3">
+      <div className="flex flex-wrap items-center gap-2 border-t border-foreground/8 bg-muted/40 p-3">
         <span aria-live="polite" className="font-medium">
           {formatRange(draft)}
         </span>
-        <span className="text-muted-foreground tabular-nums">{daysBetween(draft.start, draft.end) + 1} days</span>
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <span className="text-muted-foreground tabular-nums">{daysBetween(draft.start, draft.end) + 1} {sameDay(draft.start, draft.end) ? "day" : "days"}</span>
+        <div className="ml-auto flex flex-wrap items-center gap-2 max-sm:w-full max-sm:[&>button]:flex-1">
           <SegmentedControl
             label="Compare with"
             options={["Off", "Previous period", "Previous year"]}
             value={comparison}
             onValueChange={setComparison}
+            className="max-sm:w-full max-sm:[&>label]:flex-1 max-sm:[&>label]:px-1"
           />
           {onCancel && <SwankButton onClick={onCancel}>Cancel</SwankButton>}
           <SwankButton variant="primary" onClick={() => onApply(draft, comparison)}>
@@ -118,7 +131,7 @@ export function DateRangePicker({ value, onValueChange, className }: DateRangePi
   const close = () => panel.current?.hidePopover()
   return (
     <>
-      <SwankButton popoverTarget={id} aria-haspopup="dialog" className={className}>
+      <SwankButton popoverTarget={id} aria-haspopup="dialog" className={cn("tabular-nums", className)}>
         <CalendarIcon className="text-muted-foreground" />
         {formatRange(value)}
       </SwankButton>
@@ -128,7 +141,8 @@ export function DateRangePicker({ value, onValueChange, className }: DateRangePi
         popover="auto"
         role="dialog"
         aria-label="Date range"
-        className={cn(floating("bottom-end"), "max-w-[calc(100vw-1rem)] overflow-auto")}
+        onToggle={(event) => event.newState === "open" && aim(event.currentTarget)}
+        className={cn(floating("bottom-end"), "max-h-[85dvh] overflow-auto")}
       >
         <DateRangePanel
           key={value.start.getTime() + value.end.getTime()}

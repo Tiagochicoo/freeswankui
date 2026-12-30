@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Clock } from "lucide-react"
+import { Check, Clock } from "lucide-react"
 
 import { fieldClass, FormField } from "@/components/swank/form-field"
 import { floating } from "@/components/swank/popover"
@@ -37,23 +37,27 @@ export type TimePickerProps = {
   max?: number
   clock?: 12 | 24
   hint?: string
+  error?: string
+  disabled?: boolean
   className?: string
 }
 
-export function TimePicker({ label, value, onValueChange, step = 30, min = 0, max = 1439, clock = 12, hint, className }: TimePickerProps) {
+export function TimePicker({ label, value, onValueChange, step = 30, min = 0, max = 1439, clock = 12, hint, error, disabled, className }: TimePickerProps) {
   const id = React.useId()
   const input = React.useRef<HTMLInputElement>(null)
   const list = React.useRef<HTMLUListElement>(null)
   const [draft, setDraft] = React.useState<string>()
   const [open, setOpen] = React.useState(false)
   const times = Array.from({ length: Math.floor((max - min) / step) + 1 }, (_, i) => min + i * step)
-  const near = times.reduce((best, time, i) => (Math.abs(time - value) < Math.abs(times[best] - value) ? i : best), 0)
+  // Follows what is being typed, so the list shows what Enter would pick.
+  const aimed = (draft === undefined ? undefined : parseTime(draft)) ?? value
+  const near = times.reduce((best, time, i) => (Math.abs(time - aimed) < Math.abs(times[best] - aimed) ? i : best), 0)
 
   React.useEffect(() => {
     if (!open) return list.current?.hidePopover()
     list.current?.showPopover({ source: input.current!.parentElement! })
     const row = list.current?.children[near] as HTMLElement | undefined
-    if (row && list.current) list.current.scrollTop = row.offsetTop - 60
+    if (row && list.current) list.current.scrollTop = row.offsetTop - 96
   }, [open, near])
 
   const commit = () => {
@@ -63,7 +67,7 @@ export function TimePicker({ label, value, onValueChange, step = 30, min = 0, ma
     setOpen(false)
   }
   return (
-    <FormField label={label} hint={hint} className={className}>
+    <FormField label={label} hint={hint} error={error} className={className}>
       {(control) => (
         <>
           <div className={fieldClass}>
@@ -77,7 +81,9 @@ export function TimePicker({ label, value, onValueChange, step = 30, min = 0, ma
               aria-activedescendant={open ? `${id}-${near}` : undefined}
               autoComplete="off"
               value={draft ?? formatTime(value, clock)}
+              disabled={disabled}
               onClick={() => setOpen(true)}
+              onFocus={(event) => event.target.select()}
               onChange={(event) => setDraft(event.target.value)}
               onBlur={commit}
               onKeyDown={(event) => {
@@ -87,6 +93,8 @@ export function TimePicker({ label, value, onValueChange, step = 30, min = 0, ma
                   event.preventDefault()
                   setOpen(true)
                   setDraft(undefined)
+                  // Keeps the text selected, so typing starts a new time.
+                  requestAnimationFrame(() => input.current?.select())
                   onValueChange(times[Math.min(times.length - 1, Math.max(0, near + (event.key === "ArrowDown" ? 1 : -1)))])
                 }
               }}
@@ -100,7 +108,7 @@ export function TimePicker({ label, value, onValueChange, step = 30, min = 0, ma
             role="listbox"
             aria-label={label}
             onPointerDown={(event) => event.preventDefault()}
-            className={cn(floating(), "max-h-56 w-36 overflow-auto p-1")}
+            className={cn(floating(), "max-h-57 w-[anchor-size(width)] min-w-32 overflow-y-auto overscroll-contain p-1")}
           >
             {times.map((time, i) => (
               <li
@@ -114,11 +122,12 @@ export function TimePicker({ label, value, onValueChange, step = 30, min = 0, ma
                   setOpen(false)
                 }}
                 className={cn(
-                  "flex h-8 cursor-pointer items-center rounded-lg px-2 tabular-nums hover:bg-accent",
+                  "flex h-8 cursor-pointer items-center justify-between rounded-lg px-2 tabular-nums hover:bg-foreground/4 pointer-coarse:h-10",
                   i === near && "bg-accent font-medium"
                 )}
               >
                 {formatTime(time, clock)}
+                {time === value && <Check aria-hidden strokeWidth={2.5} className="size-3.5" />}
               </li>
             ))}
           </ul>

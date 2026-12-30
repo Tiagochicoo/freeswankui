@@ -17,9 +17,9 @@ export type RatingProps = {
 function Stars({ fill }: { fill: number }) {
   return (
     <span aria-hidden className="relative block size-5">
-      <Star className="absolute size-5 fill-foreground/10 stroke-none" />
+      <Star strokeWidth={1.25} className="absolute size-5 fill-foreground/8 stroke-foreground/18" />
       <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
-        <Star className="size-5 fill-amber-400 stroke-none" />
+        <Star strokeWidth={1.25} className="size-5 fill-amber-400 stroke-amber-500 drop-shadow-[0_1px_1px_rgb(180_83_9/0.25)]" />
       </span>
     </span>
   )
@@ -44,7 +44,7 @@ export function Rating({ label, value, onValueChange, max = 5, className }: Rati
         <label
           key={n}
           onPointerEnter={() => setHover(n)}
-          className="cursor-pointer rounded px-px transition-transform active:scale-90 has-focus-visible:ring-2 has-focus-visible:ring-ring"
+          className="cursor-pointer rounded-md px-0.5 py-1 transition-[scale] duration-200 ease-[cubic-bezier(0.2,1.6,0.4,1)] hover:scale-118 has-focus-visible:outline-2 has-focus-visible:outline-ring active:scale-90 motion-reduce:transition-none pointer-coarse:px-1.5 pointer-coarse:py-2.5"
         >
           <input
             type="radio"
@@ -82,7 +82,7 @@ export function ThumbRating({
             aria-label={side === "up" ? "Good answer" : "Bad answer"}
             aria-pressed={value === side}
             onClick={() => onValueChange(value === side ? undefined : side)}
-            className="flex size-7 items-center justify-center rounded-lg text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-pressed:text-foreground"
+            className="relative flex size-7 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-[scale,background-color,color] duration-200 outline-none after:absolute after:-inset-0.5 hover:bg-foreground/[0.055] hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-85 aria-pressed:text-foreground motion-reduce:transition-none"
           >
             <Icon aria-hidden className={cn("size-3.5", value === side && "fill-current")} />
           </button>

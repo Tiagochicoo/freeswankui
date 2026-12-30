@@ -5,7 +5,7 @@ import { ChevronRight, ListFilter, X } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { Checkbox } from "@/components/swank/checkbox"
-import { floating } from "@/components/swank/popover"
+import { aim, floating } from "@/components/swank/popover"
 import { cn } from "@/lib/utils"
 
 export type FilterGroup = { name: string; options: string[] }
@@ -24,21 +24,28 @@ export function FilterMenu({ groups, value, onValueChange, className }: FilterMe
     <div className={cn("flex flex-wrap items-center gap-1.5 text-[13px]", className)}>
       <SwankButton popoverTarget={id} aria-haspopup="dialog">
         <ListFilter />
-        Filter{active.length > 0 && <span className="rounded bg-foreground/10 px-1 text-[11px] tabular-nums">{active.length}</span>}
+        Filter{active.length > 0 && <span className="-mr-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-[5px] bg-primary px-1 text-[11px] text-primary-foreground tabular-nums">{active.length}</span>}
       </SwankButton>
-      <div id={id} popover="auto" role="dialog" aria-label="Filters" className={cn(floating(), "max-h-80 w-60 overflow-auto p-1.5")}>
+      <div
+        id={id}
+        popover="auto"
+        role="dialog"
+        aria-label="Filters"
+        onToggle={(event) => event.newState === "open" && event.target === event.currentTarget && aim(event.currentTarget)}
+        className={cn(floating(), "max-h-96 w-60 overflow-y-auto overscroll-contain p-1")}>
         {groups.map((group, i) => (
-          <details key={group.name} open={i < 2} className="group/f">
-            <summary className="flex h-8 cursor-pointer list-none items-center gap-2 rounded-lg px-2 font-medium outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring">
+          <details key={group.name} open={i < 2} className="group/f not-first:mt-1 not-first:border-t not-first:border-foreground/8 not-first:pt-1">
+            <summary className="flex h-8 cursor-pointer list-none items-center gap-2 rounded-lg px-2 text-xs font-medium text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
               {group.name}
               {(value[group.name]?.length ?? 0) > 0 && <span className="text-xs text-muted-foreground tabular-nums">{value[group.name].length}</span>}
               <ChevronRight aria-hidden className="ml-auto size-3.5 text-muted-foreground transition-[rotate] group-open/f:rotate-90" />
             </summary>
-            <div className="space-y-2 px-2 pt-1 pb-3">
+            <div className="pb-1">
               {group.options.map((option) => (
                 <Checkbox
                   key={option}
-                  label={option}
+                  label={<span className="font-normal">{option}</span>}
+                  className="rounded-lg px-2 py-1.5 hover:bg-foreground/5"
                   checked={value[group.name]?.includes(option) ?? false}
                   onCheckedChange={() => toggle(group.name, option)}
                 />
@@ -48,14 +55,14 @@ export function FilterMenu({ groups, value, onValueChange, className }: FilterMe
         ))}
       </div>
       {active.map(({ group, option }) => (
-        <span key={group + option} className="inline-flex h-8 items-center gap-1 rounded-lg bg-muted pr-1 pl-2.5">
+        <span key={group + option} className="inline-flex h-8 items-center gap-1 rounded-lg bg-foreground/[0.055] pr-1 pl-2.5 transition-[scale,opacity] duration-200 starting:scale-95 starting:opacity-0 motion-reduce:transition-none dark:bg-white/10">
           <span className="text-muted-foreground">{group}</span>
           <span className="font-medium">{option}</span>
           <button
             type="button"
             aria-label={`Remove ${group} ${option}`}
             onClick={() => toggle(group, option)}
-            className="rounded p-1 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative rounded-md p-1.5 text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X aria-hidden className="size-3" />
           </button>

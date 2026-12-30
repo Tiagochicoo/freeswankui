@@ -27,6 +27,19 @@ export function StepperForm({ label, steps, onFinish, done, finishLabel = "Finis
   const [at, setAt] = React.useState(0)
   const [error, setError] = React.useState<string>()
   const step = steps[at]
+  const body = React.useRef<HTMLDivElement>(null)
+  const moved = React.useRef(false)
+  // The button that was pressed is gone, so put the keyboard on the first field of the new step.
+  React.useEffect(() => {
+    if (!moved.current) return
+    const field = body.current?.querySelector<HTMLElement>("input:checked, input:not([type=radio]), textarea, select, button")
+    ;(field ?? body.current)?.focus({ preventScroll: true })
+  }, [at])
+  const go = (to: number) => {
+    moved.current = true
+    setError(undefined)
+    setAt(to)
+  }
   return (
     <form
       aria-label={label}
@@ -36,7 +49,7 @@ export function StepperForm({ label, steps, onFinish, done, finishLabel = "Finis
         const problem = step?.validate?.()
         setError(problem)
         if (problem) return
-        setAt(at + 1)
+        go(at + 1)
         if (at === steps.length - 1) onFinish()
       }}
       className={cn("w-full rounded-2xl bg-card p-5 text-[13px] shadow-xs ring-1 ring-border/70", className)}
@@ -46,15 +59,19 @@ export function StepperForm({ label, steps, onFinish, done, finishLabel = "Finis
           <li key={item.title} aria-current={i === at ? "step" : undefined} className="flex items-center gap-2 not-last:flex-1">
             <span
               className={cn(
-                "flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums transition-colors",
-                i < at ? "bg-emerald-600 text-white" : i === at ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
+                "flex size-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold tabular-nums transition-[background-color,color,box-shadow] duration-300 motion-reduce:transition-none",
+                i < at
+                  ? "bg-emerald-600 text-white"
+                  : i === at
+                    ? "bg-primary text-primary-foreground ring-4 ring-foreground/8"
+                    : "text-muted-foreground inset-ring inset-ring-foreground/20"
               )}
             >
               {i < at ? <Check aria-label={`${item.title}, done`} className="size-3" strokeWidth={3} /> : i + 1}
             </span>
             {i < steps.length - 1 && (
-              <span aria-hidden className="mr-2 h-px flex-1 bg-border">
-                <span className={cn("block h-px bg-emerald-600 transition-[width] duration-300", i < at ? "w-full" : "w-0")} />
+              <span aria-hidden className="mr-2 h-0.5 flex-1 overflow-hidden rounded-full bg-foreground/8">
+                <span className={cn("block h-full rounded-full bg-emerald-600 transition-[width] duration-500 ease-out motion-reduce:transition-none", i < at ? "w-full" : "w-0")} />
               </span>
             )}
           </li>
@@ -63,11 +80,14 @@ export function StepperForm({ label, steps, onFinish, done, finishLabel = "Finis
       {step ? (
         <div
           key={at}
-          className="mt-5 transition-[opacity,translate] duration-200 starting:translate-x-2 starting:opacity-0 motion-reduce:transition-none"
+          className="mt-6 transition-[opacity,translate] duration-200 starting:translate-x-2 starting:opacity-0 motion-reduce:transition-none"
         >
+          <p className="mb-1 text-xs text-muted-foreground tabular-nums">
+            Step {at + 1} of {steps.length}
+          </p>
           <h3 className="text-[15px] font-semibold tracking-[-0.01em]">{step.title}</h3>
           {step.description && <p className="text-muted-foreground">{step.description}</p>}
-          <div className="mt-4">{step.content}</div>
+          <div ref={body} tabIndex={-1} className="mt-4 outline-none">{step.content}</div>
           {error && (
             <p role="alert" className="mt-2 text-xs text-red-700 dark:text-red-400">
               {error}
@@ -76,11 +96,8 @@ export function StepperForm({ label, steps, onFinish, done, finishLabel = "Finis
           <div className="mt-5 flex justify-between">
             <SwankButton
               variant="ghost"
-              disabled={at === 0}
-              onClick={() => {
-                setAt(at - 1)
-                setError(undefined)
-              }}
+              className={cn("-ml-3", at === 0 && "invisible")}
+              onClick={() => go(at - 1)}
             >
               Back
             </SwankButton>
@@ -90,7 +107,13 @@ export function StepperForm({ label, steps, onFinish, done, finishLabel = "Finis
           </div>
         </div>
       ) : (
-        <div role="status" className="mt-6 mb-2 text-center">
+        <div
+          role="status"
+          className="mt-6 mb-2 text-center transition-[opacity,scale] duration-400 ease-[cubic-bezier(0.2,1.3,0.4,1)] starting:scale-95 starting:opacity-0 motion-reduce:transition-none"
+        >
+          <span aria-hidden className="mx-auto mb-3 flex size-10 items-center justify-center rounded-full bg-emerald-500/12 text-emerald-700 dark:text-emerald-400">
+            <Check className="size-5" strokeWidth={2.5} />
+          </span>
           {done ?? "All done."}
         </div>
       )}

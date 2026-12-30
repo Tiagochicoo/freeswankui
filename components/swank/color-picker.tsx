@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
-
+import { Check, Copy, Pipette } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
-import { floating } from "@/components/swank/popover"
+import { fieldClass } from "@/components/swank/form-field"
+import { aim, floating } from "@/components/swank/popover"
 import { cn } from "@/lib/utils"
 
 type Hsv = { h: number; s: number; v: number }
@@ -32,6 +33,8 @@ function fromText(text: string): Hsv | undefined {
   return { h: h * 60, s: v ? range / v : 0, v }
 }
 
+const never = () => () => {}
+
 export type ColorPickerProps = {
   label: string
   /** A hex color. */
@@ -45,8 +48,18 @@ export type ColorPickerProps = {
 export function ColorPanel({ label, value, onValueChange, presets = [], className }: ColorPickerProps) {
   const [hsv, setHsv] = React.useState<Hsv>(() => fromText(value) ?? { h: 220, s: 0.8, v: 0.9 })
   const [draft, setDraft] = React.useState<string>()
+  const [copied, setCopied] = React.useState(false)
+  const [sent, setSent] = React.useState(value)
+  // Follow a color set from outside. Our own changes keep the hue, which gray and black would lose.
+  if (value.toLowerCase() !== sent.toLowerCase()) {
+    setSent(value)
+    const given = fromText(value)
+    if (given) setHsv(given)
+  }
+  const dropper = React.useSyncExternalStore(never, () => "EyeDropper" in window, () => false)
   const set = (next: Hsv) => {
     setHsv(next)
+    setSent(toHex(next))
     onValueChange(toHex(next))
   }
   const clamp = (n: number) => Math.min(1, Math.max(0, n))
@@ -77,11 +90,11 @@ export function ColorPanel({ label, value, onValueChange, presets = [], classNam
           event.preventDefault()
           set({ ...hsv, ...moves[event.key] })
         }}
-        className="relative h-36 w-full cursor-crosshair touch-none rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group relative h-36 w-full cursor-crosshair touch-none rounded-md inset-ring inset-ring-black/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:inset-ring-white/12"
         style={{ background: `linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, hsl(${hsv.h} 100% 50%))` }}
       >
         <span
-          className="absolute size-4 -translate-1/2 rounded-full shadow ring-2 ring-white"
+          className="absolute size-4.5 -translate-1/2 rounded-full border-[2.5px] border-white shadow-[0_0_0_0.5px_rgb(0_0_0/0.35),0_2px_5px_rgb(0_0_0/0.35)] transition-[scale] duration-150 group-active:scale-125 motion-reduce:transition-none"
           style={{ left: `${hsv.s * 100}%`, top: `${(1 - hsv.v) * 100}%`, background: toHex(hsv) }}
         />
       </div>
@@ -92,10 +105,14 @@ export function ColorPanel({ label, value, onValueChange, presets = [], classNam
         value={Math.round(hsv.h)}
         aria-label={`${label}, hue`}
         onChange={(event) => set({ ...hsv, h: Number(event.target.value) })}
-        className="block h-3 w-full cursor-pointer appearance-none rounded-full bg-[linear-gradient(to_right,red,yellow,lime,aqua,blue,magenta,red)] outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-4 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:shadow [&::-webkit-slider-thumb]:ring-1 [&::-webkit-slider-thumb]:ring-black/20"
+        className="block h-3.5 w-full cursor-pointer appearance-none rounded-full bg-[linear-gradient(to_right,red,yellow,lime,aqua,blue,magenta,red)] inset-ring inset-ring-black/8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-moz-range-thumb]:size-4 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-webkit-slider-thumb]:size-4.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border-[2.5px] [&::-webkit-slider-thumb]:border-white [&::-webkit-slider-thumb]:bg-(--hue) [&::-webkit-slider-thumb]:shadow-[0_0_0_0.5px_rgb(0_0_0/0.35),0_2px_5px_rgb(0_0_0/0.35)]"
+        style={{ "--hue": `hsl(${hsv.h} 100% 50%)` } as React.CSSProperties}
       />
-      <input
+      <div className={cn(fieldClass, "gap-1 pr-1 pl-2.5")}>
+        <span aria-hidden className="size-4 shrink-0 rounded-[5px] inset-ring inset-ring-black/12 dark:inset-ring-white/20" style={{ background: toHex(hsv) }} />
+        <input
         aria-label={`${label}, hex value`}
+        spellCheck={false}
         value={draft ?? toHex(hsv)}
         onChange={(event) => {
           setDraft(event.target.value)
@@ -103,21 +120,52 @@ export function ColorPanel({ label, value, onValueChange, presets = [], classNam
           if (parsed) set(parsed)
         }}
         onBlur={() => setDraft(undefined)}
-        className="h-8 w-full rounded-lg bg-muted px-2.5 font-mono text-xs uppercase outline-none focus-visible:ring-2 focus-visible:ring-ring"
-      />
+        className="h-9 w-full min-w-0 flex-1 bg-transparent px-1.5 font-mono text-xs uppercase outline-none"
+        />
+        {dropper && (
+          <SwankButton
+            variant="ghost"
+            size="icon-sm"
+            aria-label="Pick a color from the screen"
+            onClick={async () => {
+              const Dropper = (window as unknown as { EyeDropper: new () => { open: () => Promise<{ sRGBHex: string }> } }).EyeDropper
+              // Escape rejects, and then nothing changes.
+              const found = await new Dropper().open().catch(() => undefined)
+              const parsed = found && fromText(found.sRGBHex)
+              if (parsed) set(parsed)
+            }}
+          >
+            <Pipette />
+          </SwankButton>
+        )}
+        <SwankButton
+          variant="ghost"
+          size="icon-sm"
+          aria-label={copied ? "Copied" : "Copy the hex value"}
+          onClick={async () => {
+            await navigator.clipboard.writeText(toHex(hsv).toUpperCase())
+            setCopied(true)
+            setTimeout(() => setCopied(false), 1500)
+          }}
+        >
+          {copied ? <Check /> : <Copy />}
+        </SwankButton>
+      </div>
       {presets.length > 0 && (
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-1.5">
           {presets.map((preset) => (
             <button
               key={preset.value}
               type="button"
               aria-label={preset.name}
               title={preset.name}
-              aria-pressed={toHex(hsv) === preset.value}
+              aria-pressed={toHex(hsv) === preset.value.toLowerCase()}
               onClick={() => set(fromText(preset.value)!)}
-              className="size-6 rounded-md ring-offset-2 ring-offset-popover outline-none hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground/60"
+              className="flex size-7 cursor-pointer items-center justify-center rounded-lg text-white inset-ring inset-ring-black/12 inset-shadow-[0_1px_0_rgb(255_255_255/0.25)] transition-[scale] duration-200 hover:scale-108 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95 motion-reduce:transition-none"
               style={{ background: preset.value }}
-            />
+            >
+              {toHex(hsv) === preset.value.toLowerCase() && <Check aria-hidden strokeWidth={3} className="size-3.5 drop-shadow-[0_1px_1px_rgb(0_0_0/0.4)]" />}
+            </button>
           ))}
         </div>
       )}
@@ -133,7 +181,7 @@ export function ColorPicker(props: ColorPickerProps) {
         <span aria-hidden className="-ml-1 size-4 rounded ring-1 ring-black/10 ring-inset dark:ring-white/20" style={{ background: props.value }} />
         <span className="font-mono text-xs uppercase">{props.value}</span>
       </SwankButton>
-      <div id={id} popover="auto" role="dialog" aria-label={props.label} className={floating()}>
+      <div id={id} popover="auto" role="dialog" aria-label={props.label} onToggle={(event) => event.newState === "open" && aim(event.currentTarget)} className={floating()}>
         <ColorPanel {...props} className={undefined} />
       </div>
     </>

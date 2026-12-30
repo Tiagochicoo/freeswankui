@@ -23,7 +23,7 @@ export function PlanOptions({ label, options, value, onValueChange, format = Str
       {options.map((option) => (
         <label
           key={option.value}
-          className="flex cursor-pointer gap-3 rounded-xl p-2.5 transition-colors hover:bg-muted/60 has-checked:bg-blue-500/8 has-focus-visible:ring-2 has-focus-visible:ring-ring"
+          className="flex cursor-pointer gap-3 rounded-xl p-3 inset-ring inset-ring-transparent transition-[background-color,box-shadow] duration-200 hover:bg-foreground/4 has-checked:bg-blue-500/7 has-checked:inset-ring-blue-600/25 has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-ring dark:has-checked:bg-blue-500/12 dark:has-checked:inset-ring-blue-400/30"
         >
           <input type="radio" name={name} checked={option.value === value} onChange={() => onValueChange(option.value)} className="peer sr-only" />
           <span
@@ -36,7 +36,7 @@ export function PlanOptions({ label, options, value, onValueChange, format = Str
               <span className="tabular-nums">{format(option.amount)}</span>
             </span>
             <span className="block text-xs text-muted-foreground">{option.detail}</span>
-            <span aria-hidden className="mt-2 block h-1 rounded-full bg-foreground/8">
+            <span aria-hidden className="mt-2.5 block h-1.5 overflow-hidden rounded-full bg-foreground/8">
               <span
                 className={cn(
                   "block h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none",
