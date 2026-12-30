@@ -2402,6 +2402,31 @@
       ]
     },
     {
+      "name": "candle-chart",
+      "type": "registry:component",
+      "title": "Candle Chart",
+      "description": "Price candles with volume and an average line. Drag to look back, zoom in on a week, and read every value under the pointer.",
+      "categories": [
+        "Finance"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/candle-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/candle-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "canvas-arrow",
       "type": "registry:component",
       "title": "Canvas Arrow",
@@ -2850,6 +2875,31 @@
           "path": "components/swank/clash-radar.tsx",
           "type": "registry:component",
           "target": "components/swank/clash-radar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "clause-picker",
+      "type": "registry:component",
+      "title": "Clause Picker",
+      "description": "Put a contract together from approved wording. Each clause has a mild, a middle and a strict version, and what differs from your standard is marked.",
+      "categories": [
+        "Legal"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/clause-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/clause-picker.tsx"
         }
       ]
     },
@@ -4946,6 +4996,28 @@
       ]
     },
     {
+      "name": "grade-book",
+      "type": "registry:component",
+      "title": "Grade Book",
+      "description": "Marks for a whole class that you type straight into. Averages follow the weight of each task, and missing work stands out.",
+      "categories": [
+        "Education"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/grade-book.tsx",
+          "type": "registry:component",
+          "target": "components/swank/grade-book.tsx"
+        }
+      ]
+    },
+    {
       "name": "grain-text",
       "type": "registry:component",
       "title": "Grain text",
@@ -6792,6 +6864,30 @@
           "path": "components/swank/number-input.tsx",
           "type": "registry:component",
           "target": "components/swank/number-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "order-ladder",
+      "type": "registry:component",
+      "title": "Order Ladder",
+      "description": "Everyone who wants to buy or sell, by price. Bars show how much is waiting, and pressing a price fills in your order.",
+      "categories": [
+        "Finance"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/order-ladder.tsx",
+          "type": "registry:component",
+          "target": "components/swank/order-ladder.tsx"
         }
       ]
     },
@@ -8762,6 +8858,31 @@
       ]
     },
     {
+      "name": "plate-map",
+      "type": "registry:component",
+      "title": "Plate Map",
+      "description": "Plan what goes in every well of a lab plate. Drag over wells to select them, fill them in, or let it thin a sample down step by step.",
+      "categories": [
+        "Science"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/number-input"
+      ],
+      "files": [
+        {
+          "path": "components/swank/plate-map.tsx",
+          "type": "registry:component",
+          "target": "components/swank/plate-map.tsx"
+        }
+      ]
+    },
+    {
       "name": "playlist-player",
       "type": "registry:component",
       "title": "Playlist Player",
@@ -9256,6 +9377,33 @@
           "path": "components/swank/quick-calls.tsx",
           "type": "registry:component",
           "target": "components/swank/quick-calls.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quiz-player",
+      "type": "registry:component",
+      "title": "Quiz Player",
+      "description": "One question at a time, with choices, blanks to fill in and lists to put in order. Explains each answer and ends with a review.",
+      "categories": [
+        "Education"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/progress-ring",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/quiz-player.tsx",
+          "type": "registry:component",
+          "target": "components/swank/quiz-player.tsx"
         }
       ]
     },

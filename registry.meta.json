@@ -546,5 +546,11 @@
   "machine-shift": { "title": "Machine Shift", "description": "What every machine did during a shift, minute by minute. Press a stop to say why it happened, and see which reasons cost the most time.", "category": "Factories and energy", "wide": true },
   "power-flow": { "title": "Power Flow", "description": "Where a home's power comes from and goes to right now. Light runs along the lines, faster when more power moves.", "category": "Factories and energy" },
   "field-map": { "title": "Field Map", "description": "A farm from above with its fields and crop rows. Switch between crop, water in the soil and growth, and see what each field needs next.", "category": "Farming", "wide": true },
-  "damage-check": { "title": "Damage Check", "description": "Walk around a car and mark dents and scratches where they are. Marks from before stay visible, so new damage stands out.", "category": "Cars" }
+  "damage-check": { "title": "Damage Check", "description": "Walk around a car and mark dents and scratches where they are. Marks from before stay visible, so new damage stands out.", "category": "Cars" },
+  "grade-book": { "title": "Grade Book", "description": "Marks for a whole class that you type straight into. Averages follow the weight of each task, and missing work stands out.", "category": "Education", "wide": true },
+  "quiz-player": { "title": "Quiz Player", "description": "One question at a time, with choices, blanks to fill in and lists to put in order. Explains each answer and ends with a review.", "category": "Education" },
+  "candle-chart": { "title": "Candle Chart", "description": "Price candles with volume and an average line. Drag to look back, zoom in on a week, and read every value under the pointer.", "category": "Finance", "wide": true },
+  "order-ladder": { "title": "Order Ladder", "description": "Everyone who wants to buy or sell, by price. Bars show how much is waiting, and pressing a price fills in your order.", "category": "Finance" },
+  "clause-picker": { "title": "Clause Picker", "description": "Put a contract together from approved wording. Each clause has a mild, a middle and a strict version, and what differs from your standard is marked.", "category": "Legal", "wide": true },
+  "plate-map": { "title": "Plate Map", "description": "Plan what goes in every well of a lab plate. Drag over wells to select them, fill them in, or let it thin a sample down step by step.", "category": "Science", "wide": true }
 }
