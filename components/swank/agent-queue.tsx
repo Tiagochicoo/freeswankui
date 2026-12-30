@@ -25,7 +25,7 @@ export function AgentQueue({ waiting, workers, done, failed, depth, className }:
             {waiting.slice(0, 4).map((job) => (
               <li
                 key={job}
-                className="truncate rounded-lg bg-muted/60 px-2.5 py-1.5 transition-[opacity,translate] duration-300 starting:-translate-x-3 starting:opacity-0"
+                className="truncate rounded-lg bg-muted/60 px-2.5 py-1.5 transition-[opacity,translate] duration-300 motion-safe:starting:-translate-x-3 motion-safe:starting:opacity-0"
               >
                 {job}
               </li>
@@ -42,12 +42,12 @@ export function AgentQueue({ waiting, workers, done, failed, depth, className }:
                 key={worker.name}
                 className={cn(
                   "relative flex h-9 items-center gap-2 overflow-hidden rounded-lg px-2.5 ring-1 ring-border/70 ring-inset",
-                  !worker.job && "border-dashed"
+                  !worker.job && "bg-muted/40"
                 )}
               >
                 <span
                   aria-hidden
-                  className="absolute inset-y-0 left-0 bg-blue-500/12 transition-[width] duration-700"
+                  className="absolute inset-y-0 left-0 bg-blue-500/12 transition-[width] duration-700 motion-reduce:transition-none"
                   style={{ width: `${worker.job ? (worker.progress ?? 0) : 0}%` }}
                 />
                 <AgentMark name={worker.name} working={Boolean(worker.job)} className="relative" />

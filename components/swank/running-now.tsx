@@ -61,7 +61,7 @@ export function RunningNow(props: RunningNowProps) {
       trigger={
         <>
           {running > 0 ? <Spinner className="text-blue-600 dark:text-blue-400" /> : <Pause />}
-          {running} running{waiting > 0 && <Badge tone="amber">{waiting} need you</Badge>}
+          {running} running{waiting > 0 && <Badge tone="amber">{waiting} {waiting > 1 ? "need" : "needs"} you</Badge>}
         </>
       }
       triggerProps={{ size: "sm" }}

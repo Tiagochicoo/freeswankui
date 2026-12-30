@@ -63,7 +63,7 @@ export function AgentIncidentCard({
       </button>
       <Collapse open={open}>
         <div className="px-4 pb-4">
-          <div className="relative h-28">
+          <div className="relative mr-1.5 h-28">
             <svg
               role="img"
               aria-label={`Failed runs rose to ${errors.at(-1)}%`}
@@ -72,8 +72,13 @@ export function AgentIncidentCard({
               className="size-full text-red-600 dark:text-red-400"
             >
               <path d={`${path}V40H0Z`} fill="currentColor" opacity="0.1" />
-              <path d={path} fill="none" stroke="currentColor" strokeWidth="1.75" vectorEffect="non-scaling-stroke" />
+              <path d={path} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
             </svg>
+            <span
+              aria-hidden
+              className={cn("absolute right-0 size-2.5 translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-card", tones.red.solid)}
+              style={{ top: `${((38 - (errors.at(-1)! / max) * 34) / 40) * 100}%` }}
+            />
             <span aria-hidden className="absolute inset-y-0 border-l border-dashed border-foreground/40" style={{ left: `${mark}%` }} />
             <span
               className={cn(

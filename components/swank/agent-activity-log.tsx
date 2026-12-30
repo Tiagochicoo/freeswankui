@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { AgentMark } from "@/components/swank/agent-mark"
 import { Badge } from "@/components/swank/badge"
 import { BranchGraph, type BranchRow } from "@/components/swank/branch-graph"
 import { SwankButton } from "@/components/swank/button"
@@ -32,10 +33,11 @@ export function AgentActivityLog({
     <Card className={className} title="Activity" action={<span className="text-xs text-muted-foreground tabular-nums">{entries.length} events</span>}>
       <BranchGraph
         label="Activity"
-        rowHeight={52}
+        rowHeight={46}
         rows={entries.map((entry) => (entry.question && !(entry.id in answers) ? { ...entry, tone: "amber", live: true } : entry))}
         renderRow={(entry) => (
-          <div className="flex min-w-0 flex-1 items-center gap-3">
+          <div className="flex min-w-0 flex-1 items-center gap-2.5">
+            <AgentMark name={entry.agent} />
             <div className="min-w-0 flex-1">
               <p className="line-clamp-2 leading-4.5">
                 <span className="font-medium">{entry.agent}</span> <span className="text-muted-foreground">{entry.text}</span>

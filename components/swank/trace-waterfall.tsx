@@ -113,6 +113,12 @@ export function TraceWaterfall({ spans, unit = "s", className }: { spans: TraceS
             {{ agent: "Agent", model: "Model call", tool: "Tool call" }[kind]}
           </span>
         ))}
+        {spans.some((span) => span.failed) && (
+          <span className="flex items-center gap-1.5">
+            <span aria-hidden className={cn("size-2 rounded-sm", tones.red.solid)} />
+            Failed
+          </span>
+        )}
         <span className="ml-auto tabular-nums">
           {Number(end.toFixed(1))}
           {unit}, ${spans.reduce((sum, span) => sum + (span.cost ?? 0), 0).toFixed(3)}

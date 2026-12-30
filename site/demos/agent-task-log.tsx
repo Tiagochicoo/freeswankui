@@ -10,7 +10,7 @@ export default function Demo() {
   ]
   return (
     <AgentTaskLog
-      className="max-w-xs"
+      className="max-w-sm"
       title="In progress"
       tasks={[
         ["Finch", "Compare suppliers"],

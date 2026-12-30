@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-
 import { SwankAvatar } from "@/components/swank/avatar"
 import { Badge, tones } from "@/components/swank/badge"
 import { Collapse } from "@/components/swank/collapse"

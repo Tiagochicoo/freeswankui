@@ -59,7 +59,7 @@ export function ToolCallCard({
           </span>
         }
       >
-        <div className="space-y-2 pt-1 pb-3">
+        <div className="space-y-2 px-0.5 pt-1 pb-3">
           {call.input && <CodeBlock title="Sent" lineNumbers={false} code={call.input} />}
           {call.output && <CodeBlock title={call.state === "failed" ? "Error" : "Got back"} lineNumbers={false} code={call.output} />}
           {call.state === "failed" && onRetry && (
@@ -88,6 +88,7 @@ export function ToolCallGroup({
 }) {
   const failed = calls.filter((call) => call.state === "failed").length
   const running = calls.some((call) => call.state === "running")
+  const total = calls.reduce((sum, call) => sum + call.seconds, 0)
   return (
     <Disclosure
       className={className}
@@ -98,7 +99,7 @@ export function ToolCallGroup({
           {failed > 0 && `, ${failed} failed`}
         </span>
       }
-      aside={`${Number(calls.reduce((sum, call) => sum + call.seconds, 0).toFixed(1))}s`}
+      aside={running ? <ElapsedTime from={total} /> : `${Number(total.toFixed(1))}s`}
     >
       <ul className="space-y-2 p-0.5 pt-1.5">
         {calls.map((call) => (
