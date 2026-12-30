@@ -8,7 +8,7 @@ export default {
     {
       component: "MemoryFold",
       props: [
-        { name: "turns", type: "ContextTurn[]", description: "Required." },
+        { name: "turns", type: "ContextTurn[]", description: "The messages, oldest first." },
         { name: "limit", type: "number", description: "The amount that counts as full." },
         { name: "onCompact", type: "() => void", description: "Share at which it compacts, 0 to 1." },
       ],

@@ -8,12 +8,12 @@ export default {
     {
       component: "TaskHub",
       props: [
-        { name: "agent", type: "string", description: "Required." },
-        { name: "person", type: "string", description: "Required." },
-        { name: "task", type: "string", description: "Required." },
-        { name: "doing", type: "string", description: "Required." },
+        { name: "agent", type: "string", description: "The agent that does the work." },
+        { name: "person", type: "string", description: "Who asked for it." },
+        { name: "task", type: "string", description: "What was asked." },
+        { name: "doing", type: "string", description: "What the agent is doing now." },
         { name: "files", type: "{ id: string; name: string }[]", description: "The files to show." },
-        { name: "tools", type: "{ id: string; name: string; icon: React.ReactNode }[]", description: "Required." },
+        { name: "tools", type: "{ id: string; name: string; icon: React.ReactNode }[]", description: "The tools it can use." },
       ],
     },
   ],

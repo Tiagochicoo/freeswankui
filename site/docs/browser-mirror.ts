@@ -8,12 +8,12 @@ export default {
     {
       component: "BrowserMirror",
       props: [
-        { name: "agent", type: "string", description: "Required." },
-        { name: "address", type: "string", description: "Required." },
+        { name: "agent", type: "string", description: "The agent that uses the page." },
+        { name: "address", type: "string", description: "The address in the bar." },
         { name: "title", type: "string", description: "The heading." },
-        { name: "fields", type: "string[]", description: "Required." },
+        { name: "fields", type: "string[]", description: "Labels of the fields on the page, from top to bottom." },
         { name: "steps", type: "ComputerStep[]", description: "The steps, in order." },
-        { name: "button", type: "string", default: '"Submit"', description: "" },
+        { name: "button", type: "string", default: '"Submit"', description: "The words on the button of the page." },
       ],
     },
   ],

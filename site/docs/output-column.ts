@@ -13,7 +13,7 @@ export default {
       props: [
         { name: "title", type: "string", description: "Name of the column." },
         { name: "tasks", type: "LoggedTask[]", description: "One card each. Change its log and the new line pushes the last one up, without moving the cards." },
-        { name: "className", type: "string", description: "" },
+        { name: "className", type: "string", description: "Extra classes for the column." },
       ],
     },
   ],

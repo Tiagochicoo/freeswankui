@@ -8,8 +8,8 @@ export default {
     {
       component: "TeamDiagram",
       props: [
-        { name: "lead", type: "CrewMember", description: "Required." },
-        { name: "crew", type: "CrewMember[]", description: "Required." },
+        { name: "lead", type: "CrewMember", description: "The agent that hands out the work." },
+        { name: "crew", type: "CrewMember[]", description: "The agents that do it." },
       ],
     },
   ],

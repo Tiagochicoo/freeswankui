@@ -15,7 +15,7 @@ export default {
       component: "RunFlames",
       props: [
         { name: "spans", type: "TraceSpan[]", description: "Every call in the run, with times in seconds and the id of its parent. The one without a parent is the whole run." },
-        { name: "className", type: "string", description: "" },
+        { name: "className", type: "string", description: "Extra classes for the outer box." },
       ],
     },
   ],

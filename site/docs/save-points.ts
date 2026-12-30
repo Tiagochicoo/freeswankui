@@ -8,9 +8,9 @@ export default {
     {
       component: "SavePoints",
       props: [
-        { name: "checkpoints", type: "Checkpoint[]", description: "Required." },
-        { name: "active", type: "string", description: "Required." },
-        { name: "onRewind", type: "(id: string) => void", description: "Required." },
+        { name: "checkpoints", type: "Checkpoint[]", description: "The saved points, oldest first." },
+        { name: "active", type: "string", description: "Id of the point the run is at." },
+        { name: "onRewind", type: "(id: string) => void", description: "Runs with the id of the point to go back to." },
       ],
     },
   ],

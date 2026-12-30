@@ -9,7 +9,7 @@ export default {
       component: "EditablePlan",
       props: [
         { name: "steps", type: "PlanStep[]", description: "The steps, in order." },
-        { name: "onStepsChange", type: "(steps: PlanStep[]) => void", description: "Required." },
+        { name: "onStepsChange", type: "(steps: PlanStep[]) => void", description: "Runs with the new list when a step is renamed, moved or removed." },
         { name: "onRetry", type: "(id: string) => void", description: "Called when the person starts the plan." },
       ],
     },

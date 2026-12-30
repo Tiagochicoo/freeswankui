@@ -8,11 +8,11 @@ export default {
     {
       component: "AccessPrompt",
       props: [
-        { name: "agent", type: "string", description: "Required." },
+        { name: "agent", type: "string", description: "The agent that asks, with its face." },
         { name: "why", type: "string", description: 'The right, such as "Read your calendar".' },
         { name: "wont", type: "string[]", description: "Plain lines on what will happen." },
         { name: "icon", type: "React.ReactNode", description: "An icon shown before the text." },
-        { name: "onAnswer", type: "(length: PermissionLength | undefined) => void", description: "" },
+        { name: "onAnswer", type: "(length: PermissionLength | undefined) => void", description: "Runs with how long the access lasts, or undefined when it is refused or taken back." },
       ],
     },
   ],

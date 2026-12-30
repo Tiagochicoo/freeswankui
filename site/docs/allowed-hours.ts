@@ -8,7 +8,7 @@ export default {
     {
       component: "AllowedHours",
       props: [
-        { name: "agent", type: "string", description: "Required." },
+        { name: "agent", type: "string", description: "The agent the hours are for." },
         { name: "onValueChange", type: "(value: [number, number]) => void", description: "Start and end in hours." },
         { name: "now", type: "number", description: "The current time on the axis." },
       ],

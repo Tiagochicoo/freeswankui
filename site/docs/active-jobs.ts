@@ -9,7 +9,7 @@ export default {
       component: "RunningTasks",
       props: [
         { name: "tasks", type: "BackgroundTask[]", description: "The tasks to show." },
-        { name: "onPause", type: "(id: string, paused: boolean) => void", description: "Required." },
+        { name: "onPause", type: "(id: string, paused: boolean) => void", description: "Runs with the id, and whether the job is now paused." },
         { name: "onOpen", type: "(id: string) => void", description: "Called when the person opens it." },
       ],
     },
@@ -17,7 +17,7 @@ export default {
       component: "ActiveJobs",
       props: [
         { name: "tasks", type: "BackgroundTask[]", description: "The tasks to show." },
-        { name: "onPause", type: "(id: string, paused: boolean) => void", description: "Required." },
+        { name: "onPause", type: "(id: string, paused: boolean) => void", description: "Runs with the id, and whether the job is now paused." },
         { name: "onOpen", type: "(id: string) => void", description: "Called when the person opens it." },
       ],
     },

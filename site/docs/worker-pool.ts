@@ -8,10 +8,10 @@ export default {
     {
       component: "WorkerPool",
       props: [
-        { name: "waiting", type: "string[]", description: "Required." },
-        { name: "workers", type: "{ name: string; job?: string; /** 0 to 100 */ progress?: number }[]", description: "Required." },
-        { name: "done", type: "number", description: "Required." },
-        { name: "failed", type: "number", description: "Required." },
+        { name: "waiting", type: "string[]", description: "Names of the jobs in line, next one first." },
+        { name: "workers", type: "{ name: string; job?: string; /** 0 to 100 */ progress?: number }[]", description: "The workers. One without a job is free." },
+        { name: "done", type: "number", description: "Jobs that are finished." },
+        { name: "failed", type: "number", description: "Jobs that did not work." },
       ],
     },
   ],
