@@ -53,13 +53,13 @@ vec4 draw(vec2 uv, vec2 p) {
   for (int i = 0; i < 80; i++) {
     float h = scene(o + d * t);
     if (h < near) { near = h; at = t; }
-    if (h < .0015 || t > 4.2) break;
+    if (h < .0005 || t > 4.2) break;
     t += h * .9;
   }
   float cover = 1. - smoothstep(0., px, near);
   if (cover <= 0.) return vec4(0);
   vec3 q = o + d * at; scene(q); float id = which;
-  vec2 e = vec2(.002, -.002);
+  vec2 e = vec2(.005, -.005);
   vec3 n = normalize(e.xyy * scene(q + e.xyy) + e.yyx * scene(q + e.yyx) + e.yxy * scene(q + e.yxy) + e.xxx * scene(q + e.xxx));
   vec3 r = reflect(d, n);
   float fresnel = pow(1. - max(dot(n, -d), 0.), 4.);
@@ -69,7 +69,7 @@ vec4 draw(vec2 uv, vec2 p) {
   shade = .45 + .55 * clamp(shade, 0., 1.);
   vec3 tone = id < .5 ? uB : uA;
   vec3 color = tone * (room(r) * .95 + room(n) * .35) * shade + room(r) * fresnel * .3;
-  color *= .82 + .18 * smoothstep(-.9, .9, q.z);
+  color *= .74 + .16 * smoothstep(-.9, .9, q.z);
   color = pow(clamp(color / (1. + max(color - .8, 0.) * .5), 0., 1.), vec3(1. / 1.9));
   return vec4(color, 1.) * cover;
 }`
