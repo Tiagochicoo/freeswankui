@@ -26,9 +26,7 @@ export function LiveSchedule({ lanes, now, span = 120, links, onApprove, classNa
   const ask = lanes.flatMap((lane) => lane.tasks.map((item) => ({ ...item, agent: lane.agent }))).find((item) => item.asks)
   return (
     <section aria-label="Agents now" className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
-      <div className="-my-1 overflow-x-auto py-1">
       <TimeLanes
-        className="min-w-150"
         label="Agents over time"
         start={start}
         end={start + span}
@@ -53,7 +51,11 @@ export function LiveSchedule({ lanes, now, span = 120, links, onApprove, classNa
             .map((item) => ({ ...item, end: Math.min(item.end, now), live: item.live, tone: item.asks ? "amber" : item.tone })),
         }))}
       />
-      </div>
+      {ask && task && task.id !== ask.id && (
+        <p role="status" className="mt-3 border-t border-border/70 pt-3 text-muted-foreground">
+          <span className="font-medium text-foreground">{task.label}</span> {clock(Math.min(task.end, now) - task.start)}
+        </p>
+      )}
       <div className="mt-3 flex min-h-8 items-center gap-2 border-t border-border/70 pt-3 text-muted-foreground">
         {ask ? (
           <>

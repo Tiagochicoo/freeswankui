@@ -42,9 +42,7 @@ export function SharedTask({ title, lanes, handoffs, end, now, defaultOpen = tru
       </button>
       <Collapse open={open}>
         <div className="px-4 pb-4">
-          <div className="-my-1 overflow-x-auto py-1">
           <TimeLanes
-            className="min-w-100"
             label={title}
             start={0}
             end={end}
@@ -62,7 +60,6 @@ export function SharedTask({ title, lanes, handoffs, end, now, defaultOpen = tru
               bars: lane.bars,
             }))}
           />
-          </div>
         </div>
       </Collapse>
     </div>

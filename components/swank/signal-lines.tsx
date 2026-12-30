@@ -4,6 +4,7 @@ import * as React from "react"
 
 import { agentHue, AgentMark } from "@/components/swank/agent-mark"
 import { clock } from "@/components/swank/elapsed-time"
+import { useWidth } from "@/components/swank/time-lanes"
 import { cn } from "@/lib/utils"
 
 export type TimingLevel = "idle" | "think" | "tool"
@@ -19,19 +20,22 @@ const levels = { idle: "Idle", think: "Thinking", tool: "Using a tool" } as cons
 
 export function SignalLines({ rows, end, handoffs = [], className }: SignalLinesProps) {
   const [at, setAt] = React.useState<number>()
-  const [w, h, pad, side] = [720, 78, 92, 12]
+  const [box, room] = useWidth<HTMLDivElement>()
+  const tight = room > 0 && room < 480
+  // Names move above their line when there is no room for a column.
+  const [w, h, pad, side, top] = tight ? [room, 100, 1, 1, 22] : [room || 720, 78, 92, 12, 0]
   const x = (second: number) => pad + (second / end) * (w - pad - side)
-  const y = (row: number, level: TimingLevel) => row * h + { idle: 62, think: 42, tool: 22 }[level]
+  const y = (row: number, level: TimingLevel) => row * h + top + { idle: 62, think: 42, tool: 22 }[level]
   const row = (name: string) => rows.findIndex((item) => item.agent === name)
   const level = (item: TimingRow, second: number) => item.signal.findLast((s) => s.at <= second)?.level ?? "idle"
   return (
     <figure className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
-      <div className="overflow-x-auto">
+      <div ref={box}>
         <svg
           role="img"
           aria-label={`Timing of ${rows.map((item) => item.agent).join(", ")} over ${clock(end)}`}
           viewBox={`0 0 ${w} ${rows.length * h + 24}`}
-          className="w-full min-w-150"
+          className="block w-full touch-pan-y"
           onPointerLeave={() => setAt(undefined)}
           onPointerMove={(event) => {
             const box = event.currentTarget.getBoundingClientRect()
@@ -44,12 +48,6 @@ export function SignalLines({ rows, end, handoffs = [], className }: SignalLines
             return (
               <g key={item.agent} className={agentHue(item.agent).className}>
                 {i > 0 && <line x1="0" x2={w} y1={i * h + 0.5} y2={i * h + 0.5} className="stroke-border/70" />}
-                <foreignObject x="0" y={i * h + 28} width={pad - 8} height="28">
-                  <span className="flex h-7 items-center gap-2 text-[13px] font-medium text-foreground">
-                    <AgentMark name={item.agent} />
-                    <span className="truncate">{item.agent}</span>
-                  </span>
-                </foreignObject>
                 {(["think", "tool"] as const).map((name) => (
                   <line key={name} x1={pad} x2={w - side} y1={y(i, name)} y2={y(i, name)} className="stroke-border" strokeDasharray="2 5" />
                 ))}
@@ -58,9 +56,9 @@ export function SignalLines({ rows, end, handoffs = [], className }: SignalLines
                 {item.signal.map(
                   (s, n) =>
                     s.label && (
-                      <text key={n} x={x(s.at) + 7} y={y(i, s.level) + 14} className="fill-foreground text-[11px] font-medium">
-                        {s.label}
-                      </text>
+                      <foreignObject key={n} x={x(s.at) + 6} y={y(i, s.level) + 3} width={Math.max(0, x(item.signal[n + 1]?.at ?? end) - x(s.at) - 8)} height={y(i, "idle") - y(i, s.level) - 3}>
+                        <span className={cn("block text-[11px] leading-3.5 font-medium text-foreground", s.level === "tool" ? "line-clamp-2" : "truncate")}>{s.label}</span>
+                      </foreignObject>
                     )
                 )}
               </g>
@@ -81,6 +79,14 @@ export function SignalLines({ rows, end, handoffs = [], className }: SignalLines
               </g>
             )
           })}
+          {rows.map((item, i) => (
+            <foreignObject key={item.agent} x="0" y={tight ? i * h + 6 : i * h + 28} width={tight ? w : pad - 8} height="28">
+                  <span className="inline-flex h-7 max-w-full items-center bg-card pr-1.5 gap-2 text-[13px] font-medium text-foreground">
+                    <AgentMark name={item.agent} />
+                    <span className="truncate">{item.agent}</span>
+                  </span>
+                </foreignObject>
+          ))}
           {at !== undefined && (
             <g className="pointer-events-none">
               <line x1={x(at)} x2={x(at)} y1="0" y2={rows.length * h} className="stroke-foreground/40" />
@@ -89,12 +95,12 @@ export function SignalLines({ rows, end, handoffs = [], className }: SignalLines
               ))}
             </g>
           )}
-          {Array.from({ length: 6 }, (_, i) => (end / 5) * i).map((second, i) => (
+          {Array.from({ length: tight ? 3 : 6 }, (_, i, n = tight ? 2 : 5) => (end / n) * i).map((second, i) => (
             <text
               key={second}
               x={x(second)}
               y={rows.length * h + 17}
-              textAnchor={i === 0 ? "start" : i === 5 ? "end" : "middle"}
+              textAnchor={i === 0 ? "start" : i === (tight ? 2 : 5) ? "end" : "middle"}
               className="fill-muted-foreground text-[11px] tabular-nums"
             >
               {clock(second)}

@@ -50,17 +50,18 @@ export function WeekSlots({
     late += left
   }
   return (
-    <div className={cn("w-full text-[13px]", className)}>
-      <div className="-m-1 grid snap-x gap-2 overflow-x-auto p-1 [scrollbar-width:none]" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(7.5rem, 1fr))` }}>
+    <div className={cn("@container w-full text-[13px]", className)}>
+      {/* In a narrow space each day is a row, with its sessions side by side. */}
+      <div className="grid gap-2 @xl:grid-cols-(--days)" style={{ "--days": `repeat(${days.length}, minmax(0, 1fr))` } as React.CSSProperties}>
         {days.map((day, d) => (
-          <div key={day}>
-            <h3 className="mb-2 text-center text-xs font-medium text-muted-foreground">{day}</h3>
-            <div className="space-y-2">
+          <div key={day} className="flex items-center gap-2 @xl:block">
+            <h3 className="w-8 shrink-0 text-xs font-medium text-muted-foreground @xl:mb-2 @xl:w-auto @xl:text-center">{day}</h3>
+            <div className="grid min-w-0 flex-1 auto-cols-fr grid-flow-col gap-2 @xl:grid-flow-row">
               {slots.slice(d * sessions, (d + 1) * sessions).map((slot, s) => (
                 <ul
                   key={s}
                   aria-label={`${day}, session ${s + 1}`}
-                  className="flex h-34 flex-col gap-1 rounded-2xl bg-muted/50 p-1 ring-1 ring-border/50"
+                  className="flex h-24 min-w-0 flex-col gap-1 @xl:h-34 rounded-2xl bg-muted/50 p-1 ring-1 ring-border/50"
                   onMouseLeave={() => setOver(undefined)}
                 >
                   {slot.parts.map((part) => (
@@ -70,12 +71,12 @@ export function WeekSlots({
                       title={`${part.task.title}, ${part.size} units`}
                       style={{ flexGrow: part.size, flexBasis: 0 }}
                       className={cn(
-                        "min-h-6 overflow-hidden rounded-xl px-2.5 py-1.5 text-xs leading-4 font-medium transition-opacity",
+                        "min-h-6 overflow-hidden rounded-xl px-2.5 py-1 text-xs @xl:py-1.5 leading-4 font-medium transition-opacity",
                         tones[part.task.tone ?? order[tasks.indexOf(part.task) % 5]].soft,
                         over && over !== part.task.id && "opacity-40"
                       )}
                     >
-                      <span className={part.size >= limit * 0.4 ? "line-clamp-2 text-balance" : "block truncate"}>{part.task.title}</span>
+                      <span className={part.size >= limit * 0.4 ? cn("text-balance @xl:line-clamp-2", part.size < limit * 0.7 ? "line-clamp-1" : "line-clamp-2") : "block truncate"}>{part.task.title}</span>
                       {part.part && <span className="mt-0.5 block font-normal opacity-85">Part {part.part}</span>}
                     </li>
                   ))}

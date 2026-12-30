@@ -34,6 +34,15 @@ export function DataTrail({
   const path = picked ? before(picked) : undefined
   const icon = { source: <LogIn />, step: <Workflow />, guard: <ShieldCheck />, end: <MapPin /> }
   const find = (id: string) => places.find((place) => place.id === id)!
+  // On a phone the path reads as a tree: each place sits under the one it came from.
+  const order: { place: TrailPlace; depth: number }[] = []
+  const walk = (place: TrailPlace, depth: number) => {
+    if (order.some((item) => item.place === place)) return
+    order.push({ place, depth })
+    links.filter(([from]) => from === place.id).forEach(([, to]) => walk(find(to), depth + 1))
+  }
+  places.filter((place) => !links.some(([, to]) => to === place.id)).forEach((place) => walk(place, 0))
+  const deepest = Math.max(...order.map((item) => item.depth))
   return (
     <div className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <div className="mb-4 flex flex-wrap items-center gap-2">
@@ -48,6 +57,17 @@ export function DataTrail({
         className="w-full"
         width={Math.max(...places.map((place) => place.column)) * 215 + 168}
         height={Math.max(...places.map((place) => place.row)) * 72 + 60}
+        compact={{
+          width: 300,
+          height: order.length * 62 - 2,
+          axis: "rail",
+          at: Object.fromEntries(
+            order.map(({ place, depth }, i) => {
+              const x = 4 + depth * Math.min(36, 110 / (deepest || 1))
+              return [place.id, { x, y: i * 62 + 4, width: 296 - x }]
+            })
+          ),
+        }}
         nodes={places.map((place) => ({ id: place.id, x: place.column * 215 + 4, y: place.row * 72 + 4, width: 160, height: 52, place }))}
         edges={links.map(([from, to]) => {
           const hot = find(from).exposed

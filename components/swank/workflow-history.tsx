@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { Check, Hand, X } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
@@ -13,13 +14,14 @@ export type WorkflowRun = {
   phases: { label: string; start: number; end: number; state?: "done" | "running" | "failed" | "waiting" }[]
 }
 const phaseTone = { done: "green", running: "blue", failed: "red", waiting: "amber" } as const
+const phaseWord = { done: "done", running: "running", failed: "failed", waiting: "waits for you" } as const
 
 export function WorkflowHistory({
   runs,
   start,
   end,
   now,
-  formatTick,
+  formatTick = String,
   onApprove,
   className,
 }: {
@@ -31,6 +33,8 @@ export function WorkflowHistory({
   onApprove?: (run: string) => void
   className?: string
 }) {
+  const [picked, setPicked] = React.useState<string>()
+  const phase = runs.flatMap((run) => run.phases.map((item, i) => ({ ...item, id: `${run.id}-${i}`, run: run.name }))).find((item) => item.id === picked)
   const mark = (run: WorkflowRun) => {
     const has = (state: string) => run.phases.some((phase) => phase.state === state)
     if (has("failed")) return <X aria-label="Failed" className="size-3.5 text-red-600 dark:text-red-400" />
@@ -41,13 +45,13 @@ export function WorkflowHistory({
   const waiting = runs.filter((run) => run.phases.some((phase) => phase.state === "waiting"))
   return (
     <div className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
-      <div className="-my-1 overflow-x-auto py-1">
       <TimeLanes
-        className="min-w-150"
         label="Runs"
         start={start}
         end={end}
         now={now}
+        selected={picked}
+        onSelect={(id) => setPicked(id === picked ? undefined : id)}
         formatTick={formatTick}
         labelWidth={110}
         laneHeight={40}
@@ -71,7 +75,11 @@ export function WorkflowHistory({
           })),
         }))}
       />
-      </div>
+      {phase && (
+        <p role="status" className="mt-3 border-t border-border/70 pt-3 text-muted-foreground">
+          <span className="font-medium text-foreground">{phase.run}</span> {phase.label.toLowerCase()}: {phaseWord[phase.state ?? "done"]}, {formatTick(phase.start)} to {formatTick(phase.end)}
+        </p>
+      )}
       {waiting.length > 0 && (
         <ul className="mt-3 space-y-2 border-t border-border/70 pt-3">
           {waiting.map((run) => (

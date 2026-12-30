@@ -48,7 +48,7 @@ export type TimeLanesProps = {
   links?: [string, string][]
   selected?: string
   onSelect?: (id: string) => void
-  /** Width of the label column. */
+  /** Width of the label column. In a narrow space the labels move above their lanes. */
   labelWidth?: number
   laneHeight?: number
   className?: string
@@ -65,11 +65,17 @@ export function TimeLanes({
   links = [],
   selected,
   onSelect,
-  labelWidth = 132,
-  laneHeight = 40,
+  labelWidth: labelColumn = 132,
+  laneHeight: laneRow = 40,
   className,
 }: TimeLanesProps) {
-  const [track, width] = useWidth<HTMLDivElement>()
+  const [box, room] = useWidth<HTMLDivElement>()
+  const stacked = room > 0 && room < 400
+  // Stacked lanes give the label its own line over the bars.
+  const [labelWidth, labelRow] = stacked ? [0, 25] : [labelColumn, 0]
+  const width = room && room - labelWidth
+  const laneHeight = labelRow + (stacked ? 34 : laneRow)
+  const middle = (row: number) => row * laneHeight + (stacked ? labelRow + 13 : laneHeight / 2)
   const at = (value: number) => ((value - start) / (end - start)) * 100
   const px = (value: number) => ((value - start) / (end - start)) * width
   const marks = ticks ?? Array.from({ length: 6 }, (_, i) => start + ((end - start) * i) / 5)
@@ -90,8 +96,8 @@ export function TimeLanes({
     return "none"
   }
   return (
-    <div role="group" aria-label={label} className={cn("w-full text-xs", className)}>
-      <div ref={track} aria-hidden className="relative mb-2 h-5 text-[11px] text-muted-foreground tabular-nums" style={{ marginLeft: labelWidth }}>
+    <div ref={box} role="group" aria-label={label} className={cn("w-full text-xs", className)}>
+      <div aria-hidden className="relative mb-2 h-5 text-[11px] text-muted-foreground tabular-nums" style={{ marginLeft: labelWidth }}>
         {marks.map((mark, i) => {
           const near = showNow && width > 0 && Math.abs(px(mark) - (at(mark) > 97 ? 16 : at(mark) < 3 ? -16 : 0) - px(now)) < 40
           return (
@@ -101,7 +107,7 @@ export function TimeLanes({
                 "absolute top-0.5 whitespace-nowrap transition-opacity duration-200",
                 at(mark) < 3 ? "" : at(mark) > 97 ? "-translate-x-full" : "-translate-x-1/2",
                 near && "opacity-0",
-                marks.length > 4 && i % 2 && "max-sm:hidden"
+                marks.length > 4 && i % 2 === 1 && stacked && "hidden"
               )}
               style={{ left: `${at(mark)}%` }}
             >
@@ -129,7 +135,7 @@ export function TimeLanes({
               {links.map(([from, to]) => {
                 const [a, b] = [spots.get(from), spots.get(to)]
                 if (!a || !b) return null
-                const [x1, y1, x2, y2] = [px(a.bar.end), (a.row + 0.5) * laneHeight, px(b.bar.start), (b.row + 0.5) * laneHeight]
+                const [x1, y1, x2, y2] = [px(a.bar.end), middle(a.row), px(b.bar.start), middle(b.row)]
                 const bend = Math.max(12, Math.min(28, Math.abs(x2 - x1) / 2))
                 return (
                   <g key={from + to} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -143,12 +149,12 @@ export function TimeLanes({
         </div>
         <ul>
           {lanes.map((lane) => (
-            <li key={lane.id} className="flex items-center border-t border-border/60" style={{ height: laneHeight }}>
-              <div className="min-w-0 shrink-0 pr-3" style={{ width: labelWidth }}>
-                <div className="flex items-center gap-1.5 truncate font-medium">{lane.label}</div>
+            <li key={lane.id} className={cn("border-t border-border/60", !stacked && "flex items-center")} style={{ height: laneHeight }}>
+              <div className={stacked ? "flex items-center justify-between gap-3" : "min-w-0 shrink-0 pr-3"} style={stacked ? { height: labelRow } : { width: labelWidth }}>
+                <div className={cn("flex items-center gap-1.5 truncate font-medium", stacked && "relative z-10 bg-card pr-1.5")}>{lane.label}</div>
                 {lane.detail && <div className="truncate text-[11px] text-muted-foreground">{lane.detail}</div>}
               </div>
-              <div className="relative h-full min-w-0 flex-1">
+              <div className={cn("relative min-w-0", !stacked && "h-full flex-1")} style={stacked ? { height: 26 } : undefined}>
                 {lane.bars.map((bar) => {
                   const Bar = onSelect ? "button" : "div"
                   const tone = tones[bar.tone ?? "blue"]
@@ -162,7 +168,8 @@ export function TimeLanes({
                         title={bar.title ?? (typeof bar.label === "string" ? bar.label : undefined)}
                         aria-label={spot === "in" || typeof bar.label !== "string" ? undefined : bar.label}
                         className={cn(
-                          "absolute inset-y-[18%] min-w-1.5 overflow-hidden rounded-md bg-card text-left font-medium whitespace-nowrap transition-[left,width,box-shadow] duration-300 outline-none focus-visible:z-30 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                          "absolute min-w-1.5 overflow-hidden rounded-md bg-card text-left font-medium whitespace-nowrap transition-[left,width,box-shadow] duration-300 outline-none focus-visible:z-30 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                          stacked ? "inset-y-0" : "inset-y-[18%]",
                           onSelect && "hover:brightness-[.97] dark:hover:brightness-115",
                           selected === bar.id && "z-20 ring-2 ring-foreground/50"
                         )}

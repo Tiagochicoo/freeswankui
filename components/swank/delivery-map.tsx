@@ -7,6 +7,7 @@ import { AgentMark } from "@/components/swank/agent-mark"
 import { tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { FlowCanvas } from "@/components/swank/flow-canvas"
+import { useWidth } from "@/components/swank/time-lanes"
 import { cn } from "@/lib/utils"
 
 export type BoardLink = { agent: string; project: string }
@@ -27,6 +28,11 @@ export function DeliveryMap({
 }) {
   const [over, setOver] = React.useState<string>()
   const [signed, setSigned] = React.useState<string[]>([])
+  const [box, room] = useWidth<HTMLDivElement>()
+  const sign = (id: string) => {
+    setSigned([...signed, id])
+    onSignOff?.(id)
+  }
   const results = projects.flatMap((project) => project.results.map((result) => ({ ...result, project: project.id })))
   const height = Math.max(agents.length, projects.length, results.length) * 60
   const y = (i: number, count: number) => (i + 0.5) * (height / count) - 22
@@ -75,13 +81,7 @@ export function DeliveryMap({
             <span aria-hidden className={cn("size-2 shrink-0 rounded-full", tones[waits ? "red" : "green"].solid)} />
             <span className="min-w-0 flex-1 truncate">{result.label}</span>
             {waits && (
-              <SwankButton
-                size="sm"
-                onClick={() => {
-                  setSigned([...signed, result.id])
-                  onSignOff?.(result.id)
-                }}
-              >
+              <SwankButton size="sm" onClick={() => sign(result.id)}>
                 Sign off
               </SwankButton>
             )}
@@ -90,10 +90,45 @@ export function DeliveryMap({
       }
     }),
   ]
+  // Three columns don't fit a phone, so there each project is a card with its agents and results.
+  if (room > 0 && room < 576)
+    return (
+      <div ref={box} role="group" aria-label="Agents, projects and results" className={cn("w-full space-y-2.5 text-[13px]", className)}>
+        {projects.map((project) => (
+          <section key={project.id} aria-label={project.name} className="rounded-2xl bg-card shadow-xs ring-1 ring-border/70">
+            <div className="flex h-11 items-center gap-2 border-b border-border/70 px-3.5">
+              <Folder aria-hidden className="size-4 shrink-0 text-muted-foreground" />
+              <h3 className="min-w-0 flex-1 truncate font-medium">{project.name}</h3>
+              {agents
+                .filter((agent) => links.some((link) => link.agent === agent.name && link.project === project.id))
+                .map((agent) => (
+                  <AgentMark key={agent.name} name={agent.name} working={agent.working} />
+                ))}
+            </div>
+            <ul className="px-3.5 py-1">
+              {project.results.map((result) => {
+                const waits = result.asks && !signed.includes(result.id)
+                return (
+                  <li key={result.id} className="flex min-h-10 items-center gap-2.5">
+                    <span aria-hidden className={cn("mx-1 size-2 shrink-0 rounded-full", tones[waits ? "red" : "green"].solid)} />
+                    <span className="min-w-0 flex-1">{result.label}</span>
+                    {waits && (
+                      <SwankButton size="sm" onClick={() => sign(result.id)}>
+                        Sign off
+                      </SwankButton>
+                    )}
+                  </li>
+                )
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    )
   return (
+    <div ref={box} className={cn("w-full text-[13px]", className)}>
     <FlowCanvas
       label="Agents, projects and results"
-      className={cn("w-full text-[13px]", className)}
       width={800}
       height={height}
       nodes={nodes}
@@ -122,5 +157,6 @@ export function DeliveryMap({
         </div>
       )}
     />
+    </div>
   )
 }

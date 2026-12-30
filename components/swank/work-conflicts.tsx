@@ -1,11 +1,13 @@
 "use client"
 
 import * as React from "react"
+import { Check } from "lucide-react"
 
 import { AgentMark } from "@/components/swank/agent-mark"
 import { Badge } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { FlowCanvas } from "@/components/swank/flow-canvas"
+import { useWidth } from "@/components/swank/time-lanes"
 import { cn } from "@/lib/utils"
 
 export type Overlap = { id: string; title: string; detail: string; agents: string[]; urgency: "High" | "Medium" | "Low" }
@@ -27,10 +29,55 @@ export function WorkConflicts({
   const rank = { High: 0, Medium: 1, Low: 2 }
   const list = overlaps.filter((item) => !solved.includes(item.id)).toSorted((a, b) => rank[a.urgency] - rank[b.urgency])
   const height = Math.max(agents.length * 54, list.length * 76, 160)
+  const [box, room] = useWidth<HTMLDivElement>()
+  const resolve = (id: string) => {
+    setSolved([...solved, id])
+    setPicked(list.find((other) => other.id !== id)?.id ?? "")
+    onResolve?.(id)
+  }
+  if (list.length === 0)
+    return (
+      <div ref={box} role="status" className={cn("flex w-full items-center justify-center gap-2 rounded-2xl bg-muted/50 py-10 text-[13px] text-muted-foreground", className)}>
+        <Check aria-hidden className="size-4 text-emerald-600 dark:text-emerald-400" />
+        No work overlaps right now
+      </div>
+    )
+  // Lines need two columns. On a phone each overlap is a card that names its agents.
+  if (room > 0 && room < 518)
+    return (
+      <div ref={box} className={cn("w-full text-[13px]", className)}>
+        <ul aria-label="Overlapping work" className="space-y-2.5">
+          {list.map((item) => (
+            <li key={item.id} className="rounded-2xl bg-card p-3.5 shadow-xs ring-1 ring-border/70">
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="font-medium">{item.title}</p>
+                  <p className="text-xs leading-5 text-muted-foreground">{item.detail}</p>
+                </div>
+                <Badge tone={urgencyTone[item.urgency]}>{item.urgency}</Badge>
+              </div>
+              <div className="mt-3 flex items-center gap-4 border-t border-border/70 pt-3">
+                {agents
+                  .filter((agent) => item.agents.includes(agent.name))
+                  .map((agent) => (
+                    <span key={agent.name} title={`Works for ${agent.owner}`} className="flex min-w-0 items-center gap-1.5">
+                      <AgentMark name={agent.name} />
+                      <span className="truncate font-medium">{agent.name}</span>
+                    </span>
+                  ))}
+                <SwankButton size="sm" className="ml-auto" onClick={() => resolve(item.id)}>
+                  Resolve
+                </SwankButton>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
   return (
+    <div ref={box} className={cn("w-full text-[13px]", className)}>
     <FlowCanvas
       label="Overlapping work"
-      className={cn("w-full text-[13px]", className)}
       width={720}
       height={height}
       nodes={[
@@ -82,11 +129,7 @@ export function WorkConflicts({
               </button>
               <SwankButton
                 size="sm"
-                onClick={() => {
-                  setSolved([...solved, item.id])
-                  setPicked(list.find((other) => other.id !== item.id)?.id ?? "")
-                  onResolve?.(item.id)
-                }}
+                onClick={() => resolve(item.id)}
               >
                 Resolve
               </SwankButton>
@@ -99,5 +142,6 @@ export function WorkConflicts({
       )}
       renderNode={(node) => node.body}
     />
+    </div>
   )
 }

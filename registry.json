@@ -3402,7 +3402,8 @@
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/flow-canvas"
+        "Tiagochicoo/freeswankui/flow-canvas",
+        "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [
         {
@@ -8629,7 +8630,8 @@
         "utils",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/code-block",
-        "Tiagochicoo/freeswankui/segmented-control"
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [
         {
@@ -8773,7 +8775,8 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/spinner"
+        "Tiagochicoo/freeswankui/spinner",
+        "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [
         {
@@ -9114,7 +9117,8 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge"
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [
         {
@@ -9770,7 +9774,8 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/elapsed-time"
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [
         {
@@ -10038,7 +10043,8 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/line-chart"
+        "Tiagochicoo/freeswankui/line-chart",
+        "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [
         {
@@ -10916,7 +10922,8 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/agent-mark"
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [
         {
@@ -12148,13 +12155,16 @@
       "categories": [
         "AI agents"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/flow-canvas"
+        "Tiagochicoo/freeswankui/flow-canvas",
+        "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [
         {
