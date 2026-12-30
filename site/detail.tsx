@@ -49,7 +49,7 @@ export function Detail({ item }: { item: Item }) {
         {item.description}
       </PageTitle>
 
-      <Preview item={item} />
+      <Preview key={item.name} item={item} />
 
       <Section id="installation" title="Installation"><Installation item={item} /></Section>
       {doc.when && <Section id="when" title="When to use it"><p className="max-w-prose text-pretty text-muted-foreground">{doc.when}</p></Section>}
@@ -125,6 +125,18 @@ function Preview({ item }: { item: Item }) {
   const page = item.kind === "page"
   const width = page ? screens[screen] : size.width
   const scale = page ? Math.min(1, size.width / width) : 1
+
+  // A component taller than the box makes the box grow, up to a limit, so its lower half isn't hidden.
+  const [tall, setTall] = React.useState(0)
+  const watch = React.useRef<ResizeObserver>(undefined)
+  React.useEffect(() => () => watch.current?.disconnect(), [])
+  const measure = (frame: HTMLIFrameElement) => {
+    const body = frame.contentDocument?.body
+    if (page || !body) return
+    watch.current?.disconnect()
+    watch.current = new ResizeObserver(() => setTall((old) => (body.offsetHeight > frame.clientHeight ? Math.min(760, Math.max(old, body.offsetHeight)) : old)))
+    watch.current.observe(body)
+  }
   return (
     <div>
       <Tabs label="View" options={["Preview", "Code"]} value={view} onValueChange={setView}>
@@ -140,12 +152,13 @@ function Preview({ item }: { item: Item }) {
       </Tabs>
       {view === "Code" && <CodeBlock load={page ? item.source : (demoSource(item.name) ?? item.source)} />}
       <div hidden={view === "Code"} className="overflow-hidden rounded-xl ring-1 ring-border">
-        <div ref={box} className={cn("relative overflow-hidden bg-muted/40", page ? "aspect-[3/4] sm:aspect-[16/10]" : item.kind === "block" ? "h-[36rem]" : "h-[26rem]")}>
+        <div ref={box} className={cn("relative overflow-hidden bg-muted/40", page ? "aspect-[3/4] sm:aspect-[16/10]" : item.kind === "block" ? "h-[36rem]" : "h-[26rem]")} style={{ minHeight: tall || undefined }}>
           {size.width > 0 && (
             <iframe
               key={theme}
               title={`${item.title}, ${theme}`}
               src={previewUrl(item.name, theme)}
+              onLoad={(event) => measure(event.currentTarget)}
               className="absolute top-0 origin-top-left bg-background"
               style={{ width, height: size.height / scale, left: (size.width - width * scale) / 2, transform: scale < 1 ? `scale(${scale})` : undefined }}
             />
