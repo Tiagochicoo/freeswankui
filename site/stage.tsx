@@ -22,6 +22,7 @@ export const stages: Record<string, (root: HTMLElement) => unknown> = {
   dialog: press("button"),
   "dropdown-menu": press("[popovertarget]"),
   "filter-menu": press("[popovertarget]"),
+  "guided-tour": press("button"),
   "hover-card": point("a"),
   "menu-select": (root) => root.querySelectorAll<HTMLElement>("[popovertarget], [aria-haspopup]")[1]?.click(),
   "phone-field": press("[popovertarget]"),

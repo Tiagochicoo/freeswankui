@@ -3815,6 +3815,28 @@
       ]
     },
     {
+      "name": "emoji-picker",
+      "type": "registry:component",
+      "title": "Emoji Picker",
+      "description": "Find an emoji by name or by group, pick a skin tone and get back the ones you used last.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/emoji-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/emoji-picker.tsx"
+        }
+      ]
+    },
+    {
       "name": "empty-state",
       "type": "registry:component",
       "title": "Empty State",
@@ -4545,6 +4567,30 @@
       ]
     },
     {
+      "name": "guided-tour",
+      "type": "registry:component",
+      "title": "Guided Tour",
+      "description": "Shows people around a page. Dims everything but one part at a time and explains it in a small card.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/guided-tour.tsx",
+          "type": "registry:component",
+          "target": "components/swank/guided-tour.tsx"
+        }
+      ]
+    },
+    {
       "name": "gyro-rings",
       "type": "registry:component",
       "title": "Gyro Rings",
@@ -4825,6 +4871,31 @@
           "path": "components/swank/icon-rail.tsx",
           "type": "registry:component",
           "target": "components/swank/icon-rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:component",
+      "title": "Image Cropper",
+      "description": "Frame a photo by dragging and pinching, straighten it, then get the result as a file. Round frames work for profile photos.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/swank/image-cropper.tsx",
+          "type": "registry:component",
+          "target": "components/swank/image-cropper.tsx"
         }
       ]
     },
@@ -8687,6 +8758,30 @@
       ]
     },
     {
+      "name": "rich-text-editor",
+      "type": "registry:component",
+      "title": "Rich Text Editor",
+      "description": "Write formatted text with a toolbar, shortcuts, or a slash for the block menu. Gives you clean HTML and needs no other package.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/rich-text-editor.tsx",
+          "type": "registry:component",
+          "target": "components/swank/rich-text-editor.tsx"
+        }
+      ]
+    },
+    {
       "name": "ridge-lines",
       "type": "registry:component",
       "title": "Ridge Lines",
@@ -11792,6 +11887,29 @@
           "path": "components/swank/version-scrubber.tsx",
           "type": "registry:component",
           "target": "components/swank/version-scrubber.tsx"
+        }
+      ]
+    },
+    {
+      "name": "video-player",
+      "type": "registry:component",
+      "title": "Video Player",
+      "description": "Plays video with chapters, captions, speed and full screen. Every control has a key.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/video-player.tsx",
+          "type": "registry:component",
+          "target": "components/swank/video-player.tsx"
         }
       ]
     },
