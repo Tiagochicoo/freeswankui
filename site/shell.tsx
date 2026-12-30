@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Bot, ChartColumn, Component, LayoutGrid, LayoutTemplate, Menu, PanelsTopLeft, Search, WandSparkles, Waves, type LucideIcon } from "lucide-react"
+import { Bot, ChartColumn, Component, Frame, LayoutGrid, LayoutTemplate, Menu, PanelsTopLeft, Search, WandSparkles, Waves, type LucideIcon } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { cn } from "@/lib/utils"
@@ -13,6 +13,7 @@ const icons: Record<string, LucideIcon> = {
   blocks: LayoutTemplate,
   ai: Bot,
   components: Component,
+  canvas: Frame,
   charts: ChartColumn,
   effects: WandSparkles,
   backgrounds: Waves,
