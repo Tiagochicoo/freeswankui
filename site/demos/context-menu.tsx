@@ -17,7 +17,7 @@ export default function Demo() {
     >
       <div
         tabIndex={0}
-        className="rounded-xl bg-card p-4 text-[13px] ring-1 ring-border/70 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70 outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <div className="flex items-center gap-3">
           <FileText className="size-4 text-muted-foreground" />

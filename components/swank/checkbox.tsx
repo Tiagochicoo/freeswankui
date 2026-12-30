@@ -20,7 +20,7 @@ export function Checkbox({ label, description, error, checked, indeterminate = f
     <label
       className={cn(
         "flex cursor-pointer gap-2.5 text-[13px] leading-5 has-disabled:cursor-default has-disabled:opacity-50",
-        card && "rounded-xl bg-card p-3.5 ring-1 ring-border/70 transition-colors hover:bg-muted/40 has-checked:bg-muted/60",
+        card && "rounded-2xl bg-card p-3.5 shadow-xs ring-1 ring-border/70 transition-colors hover:bg-muted/40 has-checked:bg-muted/60",
         className
       )}
     >

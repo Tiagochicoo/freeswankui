@@ -20,9 +20,9 @@ export function ProgressTracker({
   const count = steps.filter((step) => done.includes(step.id)).length
   const percent = Math.round((count / steps.length) * 100)
   return (
-    <section className={cn("w-full max-w-sm rounded-xl bg-card p-4 text-[13px] ring-1 ring-border/70", className)}>
+    <section className={cn("w-full max-w-sm rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <div className="flex items-baseline justify-between">
-        <h3 className="font-semibold">{title}</h3>
+        <h3 className="font-medium">{title}</h3>
         <span className="text-muted-foreground tabular-nums">
           {count} of {steps.length}
         </span>

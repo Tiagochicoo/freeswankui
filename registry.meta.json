@@ -67,5 +67,19 @@
   "progress-tracker": { "title": "Progress Tracker", "description": "An onboarding checklist with a progress bar and ticks that draw themselves.", "category": "Feedback" },
   "setup-guide": { "title": "Setup Guide", "description": "Setup tasks in groups that fold and strike through when done.", "category": "Feedback" },
   "tips-panel": { "title": "Tips Panel", "description": "Short tips with one action each, which turn into a done state.", "category": "Cards" },
-  "usage-meter": { "title": "Usage Meter", "description": "Plan usage by category, with a daily trend and a button that speaks up near the limit.", "category": "Data display" }
+  "usage-meter": { "title": "Usage Meter", "description": "Plan usage by category, with a daily trend and a button that speaks up near the limit.", "category": "Data display" },
+  "line-chart": { "title": "Line Chart", "description": "One or more lines with a soft area, a shared tooltip and a comparison line.", "category": "Charts" },
+  "kpi-chart": { "title": "KPI Chart", "description": "A metric card with its change and a line chart that follows the pointer.", "category": "Charts" },
+  "trend-chart": { "title": "Trend Chart", "description": "One set of numbers as a line, an area, bars or a sparkline, with the period before.", "category": "Charts" },
+  "pixel-chart": { "title": "Pixel Chart", "description": "Growth as columns of small squares that fill up, with a value on hover.", "category": "Charts" },
+  "stacked-bars": { "title": "Stacked Bars", "description": "Totals split into parts per period, with a hover breakdown and a legend that filters.", "category": "Charts" },
+  "breakdown-chart": { "title": "Breakdown Chart", "description": "Stacked bars with a measure picker, a linked table and shares per part.", "category": "Charts", "wide": true },
+  "activity-heatmap": { "title": "Activity Heatmap", "description": "How busy each hour of each day is, with the peak called out.", "category": "Charts", "wide": true },
+  "contribution-chart": { "title": "Contribution Chart", "description": "A year of activity as a grid of days, or as raised bars.", "category": "Charts", "wide": true },
+  "rounded-pie": { "title": "Rounded Pie", "description": "A ring with rounded slices, a total in the middle and a legend.", "category": "Charts" },
+  "gauge": { "title": "Gauge", "description": "A half circle of ticks that fills to a score.", "category": "Charts" },
+  "link-graph": { "title": "Link Graph", "description": "A network of linked sites or pages, with hover focus.", "category": "Charts" },
+  "metering-chart": { "title": "Metering Chart", "description": "Usage per day as soft bars, with today still growing.", "category": "Charts" },
+  "latency-range": { "title": "Latency Range", "description": "How fast answers come hour by hour, as bars from typical to slow.", "category": "Charts" },
+  "token-forecast": { "title": "Token Forecast", "description": "Use week by week, with a fan of the likely and possible weeks ahead.", "category": "Charts" }
 }

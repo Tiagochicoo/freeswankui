@@ -2,7 +2,7 @@ import { ScrollArea } from "@/components/swank/scroll-area"
 
 export default function Demo() {
   return (
-    <div className="w-full max-w-64 rounded-xl bg-card text-[13px] ring-1 ring-border/70">
+    <div className="w-full max-w-64 rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70">
       <ScrollArea label="Releases" className="h-52 p-2">
         {Array.from({ length: 16 }, (_, i) => (
           <div key={i} className="flex justify-between rounded-lg px-2.5 py-2">

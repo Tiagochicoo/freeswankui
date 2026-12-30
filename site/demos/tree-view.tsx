@@ -5,7 +5,7 @@ import { TreeView } from "@/components/swank/tree-view"
 export default function Demo() {
   const [selected, setSelected] = React.useState("card")
   return (
-    <div className="w-full max-w-64 rounded-xl bg-card p-2 ring-1 ring-border/70">
+    <div className="w-full max-w-64 rounded-2xl bg-card p-2 shadow-xs ring-1 ring-border/70">
       <TreeView
         label="Project files"
         selected={selected}

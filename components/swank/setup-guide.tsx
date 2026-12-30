@@ -25,7 +25,7 @@ export function SetupGuide({
   const percent = Math.round((all.filter((task) => done.includes(task.id)).length / all.length) * 100)
   const firstOpen = groups.findIndex((group) => !group.tasks.every((task) => done.includes(task.id)))
   return (
-    <section className={cn("w-full max-w-sm overflow-hidden rounded-xl bg-card text-[13px] ring-1 ring-border/70", className)}>
+    <section className={cn("w-full max-w-sm overflow-hidden rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <header className="p-4">
         <div className="mb-3 flex justify-between font-semibold">
           <h3>{title}</h3>

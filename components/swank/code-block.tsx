@@ -53,7 +53,7 @@ export function CodeBlock({ code, title, lineNumbers = true, highlight = [], cla
   const [copied, setCopied] = React.useState(false)
   const lines = code.replace(/\n$/, "").split("\n")
   return (
-    <figure className={cn("w-full min-w-0 overflow-hidden rounded-xl bg-card text-[13px] ring-1 ring-border/70", className)}>
+    <figure className={cn("w-full min-w-0 overflow-hidden rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <figcaption className="flex h-10 items-center justify-between border-b border-border/70 pr-1.5 pl-4 text-xs text-muted-foreground">
         <span className="font-mono">{title}</span>
         <SwankButton

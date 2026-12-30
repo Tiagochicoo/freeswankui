@@ -7,7 +7,7 @@ import { Loading, Skeleton } from "@/components/swank/skeleton"
 export default function Demo() {
   const [loading, setLoading] = React.useState(true)
   const row = (a: React.ReactNode, b: React.ReactNode, c: React.ReactNode) => (
-    <div className="flex items-center gap-3 rounded-xl bg-card p-3.5 ring-1 ring-border/70">
+    <div className="flex items-center gap-3 rounded-2xl bg-card p-3.5 shadow-xs ring-1 ring-border/70">
       {a}
       <div className="flex-1 space-y-1.5">
         {b}

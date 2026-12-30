@@ -30,7 +30,7 @@ export function UsageMeter({
   const share = used / limit
   const near = share >= 0.8
   return (
-    <section className={cn("w-full max-w-sm rounded-xl bg-card p-4 text-[13px] ring-1 ring-border/70", className)}>
+    <section className={cn("w-full max-w-sm rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <h3 className="text-muted-foreground">{title}</h3>

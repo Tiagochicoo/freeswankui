@@ -4,6 +4,26 @@
   "homepage": "https://tiagochicoo.github.io/freeswankui/",
   "items": [
     {
+      "name": "activity-heatmap",
+      "type": "registry:component",
+      "title": "Activity Heatmap",
+      "description": "How busy each hour of each day is, with the peak called out.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/activity-heatmap.tsx",
+          "type": "registry:component",
+          "target": "components/swank/activity-heatmap.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-steps",
       "type": "registry:component",
       "title": "Agent Steps",
@@ -130,6 +150,29 @@
           "path": "components/swank/breadcrumb.tsx",
           "type": "registry:component",
           "target": "components/swank/breadcrumb.tsx"
+        }
+      ]
+    },
+    {
+      "name": "breakdown-chart",
+      "type": "registry:component",
+      "title": "Breakdown Chart",
+      "description": "Stacked bars with a measure picker, a linked table and shares per part.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/stacked-bars"
+      ],
+      "files": [
+        {
+          "path": "components/swank/breakdown-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/breakdown-chart.tsx"
         }
       ]
     },
@@ -355,6 +398,26 @@
       ]
     },
     {
+      "name": "contribution-chart",
+      "type": "registry:component",
+      "title": "Contribution Chart",
+      "description": "A year of activity as a grid of days, or as raised bars.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/contribution-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/contribution-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:component",
       "title": "Data Table",
@@ -567,6 +630,26 @@
       ]
     },
     {
+      "name": "gauge",
+      "type": "registry:component",
+      "title": "Gauge",
+      "description": "A half circle of ticks that fills to a score.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/gauge.tsx",
+          "type": "registry:component",
+          "target": "components/swank/gauge.tsx"
+        }
+      ]
+    },
+    {
       "name": "hover-card",
       "type": "registry:component",
       "title": "Hover Card",
@@ -630,6 +713,87 @@
       ]
     },
     {
+      "name": "kpi-chart",
+      "type": "registry:component",
+      "title": "KPI Chart",
+      "description": "A metric card with its change and a line chart that follows the pointer.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/kpi-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/kpi-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "latency-range",
+      "type": "registry:component",
+      "title": "Latency Range",
+      "description": "How fast answers come hour by hour, as bars from typical to slow.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/latency-range.tsx",
+          "type": "registry:component",
+          "target": "components/swank/latency-range.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line Chart",
+      "description": "One or more lines with a soft area, a shared tooltip and a comparison line.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/line-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/line-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "link-graph",
+      "type": "registry:component",
+      "title": "Link Graph",
+      "description": "A network of linked sites or pages, with hover focus.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/link-graph.tsx",
+          "type": "registry:component",
+          "target": "components/swank/link-graph.tsx"
+        }
+      ]
+    },
+    {
       "name": "menu-select",
       "type": "registry:component",
       "title": "Menu Select",
@@ -649,6 +813,27 @@
           "path": "components/swank/menu-select.tsx",
           "type": "registry:component",
           "target": "components/swank/menu-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "metering-chart",
+      "type": "registry:component",
+      "title": "Metering Chart",
+      "description": "Usage per day as soft bars, with today still growing.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/metering-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/metering-chart.tsx"
         }
       ]
     },
@@ -883,6 +1068,26 @@
       ]
     },
     {
+      "name": "pixel-chart",
+      "type": "registry:component",
+      "title": "Pixel Chart",
+      "description": "Growth as columns of small squares that fill up, with a value on hover.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pixel-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pixel-chart.tsx"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:component",
       "title": "Popover",
@@ -1009,6 +1214,27 @@
           "path": "components/swank/resizable.tsx",
           "type": "registry:component",
           "target": "components/swank/resizable.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rounded-pie",
+      "type": "registry:component",
+      "title": "Rounded Pie",
+      "description": "A ring with rounded slices, a total in the middle and a legend.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/rounded-pie.tsx",
+          "type": "registry:component",
+          "target": "components/swank/rounded-pie.tsx"
         }
       ]
     },
@@ -1197,6 +1423,27 @@
           "path": "components/swank/spinner.tsx",
           "type": "registry:component",
           "target": "components/swank/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stacked-bars",
+      "type": "registry:component",
+      "title": "Stacked Bars",
+      "description": "Totals split into parts per period, with a hover breakdown and a legend that filters.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/stacked-bars.tsx",
+          "type": "registry:component",
+          "target": "components/swank/stacked-bars.tsx"
         }
       ]
     },
@@ -1492,6 +1739,27 @@
       ]
     },
     {
+      "name": "token-forecast",
+      "type": "registry:component",
+      "title": "Token Forecast",
+      "description": "Use week by week, with a fan of the likely and possible weeks ahead.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/token-forecast.tsx",
+          "type": "registry:component",
+          "target": "components/swank/token-forecast.tsx"
+        }
+      ]
+    },
+    {
       "name": "tooltip",
       "type": "registry:component",
       "title": "Tooltip",
@@ -1532,6 +1800,29 @@
           "path": "components/swank/tree-view.tsx",
           "type": "registry:component",
           "target": "components/swank/tree-view.tsx"
+        }
+      ]
+    },
+    {
+      "name": "trend-chart",
+      "type": "registry:component",
+      "title": "Trend Chart",
+      "description": "One set of numbers as a line, an area, bars or a sparkline, with the period before.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/bar-chart",
+        "Tiagochicoo/freeswankui/line-chart",
+        "Tiagochicoo/freeswankui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "components/swank/trend-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/trend-chart.tsx"
         }
       ]
     },

@@ -18,7 +18,7 @@ export function Card({ title, description, action, footer, onOpen, selected, cla
   return (
     <div
       className={cn(
-        "relative min-w-0 rounded-xl bg-card text-[13px] text-card-foreground ring-1 ring-border/70 transition-[background-color,box-shadow]",
+        "relative min-w-0 rounded-2xl bg-card text-[13px] text-card-foreground shadow-xs ring-1 ring-border/70 transition-[background-color,box-shadow]",
         onOpen && "hover:shadow-sm hover:ring-border",
         selected && "bg-muted/60 ring-foreground/20",
         className

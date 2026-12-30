@@ -39,7 +39,7 @@ export function StepperForm({ label, steps, onFinish, done, finishLabel = "Finis
         setAt(at + 1)
         if (at === steps.length - 1) onFinish()
       }}
-      className={cn("w-full rounded-xl bg-card p-5 text-[13px] ring-1 ring-border/70", className)}
+      className={cn("w-full rounded-2xl bg-card p-5 text-[13px] shadow-xs ring-1 ring-border/70", className)}
     >
       <ol className="flex items-center">
         {steps.map((item, i) => (

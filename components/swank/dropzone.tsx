@@ -73,7 +73,7 @@ export function Dropzone({ files, onAdd, onRemove, onRetry, hint = "Any file up 
         {files.map((file) => {
           const kind = file.name.split(".").pop()?.toLowerCase() ?? ""
           return (
-            <li key={file.id} className="flex items-center gap-3 rounded-xl bg-card px-3 py-2.5 ring-1 ring-border/70">
+            <li key={file.id} className="flex items-center gap-3 rounded-2xl bg-card px-3 py-2.5 shadow-xs ring-1 ring-border/70">
               <span
                 aria-hidden
                 className={cn(
