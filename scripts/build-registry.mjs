@@ -6,7 +6,7 @@ const meta = JSON.parse(readFileSync("registry.meta.json", "utf8"))
 const folders = { component: "components/swank", block: "components/swank/blocks", page: "components/swank/pages" }
 const categories = {
   component: ["AI agents", "AI chat", "Inputs", "Data display", "Charts", "Navigation", "Feedback", "Cards", "Buttons", "Layout", "Marketing", "Text effects", "Backgrounds", "Images", "Cursors", "Motion"],
-  page: ["Analytics", "Tables", "Workflows", "Projects", "Calendars", "Inbox", "AI chat", "AI agents", "Settings", "Profiles", "Logins", "Onboarding"],
+  page: ["Analytics", "Tables", "Workflows", "Collaboration", "Projects", "Calendars", "Inbox", "AI chat", "AI agents", "Settings", "Profiles", "Logins", "Onboarding"],
 }
 categories.block = categories.component
 

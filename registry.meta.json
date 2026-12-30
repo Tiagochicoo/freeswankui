@@ -185,5 +185,11 @@
   "particle-text": { "title": "Particle Text", "description": "A word made of grains that part around the pointer.", "category": "Text effects" },
   "shatter-text": { "title": "Shatter Text", "description": "A word of glass. Click it and it breaks, then pieces itself together.", "category": "Text effects" },
   "type-globe": { "title": "Type Globe", "description": "A turning globe wrapped in rings of words. Drag to spin it.", "category": "Text effects" },
-  "pond-text": { "title": "Pond Text", "description": "A block of type that ripples like water under the pointer.", "category": "Text effects" }
+  "pond-text": { "title": "Pond Text", "description": "A block of type that ripples like water under the pointer.", "category": "Text effects" },
+  "infinite-canvas": { "title": "Infinite Canvas", "description": "A surface to pan and zoom, with items to select, drag, resize and nudge from the keyboard.", "category": "Layout", "wide": true },
+  "live-cursor": { "title": "Live Cursor", "description": "Another person's pointer with their name, gliding to each new spot.", "category": "Feedback" },
+  "design-space": { "title": "Design Space", "description": "A shared design file with layers, frames, shapes and notes to edit, comments pinned to the canvas, and teammates' cursors.", "category": "Collaboration" },
+  "workflow-builder": { "title": "Workflow Builder", "description": "Build an automation from triggers, tools and conditions on a canvas, set up each step, then run it and watch the steps light up.", "category": "Workflows" },
+  "team-chat": { "title": "Team Chat", "description": "Channels and direct messages with threads, reactions, unread counts and teammates who write back.", "category": "Inbox" },
+  "issue-tracker": { "title": "Issue Tracker", "description": "A fast issue list grouped by status, with filters, quick edits, keyboard moves and a full issue view.", "category": "Projects" }
 }
