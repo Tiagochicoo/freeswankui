@@ -41,7 +41,8 @@ export function ProjectCard({
   return (
     <section className={cn("w-full rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <div className="flex items-center gap-3 p-4">
-        <svg role="img" aria-label={`${done} of ${tasks.length} tasks done`} viewBox="0 0 34 34" className="size-9 -rotate-90">
+        <svg role="img" aria-label={`${done} of ${tasks.length} tasks done`} viewBox="0 0 34 34" className="size-9 shrink-0 -rotate-90">
+          {!tasks.length && <circle cx="17" cy="17" r="14" fill="none" strokeWidth="4" className="stroke-foreground/12" />}
           {tasks.map((task, i) => (
             <circle
               key={task.id}
@@ -50,7 +51,7 @@ export function ProjectCard({
               r="14"
               fill="none"
               strokeWidth="4"
-              strokeDasharray={`${turn / tasks.length - 3} ${turn}`}
+              strokeDasharray={tasks.length > 1 ? `${Math.max(1, turn / tasks.length - 3)} ${turn}` : undefined}
               strokeDashoffset={(-turn * i) / tasks.length}
               className={cn(
                 "transition-[stroke]",
@@ -95,7 +96,8 @@ export function ProjectCard({
       >
         <div inert={!open} className="overflow-hidden">
           <div className="border-t border-border/70 p-4">
-            <div role="group" aria-label="Filter by person" className="mb-3 flex gap-1.5">
+            {!tasks.length && <p className="text-muted-foreground">No tasks yet</p>}
+            <div role="group" aria-label="Filter by person" className="mb-3 empty:hidden flex gap-1.5">
               {people.map((name) => (
                 <button
                   key={name}

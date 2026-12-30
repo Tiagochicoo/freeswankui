@@ -92,7 +92,7 @@ export function TimeLanes({
   return (
     <div role="group" aria-label={label} className={cn("w-full text-xs", className)}>
       <div ref={track} aria-hidden className="relative mb-2 h-5 text-[11px] text-muted-foreground tabular-nums" style={{ marginLeft: labelWidth }}>
-        {marks.map((mark) => {
+        {marks.map((mark, i) => {
           const near = showNow && width > 0 && Math.abs(px(mark) - (at(mark) > 97 ? 16 : at(mark) < 3 ? -16 : 0) - px(now)) < 40
           return (
             <span
@@ -100,7 +100,8 @@ export function TimeLanes({
               className={cn(
                 "absolute top-0.5 whitespace-nowrap transition-opacity duration-200",
                 at(mark) < 3 ? "" : at(mark) > 97 ? "-translate-x-full" : "-translate-x-1/2",
-                near && "opacity-0"
+                near && "opacity-0",
+                marks.length > 4 && i % 2 && "max-sm:hidden"
               )}
               style={{ left: `${at(mark)}%` }}
             >

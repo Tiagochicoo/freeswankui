@@ -2,103 +2,142 @@
 
 import * as React from "react"
 
-import { niceCeil, type Series, seriesColors } from "@/components/swank/line-chart"
+import {
+  ChartEmpty,
+  ChartGrid,
+  ChartLabels,
+  ChartScale,
+  ChartTable,
+  ChartTip,
+  fullNumber,
+  niceScale,
+  type Series,
+  seriesColors,
+  shortNumber,
+  useReadout,
+} from "@/components/swank/line-chart"
 import { cn } from "@/lib/utils"
 
-export type StackedBarsProps = { title: string; labels: string[]; series: Series[]; format?: (value: number) => string; className?: string }
+export type StackedBarsProps = Omit<React.ComponentProps<"figure">, "title"> & {
+  title: string
+  labels: string[]
+  series: Series[]
+  format?: (value: number) => string
+  /** For the scale, when it needs a shorter format than the readout. */
+  formatTick?: (value: number) => string
+  /** Height of the plot in pixels, with its labels. */
+  height?: number
+  /** Shown when there is nothing to draw. */
+  empty?: React.ReactNode
+}
 
-/** Press a legend entry to hide that part. */
-export function StackedBars({ title, labels, series, format = (value) => value.toLocaleString("en-US"), className }: StackedBarsProps) {
-  const [at, setAt] = React.useState<number>()
+/** Press a legend entry to hide that part. Values below 0 stack downward. */
+export function StackedBars({
+  title,
+  labels,
+  series,
+  format = fullNumber,
+  formatTick = format === fullNumber ? shortNumber : format,
+  height = 208,
+  empty,
+  className,
+  ...props
+}: StackedBarsProps) {
+  const { at, plot } = useReadout(labels.length)
   const [hidden, setHidden] = React.useState<string[]>([])
   const parts = series.map((s, i) => ({ ...s, color: s.color ?? seriesColors[i % seriesColors.length] }))
   const live = parts.filter((s) => !hidden.includes(s.label))
-  const max = niceCeil(Math.max(1, ...labels.map((_, i) => live.reduce((sum, s) => sum + s.values[i], 0))))
+  const sum = (i: number, sign = 0) => live.reduce((all, s) => all + (sign * (s.values[i] ?? 0) >= 0 ? (s.values[i] ?? 0) : 0), 0)
+  const ticks = niceScale(labels.flatMap((_, i) => [sum(i, 1), sum(i, -1)]))
+  const reach = ticks.at(-1)! - ticks[0]
+  const zero = (-ticks[0] / reach) * 100
   return (
-    <figure className={cn("w-full text-xs", className)}>
-      <figcaption className="mb-4 flex flex-wrap gap-x-4 gap-y-1">
+    <figure className={cn("w-full text-xs", className)} {...props}>
+      <figcaption className="-mx-1.5 mb-3 flex flex-wrap gap-x-1">
         <span className="sr-only">{title}</span>
-        {parts.map((s) => (
-          <button
-            key={s.label}
-            type="button"
-            aria-pressed={!hidden.includes(s.label)}
-            onClick={() => setHidden(hidden.includes(s.label) ? hidden.filter((h) => h !== s.label) : [...hidden, s.label])}
-            className="flex items-center gap-1.5 rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[pressed=false]:line-through aria-[pressed=false]:opacity-50"
-          >
-            <span aria-hidden className="size-2 rounded-full" style={{ background: s.color }} />
-            {s.label}
-          </button>
-        ))}
+        {parts.map((s) => {
+          const off = hidden.includes(s.label)
+          return (
+            <button
+              key={s.label}
+              type="button"
+              aria-pressed={!off}
+              onClick={() => setHidden(off ? hidden.filter((h) => h !== s.label) : [...hidden, s.label])}
+              className="flex h-8 items-center gap-1.5 rounded-md px-1.5 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span
+                aria-hidden
+                className="size-2 rounded-[3px] ring-1 ring-inset transition-colors"
+                style={{ background: off ? "transparent" : s.color, ["--tw-ring-color" as string]: s.color }}
+              />
+              <span className={cn(off && "line-through opacity-70")}>{s.label}</span>
+            </button>
+          )
+        })}
       </figcaption>
-      <div className="flex h-48 gap-3">
-        <div aria-hidden className="flex flex-col justify-between pb-6 text-[11px] text-muted-foreground tabular-nums">
-          {[1, 0.5, 0].map((n) => (
-            <span key={n} className="h-0 -translate-y-1/2">
-              {format(max * n)}
-            </span>
-          ))}
-        </div>
-        <div className="relative flex min-w-0 flex-1 gap-[2%]" onPointerLeave={() => setAt(undefined)}>
-          {[0, 50, 100].map((n) => (
-            <span
-              key={n}
-              aria-hidden
-              className={cn("absolute inset-x-0 border-t border-border/70", n < 100 && "border-dashed")}
-              style={{ top: `calc((100% - 24px) * ${n / 100})` }}
-            />
-          ))}
-          {labels.map((label, i) => {
-            const total = live.reduce((sum, s) => sum + s.values[i], 0)
-            return (
-              <button
-                key={label}
-                type="button"
-                aria-label={`${label}: ${format(total)}. ${live.map((s) => `${s.label} ${format(s.values[i])}`).join(", ")}`}
-                onPointerEnter={() => setAt(i)}
-                onFocus={() => setAt(i)}
-                onBlur={() => setAt(undefined)}
-                className="relative flex min-w-0 flex-1 cursor-default flex-col rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <span className="flex min-h-0 w-full flex-1 flex-col-reverse items-center gap-0.5">
-                  {live.map((s) => (
-                    <span
-                      key={s.label}
-                      className={cn(
-                        "w-full max-w-9 rounded-[3px] transition-[height,opacity] duration-300",
-                        at !== undefined && at !== i && "opacity-45"
-                      )}
-                      style={{ height: `${(s.values[i] / max) * 100}%`, background: s.color }}
-                    />
-                  ))}
-                </span>
-                <span className="h-6 w-full truncate pt-2 text-center text-[11px] leading-4 text-muted-foreground">{label}</span>
-                {at === i && (
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "pointer-events-none absolute top-0 z-10 w-max rounded-lg bg-popover px-2.5 py-2 text-left text-popover-foreground shadow-lg ring-1 ring-border",
-                      i < labels.length / 2 ? "left-full" : "right-full"
-                    )}
-                  >
-                    <span className="mb-1 flex justify-between gap-4 font-medium">
-                      {label}
-                      <span className="tabular-nums">{format(total)}</span>
-                    </span>
-                    {live.map((s) => (
-                      <span key={s.label} className="flex items-center gap-2 leading-5">
-                        <span className="size-1.5 rounded-full" style={{ background: s.color }} />
-                        <span className="text-muted-foreground">{s.label}</span>
-                        <span className="ml-auto pl-3 tabular-nums">{format(s.values[i])}</span>
-                      </span>
-                    ))}
-                  </span>
+      <div className="flex gap-3" style={{ height }}>
+        {labels.length > 0 && <ChartScale ticks={ticks} format={formatTick} />}
+        <div className="flex min-w-0 flex-1 flex-col">
+          <div
+            role="group"
+            aria-roledescription="chart"
+            aria-label={`${title}. Use the arrow keys to read each bar.`}
+            {...plot}
+            className="relative flex min-h-0 flex-1 touch-pan-y rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-card"
+          >
+            <ChartGrid ticks={ticks} />
+            {!labels.length && <ChartEmpty>{empty}</ChartEmpty>}
+            {labels.map((_, i) => (
+              <div
+                key={i}
+                className={cn(
+                  "relative flex min-w-0 flex-1 justify-center rounded-sm transition-[opacity,background-color] duration-200",
+                  at === i && "bg-foreground/4",
+                  at !== null && at !== i && "opacity-45"
                 )}
-              </button>
-            )
-          })}
+              >
+                {[1, -1].map((sign) => {
+                  const own = live.filter((s) => (s.values[i] ?? 0) * sign > 0)
+                  return (
+                    <span
+                      key={sign}
+                      className={cn(
+                        "absolute flex w-[56%] max-w-9 gap-0.5 overflow-hidden transition-[height,scale] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-safe:starting:scale-y-0",
+                        sign > 0 ? "origin-bottom flex-col-reverse rounded-t-[5px]" : "origin-top flex-col rounded-b-[5px]"
+                      )}
+                      style={{
+                        height: `${(Math.abs(sum(i, sign)) / reach) * 100}%`,
+                        ...(sign > 0 ? { bottom: `${zero}%` } : { top: `${100 - zero}%` }),
+                      }}
+                    >
+                      {own.map((s) => (
+                        <span key={s.label} className="min-h-0 basis-0" style={{ flexGrow: Math.abs(s.values[i]), background: s.color }} />
+                      ))}
+                    </span>
+                  )
+                })}
+              </div>
+            ))}
+            {at !== null && (
+              <ChartTip
+                x={((at + 0.5) / labels.length) * 100}
+                title={labels[at]}
+                value={format(sum(at))}
+                rows={live.map((s) => ({ label: s.label, value: format(s.values[at] ?? 0), color: s.color })).reverse()}
+              />
+            )}
+          </div>
+          <ChartLabels labels={labels} active={at} />
         </div>
       </div>
+      <span aria-live="polite" className="sr-only">
+        {at !== null && `${labels[at]}: ${format(sum(at))}. ${live.map((s) => `${s.label} ${format(s.values[at] ?? 0)}`).join(", ")}`}
+      </span>
+      <ChartTable
+        title={title}
+        head={["Period", ...parts.map((s) => s.label)]}
+        rows={labels.map((label, i) => [label, ...parts.map((s) => format(s.values[i] ?? 0))])}
+      />
     </figure>
   )
 }

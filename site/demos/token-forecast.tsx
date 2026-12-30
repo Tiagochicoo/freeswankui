@@ -5,6 +5,7 @@ export default function Demo() {
     <TokenForecast
       title="Tokens per week"
       past={[12, 14, 13, 16, 18, 24, 27, 31]}
+      limit={{ value: 50, label: "Plan limit, 50M" }}
       note={{ week: 4, label: "Second model added" }}
       forecast={[32, 35, 38, 41, 44].map((mid, i) => ({
         mid,

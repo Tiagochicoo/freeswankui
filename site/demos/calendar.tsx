@@ -22,10 +22,11 @@ export default function Demo() {
   const [selected, setSelected] = React.useState<string>()
   return (
     <Calendar
-      className="h-[520px] overflow-hidden rounded-2xl ring-1 ring-border/70"
+      className="h-[520px] overflow-hidden rounded-2xl shadow-xs ring-1 ring-border/70"
       events={events}
       selected={selected}
-      onSelect={(event) => setSelected(event.id)}
+      onSelect={(event) => setSelected(event.id === selected ? undefined : event.id)}
+      onChange={(event, start, end) => setEvents(events.map((item) => (item.id === event.id ? { ...item, start, end } : item)))}
       onCreate={(start) => setEvents([...events, { id: crypto.randomUUID(), title: "New event", start, end: new Date(+start + 3_600_000) }])}
     />
   )

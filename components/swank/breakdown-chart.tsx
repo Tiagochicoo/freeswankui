@@ -55,20 +55,20 @@ export function BreakdownChart({
             <tr key={s.label} className="border-t border-border/70">
               <th scope="row" className="px-4 py-2 font-medium">
                 <span className="flex items-center gap-2">
-                  <span aria-hidden className="size-2 rounded-full" style={{ background: s.color ?? seriesColors[i % seriesColors.length] }} />
+                  <span aria-hidden className="size-2 rounded-[2px]" style={{ background: s.color ?? seriesColors[i % seriesColors.length] }} />
                   {s.label}
                 </span>
               </th>
-              <td className="px-4 py-2 text-right tabular-nums">{measure.format(totals[i])}</td>
+              <td className="px-4 py-2 text-right whitespace-nowrap tabular-nums">{measure.format(totals[i])}</td>
               <td className="px-4 py-2">
                 <span className="flex items-center gap-2">
                   <span aria-hidden className="h-1.5 flex-1 overflow-hidden rounded-full bg-foreground/10">
                     <span
                       className="block h-full rounded-full transition-[width] duration-500"
-                      style={{ width: `${(totals[i] / all) * 100}%`, background: s.color ?? seriesColors[i % seriesColors.length] }}
+                      style={{ width: `${(all ? totals[i] / all : 0) * 100}%`, background: s.color ?? seriesColors[i % seriesColors.length] }}
                     />
                   </span>
-                  <span className="w-9 text-right text-muted-foreground tabular-nums">{Math.round((totals[i] / all) * 100)}%</span>
+                  <span className="w-9 text-right text-muted-foreground tabular-nums">{Math.round((all ? totals[i] / all : 0) * 100)}%</span>
                 </span>
               </td>
             </tr>

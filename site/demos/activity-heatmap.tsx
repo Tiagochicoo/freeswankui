@@ -1,4 +1,5 @@
 import { ActivityHeatmap } from "@/components/swank/activity-heatmap"
+import { Panel } from "@/components/swank/panel"
 
 const hours = Array.from({ length: 24 }, (_, h) => `${h % 12 || 12}${h < 12 ? "am" : "pm"}`)
 const rows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, d) => ({
@@ -11,5 +12,9 @@ const rows = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((label, d) =>
   ),
 }))
 export default function Demo() {
-  return <ActivityHeatmap title="Visits by hour" rows={rows} columns={hours} format={(value) => `${value} visits`} />
+  return (
+    <Panel className="w-full p-4">
+      <ActivityHeatmap title="Visits by hour" rows={rows} columns={hours} format={(value) => `${value} visits`} />
+    </Panel>
+  )
 }

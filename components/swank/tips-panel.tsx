@@ -23,9 +23,15 @@ export function TipsPanel({
 }) {
   return (
     <section className={cn("w-full text-[13px]", className)}>
-      <div className="mb-3 flex items-baseline justify-between">
+      <div className="mb-3 flex items-center gap-3">
         <h3 className="font-medium">{title}</h3>
-        <span className="text-muted-foreground tabular-nums">
+        <span aria-hidden className="ml-auto h-1.5 w-20 max-sm:hidden overflow-hidden rounded-full bg-foreground/10">
+          <span
+            className="block h-full rounded-full bg-emerald-600 transition-[width] duration-500 motion-reduce:transition-none dark:bg-emerald-500"
+            style={{ width: `${tips.length ? (taken.length / tips.length) * 100 : 0}%` }}
+          />
+        </span>
+        <span className="whitespace-nowrap text-muted-foreground tabular-nums max-sm:ml-auto">
           {taken.length} of {tips.length} done
         </span>
       </div>
@@ -39,7 +45,10 @@ export function TipsPanel({
             >
               <span
                 aria-hidden
-                className={cn("mb-3 flex size-8 items-center justify-center rounded-lg bg-muted [&_svg]:size-4", done && "bg-emerald-600 text-white")}
+                className={cn(
+                  "mb-3 flex size-8 items-center justify-center rounded-lg bg-muted [&_svg]:size-4",
+                  done && "bg-emerald-500/15 text-emerald-700 dark:text-emerald-400"
+                )}
               >
                 {done ? <Check /> : tip.icon}
               </span>

@@ -10,19 +10,35 @@ export type TrendChartProps = {
   /** The same period before, drawn quieter. */ previous?: number[]
   kind?: "line" | "area" | "bars" | "spark"
   format?: (value: number) => string
+  /** Names the two lines. */ names?: [now: string, before: string]
+  legend?: boolean
+  /** Height of the plot in pixels. */ height?: number
   className?: string
 }
 
-export function TrendChart({ title, labels, values, previous, kind = "area", format, className }: TrendChartProps) {
-  if (kind === "spark") return <Sparkline values={values} label={title} className={cn("h-12 w-full", className)} />
+export function TrendChart({
+  title,
+  labels,
+  values,
+  previous,
+  kind = "area",
+  format,
+  names = ["This period", "Period before"],
+  legend,
+  height,
+  className,
+}: TrendChartProps) {
+  if (kind === "spark") return <Sparkline values={values} label={title} className={cn("w-full", className)} style={{ height: height ?? 48 }} />
   if (kind === "bars")
     return (
       <BarChart
         title={title}
         data={labels.map((label, i) => ({ label, primary: values[i], secondary: previous?.[i] }))}
-        primaryLabel="This period"
-        secondaryLabel={previous && "Period before"}
+        primaryLabel={names[0]}
+        secondaryLabel={previous && names[1]}
         format={format}
+        legend={legend}
+        height={height}
         className={className}
       />
     )
@@ -32,10 +48,12 @@ export function TrendChart({ title, labels, values, previous, kind = "area", for
       labels={labels}
       area={kind === "area"}
       format={format}
+      legend={legend}
+      height={height}
       className={className}
       series={[
-        { label: "This period", values },
-        ...(previous ? [{ label: "Period before", values: previous, dashed: true, color: "var(--muted-foreground)" }] : []),
+        { label: names[0], values },
+        ...(previous ? [{ label: names[1], values: previous, dashed: true, color: "var(--muted-foreground)" }] : []),
       ]}
     />
   )

@@ -56,48 +56,50 @@ export function BranchGraph<Row extends BranchRow>({
     })
   )
   return (
-    <div className={cn("relative w-full text-[13px]", className)}>
-      <svg aria-hidden width={width} height={rows.length * rowHeight} className="pointer-events-none absolute top-0 left-0 z-10">
-        {lines.map((line) => (
-          <path
-            key={line.key}
-            d={line.d}
-            fill="none"
-            strokeWidth="2"
-            strokeDasharray={line.faded ? "3 3" : undefined}
-            className={cn(tones[line.faded ? "gray" : line.tone].stroke, "transition-[stroke]")}
-          />
-        ))}
-        {rows.map((row, i) => (
-          <g
-            key={row.id}
-            className={cn(tones[row.faded ? "gray" : (row.tone ?? "blue")].stroke, tones[row.faded ? "gray" : (row.tone ?? "blue")].text)}
-          >
-            {row.live && (
-              <circle cx={x(row)} cy={y(i)} r="7" strokeWidth="2" fill="none" className="animate-pulse opacity-40 motion-reduce:animate-none" />
-            )}
-            <circle cx={x(row)} cy={y(i)} r="4" strokeWidth="2" className={selected === row.id ? "fill-current" : "fill-card"} />
-          </g>
-        ))}
-      </svg>
-      <ol aria-label={label}>
-        {rows.map((row) => (
-          <li key={row.id} style={{ height: rowHeight, paddingLeft: width + 6 }} className={cn("flex items-center", row.faded && "text-muted-foreground")}>
-            {onSelect ? (
-              <button
-                type="button"
-                aria-pressed={selected === row.id}
-                onClick={() => onSelect(row.id)}
-                className="flex h-[calc(100%-4px)] w-full min-w-0 items-center rounded-lg px-2 text-left outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-muted"
-              >
-                {renderRow(row)}
-              </button>
-            ) : (
-              <div className="flex w-full min-w-0 items-center px-2">{renderRow(row)}</div>
-            )}
-          </li>
-        ))}
-      </ol>
+    <div className={cn("w-full text-[13px]", className)}>
+      <div className="relative">
+        <svg aria-hidden width={width} height={rows.length * rowHeight} className="pointer-events-none absolute top-0 left-0 z-10">
+          {lines.map((line) => (
+            <path
+              key={line.key}
+              d={line.d}
+              fill="none"
+              strokeWidth="2"
+              strokeDasharray={line.faded ? "3 3" : undefined}
+              className={cn(tones[line.faded ? "gray" : line.tone].stroke, "transition-[stroke]")}
+            />
+          ))}
+          {rows.map((row, i) => (
+            <g
+              key={row.id}
+              className={cn(tones[row.faded ? "gray" : (row.tone ?? "blue")].stroke, tones[row.faded ? "gray" : (row.tone ?? "blue")].text)}
+            >
+              {row.live && (
+                <circle cx={x(row)} cy={y(i)} r="7" strokeWidth="2" fill="none" className="animate-pulse opacity-40 motion-reduce:animate-none" />
+              )}
+              <circle cx={x(row)} cy={y(i)} r="4" strokeWidth="2" className={selected === row.id ? "fill-current" : "fill-card"} />
+            </g>
+          ))}
+        </svg>
+        <ol aria-label={label}>
+          {rows.map((row) => (
+            <li key={row.id} style={{ height: rowHeight, paddingLeft: width + 6 }} className={cn("flex items-center", row.faded && "text-muted-foreground")}>
+              {onSelect ? (
+                <button
+                  type="button"
+                  aria-pressed={selected === row.id}
+                  onClick={() => onSelect(row.id)}
+                  className="flex h-[calc(100%-4px)] w-full min-w-0 items-center rounded-lg px-2 text-left outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-muted"
+                >
+                  {renderRow(row)}
+                </button>
+              ) : (
+                <div className="flex w-full min-w-0 items-center px-2">{renderRow(row)}</div>
+              )}
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
   )
 }

@@ -22,7 +22,7 @@ export function CompactBreakdown({
   className?: string
 }) {
   const [period, setPeriod] = React.useState(periods[0])
-  const order: Tone[] = ["blue", "violet", "amber", "green", "red", "gray"]
+  const order: Tone[] = ["blue", "green", "violet", "amber", "red", "gray"]
   const total = parts.reduce((sum, part) => sum + part.values[period], 0)
   const colored = parts.map((part, i) => ({ ...part, tone: part.tone ?? order[i % order.length], value: part.values[period] }))
   const ranked = [...colored].sort((a, b) => b.value - a.value)
@@ -39,8 +39,8 @@ export function CompactBreakdown({
         {colored.map((part) => (
           <span
             key={part.label}
-            className={cn("rounded-full transition-[width] duration-500", tones[part.tone].solid)}
-            style={{ width: `${(part.value / total) * 100}%` }}
+            className={cn("rounded-full transition-[width] duration-500 motion-reduce:transition-none", tones[part.tone].solid)}
+            style={{ width: `${(total ? part.value / total : 0) * 100}%` }}
           />
         ))}
       </div>
@@ -52,8 +52,8 @@ export function CompactBreakdown({
             style={{ transform: `translateY(${ranked.indexOf(part) * 30}px)` }}
           >
             <span aria-hidden className={cn("size-2 rounded-full", tones[part.tone].solid)} />
-            {part.label}
-            <span className="ml-auto text-muted-foreground tabular-nums">{Math.round((part.value / total) * 100)}%</span>
+            <span className="min-w-0 truncate">{part.label}</span>
+            <span className="ml-auto text-muted-foreground tabular-nums">{Math.round((total ? part.value / total : 0) * 100)}%</span>
             <span className="w-18 text-right font-medium tabular-nums">{format(part.value)}</span>
           </li>
         ))}

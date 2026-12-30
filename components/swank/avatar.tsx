@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 import { cn } from "@/lib/utils"
@@ -9,14 +11,16 @@ const palette = [
   "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300",
   "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
   "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300",
+  "bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-300",
+  "bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-300",
 ]
 
 const statuses = { online: "bg-emerald-500", away: "bg-amber-500", busy: "bg-red-500", offline: "bg-neutral-400 dark:bg-neutral-500" }
 
 function colorFor(name: string) {
   let sum = 0
-  for (const char of name) sum += char.charCodeAt(0)
-  return palette[sum % palette.length]
+  for (const char of name) sum = (sum * 65599 + char.charCodeAt(0)) >>> 0
+  return palette[(sum >>> 8) % palette.length]
 }
 
 export type SwankAvatarProps = React.ComponentProps<"span"> & {
@@ -27,9 +31,15 @@ export type SwankAvatarProps = React.ComponentProps<"span"> & {
   status?: keyof typeof statuses
 }
 
-/** A photo when `src` is set, otherwise initials on a soft color picked from the name. Set the size with a class, such as `size-10`. */
+/** A photo when `src` is set and loads, otherwise initials on a soft color picked from the name. Set the size with a class, such as `size-10`. */
 export function SwankAvatar({ name, src, shape = "circle", status, className, ...props }: SwankAvatarProps) {
-  const initials = name.trim().split(/\s+/).map((part) => part[0]).slice(0, shape === "square" ? 1 : 2).join("")
+  const [broken, setBroken] = React.useState<string>()
+  const initials = name
+    .trim()
+    .split(/\s+/)
+    .map((part) => part[0])
+    .slice(0, shape === "square" ? 1 : 2)
+    .join("")
   return (
     <span
       role="img"
@@ -42,8 +52,14 @@ export function SwankAvatar({ name, src, shape = "circle", status, className, ..
       )}
       {...props}
     >
-      {src ? <img src={src} alt="" className="size-full rounded-[inherit] object-cover" /> : <span className="text-[36cqw] leading-none">{initials}</span>}
-      {status && <span className={cn("absolute -right-px -bottom-px size-[30cqw] min-h-2 min-w-2 rounded-full ring-2 ring-background", statuses[status])} />}
+      {src && src !== broken ? (
+        <img src={src} alt="" onError={() => setBroken(src)} className="size-full rounded-[inherit] object-cover" />
+      ) : (
+        <span className="text-[36cqw] leading-none">{initials}</span>
+      )}
+      {status && (
+        <span className={cn("absolute -right-px -bottom-px size-[30cqw] min-h-2 min-w-2 rounded-full ring-2 ring-card", statuses[status])} />
+      )}
     </span>
   )
 }
@@ -60,15 +76,18 @@ export type AvatarStackProps = {
 export function AvatarStack({ names, max = 3, size = "size-6", className }: AvatarStackProps) {
   const extra = names.length - max
   return (
-    <div className={cn("flex items-center -space-x-1", className)}>
+    <div className={cn("flex items-center -space-x-0.5", className)}>
       {names.slice(0, max).map((name) => (
-        <SwankAvatar key={name} name={name} className={cn("ring-2 ring-background", size)} />
+        <SwankAvatar key={name} name={name} className={cn("ring-2 ring-card", size)} />
       ))}
       {extra > 0 && (
         <span
           role="img"
           aria-label={`${extra} more`}
-          className={cn("relative inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground tabular-nums ring-2 ring-background [container-type:size]", size)}
+          className={cn(
+            "relative inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground tabular-nums ring-2 ring-card [container-type:size]",
+            size
+          )}
         >
           <span className="text-[38cqw] leading-none">+{extra}</span>
         </span>

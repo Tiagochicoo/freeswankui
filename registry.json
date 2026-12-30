@@ -35,7 +35,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -1338,7 +1339,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -2808,7 +2810,8 @@
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/month-grid",
-        "Tiagochicoo/freeswankui/segmented-control"
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/skeleton"
       ],
       "files": [
         {
@@ -3889,7 +3892,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -4109,7 +4113,8 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/menu-select"
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/skeleton"
       ],
       "files": [
         {
@@ -4855,7 +4860,9 @@
       "categories": [
         "Cards"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/badge",
@@ -5197,7 +5204,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -6048,7 +6056,9 @@
       "categories": [
         "Charts"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/line-chart"
@@ -6071,7 +6081,9 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -6579,7 +6591,8 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge"
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -8720,7 +8733,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -9700,7 +9714,8 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge"
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -10531,7 +10546,9 @@
       "categories": [
         "Data display"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils"
       ],
@@ -11227,7 +11244,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -11267,7 +11285,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {
@@ -11701,7 +11720,8 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/badge"
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
         {

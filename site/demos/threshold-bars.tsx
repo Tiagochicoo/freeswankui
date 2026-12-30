@@ -3,7 +3,8 @@ import { ThresholdBars } from "@/components/swank/threshold-bars"
 export default function Demo() {
   return (
     <ThresholdBars
-      className="max-w-56"
+      className="max-w-sm p-4"
+      height={120}
       title="Kiln load"
       note="Limit 80%"
       limit={80}

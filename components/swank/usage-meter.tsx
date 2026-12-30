@@ -5,7 +5,7 @@ import { Sparkline } from "@/components/swank/sparkline"
 import { cn } from "@/lib/utils"
 
 export type UsagePart = { label: string; value: number }
-const partColors = ["bg-blue-600 dark:bg-blue-500", "bg-violet-500", "bg-amber-500", "bg-teal-500", "bg-foreground/40"]
+const partColors = ["bg-blue-600 dark:bg-blue-500", "bg-teal-500", "bg-violet-500", "bg-amber-500", "bg-foreground/40"]
 
 export function UsageMeter({
   title,
@@ -27,7 +27,10 @@ export function UsageMeter({
   className?: string
 }) {
   const used = parts.reduce((sum, part) => sum + part.value, 0)
-  const share = used / limit
+  const share = limit ? used / limit : 0
+  const over = share > 1
+  // Past the limit the parts share the whole bar.
+  const full = Math.max(used, limit, 1)
   const near = share >= 0.8
   return (
     <section className={cn("w-full max-w-sm rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
@@ -46,7 +49,8 @@ export function UsageMeter({
       <div
         role="meter"
         aria-label={title}
-        aria-valuenow={used}
+        aria-valuenow={Math.min(used, limit)}
+        aria-valuetext={`${used.toLocaleString("en-US")} of ${limit.toLocaleString("en-US")} ${unit}`}
         aria-valuemin={0}
         aria-valuemax={limit}
         className="mt-4 flex h-2 gap-0.5 overflow-hidden rounded-full bg-foreground/10"
@@ -55,7 +59,7 @@ export function UsageMeter({
           <span
             key={part.label}
             className={cn("h-full transition-[width] duration-500", partColors[i % partColors.length])}
-            style={{ width: `${(part.value / limit) * 100}%` }}
+            style={{ width: `${(part.value / full) * 100}%` }}
           />
         ))}
       </div>
@@ -69,8 +73,13 @@ export function UsageMeter({
         ))}
       </ul>
       <div className="mt-4 flex items-center justify-between gap-2 border-t border-border/70 pt-3">
-        <span className={cn("text-xs", near ? "font-medium text-amber-800 dark:text-amber-400" : "text-muted-foreground")}>
-          {near ? `${Math.max(0, Math.round((1 - share) * 100))}% left. ` : ""}
+        <span
+          className={cn(
+            "text-xs",
+            over ? "font-medium text-red-700 dark:text-red-400" : near ? "font-medium text-amber-800 dark:text-amber-400" : "text-muted-foreground"
+          )}
+        >
+          {over ? `${(used - limit).toLocaleString("en-US")} over the limit. ` : near ? `${Math.max(0, Math.round((1 - share) * 100))}% left. ` : ""}
           {resets}
         </span>
         {onUpgrade && (

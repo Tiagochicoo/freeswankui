@@ -3,18 +3,30 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { Sankey } from "@/components/swank/sankey"
 
-<Sankey label="Visits" nodes={[{ id: "a", label: "Search", column: 0 }]} links={[{ from: "a", to: "b", value: 680 }]} />`,
+<Sankey
+  label="Where sign-ups come from"
+  nodes={[
+    { id: "ads", label: "Ads", column: 0 },
+    { id: "trial", label: "Trial", column: 1, tone: "green" },
+  ]}
+  links={[{ from: "ads", to: "trial", value: 420 }]}
+/>`,
   api: [
     {
       component: "Sankey",
       props: [
-        { name: "label", type: "string", description: "The name for screen readers." },
-        { name: "nodes", type: "SankeyNode[]", description: "Each has an id, a label and a column, and can have a tone and a detail to show instead of the amount." },
-        { name: "links", type: "{ from: string; to: string; value: number }[]", description: "How much goes from one box to another." },
-        { name: "height", type: "number", default: "260", description: "Height in pixels. The width follows the space there is." },
-        { name: "format", type: "(value: number) => string", description: "How amounts are written." },
-        { name: "className", type: "string", description: "Extra classes for the outer element." },
+        { name: "label", type: "string", description: "Names the chart for screen readers." },
+        {
+          name: "nodes",
+          type: "{ id: string; label: string; column: number; tone?: Tone; detail?: string }[]",
+          description: "The bars. Columns count from 0.",
+        },
+        { name: "links", type: "{ from: string; to: string; value: number }[]", description: "The bands between them." },
+        { name: "height", type: "number", description: "Least height in pixels. It grows when a column has many nodes." },
+        { name: "format", type: "(value: number) => string", description: "Turns a number into its label." },
+        { name: "...props", type: `React.ComponentProps<"div">`, description: "Everything a div takes." },
       ],
     },
   ],
+  keyboard: [{ keys: "Tab", action: "Moves to the next node and traces what flows in and out of it." }],
 } satisfies Doc

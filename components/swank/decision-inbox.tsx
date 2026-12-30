@@ -12,10 +12,14 @@ export type Decision = { id: string; question: string; from: string; detail?: st
 export function DecisionInbox({
   decisions,
   onDecide,
+  onUndo,
+  empty = "Nothing needs you right now",
   className,
 }: {
   decisions: Decision[]
   onDecide: (id: string, answer: string) => void
+  /** Called when someone takes an answer back. */ onUndo?: (id: string) => void
+  /** Shown when there is nothing to decide. */ empty?: React.ReactNode
   className?: string
 }) {
   const [answered, setAnswered] = React.useState<Record<string, string>>({})
@@ -26,6 +30,7 @@ export function DecisionInbox({
         <h3 className="font-medium">Waiting on you</h3>
         <Badge tone={open ? "amber" : "green"}>{open || "All done"}</Badge>
       </header>
+      {!decisions.length && <p className="border-t border-border/70 px-4 py-8 text-center text-muted-foreground">{empty}</p>}
       <ul>
         {decisions.map((decision) => {
           const answer = answered[decision.id]
@@ -38,8 +43,12 @@ export function DecisionInbox({
                   <span className="font-medium text-foreground">{answer}</span>
                   <button
                     type="button"
-                    onClick={() => setAnswered({ ...answered, [decision.id]: "" })}
-                    className="rounded text-xs underline outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-label={`Undo: ${decision.question}`}
+                    onClick={() => {
+                      setAnswered({ ...answered, [decision.id]: "" })
+                      onUndo?.(decision.id)
+                    }}
+                    className="rounded px-1 py-0.5 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     Undo
                   </button>
