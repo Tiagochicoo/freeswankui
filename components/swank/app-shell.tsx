@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronRight, PanelLeft, Search, type LucideIcon } from "lucide-react"
+import { ChevronRight, PanelLeft, PanelRight, Search, X, type LucideIcon } from "lucide-react"
 
 import { SwankAvatar } from "@/components/swank/avatar"
 import { BreadcrumbNav, type Crumb } from "@/components/swank/breadcrumb"
@@ -38,7 +38,9 @@ export function AppSidebar({ workspace, sections, active, onSelect, onSearch, us
           aria-hidden
           className={cn(
             "flex size-6 shrink-0 items-center justify-center rounded-[7px] [&_svg]:size-3.5",
-            workspace.tint ? cn("bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]", workspace.tint) : "bg-foreground text-background"
+            workspace.tint
+              ? cn("bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]", workspace.tint)
+              : "bg-foreground text-background"
           )}
         >
           {workspace.mark}
@@ -127,8 +129,13 @@ export type AppShellProps = {
   /** Left side of the top bar, usually a breadcrumb. */
   title: React.ReactNode
   actions?: React.ReactNode
-  /** A right-hand panel, shown from the xl breakpoint. */
+  /** A right-hand panel. Below the xl breakpoint a button in the top bar opens it as a sheet. */
   aside?: React.ReactNode
+  /** Names the panel and its button. */
+  asideLabel?: string
+  /** Set both to open the sheet yourself, for example when someone picks a row. They do nothing from the xl breakpoint. */
+  asideOpen?: boolean
+  onAsideOpenChange?: (open: boolean) => void
   /** "inset" lifts the content onto a rounded card over the sidebar color. */
   variant?: "flush" | "inset"
   /** Sits above the card in the inset variant, such as a row of tabs. */
@@ -138,9 +145,38 @@ export type AppShellProps = {
 }
 
 /** Sidebar, top bar and content. The sidebar becomes a drawer below the lg breakpoint. */
-export function AppShell({ sidebar, title, actions, aside, variant = "flush", top, children, className }: AppShellProps) {
+export function AppShell({
+  sidebar,
+  title,
+  actions,
+  aside,
+  asideLabel = "Details",
+  asideOpen,
+  onAsideOpenChange,
+  variant = "flush",
+  top,
+  children,
+  className,
+}: AppShellProps) {
   const drawer = React.useRef<HTMLDialogElement>(null)
   const side = React.useRef<HTMLElement>(null)
+  const sheet = React.useRef<HTMLDialogElement>(null)
+  const [ownOpen, setOwnOpen] = React.useState(false)
+  const showAside = Boolean(aside) && (asideOpen ?? ownOpen)
+  const setAside = (open: boolean) => {
+    setOwnOpen(open)
+    onAsideOpenChange?.(open)
+  }
+  React.useEffect(() => {
+    const wide = window.matchMedia("(min-width: 80rem)")
+    const sync = () => {
+      if (!showAside || wide.matches) sheet.current?.close()
+      else if (!sheet.current?.open) sheet.current?.showModal()
+    }
+    sync()
+    wide.addEventListener("change", sync)
+    return () => wide.removeEventListener("change", sync)
+  }, [showAside])
   const [collapsed, setCollapsed] = React.useState(false)
   const [width, setWidth] = React.useState(0)
   const toggle = () => {
@@ -160,7 +196,7 @@ export function AppShell({ sidebar, title, actions, aside, variant = "flush", to
         inert={collapsed}
         className={cn(
           "hidden shrink-0 overflow-hidden transition-[margin] duration-300 ease-[cubic-bezier(0.25,1,0.4,1)] motion-reduce:transition-none lg:block",
-          !inset && "border-r border-border/70",
+          !inset && "border-r border-border/70"
         )}
         style={{ marginLeft: collapsed ? -width : 0 }}
       >
@@ -187,13 +223,41 @@ export function AppShell({ sidebar, title, actions, aside, variant = "flush", to
                 <PanelLeft />
               </SwankButton>
               <div className="-mx-1 min-w-0 flex-1 truncate px-1 py-2.5 text-[13px]">{title}</div>
-              <div className="flex shrink-0 items-center gap-1.5">{actions}</div>
+              <div className="flex shrink-0 items-center gap-1.5">
+                {actions}
+                {aside && (
+                  <SwankButton variant="ghost" size="icon-sm" aria-label={asideLabel} onClick={() => setAside(true)} className="xl:hidden">
+                    <PanelRight />
+                  </SwankButton>
+                )}
+              </div>
             </header>
-            <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
+            {/* Positioned, so hidden text inside scrolls with it and never stretches the page. */}
+            <main className="relative min-h-0 flex-1 overflow-y-auto">{children}</main>
           </div>
           {aside && <aside className="hidden w-80 shrink-0 border-l border-border/70 xl:block">{aside}</aside>}
         </div>
       </div>
+      <dialog
+        ref={sheet}
+        aria-label={asideLabel}
+        onClose={(event) => event.target === event.currentTarget && setAside(false)}
+        className="m-0 ml-auto h-dvh max-h-none w-full max-w-none translate-x-full overflow-hidden bg-transparent text-foreground transition-[translate,overlay,display] transition-discrete duration-250 ease-[cubic-bezier(0.25,1,0.4,1)] backdrop:bg-black/0 backdrop:transition-[background-color,overlay,display] backdrop:duration-250 backdrop:transition-discrete open:flex open:translate-x-0 open:backdrop:bg-black/40 motion-reduce:transition-none xl:hidden starting:open:translate-x-full starting:open:backdrop:bg-black/0"
+      >
+        <button
+          type="button"
+          aria-label="Close"
+          onClick={() => setAside(false)}
+          className="group flex min-w-12 flex-1 cursor-pointer justify-end px-2 py-3 text-white outline-none"
+        >
+          <span className="flex size-8 items-center justify-center rounded-full bg-black/40 group-focus-visible:ring-2 group-focus-visible:ring-white">
+            <X aria-hidden className="size-4" />
+          </span>
+        </button>
+        <div className="relative h-full w-96 max-w-[calc(100vw-3rem)] shrink-0 bg-background shadow-[0_0_40px_rgb(0_0_0/0.25)]">
+          {showAside && aside}
+        </div>
+      </dialog>
     </div>
   )
 }

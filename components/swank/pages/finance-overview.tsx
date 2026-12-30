@@ -130,6 +130,7 @@ export function FinanceOverview() {
   const [filter, setFilter] = React.useState<"all" | "review">("all")
   const [answered, setAnswered] = React.useState<string[]>([])
   const [assistant, setAssistant] = React.useState(true)
+  const [sheet, setSheet] = React.useState(false)
 
   const open = questions.filter((q) => !answered.includes(q.transaction))
   const needsReview = (name: string) => open.some((q) => q.transaction === name)
@@ -184,13 +185,24 @@ export function FinanceOverview() {
             New entry
           </SwankButton>
           {!assistant && (
-            <SwankButton variant="ghost" size="icon" aria-label="Open the assistant" className="max-xl:hidden" onClick={() => setAssistant(true)}>
+            <SwankButton
+              variant="ghost"
+              size="icon"
+              aria-label="Open the assistant"
+              onClick={() => {
+                setAssistant(true)
+                setSheet(true)
+              }}
+            >
               <Sparkles />
             </SwankButton>
           )}
           <ThemeToggle />
         </>
       }
+      asideLabel="Assistant"
+      asideOpen={sheet}
+      onAsideOpenChange={setSheet}
       aside={assistant && <Assistant answered={answered} onToggle={toggle} onClose={() => setAssistant(false)} />}
     >
       <div className="mx-auto max-w-5xl space-y-4 p-4 sm:p-6">

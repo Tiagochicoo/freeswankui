@@ -32,7 +32,9 @@ export function StatCard({ label, value, change, comparison, invert, trend, form
     <div className={cn("min-w-0 p-4", className)} {...props}>
       <div className="flex h-6 items-center justify-between gap-2">
         <span className="truncate text-[13px] text-muted-foreground">{label}</span>
-        {trend && <Sparkline values={trend} {...(formatTrend ? { active, onActiveChange: setActive } : {})} />}
+        {trend && (
+          <Sparkline className="max-sm:in-data-stats:hidden" values={trend} {...(formatTrend ? { active, onActiveChange: setActive } : {})} />
+        )}
       </div>
       <div className="mt-2 text-[26px] leading-8 font-medium tracking-[-0.03em] tabular-nums">
         {whole}
@@ -65,12 +67,15 @@ export function StatCard({ label, value, change, comparison, invert, trend, form
   )
 }
 
-/** Puts several StatCards in one hairline-divided card. */
+/** Puts several StatCards in one hairline-divided card. Two by two on phones. */
 export function StatGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
+      data-stats
       className={cn(
-        "grid divide-y divide-border/70 rounded-2xl bg-card shadow-xs ring-1 ring-border/70 sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0",
+        "grid rounded-2xl shadow-xs ring-1 ring-border/70 sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-border/70 sm:bg-card",
+        // Two by two on phones, with the gaps as hairlines and no room for the trends.
+        "max-sm:grid-cols-2 max-sm:gap-px max-sm:overflow-hidden max-sm:bg-border/70 max-sm:*:bg-card max-sm:*:p-3.5 max-sm:*:last:odd:col-span-2",
         className
       )}
       {...props}

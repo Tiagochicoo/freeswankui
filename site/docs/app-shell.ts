@@ -16,9 +16,7 @@ export default {
 >
   Your page
 </AppShell>`,
-  examples: [
-    { file: "inset", title: "Inset", description: "Lifts the content onto a rounded card. The Audit Log page uses it with tabs on top." },
-  ],
+  examples: [{ file: "inset", title: "Inset", description: "Lifts the content onto a rounded card. The Audit Log page uses it with tabs on top." }],
   api: [
     {
       component: "AppShell",
@@ -26,7 +24,17 @@ export default {
         { name: "sidebar", type: "React.ReactNode", description: "Usually an AppSidebar. It becomes a drawer below the lg breakpoint." },
         { name: "title", type: "React.ReactNode", description: "Left side of the top bar, usually a Breadcrumb." },
         { name: "actions", type: "React.ReactNode", description: "Right side of the top bar." },
-        { name: "aside", type: "React.ReactNode", description: "A right-hand panel, shown from the xl breakpoint." },
+        {
+          name: "aside",
+          type: "React.ReactNode",
+          description: "A right-hand panel. Below the xl breakpoint a button in the top bar opens it as a sheet.",
+        },
+        { name: "asideLabel", type: "string", default: `"Details"`, description: "Names the panel and its button." },
+        {
+          name: "asideOpen, onAsideOpenChange",
+          type: "boolean, (open: boolean) => void",
+          description: "Set both to open the sheet yourself, for example when someone picks a row.",
+        },
         { name: "variant", type: `"flush" | "inset"`, default: `"flush"`, description: "Inset lifts the content onto a rounded card." },
         { name: "top", type: "React.ReactNode", description: "Sits above the card in the inset variant, such as tabs." },
         { name: "className", type: "string", description: "Extra classes for the outer element." },
@@ -35,7 +43,11 @@ export default {
     {
       component: "AppSidebar",
       props: [
-        { name: "workspace", type: "{ name: string; mark: React.ReactNode; plan?: string; tint?: string }", description: "The name and logo at the top. tint is a background class for the logo." },
+        {
+          name: "workspace",
+          type: "{ name: string; mark: React.ReactNode; plan?: string; tint?: string }",
+          description: "The name and logo at the top. tint is a background class for the logo.",
+        },
         { name: "sections", type: "{ label?: string; items: NavItem[] }[]", description: "Groups of links." },
         { name: "active", type: "string", description: "Label of the current item." },
         { name: "onSelect", type: "(label: string) => void", description: "Runs when an item is clicked." },

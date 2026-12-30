@@ -32,7 +32,6 @@ import { Dialog } from "@/components/swank/dialog"
 import { EmptyState } from "@/components/swank/empty-state"
 import { NumberInput } from "@/components/swank/number-input"
 import { Select } from "@/components/swank/select"
-import { SideSheet } from "@/components/swank/side-sheet"
 import { TextField } from "@/components/swank/text-field"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { TickProgress } from "@/components/swank/tick-progress"
@@ -326,6 +325,9 @@ export function AgentDirectory() {
           <ThemeToggle />
         </>
       }
+      asideLabel="Agent details"
+      asideOpen={sheet}
+      onAsideOpenChange={setSheet}
       aside={active === "Agents" ? <div className="h-full overflow-y-auto p-5">{details}</div> : undefined}
     >
       {active !== "Agents" ? (
@@ -487,9 +489,6 @@ export function AgentDirectory() {
           )}
         </>
       )}
-      <SideSheet open={sheet} onOpenChange={setSheet} title="Agent">
-        {details}
-      </SideSheet>
       <Dialog
         open={Boolean(editing)}
         onOpenChange={(value) => !value && setEditing(undefined)}
