@@ -44,7 +44,7 @@ export function WorkConflicts({
             <div
               className={cn(
                 "flex h-10.5 items-center gap-2.5 rounded-xl bg-card px-3 shadow-xs ring-1 ring-border/70 transition-opacity",
-                picked && !list.find((item) => item.id === picked)?.agents.includes(agent.name) && "opacity-45"
+                picked && !list.find((item) => item.id === picked)?.agents.includes(agent.name) && "opacity-60"
               )}
             >
               <AgentMark name={agent.name} />
@@ -72,7 +72,9 @@ export function WorkConflicts({
                 onClick={() => setPicked(item.id)}
                 className="flex min-w-0 flex-1 items-center gap-3 rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
-                <Badge tone={urgencyTone[item.urgency]}>{item.urgency}</Badge>
+                <span className="w-14 shrink-0">
+                  <Badge tone={urgencyTone[item.urgency]}>{item.urgency}</Badge>
+                </span>
                 <span className="min-w-0">
                   <span className="block truncate font-medium">{item.title}</span>
                   <span className="block truncate text-xs text-muted-foreground">{item.detail}</span>

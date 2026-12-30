@@ -12,7 +12,7 @@ export function CacheFlow({ sources, saved, className }: CacheFlowProps) {
   const hit = Math.round(sources.reduce((sum, source) => sum + source.requests * source.hits, 0))
   return (
     <div className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
-      <dl className="mb-4 flex gap-8">
+      <dl className="mb-5 grid grid-cols-[auto_auto_1fr] gap-x-8 gap-y-2 max-sm:gap-x-5">
         {[
           ["Found in the cache", `${Math.round((hit / total) * 100)}%`],
           ["Requests", total.toLocaleString("en-US")],
@@ -20,7 +20,7 @@ export function CacheFlow({ sources, saved, className }: CacheFlowProps) {
         ].map(([label, value]) => (
           <div key={label}>
             <dt className="text-xs text-muted-foreground">{label}</dt>
-            <dd className="text-lg font-semibold tracking-[-0.01em] tabular-nums">{value}</dd>
+            <dd className="text-lg leading-7 font-semibold tracking-[-0.02em] tabular-nums max-sm:text-base">{value}</dd>
           </div>
         ))}
       </dl>

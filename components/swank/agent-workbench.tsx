@@ -81,6 +81,16 @@ export function AgentWorkbench({ agent, person, task, doing, files, tools, using
       width={760}
       height={height}
       nodes={nodes}
+      compact={{
+        width: 330,
+        height: 180 + (files.length + tools.length) * 54,
+        axis: (edge) => (edge.from === "person" ? "y" : "rail"),
+        at: Object.fromEntries([
+          ["person", { x: 60, y: 0, width: 210 }],
+          ["agent", { x: 0, y: 72, width: 330 }],
+          ...[...files, ...tools].map((item, i) => [item.id, { x: 48, y: 190 + i * 54, width: 282 }]),
+        ]),
+      }}
       edges={[
         { from: "person", to: "agent", axis: "y", tone: "gray" },
         ...files.map((file) => ({

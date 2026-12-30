@@ -5,7 +5,8 @@ import { ToolAccessMap } from "@/components/swank/tool-access-map"
 export default function Demo() {
   return (
     <ToolAccessMap
-      className="max-w-xs"
+      className="max-w-xl"
+      onReplay={() => {}}
       agent="Finch"
       tools={[
         {

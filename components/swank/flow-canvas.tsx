@@ -15,7 +15,15 @@ export type FlowEdge = {
   tone?: Tone
   dashed?: boolean
   /** A light runs along the line. */ live?: boolean
-  /** "x" leaves from the side, "y" from the bottom. Picked from the positions when left out. */ axis?: "x" | "y"
+  /** "x" leaves from the side, "y" from the bottom. "rail" runs down the left side with a turn into each box, and "rail-end" down the right. Picked from the positions when left out. */ axis?: FlowAxis
+}
+export type FlowAxis = "x" | "y" | "rail" | "rail-end"
+/** Other places for the boxes, for when the drawing would get too small to read. */
+export type FlowCompact = {
+  width: number
+  height: number
+  /** The place of each box, by id. */ at: Record<string, { x: number; y: number; width?: number; height?: number }>
+  /** How lines run. */ axis?: FlowAxis | ((edge: FlowEdge) => FlowAxis | undefined)
 }
 
 export type FlowCanvasProps<Node extends FlowNode> = {
@@ -26,6 +34,8 @@ export type FlowCanvasProps<Node extends FlowNode> = {
   /** The drawing size in pixels. It scales down to fit narrow spaces. */
   width: number
   height: number
+  /** A second layout for phones. Without it, a drawing that gets too small scrolls sideways. */
+  compact?: FlowCompact
   /** Adds panning, zooming and a dotted background. */
   interactive?: boolean
   /** Lets people drag boxes. Called with the new position. */
@@ -33,7 +43,32 @@ export type FlowCanvasProps<Node extends FlowNode> = {
   className?: string
 }
 
-export function flowPath(a: FlowNode, b: FlowNode, axis?: "x" | "y") {
+/** Down one side, then a rounded turn into the side of the other box. */
+function railPath(a: FlowNode, b: FlowNode, end: boolean) {
+  const [top, low] = a.y <= b.y ? [a, b] : [b, a]
+  const [tw, th, lw, lh] = [top.width ?? 160, top.height ?? 56, low.width ?? 160, low.height ?? 56]
+  // The box that sticks out furthest carries the rail.
+  const own = end ? top.x + tw >= low.x + lw : top.x <= low.x
+  const [box, wide] = own ? [top, tw] : [low, lw]
+  const x = end ? box.x + wide - Math.min(28, wide / 2) : box.x + Math.min(28, wide / 2)
+  const [from, to] = [top.y + th, low.y]
+  let points: [number, number][]
+  if (own && x > low.x && x < low.x + lw) points = [[x, from], [x, to]]
+  else if (own) points = [[x, from], [x, low.y + lh / 2], [end ? low.x + lw : low.x, low.y + lh / 2]]
+  else points = [[end ? top.x + tw : top.x, top.y + th / 2], [x, top.y + th / 2], [x, to]]
+  if (top !== a) points.reverse()
+  const [p, turn, q] = points
+  if (!q) return { path: `M${p[0]} ${p[1]} L${turn[0]} ${turn[1]}`, middle: [x, (from + to) / 2] as const }
+  const near = ([px, py]: [number, number]) => {
+    const far = Math.hypot(px - turn[0], py - turn[1])
+    const r = Math.min(10, far) / (far || 1)
+    return `${turn[0] + (px - turn[0]) * r} ${turn[1] + (py - turn[1]) * r}`
+  }
+  return { path: `M${p[0]} ${p[1]} L${near(p)} Q${turn[0]} ${turn[1]} ${near(q)} L${q[0]} ${q[1]}`, middle: turn }
+}
+
+export function flowPath(a: FlowNode, b: FlowNode, axis?: FlowAxis) {
+  if (axis === "rail" || axis === "rail-end") return railPath(a, b, axis === "rail-end")
   const [aw, ah, bw, bh] = [a.width ?? 160, a.height ?? 56, b.width ?? 160, b.height ?? 56]
   const side = axis ?? (b.x >= a.x + aw || a.x >= b.x + bw ? "x" : "y")
   if (side === "x") {
@@ -48,34 +83,45 @@ export function flowPath(a: FlowNode, b: FlowNode, axis?: "x" | "y") {
   return { path: `M${x1} ${y1} C${x1} ${y1 + bend} ${x2} ${y2 - bend} ${x2} ${y2}`, middle: [(x1 + x2) / 2, (y1 + y2) / 2] as const }
 }
 
+/** Drawings never get smaller than this, so their text stays readable. */
+const smallest = 0.72
+
 export function FlowCanvas<Node extends FlowNode>({
   label,
-  nodes,
+  nodes: wideNodes,
   edges,
   renderNode,
-  width,
-  height,
+  width: wideWidth,
+  height: wideHeight,
+  compact,
   interactive,
   onMove,
   className,
 }: FlowCanvasProps<Node>) {
   const box = React.useRef<HTMLDivElement>(null)
-  const [fit, setFit] = React.useState(1)
+  const [space, setSpace] = React.useState<{ width: number; height: number }>()
   const [zoom, setZoom] = React.useState(1)
   const [pan, setPan] = React.useState({ x: 0, y: 0 })
   React.useEffect(() => {
-    const observer = new ResizeObserver(([entry]) =>
-      setFit(Math.min(1, entry.contentRect.width / width, interactive ? entry.contentRect.height / height : 1))
-    )
+    const observer = new ResizeObserver(([entry]) => setSpace({ width: entry.contentRect.width, height: entry.contentRect.height }))
     observer.observe(box.current!)
     return () => observer.disconnect()
-  }, [width, height, interactive])
+  }, [])
+  const tight = !interactive && space !== undefined && space.width < wideWidth * smallest
+  const small = tight ? compact : undefined
+  const { width, height } = small ?? { width: wideWidth, height: wideHeight }
+  const nodes = small ? wideNodes.map((node) => ({ ...node, ...small.at[node.id] })) : wideNodes
+  const scrolls = tight && !small
+  const fit = scrolls ? smallest : space ? Math.min(1, space.width / width, interactive ? space.height / height : 1) : 1
   const scale = fit * zoom
   const find = new Map(nodes.map((node) => [node.id, node]))
   const lines = edges.flatMap((edge) => {
     const [a, b] = [find.get(edge.from), find.get(edge.to)]
-    return a && b ? [{ ...edge, ...flowPath(a, b, edge.axis) }] : []
+    return a && b ? [{ ...edge, ...flowPath(a, b, small ? (typeof small.axis === "function" ? small.axis(edge) : small.axis) : edge.axis) }] : []
   })
+  // Lines can share a stretch, so the lively ones go on top.
+  const order = (line: FlowEdge) => (line.live ? 2 : line.dashed ? 0 : 1)
+  const stacked = lines.toSorted((a, b) => order(a) - order(b))
   const nudge = (event: React.KeyboardEvent, node: Node) => {
     const moves: Record<string, [number, number]> = { ArrowLeft: [-10, 0], ArrowRight: [10, 0], ArrowUp: [0, -10], ArrowDown: [0, 10] }
     if (!onMove || !event.altKey || !moves[event.key]) return
@@ -95,25 +141,30 @@ export function FlowCanvas<Node extends FlowNode>({
           setPan((old) => ({ x: old.x + event.movementX, y: old.y + event.movementY }))
       }}
       className={cn(
-        "relative w-full overflow-hidden text-[13px]",
+        "relative w-full text-[13px]",
+        // Room at the edges, so the ring and shadow of a box are not cut off.
+        scrolls && "-my-3 overflow-x-auto overscroll-x-contain py-3 [scrollbar-width:none] [mask-image:linear-gradient(90deg,transparent,#000_12px,#000_calc(100%-32px),transparent)]",
         interactive &&
-          "h-96 cursor-grab touch-none bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] bg-[size:20px_20px] active:cursor-grabbing",
+          "h-96 overflow-hidden cursor-grab touch-none bg-[radial-gradient(circle,var(--border)_1px,transparent_1px)] bg-[size:20px_20px] active:cursor-grabbing",
         className
       )}
-      style={interactive ? undefined : { height: height * fit }}
+      tabIndex={scrolls ? 0 : undefined}
+      style={interactive ? undefined : { height: height * fit + (scrolls ? 24 : 0), visibility: space ? undefined : "hidden" }}
     >
+      {scrolls && <div aria-hidden style={{ width: width * fit + 32, height: 1 }} />}
       <div
-        className="absolute top-0 left-1/2 origin-top-left"
-        style={{ width, height, transform: `translate(${pan.x - (width * scale) / 2}px, ${pan.y}px) scale(${scale})` }}
+        className={cn("absolute origin-top-left", scrolls ? "top-3 left-3" : "top-0 left-1/2")}
+        style={{ width, height, transform: scrolls ? `scale(${scale})` : `translate(${pan.x - (width * scale) / 2}px, ${pan.y}px) scale(${scale})` }}
       >
         <svg aria-hidden width={width} height={height} fill="none" className="pointer-events-none absolute inset-0 overflow-visible">
-          {lines.map((line, i) => (
-            <g key={i}>
+          {stacked.map((line) => (
+            <g key={`${line.from}-${line.to}`}>
               <path
                 d={line.path}
                 strokeWidth="1.5"
+                strokeLinecap="round"
                 strokeDasharray={line.dashed ? "4 4" : undefined}
-                className={cn("transition-[stroke]", line.tone ? tones[line.tone].stroke : "stroke-foreground/20")}
+                className={cn("transition-[stroke]", line.tone && line.tone !== "gray" ? tones[line.tone].stroke : "[stroke:color-mix(in_oklab,var(--foreground)_30%,var(--background))]")}
               />
               {line.live && (
                 <circle r="3" className="fill-blue-500 motion-reduce:hidden">

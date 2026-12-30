@@ -87,6 +87,16 @@ export function InboxDispatcher({
           ),
         })),
       ]}
+      compact={{
+        width: 330,
+        height: 180 + teams.length * 54,
+        axis: "rail",
+        at: Object.fromEntries([
+          ["in", { x: 0, y: 0, width: 330 }],
+          ["sort", { x: 0, y: 96 }],
+          ...teams.map((place, i) => [place.id, { x: 48, y: 184 + i * 54, width: 282 }]),
+        ]),
+      }}
       edges={[
         { from: "in", to: "sort", tone: "gray", live: !team },
         ...teams.map((place) => ({

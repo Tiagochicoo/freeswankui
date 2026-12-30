@@ -64,6 +64,16 @@ export function MemoryGraph({
       width={700}
       height={height}
       nodes={nodes}
+      compact={{
+        width: 330,
+        height: memories.length * 72 + 104 + tools.length * 54 - 10,
+        axis: "rail",
+        at: Object.fromEntries([
+          ...memories.map((memory, i) => [memory.id, { x: 48, y: i * 72, width: 282 }]),
+          ["agent", { x: 0, y: memories.length * 72 + 4 }],
+          ...tools.map((tool, i) => [tool.id, { x: 48, y: memories.length * 72 + 104 + i * 54, width: 282 }]),
+        ]),
+      }}
       edges={[
         ...memories.map((memory) => ({ from: memory.id, to: "agent", tone: "violet" as const, live: using.includes(memory.id) })),
         ...tools.map((tool) => ({

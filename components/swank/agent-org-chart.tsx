@@ -23,6 +23,13 @@ export function AgentOrgChart({ members, onAnswer, className }: { members: OrgMe
     return at
   }
   kids(undefined).forEach((member) => lay(member, 0))
+  // On a phone the chart becomes an indented list.
+  const rows: { id: string; depth: number }[] = []
+  const list = (member: OrgMember, depth: number) => {
+    rows.push({ id: member.id, depth })
+    kids(member.id).forEach((kid) => list(kid, depth + 1))
+  }
+  kids(undefined).forEach((member) => list(member, 0))
   const asking = members.find((member) => member.asks && !answered.includes(member.id))
   return (
     <div className={cn("w-full text-[13px]", className)}>
@@ -32,6 +39,12 @@ export function AgentOrgChart({ members, onAnswer, className }: { members: OrgMe
         width={next * cell - 14}
         height={Math.max(...[...place.values()].map((p) => p.y)) + 72}
         nodes={members.map((member) => ({ id: member.id, ...place.get(member.id)!, width: 164, height: 64 }))}
+        compact={{
+          width: 330,
+          height: rows.length * 74 - 10,
+          axis: "rail",
+          at: Object.fromEntries(rows.map(({ id, depth }, i) => [id, { x: depth * 44, y: i * 74, width: 330 - depth * 44 }])),
+        }}
         edges={members
           .filter((member) => member.boss)
           .map((member) => ({

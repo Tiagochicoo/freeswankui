@@ -23,14 +23,14 @@ export default function Demo() {
         ["r", "mail"],
       ]}
       nodes={[
-        { id: "b", label: "Wick", kind: "agent", x: 50, y: 12 },
-        { id: "s", label: "Finch", kind: "agent", x: 25, y: 26 },
-        { id: "t", label: "Tally", kind: "agent", x: 52, y: 32 },
-        { id: "r", label: "Baton", kind: "agent", x: 77, y: 25, asks: ok ? undefined : "wants to send 41 emails" },
-        { id: "web", label: "Web", kind: "tool", x: 9, y: 38, icon: <Globe /> },
-        { id: "files", label: "Files", kind: "tool", x: 33, y: 45, icon: <Folder /> },
-        { id: "sheet", label: "Sheets", kind: "tool", x: 60, y: 46, icon: <Table2 /> },
-        { id: "mail", label: "Mail", kind: "tool", x: 90, y: 38, icon: <Mail /> },
+        { id: "b", label: "Wick", kind: "agent", x: 50, y: 8 },
+        { id: "s", label: "Finch", kind: "agent", x: 23, y: 28 },
+        { id: "t", label: "Tally", kind: "agent", x: 50, y: 30 },
+        { id: "r", label: "Baton", kind: "agent", x: 79, y: 28, asks: ok ? undefined : "wants to send 41 emails" },
+        { id: "web", label: "Web", kind: "tool", x: 10, y: 50, icon: <Globe /> },
+        { id: "files", label: "Files", kind: "tool", x: 34, y: 50, icon: <Folder /> },
+        { id: "sheet", label: "Sheets", kind: "tool", x: 60, y: 50, icon: <Table2 /> },
+        { id: "mail", label: "Mail", kind: "tool", x: 88, y: 50, icon: <Mail /> },
       ]}
     />
   )

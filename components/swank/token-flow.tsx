@@ -21,7 +21,7 @@ export function TokenFlow({ sources, models, outcomes, className }: TokenFlowPro
   const into = (model: string) => sources.reduce((sum, source) => sum + (source.tokens[model] ?? 0), 0)
   return (
     <div className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-5 flex items-center justify-between">
         <h3 className="font-semibold">Where tokens go</h3>
         <SegmentedControl label="Unit" options={["Tokens", "Cost"]} value={unit} onValueChange={setUnit} />
       </div>

@@ -65,7 +65,7 @@ export function AgentRouter({
             <div
               className={cn(
                 "flex h-13 items-center gap-3 rounded-xl bg-card px-3 shadow-xs ring-1 ring-border/70 transition-[opacity,box-shadow]",
-                chosen.id === target.id ? "ring-2 ring-blue-500" : "opacity-55"
+                chosen.id === target.id ? "ring-2 ring-blue-500" : "opacity-70"
               )}
             >
               {target.person ? (
@@ -82,6 +82,16 @@ export function AgentRouter({
           ),
         })),
       ]}
+      compact={{
+        width: 330,
+        height: 156 + targets.length * 62 - 10,
+        axis: "rail",
+        at: Object.fromEntries([
+          ["ask", { x: 0, y: 0 }],
+          ["router", { x: 4, y: 88 }],
+          ...targets.map((target, i) => [target.id, { x: 52, y: 156 + i * 62, width: 278 }]),
+        ]),
+      }}
       edges={[
         { from: "ask", to: "router", tone: "blue", live: true },
         ...targets.map((target) => ({
