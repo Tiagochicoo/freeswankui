@@ -648,6 +648,27 @@
       ]
     },
     {
+      "name": "confetti-trail",
+      "type": "registry:component",
+      "title": "Confetti Trail",
+      "description": "Paper confetti that spills from the pointer and bursts on a click.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/confetti-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/confetti-trail.tsx"
+        }
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:component",
       "title": "Context Menu",
@@ -726,6 +747,26 @@
           "path": "components/swank/crowd-text.tsx",
           "type": "registry:component",
           "target": "components/swank/crowd-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cursor-area",
+      "type": "registry:component",
+      "title": "Cursor Area",
+      "description": "An area with its own cursor, drawn by you and moved with a spring.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cursor-area.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cursor-area.tsx"
         }
       ]
     },
@@ -1042,6 +1083,27 @@
           "path": "components/swank/drum-text.tsx",
           "type": "registry:component",
           "target": "components/swank/drum-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dust-trail",
+      "type": "registry:component",
+      "title": "Dust Trail",
+      "description": "Fine glowing dust that hangs in the air behind the pointer.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/dust-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/dust-trail.tsx"
         }
       ]
     },
@@ -1433,6 +1495,27 @@
       ]
     },
     {
+      "name": "glyph-trail",
+      "type": "registry:component",
+      "title": "Glyph Trail",
+      "description": "Characters that drop from the pointer and change as they fade.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/glyph-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/glyph-trail.tsx"
+        }
+      ]
+    },
+    {
       "name": "glyph-waves",
       "type": "registry:component",
       "title": "Glyph Waves",
@@ -1600,6 +1683,27 @@
           "path": "components/swank/infinite-canvas.tsx",
           "type": "registry:component",
           "target": "components/swank/infinite-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ink-trail",
+      "type": "registry:component",
+      "title": "Ink Trail",
+      "description": "Drops of ink that bloom on the paper and dry.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ink-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ink-trail.tsx"
         }
       ]
     },
@@ -2046,6 +2150,27 @@
           "path": "components/swank/morph-text.tsx",
           "type": "registry:component",
           "target": "components/swank/morph-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "name-cursor",
+      "type": "registry:component",
+      "title": "Name Cursor",
+      "description": "A colored arrow with a name tag that leans as it moves.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/cursor-area"
+      ],
+      "files": [
+        {
+          "path": "components/swank/name-cursor.tsx",
+          "type": "registry:component",
+          "target": "components/swank/name-cursor.tsx"
         }
       ]
     },
@@ -2929,6 +3054,27 @@
       ]
     },
     {
+      "name": "pixel-trail",
+      "type": "registry:component",
+      "title": "Pixel Trail",
+      "description": "Grid cells that light up under the pointer and fade out.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pixel-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pixel-trail.tsx"
+        }
+      ]
+    },
+    {
       "name": "pond-text",
       "type": "registry:component",
       "title": "Pond Text",
@@ -3171,6 +3317,27 @@
       ]
     },
     {
+      "name": "ring-cursor",
+      "type": "registry:component",
+      "title": "Ring Cursor",
+      "description": "A dot with a ring that opens around links and can carry a label.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/cursor-area"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ring-cursor.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ring-cursor.tsx"
+        }
+      ]
+    },
+    {
       "name": "ripple-rings",
       "type": "registry:component",
       "title": "Ripple Rings",
@@ -3209,6 +3376,27 @@
           "path": "components/swank/rounded-pie.tsx",
           "type": "registry:component",
           "target": "components/swank/rounded-pie.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ruler-cursor",
+      "type": "registry:component",
+      "title": "Ruler Cursor",
+      "description": "Crosshairs with a live position. Press and drag to measure.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/cursor-area"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ruler-cursor.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ruler-cursor.tsx"
         }
       ]
     },
@@ -3572,6 +3760,27 @@
       ]
     },
     {
+      "name": "spark-trail",
+      "type": "registry:component",
+      "title": "Spark Trail",
+      "description": "An electric arc that crackles behind the pointer.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/spark-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/spark-trail.tsx"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:component",
       "title": "Sparkline",
@@ -3861,6 +4070,27 @@
           "path": "components/swank/stepper-form.tsx",
           "type": "registry:component",
           "target": "components/swank/stepper-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "streamer-trail",
+      "type": "registry:component",
+      "title": "Streamer Trail",
+      "description": "A satin ribbon that twists as it follows the pointer.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/streamer-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/streamer-trail.tsx"
         }
       ]
     },

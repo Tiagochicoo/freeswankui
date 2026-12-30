@@ -37,6 +37,13 @@ export const rand = (n: number) => {
   return x - Math.floor(x)
 }
 
+/** Where the pointer is. With `idle`, a point that strolls around while the pointer is away. Null when there is none. */
+export function wander({ pointer, width, height, time, still }: Frame, idle: boolean) {
+  if (still) return null
+  if (pointer.over) return { x: pointer.x, y: pointer.y }
+  return idle ? { x: width * (0.5 + 0.36 * Math.cos(time * 1.3)), y: height * (0.5 + 0.3 * Math.sin(time * 2.1)) } : null
+}
+
 const running = new Set<(now: number) => void>()
 let request = 0
 function tick(now: number) {
