@@ -1,0 +1,30 @@
+// Captures the README images from the built site. Run `npm run build` first.
+// Needs Playwright: npm i --no-save playwright && npx playwright install chromium
+import { mkdirSync } from "node:fs"
+import { chromium } from "playwright"
+import { preview } from "vite"
+
+const pages = ["finance-overview", "audit-log", "agent-chat"]
+const components = ["app-shell", "data-table", "bar-chart", "stat-card", "agent-steps", "choice-card", "prompt-composer", "status-pill"]
+mkdirSync("docs", { recursive: true })
+const server = await preview({ preview: { port: 4179 } })
+const url = "http://localhost:4179/"
+const browser = await chromium.launch()
+
+await Promise.all(
+  ["light", "dark"].map(async (theme) => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1.5, colorScheme: theme, reducedMotion: "reduce" })
+    const page = await context.newPage()
+    for (const name of pages) {
+      await page.goto(`${url}?p=${name}#/preview/${name}?theme=${theme}`)
+      await page.evaluate(() => document.fonts.ready)
+      await page.screenshot({ path: `docs/${name}-${theme}.png` })
+    }
+    await page.goto(url)
+    await page.evaluate(() => document.fonts.ready)
+    for (const name of components) await page.locator(`article#${name} > div.my-3`).screenshot({ path: `docs/${name}-${theme}.png` })
+    await context.close()
+  })
+)
+await browser.close()
+await server.close()

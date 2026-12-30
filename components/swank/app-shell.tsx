@@ -1,0 +1,168 @@
+"use client"
+
+import * as React from "react"
+import { ChevronRight, PanelLeft, Search, type LucideIcon } from "lucide-react"
+
+import { SwankAvatar } from "@/components/swank/avatar"
+import { SwankButton } from "@/components/swank/button"
+import { cn } from "@/lib/utils"
+
+export type NavItem = {
+  label: string
+  icon?: LucideIcon
+  badge?: React.ReactNode
+  items?: NavItem[]
+}
+
+export type NavSection = { label?: string; items: NavItem[] }
+
+export type AppSidebarProps = {
+  workspace: { name: string; mark: React.ReactNode; plan?: string }
+  sections: NavSection[]
+  active: string
+  onSelect?: (label: string) => void
+  onSearch?: () => void
+  user?: { name: string; detail?: string }
+  footer?: React.ReactNode
+  className?: string
+}
+
+export function AppSidebar({ workspace, sections, active, onSelect, onSearch, user, footer, className }: AppSidebarProps) {
+  return (
+    <div className={cn("flex h-full w-60 flex-col bg-sidebar text-sidebar-foreground", className)}>
+      <div className="flex h-13 shrink-0 items-center gap-2 px-4">
+        <span aria-hidden className="flex size-6 items-center justify-center rounded-md bg-foreground text-background [&_svg]:size-3.5">
+          {workspace.mark}
+        </span>
+        <span className="truncate text-[13px] font-semibold">{workspace.name}</span>
+        {workspace.plan && <span className="rounded bg-foreground/8 px-1 text-[10px] font-medium text-muted-foreground uppercase">{workspace.plan}</span>}
+        {onSearch && (
+          <SwankButton variant="ghost" size="icon-sm" aria-label="Search" onClick={onSearch} className="ml-auto">
+            <Search />
+          </SwankButton>
+        )}
+      </div>
+      <nav aria-label="Main" className="min-h-0 flex-1 space-y-4 overflow-y-auto px-2 pt-1 pb-4">
+        {sections.map((section, i) => (
+          <div key={section.label ?? i}>
+            {section.label && <div className="px-2 pb-1 text-[11px] leading-5 text-muted-foreground">{section.label}</div>}
+            <ul className="space-y-px">
+              {section.items.map((item) => (
+                <SidebarItem key={item.label} item={item} active={active} onSelect={onSelect} />
+              ))}
+            </ul>
+          </div>
+        ))}
+      </nav>
+      {footer && <div className="shrink-0 px-3 pb-2">{footer}</div>}
+      {user && (
+        <div className="flex shrink-0 items-center gap-2.5 border-t border-border/70 px-4 py-3">
+          <SwankAvatar name={user.name} />
+          <div className="min-w-0 leading-4">
+            <div className="truncate text-[13px] font-medium">{user.name}</div>
+            {user.detail && <div className="truncate text-xs text-muted-foreground">{user.detail}</div>}
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function SidebarItem({ item, active, onSelect }: { item: NavItem; active: string; onSelect?: (label: string) => void }) {
+  const [open, setOpen] = React.useState(() => Boolean(item.items?.some((child) => child.label === active)))
+  const current = item.label === active
+  const Icon = item.icon
+  return (
+    <li>
+      <button
+        type="button"
+        aria-current={current ? "page" : undefined}
+        aria-expanded={item.items ? open : undefined}
+        onClick={() => (item.items ? setOpen(!open) : onSelect?.(item.label))}
+        className={cn(
+          "flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] text-foreground/75 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          current && "bg-foreground/7 font-medium text-foreground"
+        )}
+      >
+        {Icon && <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />}
+        <span className="truncate">{item.label}</span>
+        {item.badge !== undefined && <span className="ml-auto text-xs font-normal text-muted-foreground tabular-nums">{item.badge}</span>}
+        {item.items && <ChevronRight aria-hidden className={cn("ml-auto size-3.5 text-muted-foreground transition-[rotate]", open && "rotate-90")} />}
+      </button>
+      {item.items && open && (
+        <ul className="my-px ml-4 space-y-px border-l border-border pl-2">
+          {item.items.map((child) => (
+            <SidebarItem key={child.label} item={child} active={active} onSelect={onSelect} />
+          ))}
+        </ul>
+      )}
+    </li>
+  )
+}
+
+export type AppShellProps = {
+  sidebar: React.ReactNode
+  /** Left side of the top bar, usually a breadcrumb. */
+  title: React.ReactNode
+  actions?: React.ReactNode
+  /** A right-hand panel, shown from the xl breakpoint. */
+  aside?: React.ReactNode
+  children: React.ReactNode
+  className?: string
+}
+
+/** Sidebar, top bar and content. The sidebar becomes a drawer below the lg breakpoint. */
+export function AppShell({ sidebar, title, actions, aside, children, className }: AppShellProps) {
+  const drawer = React.useRef<HTMLDialogElement>(null)
+  const [collapsed, setCollapsed] = React.useState(false)
+  const toggle = () => {
+    if (window.matchMedia("(min-width: 64rem)").matches) setCollapsed(!collapsed)
+    else drawer.current?.showModal()
+  }
+  return (
+    <div className={cn("flex h-dvh overflow-hidden bg-background text-sm text-foreground", className)}>
+      {!collapsed && <aside className="hidden shrink-0 border-r border-border/70 lg:block">{sidebar}</aside>}
+      <dialog
+        ref={drawer}
+        aria-label="Navigation"
+        onClick={(event) => {
+          const target = event.target as HTMLElement
+          const leaf = target.closest("button")
+          if (target === drawer.current || (leaf && !leaf.hasAttribute("aria-expanded"))) drawer.current?.close()
+        }}
+        className="m-0 h-dvh max-h-none w-60 max-w-none overflow-hidden bg-sidebar shadow-lg backdrop:bg-black/40 lg:hidden"
+      >
+        {sidebar}
+      </dialog>
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex h-13 shrink-0 items-center gap-2 border-b border-border/70 px-3 sm:px-4">
+          <SwankButton variant="ghost" size="icon-sm" aria-label="Toggle sidebar" onClick={toggle}>
+            <PanelLeft />
+          </SwankButton>
+          <div className="min-w-0 flex-1 truncate text-[13px]">{title}</div>
+          <div className="flex shrink-0 items-center gap-1.5">{actions}</div>
+        </header>
+        <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
+      </div>
+      {aside && <aside className="hidden w-80 shrink-0 border-l border-border/70 xl:block">{aside}</aside>}
+    </div>
+  )
+}
+
+export function Breadcrumb({ items }: { items: string[] }) {
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol className="flex items-center gap-1.5">
+        {items.map((item, i) => {
+          const last = i === items.length - 1
+          return (
+            <li key={item} aria-current={last ? "page" : undefined} className={cn("flex items-center gap-1.5", last ? "truncate font-medium" : "text-muted-foreground max-sm:hidden")}>
+              {item}
+              {!last && <ChevronRight aria-hidden className="size-3" />}
+            </li>
+          )
+        })}
+      </ol>
+    </nav>
+  )
+}

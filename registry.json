@@ -1,0 +1,407 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "freeswankui",
+  "homepage": "https://tiagochicoo.github.io/freeswankui/",
+  "items": [
+    {
+      "name": "agent-steps",
+      "type": "registry:component",
+      "title": "Agent Steps",
+      "description": "An agent's work log, with running and finished steps and its sources.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-steps.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-steps.tsx"
+        }
+      ]
+    },
+    {
+      "name": "app-shell",
+      "type": "registry:component",
+      "title": "App Shell",
+      "description": "Sidebar with sections and nested items, top bar, optional right panel, and a drawer on small screens.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/app-shell.tsx",
+          "type": "registry:component",
+          "target": "components/swank/app-shell.tsx"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:component",
+      "title": "Avatar",
+      "description": "A photo or initials, alone or stacked.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/avatar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/avatar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:component",
+      "title": "Bar Chart",
+      "description": "Paired bars with tooltips and no chart library.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/bar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "Four variants and four sizes.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/button.tsx",
+          "type": "registry:component",
+          "target": "components/swank/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chat-message",
+      "type": "registry:component",
+      "title": "Chat Message",
+      "description": "User and assistant messages with a copy button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/chat-message.tsx",
+          "type": "registry:component",
+          "target": "components/swank/chat-message.tsx"
+        }
+      ]
+    },
+    {
+      "name": "choice-card",
+      "type": "registry:component",
+      "title": "Choice Card",
+      "description": "A question with numbered options, answered by click or number key.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/choice-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/choice-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data Table",
+      "description": "Sorting, selection and paging for any row type.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/menu-select"
+      ],
+      "files": [
+        {
+          "path": "components/swank/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/swank/data-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "menu-select",
+      "type": "registry:component",
+      "title": "Menu Select",
+      "description": "A compact dropdown select with full keyboard support.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/menu-select.tsx",
+          "type": "registry:component",
+          "target": "components/swank/menu-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-chat",
+      "type": "registry:block",
+      "title": "AI Agent Chat",
+      "description": "A chat with a live work log, a question the agent asks mid-task, and streamed answers.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-steps",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/chat-message",
+        "Tiagochicoo/freeswankui/choice-card",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/agent-chat.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/agent-chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audit-log",
+      "type": "registry:block",
+      "title": "Audit Log",
+      "description": "Searchable activity history with filters, sorting, selection, paging and CSV export.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/audit-log.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/audit-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "finance-overview",
+      "type": "registry:block",
+      "title": "Finance Overview",
+      "description": "A bookkeeping dashboard with cash figures, a cash flow chart, transactions, month close and an assistant panel.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/bar-chart",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/chat-message",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/stat-card",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/tick-progress"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/finance-overview.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/finance-overview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "panel",
+      "type": "registry:component",
+      "title": "Panel",
+      "description": "A hairline card with a header and an action.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/panel.tsx",
+          "type": "registry:component",
+          "target": "components/swank/panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-composer",
+      "type": "registry:component",
+      "title": "Prompt Composer",
+      "description": "A message box that grows, with tools and a send or stop button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/prompt-composer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/prompt-composer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "segmented-control",
+      "type": "registry:component",
+      "title": "Segmented Control",
+      "description": "A small switch between a few options.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/segmented-control.tsx",
+          "type": "registry:component",
+          "target": "components/swank/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "A tiny trend line.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/sparkline.tsx",
+          "type": "registry:component",
+          "target": "components/swank/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:component",
+      "title": "Stat Card",
+      "description": "A figure with its change and a sparkline, alone or in a group.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "components/swank/stat-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/stat-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "status-pill",
+      "type": "registry:component",
+      "title": "Status Pill",
+      "description": "A status with a dot or a tint, in five tones.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/status-pill.tsx",
+          "type": "registry:component",
+          "target": "components/swank/status-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "theme-toggle",
+      "type": "registry:component",
+      "title": "Theme Toggle",
+      "description": "Switches between light and dark.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/theme-toggle.tsx",
+          "type": "registry:component",
+          "target": "components/swank/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tick-progress",
+      "type": "registry:component",
+      "title": "Tick Progress",
+      "description": "A progress bar made of fine ticks.",
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tick-progress.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tick-progress.tsx"
+        }
+      ]
+    }
+  ]
+}

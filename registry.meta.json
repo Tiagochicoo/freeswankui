@@ -1,0 +1,22 @@
+{
+  "finance-overview": { "title": "Finance Overview", "description": "A bookkeeping dashboard with cash figures, a cash flow chart, transactions, month close and an assistant panel." },
+  "audit-log": { "title": "Audit Log", "description": "Searchable activity history with filters, sorting, selection, paging and CSV export." },
+  "agent-chat": { "title": "AI Agent Chat", "description": "A chat with a live work log, a question the agent asks mid-task, and streamed answers." },
+  "app-shell": { "title": "App Shell", "description": "Sidebar with sections and nested items, top bar, optional right panel, and a drawer on small screens." },
+  "data-table": { "title": "Data Table", "description": "Sorting, selection and paging for any row type." },
+  "bar-chart": { "title": "Bar Chart", "description": "Paired bars with tooltips and no chart library." },
+  "stat-card": { "title": "Stat Card", "description": "A figure with its change and a sparkline, alone or in a group." },
+  "sparkline": { "title": "Sparkline", "description": "A tiny trend line." },
+  "tick-progress": { "title": "Tick Progress", "description": "A progress bar made of fine ticks." },
+  "panel": { "title": "Panel", "description": "A hairline card with a header and an action." },
+  "agent-steps": { "title": "Agent Steps", "description": "An agent's work log, with running and finished steps and its sources." },
+  "choice-card": { "title": "Choice Card", "description": "A question with numbered options, answered by click or number key." },
+  "chat-message": { "title": "Chat Message", "description": "User and assistant messages with a copy button." },
+  "prompt-composer": { "title": "Prompt Composer", "description": "A message box that grows, with tools and a send or stop button." },
+  "menu-select": { "title": "Menu Select", "description": "A compact dropdown select with full keyboard support." },
+  "segmented-control": { "title": "Segmented Control", "description": "A small switch between a few options." },
+  "status-pill": { "title": "Status Pill", "description": "A status with a dot or a tint, in five tones." },
+  "avatar": { "title": "Avatar", "description": "A photo or initials, alone or stacked." },
+  "button": { "title": "Button", "description": "Four variants and four sizes." },
+  "theme-toggle": { "title": "Theme Toggle", "description": "Switches between light and dark." }
+}
