@@ -17,7 +17,9 @@ await Promise.all(
     const page = await context.newPage()
     for (const name of pages) {
       await page.goto(`${url}?p=${name}#/preview/${name}?theme=${theme}`)
+      await page.locator("main h1, main form").first().waitFor()
       await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(500)
       await page.screenshot({ path: `docs/${name}-${theme}.png` })
     }
     await page.goto(`${url}#/components`)
@@ -28,7 +30,9 @@ await Promise.all(
       // The app shell shows its sidebar from 1024px.
       await page.setViewportSize(name === "app-shell" ? { width: 1080, height: 400 } : { width: 810, height: 432 })
       await page.goto(`${url}?p=${name}#/preview/${name}?theme=${theme}`)
-      await page.waitForTimeout(300)
+      await page.locator("#root > div > *").first().waitFor()
+      await page.evaluate(() => document.fonts.ready)
+      await page.waitForTimeout(500)
       await page.screenshot({ path: `docs/${name}-${theme}.png` })
     }
     await context.close()
