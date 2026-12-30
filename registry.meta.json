@@ -281,5 +281,10 @@
   "agent-swimlane-card": { "title": "Agent Swimlane Card", "description": "A task several agents pass around, on two lines that unfold into lanes with every handoff drawn.", "category": "AI agents" },
   "trace-waterfall": { "title": "Trace Waterfall", "description": "Every model call, tool call and helper as a bar on one timeline, with cost per step and the slowest one marked.", "category": "AI agents", "wide": true },
   "agent-flame-graph": { "title": "Agent Flame Graph", "description": "A run's call stack, with the lead on top and every block as wide as the time it took. Click to zoom.", "category": "AI agents", "wide": true },
-  "workflow-run-timeline": { "title": "Workflow Run Timeline", "description": "The runs of an automation on one time axis, with colored phases and approvals still waiting.", "category": "AI agents", "wide": true }
+  "workflow-run-timeline": { "title": "Workflow Run Timeline", "description": "The runs of an automation on one time axis, with colored phases and approvals still waiting.", "category": "AI agents", "wide": true },
+  "team-inbox": { "title": "Team Inbox", "description": "A shared support inbox with a queue, the full conversation, private notes, saved replies and what you know about the customer.", "category": "Inbox" },
+  "hiring-pipeline": { "title": "Hiring Pipeline", "description": "Candidates on a board from applied to hired, with scorecards, interviews and notes in a side panel.", "category": "Projects" },
+  "project-portfolio": { "title": "Project Portfolio", "description": "Every project on one timeline, with health, budget and owners, and a plan you can shift week by week.", "category": "Projects" },
+  "planner": { "title": "Week Planner", "description": "Turn a task list into a week: pick a task, click a free slot, and watch your planned hours fill up.", "category": "Calendars" },
+  "project-document": { "title": "Project Document", "description": "A writing space with blocks, a slash menu, an outline that follows along, and comments beside the text.", "category": "Collaboration" }
 }

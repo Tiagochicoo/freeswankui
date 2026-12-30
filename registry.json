@@ -3805,6 +3805,42 @@
       ]
     },
     {
+      "name": "hiring-pipeline",
+      "type": "registry:block",
+      "title": "Hiring Pipeline",
+      "description": "Candidates on a board from applied to hired, with scorecards, interviews and notes in a side panel.",
+      "categories": [
+        "Projects"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/kanban-board",
+        "Tiagochicoo/freeswankui/rating",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/select",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/hiring-pipeline.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/hiring-pipeline.tsx"
+        }
+      ]
+    },
+    {
       "name": "issue-tracker",
       "type": "registry:block",
       "title": "Issue Tracker",
@@ -3934,6 +3970,98 @@
           "path": "components/swank/pages/partner-crm.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/partner-crm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "planner",
+      "type": "registry:block",
+      "title": "Week Planner",
+      "description": "Turn a task list into a week: pick a task, click a free slot, and watch your planned hours fill up.",
+      "categories": [
+        "Calendars"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/calendar",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/month-grid",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/planner.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/planner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-document",
+      "type": "registry:block",
+      "title": "Project Document",
+      "description": "A writing space with blocks, a slash menu, an outline that follows along, and comments beside the text.",
+      "categories": [
+        "Collaboration"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/comments-panel",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/project-document.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/project-document.tsx"
+        }
+      ]
+    },
+    {
+      "name": "project-portfolio",
+      "type": "registry:block",
+      "title": "Project Portfolio",
+      "description": "Every project on one timeline, with health, budget and owners, and a plan you can shift week by week.",
+      "categories": [
+        "Projects"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/tick-progress",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/project-portfolio.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/project-portfolio.tsx"
         }
       ]
     },
@@ -4168,6 +4296,40 @@
           "path": "components/swank/pages/team-chat.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/team-chat.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-inbox",
+      "type": "registry:block",
+      "title": "Team Inbox",
+      "description": "A shared support inbox with a queue, the full conversation, private notes, saved replies and what you know about the customer.",
+      "categories": [
+        "Inbox"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/empty-state",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/tag-input",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/team-inbox.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/team-inbox.tsx"
         }
       ]
     },
