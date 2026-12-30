@@ -41,7 +41,14 @@ export const rand = (n: number) => {
 export function wander({ pointer, width, height, time, still }: Frame, idle: boolean) {
   if (still) return null
   if (pointer.over && !pointer.touch) return { x: pointer.x, y: pointer.y }
-  return idle ? { x: width * (0.5 + 0.36 * Math.cos(time * 1.3)), y: height * (0.5 + 0.3 * Math.sin(time * 2.1)) } : null
+  return idle ? { x: width * (0.5 + 0.38 * Math.cos(time * 0.9)), y: height * (0.5 + 0.34 * Math.sin(time * 1.45)) } : null
+}
+
+/** Steps from one point to the next at most `gap` apart, so a fast pointer leaves no holes. */
+export function between(from: { x: number; y: number }, to: { x: number; y: number }, gap: number, step: (x: number, y: number) => void) {
+  const count = Math.min(60, Math.floor(Math.hypot(to.x - from.x, to.y - from.y) / gap))
+  for (let i = 1; i <= count; i++) step(from.x + ((to.x - from.x) * i) / count, from.y + ((to.y - from.y) * i) / count)
+  return count > 0
 }
 
 const running = new Set<(now: number) => void>()

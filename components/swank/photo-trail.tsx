@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { whileSeen } from "@/components/swank/canvas-stage"
 import { cn } from "@/lib/utils"
 
 /** Pictures that drop behind the pointer like prints on a table. */
@@ -10,7 +11,7 @@ export function PhotoTrail({ images, gap = 70, idle = false, className, children
     const prints = [...box.querySelectorAll<HTMLElement>("[data-print]")]
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
     const last = { x: -999, y: -999 }
-    let [turn, frame, inside] = [0, 0, false]
+    let [turn, inside] = [0, false]
     const drop = (x: number, y: number) => {
       const [dx, dy] = [x - last.x, y - last.y]
       if (Math.hypot(dx, dy) < gap) return
@@ -29,10 +30,11 @@ export function PhotoTrail({ images, gap = 70, idle = false, className, children
           { transform: `${place} scale(1) rotate(${lean}deg)`, opacity: 1, offset: 0.72, easing: "ease-in" },
           { transform: `${place} translateY(24px) scale(0.86) rotate(${lean}deg)`, opacity: 0 },
         ],
-        { duration: 1500, easing: "cubic-bezier(0.2, 1.2, 0.4, 1)" }
+        { duration: 1700, easing: "cubic-bezier(0.2, 1.2, 0.4, 1)" }
       )
     }
     const move = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return
       inside = true
       const from = box.getBoundingClientRect()
       drop(event.clientX - from.left, event.clientY - from.top)
@@ -40,15 +42,13 @@ export function PhotoTrail({ images, gap = 70, idle = false, className, children
     const leave = () => {
       inside = false
     }
-    const stroll = (now: number) => {
-      if (!inside) drop(box.clientWidth * (0.5 + 0.34 * Math.cos(now / 900)), box.clientHeight * (0.5 + 0.26 * Math.sin(now / 560)))
-      frame = requestAnimationFrame(stroll)
-    }
-    if (idle) frame = requestAnimationFrame(stroll)
+    const stop = idle && whileSeen(box, (time) => {
+      if (!inside) drop(box.clientWidth * (0.5 + 0.36 * Math.cos(time * 0.8)), box.clientHeight * (0.5 + 0.28 * Math.sin(time * 1.3)))
+    })
     box.addEventListener("pointermove", move)
     box.addEventListener("pointerleave", leave)
     return () => {
-      cancelAnimationFrame(frame)
+      if (stop) stop()
       box.removeEventListener("pointermove", move)
       box.removeEventListener("pointerleave", leave)
     }
@@ -57,7 +57,7 @@ export function PhotoTrail({ images, gap = 70, idle = false, className, children
     <div ref={area} className={cn("relative isolate overflow-hidden", className)} {...props}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         {Array.from({ length: Math.max(12, images.length) }, (_, i) => (
-          <img key={i} data-print src={images[i % images.length].src} alt="" className="absolute top-0 left-0 h-36 w-28 rounded-lg border-4 border-white object-cover opacity-0 shadow-lg" />
+          <img key={i} data-print src={images[i % images.length].src} alt="" className="absolute top-0 left-0 h-36 w-28 rounded-[4px] border-[5px] border-b-[18px] border-white object-cover opacity-0 shadow-[0_1px_2px_rgb(0_0_0/0.18),0_12px_28px_-6px_rgb(0_0_0/0.35)]" />
         ))}
       </div>
       {children}

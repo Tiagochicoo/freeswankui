@@ -12,7 +12,7 @@ export default {
       props: [
         { name: "cursor", type: "(state: { over: string | null; down: boolean }) => React.ReactNode", description: "Draws the cursor. over is the data-cursor value of what is under the pointer, or \"link\" for links and buttons." },
         { name: "follow", type: "number", default: "0.35", description: "How quickly it catches up. 1 sticks to the pointer." },
-        { name: "hideNative", type: "boolean", default: "true", description: "Hides the system cursor inside the area." },
+        { name: "hideNative", type: "boolean", default: "true", description: "Hides the system cursor inside the area. It always comes back over text fields, menus and anything with data-native-cursor." },
         { name: "idle", type: "boolean", default: "false", description: "Moves on its own until the pointer arrives. Handy for previews." },
         { name: "...props", type: "React.ComponentProps<\"div\">", description: "Everything else a div takes." },
       ],

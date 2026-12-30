@@ -27,7 +27,7 @@ export function CrowdText({ text, people = crew, className, style, ...props }: O
             className="pointer-events-none absolute motion-safe:animate-[swank-crowd_ease-in-out_infinite]"
             style={{ left: `${50 + Math.cos(angle) * 52}%`, top: `${46 + Math.sin(angle) * 78}%`, animationDuration: `${5 + i * 1.3}s`, animationDelay: `${-i * 1.7}s` }}
           >
-            <svg viewBox="0 0 16 16" className="size-4" style={{ color }}><path d="M2 1.500 13.500 7 8.400 8.700 6 14Z" fill="currentColor" stroke="white" strokeWidth="1" strokeLinejoin="round" /></svg>
+            <svg viewBox="0 0 20 20" className="size-5" style={{ color }}><path d="M3.400 2.300c-.7-.3-1.400.4-1.100 1.100l5 13.300c.3.8 1.400.8 1.700 0l1.900-5a1 1 0 0 1 .6-.6l5-1.900c.8-.3.8-1.400 0-1.700Z" fill="currentColor" stroke="white" strokeWidth="1.500" strokeLinejoin="round" /></svg>
             <span className="ml-3 block w-max rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium tracking-normal text-white" style={{ background: `color-mix(in oklab, ${color}, black 18%)` }}>{name}</span>
           </span>
         )
