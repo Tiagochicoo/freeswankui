@@ -270,7 +270,7 @@
   "away-summary": { "title": "Away Summary", "description": "Digest of everything since your last visit, sorted by whether you have to act.", "category": "AI chat" },
   "agent-recap": { "title": "Agent Recap", "description": "Morning report with an hourly activity chart and columns to sort the outcomes.", "category": "AI agents", "wide": true },
   "agent-queue": { "title": "Agent Queue", "description": "Worker pool overview: occupied slots, pending jobs and queue length over time.", "category": "AI agents", "wide": true },
-  "agent-task-queue": { "title": "Agent Task Queue", "description": "Upcoming jobs shown as a pile. Expand it to drag them into a new order.", "category": "AI agents" },
+  "agent-task-queue": { "title": "Agent Task Queue", "description": "Upcoming jobs shown as a pile. Expand it and use the arrows to reprioritize.", "category": "AI agents" },
   "agent-task-log": { "title": "Agent Task Log", "description": "Kanban column whose cards print their newest output. Collapse it to save space.", "category": "AI agents" },
   "agent-health-card": { "title": "Agent Health Card", "description": "Uptime bars for a group of agents. Expand to compare them individually.", "category": "AI agents" },
   "agent-incident-card": { "title": "Agent Incident Card", "description": "Outage summary with an error rate graph, the suspected release and a revert button.", "category": "AI agents" },

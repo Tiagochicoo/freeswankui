@@ -869,7 +869,7 @@
       "name": "agent-task-queue",
       "type": "registry:component",
       "title": "Agent Task Queue",
-      "description": "Upcoming jobs shown as a pile. Expand it to drag them into a new order.",
+      "description": "Upcoming jobs shown as a pile. Expand it and use the arrows to reprioritize.",
       "categories": [
         "AI agents"
       ],
