@@ -1,5 +1,6 @@
 import * as React from "react"
 
+import { whileSeen } from "@/components/swank/canvas-stage"
 import { cn } from "@/lib/utils"
 
 /** Lines printed on a drum that turns. */
@@ -11,7 +12,6 @@ export function DrumText({ lines, mode = "auto", className, ...props }: Omit<Rea
   React.useEffect(() => {
     const node = box.current!
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches
-    let frame = 0
     const paint = (turn: number) => {
       ;[...node.children].forEach((child, i) => {
         const angle = ((((i * step - turn) % 360) + 540) % 360) - 180
@@ -20,15 +20,18 @@ export function DrumText({ lines, mode = "auto", className, ...props }: Omit<Rea
         face.style.opacity = String(Math.max(0, Math.cos((angle * Math.PI) / 180)) ** 1.5)
       })
     }
-    const run = (now: number) => {
-      const box = node.getBoundingClientRect()
-      if (mode === "scroll") paint((1 - (box.top + box.height / 2) / innerHeight) * 180)
-      else if (box.bottom > 0 && box.top < innerHeight) paint(now / 45)
-      frame = requestAnimationFrame(run)
-    }
-    if (still) paint(0)
-    else frame = requestAnimationFrame(run)
-    return () => cancelAnimationFrame(frame)
+    paint(0)
+    if (still) return
+    return whileSeen(node, (time) => {
+      if (mode === "scroll") {
+        const box = node.getBoundingClientRect()
+        return paint((1 - (box.top + box.height / 2) / innerHeight) * 180)
+      }
+      // Rests on each line, then rolls to the next, so every line can be read.
+      const part = (time / 1.9) % 1
+      const roll = part < 0.55 ? 0 : 1 - (1 - (part - 0.55) / 0.45) ** 3
+      paint((Math.floor(time / 1.9) + roll) * step)
+    })
   }, [mode, step, radius])
   return (
     <div role="img" aria-label={lines.join(". ")} className={cn("relative h-[5em] w-full text-center font-semibold tracking-[-0.04em] [perspective:9em]", className)} {...props}>

@@ -21,19 +21,21 @@ function sample(text: string, font: string, width: number, height: number, gap: 
 }
 
 /** Pours a word out of colored sand. The mouse pushes a gap in it that closes again. */
-export function GrainText({ text, colors = ["#6366f1", "#ec4899"], grain = 4, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; colors?: [string, string]; grain?: number }) {
+export function GrainText({ text, colors = ["#6366f1", "#ec4899"], grain = 3, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; colors?: [string, string]; grain?: number }) {
   const create = (): Draw => {
     let key = ""
-    let grains: { hx: number; hy: number; x: number; y: number; vx: number; vy: number; color: string }[] = []
+    let grains: { hx: number; hy: number; x: number; y: number; vx: number; vy: number; color: string; size: number; shade: number }[] = []
     return ({ ctx, width, height, delta, pointer, still }) => {
       const now = [width, height].join()
       if (key !== now) {
         key = now
         const style = getComputedStyle(ctx.canvas)
-        grains = sample(text, `${style.fontSize} ${style.fontFamily}`, width, height, grain).map(([hx, hy], i) => {
+        grains = sample(text, `${style.fontSize} ${style.fontFamily}`, width, height, grain).map(([left, top], i) => {
+          // Off the grid by a hair, in mixed sizes and shades, like real sand.
+          const [hx, hy] = [left + (rand(i + 31) - 0.5) * grain * 0.9, top + (rand(i + 57) - 0.5) * grain * 0.9]
           const angle = rand(i) * 7
           const from = still ? 0 : 60 + rand(i + 9) * 160
-          return { hx, hy, x: hx + Math.cos(angle) * from, y: hy + Math.sin(angle) * from, vx: 0, vy: 0, color: `color-mix(in oklab, ${colors[1]} ${Math.round((hx / width) * 20) * 5}%, ${colors[0]})` }
+          return { hx, hy, x: hx + Math.cos(angle) * from, y: hy + Math.sin(angle) * from, vx: 0, vy: 0, color: `color-mix(in oklab, ${colors[1]} ${Math.round((hx / width) * 20) * 5}%, ${colors[0]})`, size: grain * (0.26 + rand(i + 3) ** 2 * 0.3), shade: 0.55 + rand(i + 71) * 0.45 }
         })
       }
       const pace = delta * 60
@@ -52,7 +54,10 @@ export function GrainText({ text, colors = ["#6366f1", "#ec4899"], grain = 4, cl
         g.x += g.vx * pace
         g.y += g.vy * pace
         ctx.fillStyle = g.color
-        ctx.fillRect(g.x, g.y, grain * 0.62, grain * 0.62)
+        ctx.globalAlpha = g.shade
+        ctx.beginPath()
+        ctx.arc(g.x, g.y, g.size, 0, 7)
+        ctx.fill()
       }
     }
   }

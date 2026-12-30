@@ -46,9 +46,9 @@ export function ShatterText({ text, className, ...props }: Omit<React.ComponentP
         shards.forEach((s, i) => {
           const [dx, dy] = [s.cx - x * width, s.cy - y * height]
           const far = Math.hypot(dx, dy) + 20
-          const force = (240 + rand(i) * 420) * Math.exp(-far / 420)
+          const force = (130 + rand(i) * 260) * Math.exp(-far / 420)
           s.vx = (dx / far) * force
-          s.vy = (dy / far) * force - 90
+          s.vy = (dy / far) * force - 70
           s.vt = (rand(i + 7) - 0.5) * 14
         })
         since = 0
@@ -61,7 +61,7 @@ export function ShatterText({ text, className, ...props }: Omit<React.ComponentP
       }
       for (const s of shards) {
         if (since < 1) {
-          s.vy += 620 * delta
+          s.vy += 340 * delta
           s.x += s.vx * delta
           s.y += s.vy * delta
           s.turn += s.vt * delta
@@ -97,7 +97,8 @@ export function ShatterText({ text, className, ...props }: Omit<React.ComponentP
       }}
       {...props}
     >
-      <CanvasStage key={text} create={create} />
+      {/* Shards that fly off fade out at the edge instead of being cut. */}
+      <CanvasStage key={text} create={create} className="[mask-image:linear-gradient(transparent,#000_12%,#000_86%,transparent)]" />
     </button>
   )
 }

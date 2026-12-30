@@ -9,7 +9,22 @@ export function PhotoTrail({ images, gap = 70, idle = false, className, children
   React.useEffect(() => {
     const box = area.current!
     const prints = [...box.querySelectorAll<HTMLElement>("[data-print]")]
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Nothing moves, so a preview shows a few prints already on the table.
+      if (!idle) return
+      const laid = prints.slice(0, 4)
+      const lay = () => laid.forEach((print, i) => {
+        const [x, y] = [box.clientWidth * (0.34 + i * 0.17), box.clientHeight * (i % 2 ? 0.46 : 0.32)]
+        print.style.transform = `translate(${x - print.offsetWidth / 2}px, ${y - print.offsetHeight / 2}px) rotate(${[-8, 5, -3, 9][i]}deg)`
+        print.style.opacity = "1"
+      })
+      const observer = new ResizeObserver(lay)
+      observer.observe(box)
+      return () => {
+        observer.disconnect()
+        laid.forEach((print) => print.removeAttribute("style"))
+      }
+    }
     const last = { x: -999, y: -999 }
     let [turn, inside] = [0, false]
     const drop = (x: number, y: number) => {

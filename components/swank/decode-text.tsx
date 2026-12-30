@@ -37,10 +37,10 @@ export function DecodeText({
         {letters.map((letter, i) => {
           if (letter === " " || i < settled) return <React.Fragment key={i}>{letter}</React.Fragment>
           return (
-            // The real letter holds the space, so the line never jumps.
-            <span key={i} className="relative inline-block text-transparent">
+            // The real letter holds the space, so the line never jumps and wraps where it will wrap in the end.
+            <span key={i} className="relative text-transparent">
               {letter}
-              <span className="absolute inset-0 text-center text-foreground/40">{i < settled + 9 ? noise[(i * 7 + step * 13 + ((step * i) % 11)) % noise.length] : ""}</span>
+              <span className="absolute left-1/2 -translate-x-1/2 text-foreground/45">{i < settled + 9 ? noise[(i * 7 + step * 13 + ((step * i) % 11)) % noise.length] : ""}</span>
             </span>
           )
         })}

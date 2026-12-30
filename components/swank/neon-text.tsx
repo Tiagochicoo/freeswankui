@@ -11,7 +11,7 @@ export function NeonText({ text, color = "#d946ef", className, style, ...props }
   return (
     <span
       ref={ref}
-      className={cn("inline-block text-[color-mix(in_oklab,var(--swank-neon),black_12%)] dark:text-[color-mix(in_oklab,var(--swank-neon),white_78%)]", className)}
+      className={cn("inline-block text-[color-mix(in_oklab,var(--swank-neon),black_14%)] dark:text-[color-mix(in_oklab,var(--swank-neon),white_84%)]", className)}
       style={{ "--swank-neon": color, ...style } as React.CSSProperties}
       {...props}
     >
@@ -20,7 +20,7 @@ export function NeonText({ text, color = "#d946ef", className, style, ...props }
         {(letter, index) => (
           <span
             key={index}
-            className={cn("inline-block [text-shadow:0_0_0.04em_var(--swank-neon),0_0_0.25em_var(--swank-neon),0_0_0.7em_var(--swank-neon)]", seen ? "motion-safe:animate-[swank-neon_1.4s_linear_both]" : "motion-safe:opacity-10")}
+            className={cn("inline-block [text-shadow:0_0_0.5em_color-mix(in_oklab,var(--swank-neon)_45%,transparent)] dark:[text-shadow:0_0_0.02em_var(--swank-neon),0_0_0.06em_var(--swank-neon),0_0_0.16em_var(--swank-neon),0_0_0.45em_color-mix(in_oklab,var(--swank-neon)_70%,transparent),0_0_1.1em_color-mix(in_oklab,var(--swank-neon)_45%,transparent),0.03em_0.09em_0.05em_rgb(0_0_0/0.5)]", seen ? "motion-safe:animate-[swank-neon_1.4s_linear_both]" : "motion-safe:opacity-10")}
             style={{ animationDelay: `${((index * 37) % 11) * 95}ms` }}
           >
             {letter}

@@ -34,8 +34,9 @@ export function Marquee({
     <div
       ref={box}
       className={cn(
-        "group/marquee flex w-full gap-8 overflow-hidden motion-reduce:overflow-x-auto",
-        fade && "[mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]",
+        // Clips sideways only, so rings and shadows on the items stay whole.
+        "group/marquee flex w-full gap-8 overflow-x-clip motion-reduce:overflow-x-auto",
+        fade && "[mask-clip:no-clip] [mask-image:linear-gradient(to_right,transparent,#000_12%,#000_88%,transparent)]",
         className
       )}
       style={{ "--swank-gap": `${gap}px`, ...style } as React.CSSProperties}

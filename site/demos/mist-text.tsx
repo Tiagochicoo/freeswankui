@@ -2,6 +2,10 @@ import { MistText } from "@/components/swank/mist-text"
 
 export default function Demo() {
   return (
-    <MistText text="Early morning" loop className="p-8 text-5xl font-semibold tracking-[-0.03em] sm:text-6xl" />
+    <section className="flex min-h-88 w-full flex-col justify-center items-center text-center px-4 py-8">
+      <h2><MistText text="Early morning" loop className="text-4xl leading-[1.08] font-semibold tracking-[-0.045em] sm:text-6xl" /></h2>
+      <p className="mt-4 max-w-md text-[15px] leading-relaxed text-balance text-muted-foreground">Field recordings from before the traffic. Best heard with the window open.</p>
+      <button type="button" className="mt-7 h-10 rounded-full bg-foreground px-5 text-sm font-medium text-background transition active:scale-[0.97] hover:bg-foreground/85 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">Press play</button>
+    </section>
   )
 }

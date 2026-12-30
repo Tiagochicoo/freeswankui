@@ -3711,7 +3711,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
       ],
       "files": [
         {
@@ -4220,7 +4221,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
       ],
       "files": [
         {
@@ -11588,7 +11590,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
       ],
       "files": [
         {

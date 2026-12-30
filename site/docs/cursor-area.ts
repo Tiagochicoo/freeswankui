@@ -14,6 +14,7 @@ export default {
         { name: "follow", type: "number", default: "0.35", description: "How quickly it catches up. 1 sticks to the pointer." },
         { name: "hideNative", type: "boolean", default: "true", description: "Hides the system cursor inside the area. It always comes back over text fields, menus and anything with data-native-cursor." },
         { name: "idle", type: "boolean", default: "false", description: "Moves on its own until the pointer arrives. Handy for previews." },
+        { name: "onMove", type: "(node: HTMLElement, x: number, y: number, dx: number, dy: number) => boolean | void", description: "Called on every frame with the position in the area and the movement since the last frame. Return true to get another frame." },
         { name: "...props", type: "React.ComponentProps<\"div\">", description: "Everything else a div takes." },
       ],
     },
