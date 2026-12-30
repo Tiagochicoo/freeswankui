@@ -9,6 +9,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "check": "node scripts/check-push.mjs",
+    "previews": "node scripts/check-previews.mjs",
     "registry": "node scripts/build-registry.mjs",
     "registry:check": "node scripts/build-registry.mjs --check"
   },
