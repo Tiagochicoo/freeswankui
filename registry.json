@@ -3950,6 +3950,53 @@
       ]
     },
     {
+      "name": "node-card",
+      "type": "registry:component",
+      "title": "Node Card",
+      "description": "One step of a flow, with its status, settings and last result, plus selected and skipped looks.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/node-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/node-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "node-links",
+      "type": "registry:component",
+      "title": "Node Links",
+      "description": "Lines between nodes that people draw from port to port, with buttons to add a step or cut a line.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/canvas-object"
+      ],
+      "files": [
+        {
+          "path": "components/swank/node-links.tsx",
+          "type": "registry:component",
+          "target": "components/swank/node-links.tsx"
+        }
+      ]
+    },
+    {
       "name": "northern-veil",
       "type": "registry:component",
       "title": "Northern Veil",

@@ -322,5 +322,7 @@
   "endless-grid": { "title": "Endless Grid", "description": "A field of pictures you can drag in any direction without reaching an end.", "category": "Images", "wide": true },
   "record-shelf": { "title": "Record Shelf", "description": "Album sleeves with a record that slides out and spins on hover.", "category": "Images" },
   "story-player": { "title": "Story Player", "description": "Full height stories with progress bars. Tap the sides to move, hold to pause.", "category": "Images" },
-  "scroll-window": { "title": "Scroll Window", "description": "A small window onto a picture that opens to full size as you scroll.", "category": "Images", "wide": true }
+  "scroll-window": { "title": "Scroll Window", "description": "A small window onto a picture that opens to full size as you scroll.", "category": "Images", "wide": true },
+  "node-card": { "title": "Node Card", "description": "One step of a flow, with its status, settings and last result, plus selected and skipped looks.", "category": "Canvas" },
+  "node-links": { "title": "Node Links", "description": "Lines between nodes that people draw from port to port, with buttons to add a step or cut a line.", "category": "Canvas", "wide": true }
 }
