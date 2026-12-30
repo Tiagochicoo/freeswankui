@@ -6049,6 +6049,34 @@
       ]
     },
     {
+      "name": "first-steps",
+      "type": "registry:block",
+      "title": "First Steps",
+      "description": "Set up a new space in four short steps, with a preview on the side that changes with every answer.",
+      "categories": [
+        "Onboarding"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/canvas-grid",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/first-steps.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/first-steps.tsx"
+        }
+      ]
+    },
+    {
       "name": "hiring-pipeline",
       "type": "registry:block",
       "title": "Hiring Pipeline",
@@ -6155,6 +6183,37 @@
       ]
     },
     {
+      "name": "maker-profile",
+      "type": "registry:block",
+      "title": "Maker Profile",
+      "description": "A public page for someone who makes things by hand: their work, their story, what buyers say, and a way to ask for something new.",
+      "categories": [
+        "Profiles"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/slider",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster",
+        "Tiagochicoo/freeswankui/underline-tabs"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/maker-profile.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/maker-profile.tsx"
+        }
+      ]
+    },
+    {
       "name": "marketing-analytics",
       "type": "registry:block",
       "title": "Marketing Analytics",
@@ -6184,6 +6243,34 @@
           "path": "components/swank/pages/marketing-analytics.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/marketing-analytics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "night-sign-in",
+      "type": "registry:block",
+      "title": "Night Sign In",
+      "description": "Sign in with a code or a password, make an account, or ask for a new password, beside a small train crossing the hills at night.",
+      "categories": [
+        "Logins"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/otp-input",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/night-sign-in.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/night-sign-in.tsx"
         }
       ]
     },
@@ -6496,6 +6583,42 @@
           "path": "components/swank/pages/social-overview.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/social-overview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "space-settings",
+      "type": "registry:block",
+      "title": "Space Settings",
+      "description": "Settings for a shared space: its details, how it looks with a live sample, who may do what, which alerts go where, and the plan.",
+      "categories": [
+        "Settings"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/color-picker",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/slider",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/space-settings.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/space-settings.tsx"
         }
       ]
     },
