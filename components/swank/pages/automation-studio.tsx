@@ -622,7 +622,7 @@ export function AutomationStudio() {
             }}
           >
             Go live
-            {changes > 0 && <span className="rounded bg-background/20 px-1 text-xs tabular-nums">{changes}</span>}
+            {changes > 0 && <span className="rounded-sm bg-background/20 px-1 text-xs tabular-nums">{changes}</span>}
           </SwankButton>
           <IconButton label="Test run" small variant="outline" className="sm:hidden" disabled={running} onClick={start}>
             <Play />
@@ -799,7 +799,7 @@ export function AutomationStudio() {
                 y: entry.y,
                 width: wide,
                 height: heightOf(entry),
-                color: entry.id === selected ? "var(--color-blue-500)" : undefined,
+                color: entry.id === selected ? "var(--brand-500)" : undefined,
               }))}
             />
             <div className="absolute bottom-3 left-33 flex items-center rounded-xl bg-popover p-1 shadow-md ring-1 ring-border max-sm:left-3">
@@ -1062,7 +1062,7 @@ export function AutomationStudio() {
                     aria-label="Step name"
                     value={current.title}
                     onChange={(event) => patch(current.id, { title: event.target.value })}
-                    className="w-full truncate rounded bg-transparent text-[13px] leading-5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="w-full truncate rounded-sm bg-transparent text-[13px] leading-5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   />
                   <p className="text-xs text-muted-foreground">
                     {path.includes(current) ? `Step ${path.indexOf(current) + 1} of ${path.length}` : "Not on the way of this run"}

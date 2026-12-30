@@ -61,11 +61,11 @@ export function PricingPlans({
             key={plan.id}
             className={cn(
               "relative flex flex-col rounded-3xl bg-card p-6 shadow-xs ring-1 ring-border/70",
-              plan.best && "shadow-xl ring-2 shadow-blue-600/10 ring-blue-600 dark:ring-blue-500"
+              plan.best && "shadow-xl ring-2 shadow-brand-600/10 ring-brand-600 dark:ring-brand-500"
             )}
           >
             {plan.best && (
-              <span className="absolute -top-3 left-6 rounded-full bg-blue-600 px-3 py-1 text-xs font-medium text-white dark:bg-blue-500">
+              <span className="absolute -top-3 left-6 rounded-full bg-brand-600 px-3 py-1 text-xs font-medium text-white dark:bg-brand-500">
                 {plan.best}
               </span>
             )}
@@ -91,7 +91,7 @@ export function PricingPlans({
             <ul className="mt-6 space-y-2.5 border-t border-border/70 pt-6 text-sm">
               {plan.features.map((feature) => (
                 <li key={feature} className="flex gap-2.5 leading-5">
-                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-blue-600 dark:text-blue-400" />
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600 dark:text-brand-400" />
                   {feature}
                 </li>
               ))}

@@ -72,7 +72,7 @@ export function LayersPanel({ label = "Layers", layers, onLayersChange, selected
             key={layer.id}
             className={cn(
               "group relative flex items-center gap-0.5 rounded-lg pr-1",
-              !held && (on ? "bg-blue-500/12" : "hover:bg-foreground/5"),
+              !held && (on ? "bg-brand-500/12" : "hover:bg-foreground/5"),
               held && "z-10 scale-[1.02] cursor-grabbing bg-popover shadow-[0_1px_2px_rgb(0_0_0/0.08),0_10px_24px_-8px_rgb(0_0_0/0.3)] ring-1 ring-border",
               drag?.moved && !held && "transition-transform duration-200 ease-[cubic-bezier(0.3,1.3,0.5,1)] motion-reduce:transition-none"
             )}
@@ -91,7 +91,7 @@ export function LayersPanel({ label = "Layers", layers, onLayersChange, selected
                   if (event.key === "Enter") save()
                   if (event.key === "Escape") setRenaming(undefined)
                 }}
-                className="mx-1.5 h-6 min-w-0 flex-1 rounded-md bg-background px-1.5 ring-2 ring-blue-500 outline-none"
+                className="mx-1.5 h-6 min-w-0 flex-1 rounded-md bg-background px-1.5 ring-2 ring-brand-500 outline-none"
               />
             ) : (
               <button
@@ -124,7 +124,7 @@ export function LayersPanel({ label = "Layers", layers, onLayersChange, selected
                   event.stopPropagation()
                 }}
                 className={cn(
-                  "flex h-full min-w-0 flex-1 touch-none items-center gap-2.5 rounded-lg px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-500 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
+                  "flex h-full min-w-0 flex-1 touch-none items-center gap-2.5 rounded-lg px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-500 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
                   on && "font-medium",
                   layer.hidden && "text-muted-foreground"
                 )}

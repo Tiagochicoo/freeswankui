@@ -26,7 +26,7 @@ export function HelperTree({ agents, className }: { agents: TreeAgent[]; classNa
     const below = kids(agent.id)
     const open = !closed.includes(agent.id)
     return (
-      <div className={cn("rounded-xl bg-card p-3 text-left shadow-xs ring-1 ring-border/70", agent.state === "running" && "ring-blue-500/50")}>
+      <div className={cn("rounded-xl bg-card p-3 text-left shadow-xs ring-1 ring-border/70", agent.state === "running" && "ring-brand-500/50")}>
         <div className="flex items-center gap-2">
           <AgentMark name={agent.name} working={agent.state === "running"} />
           <span className="min-w-0 flex-1 truncate font-medium">{agent.name}</span>

@@ -35,7 +35,7 @@ function Ring({ share }: { share: number }) {
         pathLength="1"
         strokeDasharray="1"
         strokeDashoffset={1 - share}
-        className={cn("transition-[stroke-dashoffset] duration-500 ease-out motion-reduce:transition-none", share >= 1 ? "stroke-emerald-400" : "stroke-blue-400")}
+        className={cn("transition-[stroke-dashoffset] duration-500 ease-out motion-reduce:transition-none", share >= 1 ? "stroke-emerald-400" : "stroke-brand-400")}
       />
     </svg>
   )

@@ -169,7 +169,7 @@ export function DesignedForm({
 /** A sketch of the answer area, for the editing view. */
 function Sketch({ question }: { question: FormQuestion }) {
   const line = "h-8 rounded-lg bg-foreground/[0.03] ring-1 ring-border/70 dark:bg-white/4"
-  if (question.type === "yesno") return <span className="mt-2 block size-4 rounded-[5px] ring-1 ring-border" />
+  if (question.type === "yesno") return <span className="mt-2 block size-4 rounded-[min(5px,var(--radius,5px))] ring-1 ring-border" />
   if (question.type === "choice")
     return (
       <span className="mt-2 flex flex-wrap gap-1.5">
@@ -283,7 +283,7 @@ export function FormDesigner({ value, onValueChange, onTry, className }: FormDes
                     style={drag ? { transform: `translateY(${shift(i)}px)` } : undefined}
                     className={cn(
                       "group/question relative flex rounded-xl bg-card ring-1 ring-border/70 hover:ring-border",
-                      question.id === picked && "ring-2 ring-blue-600 hover:ring-blue-600 dark:ring-blue-500 dark:hover:ring-blue-500",
+                      question.id === picked && "ring-2 ring-brand-600 hover:ring-brand-600 dark:ring-brand-500 dark:hover:ring-brand-500",
                       drag && !held && "transition-transform duration-200 motion-reduce:transition-none",
                       held && "z-10 shadow-xl"
                     )}

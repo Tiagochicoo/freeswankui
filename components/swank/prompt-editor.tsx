@@ -46,7 +46,7 @@ export function PromptEditor({ label, value, onValueChange, variables, max = 200
                 className={cn(
                   "rounded-md py-0.5 shadow-[0_0_0_2px_transparent]",
                   variables.includes(part.slice(1))
-                    ? "bg-blue-500/12 text-blue-700 dark:text-blue-300"
+                    ? "bg-brand-500/12 text-brand-700 dark:text-brand-300"
                     : "bg-red-500/12 text-red-700 dark:text-red-300"
                 )}
               >
@@ -67,7 +67,7 @@ export function PromptEditor({ label, value, onValueChange, variables, max = 200
           onChange={(event) => onValueChange(event.target.value)}
           className={cn(
             type,
-            "min-h-24 resize-none overflow-hidden bg-transparent text-transparent caret-foreground outline-none [grid-area:1/1] selection:bg-blue-500/25"
+            "min-h-24 resize-none overflow-hidden bg-transparent text-transparent caret-foreground outline-none [grid-area:1/1] selection:bg-brand-500/25"
           )}
         />
       </div>

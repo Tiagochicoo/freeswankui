@@ -112,7 +112,7 @@ export function AlignmentGuides({ guides, zoom = 1 }: AlignmentGuidesProps) {
           guide.gap !== undefined && (
             <span
               key={i}
-              className="absolute top-0 left-0 rounded-[5px] bg-rose-600 px-1 text-[10px] leading-4 font-medium text-white tabular-nums shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.25)] transition-[scale] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none starting:scale-60"
+              className="absolute top-0 left-0 rounded-[min(5px,var(--radius,5px))] bg-rose-600 px-1 text-[10px] leading-4 font-medium text-white tabular-nums shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_2px_rgb(0_0_0/0.25)] transition-[scale] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none starting:scale-60"
               style={{
                 transform: `translate(${guide.axis === "x" ? (guide.from + guide.to) / 2 : guide.at}px, ${guide.axis === "x" ? guide.at : (guide.from + guide.to) / 2}px) scale(${px}) translate(-50%, -50%)`,
                 transformOrigin: "0 0",

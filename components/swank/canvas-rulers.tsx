@@ -57,7 +57,7 @@ function Ruler({
       transform={down ? `translate(9.5 ${at}) rotate(-90)` : `translate(${at} 9.5)`}
       textAnchor="middle"
       dominantBaseline="central"
-      className={strong ? "fill-blue-700 font-semibold dark:fill-blue-300" : "fill-muted-foreground"}
+      className={strong ? "fill-brand-700 font-semibold dark:fill-brand-300" : "fill-muted-foreground"}
     >
       {Math.round(value)}
     </text>
@@ -87,11 +87,11 @@ function Ruler({
         <>
           <rect
             {...(down ? { x: 0, y: place(from), width: thick, height: size * zoom } : { x: place(from), y: 0, width: size * zoom, height: thick })}
-            className="fill-blue-500/14"
+            className="fill-brand-500/14"
           />
           <path
             d={[place(from), place(from + size)].map((at) => (down ? `M0 ${at}H${thick}` : `M${at} 0V${thick}`)).join("")}
-            className="stroke-blue-500"
+            className="stroke-brand-500"
           />
         </>
       )}

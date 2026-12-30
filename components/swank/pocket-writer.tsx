@@ -59,7 +59,7 @@ export function PocketWriter({ title, description, suggestions, onAsk, placehold
     <section
       aria-label={title}
       className={cn(
-        "relative isolate flex h-96 w-full flex-col overflow-hidden rounded-[2rem] bg-card p-2 text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.05),0_20px_48px_-20px_rgb(0_0_0/0.18)] ring-1 ring-border",
+        "relative isolate flex h-96 w-full flex-col overflow-hidden rounded-4xl bg-card p-2 text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.05),0_20px_48px_-20px_rgb(0_0_0/0.18)] ring-1 ring-border",
         className
       )}
       {...props}
@@ -67,7 +67,7 @@ export function PocketWriter({ title, description, suggestions, onAsk, placehold
       <div
         aria-hidden
         className={cn(
-          "absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_20%_0%,rgb(96_165_250/0.30),transparent),radial-gradient(60%_80%_at_55%_-10%,rgb(167_139_250/0.38),transparent),radial-gradient(50%_60%_at_95%_0%,rgb(244_114_182/0.26),transparent)] transition-opacity duration-700 motion-reduce:transition-none dark:opacity-60",
+          "absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_20%_0%,--alpha(var(--brand-400)/30%),transparent),radial-gradient(60%_80%_at_55%_-10%,rgb(167_139_250/0.38),transparent),radial-gradient(50%_60%_at_95%_0%,rgb(244_114_182/0.26),transparent)] transition-opacity duration-700 motion-reduce:transition-none dark:opacity-60",
           turns.length > 0 && !waiting && "opacity-35 dark:opacity-25"
         )}
       />

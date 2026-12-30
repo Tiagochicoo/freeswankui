@@ -309,7 +309,7 @@ export function KnowledgeHub() {
                                 <span className="min-w-0">
                                   <button
                                     type="button"
-                                    className="block max-w-full truncate rounded font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    className="block max-w-full truncate rounded-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                   >
                                     {item.name}
                                   </button>

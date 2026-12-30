@@ -183,7 +183,7 @@ export function DataTable<Row>({
                         <Heading column={column} />
                         <Icon
                           aria-hidden
-                          className={cn("size-3", direction ? "text-blue-600 dark:text-blue-400" : "opacity-40 group-hover:opacity-100")}
+                          className={cn("size-3", direction ? "text-brand-600 dark:text-brand-400" : "opacity-40 group-hover:opacity-100")}
                         />
                       </button>
                     ) : (
@@ -199,7 +199,7 @@ export function DataTable<Row>({
               Array.from({ length: Math.min(Number(size), visible.length || 6) }, (_, r) => (
                 <tr key={r} aria-hidden>
                   <td className="w-10 border-b border-border/70 pl-4">
-                    <Skeleton className="size-4 rounded-[5px]" />
+                    <Skeleton className="size-4 rounded-[min(5px,var(--radius,5px))]" />
                   </td>
                   {columns.map((column, c) => (
                     <td key={column.id} className={cn("h-11 border-b border-border/70 px-3", column.className)}>
@@ -221,7 +221,7 @@ export function DataTable<Row>({
                   className={cn(
                     "[--row:var(--card)] *:border-b *:border-border/70 *:bg-(--row) *:transition-colors last:*:border-b-0 hover:[--row:color-mix(in_oklab,var(--muted)_45%,var(--card))]",
                     checked &&
-                      "[--row:color-mix(in_oklab,var(--color-blue-500)_7%,var(--card))] hover:[--row:color-mix(in_oklab,var(--color-blue-500)_11%,var(--card))]"
+                      "[--row:color-mix(in_oklab,var(--brand-500)_7%,var(--card))] hover:[--row:color-mix(in_oklab,var(--brand-500)_11%,var(--card))]"
                   )}
                 >
                   <td data-pick className="sticky left-0 z-10 w-10 min-w-10 pl-4">
@@ -355,7 +355,7 @@ function Checkbox({
           if (node) node.indeterminate = indeterminate
         }}
         onChange={(event) => onChange(event.target.checked)}
-        className="peer relative size-4 disabled:cursor-default disabled:opacity-50 cursor-pointer appearance-none rounded-[5px] border border-foreground/20 bg-background transition-colors outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background dark:not-checked:not-indeterminate:bg-input/30"
+        className="peer relative size-4 disabled:cursor-default disabled:opacity-50 cursor-pointer appearance-none rounded-[min(5px,var(--radius,5px))] border border-foreground/20 bg-background transition-colors outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background dark:not-checked:not-indeterminate:bg-input/30"
       />
       <Check
         aria-hidden

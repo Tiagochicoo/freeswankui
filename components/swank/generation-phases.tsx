@@ -31,7 +31,7 @@ export function GenerationPhases({
                 style={{ left: `${(before(firstWord) / total) * 100}%` }}
               />
               <span
-                className={cn("absolute inset-y-0.5 min-w-1 rounded-[4px]", tones[order[i % 4]].solid)}
+                className={cn("absolute inset-y-0.5 min-w-1 rounded-[min(4px,var(--radius,4px))]", tones[order[i % 4]].solid)}
                 style={{ left: `${(before(i) / total) * 100}%`, width: `${(phase.ms / total) * 100}%` }}
               />
             </span>

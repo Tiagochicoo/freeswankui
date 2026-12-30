@@ -254,7 +254,7 @@ export function DesignSpace() {
   return (
     <div className="flex h-dvh flex-col bg-background text-[13px] text-foreground" onKeyDown={onKeyDown}>
       <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border/70 px-3">
-        <span aria-hidden className="flex size-6 items-center justify-center rounded-[7px] bg-emerald-600 text-white">
+        <span aria-hidden className="flex size-6 items-center justify-center rounded-md bg-emerald-600 text-white">
           <Sprout className="size-3.5" />
         </span>
         <h1 className="truncate font-medium">
@@ -308,7 +308,7 @@ export function DesignSpace() {
                   key={shape.id}
                   className={cn(
                     "group/layer flex h-7 items-center rounded-md pr-1 hover:bg-foreground/5",
-                    shape.id === selected && "bg-blue-500/12 hover:bg-blue-500/12"
+                    shape.id === selected && "bg-brand-500/12 hover:bg-brand-500/12"
                   )}
                 >
                   <button
@@ -371,7 +371,7 @@ export function DesignSpace() {
                       aria-label={entry.comments[0] ? `Comment by ${entry.comments[0].author}` : "New comment"}
                       aria-expanded={openPin === entry.id}
                       onClick={() => setOpenPin(openPin === entry.id ? undefined : entry.id)}
-                      className="absolute z-10 origin-bottom-left rounded-full rounded-bl-sm bg-white p-1 shadow-md ring-1 ring-black/10 outline-none focus-visible:ring-2 focus-visible:ring-blue-500 aria-expanded:bg-blue-500"
+                      className="absolute z-10 origin-bottom-left rounded-full rounded-bl-sm bg-white p-1 shadow-md ring-1 ring-black/10 outline-none focus-visible:ring-2 focus-visible:ring-brand-500 aria-expanded:bg-brand-500"
                       style={{ left: entry.x, top: entry.y, transform: `translateY(-100%) scale(${1 / view.zoom})` }}
                     >
                       <SwankAvatar name={entry.comments[0]?.author ?? "Ana Beck"} className="size-6 text-[9px]" />
@@ -465,7 +465,7 @@ export function DesignSpace() {
                 keys={entry.keys}
                 pressed={tool === entry.id}
                 onClick={() => setTool(entry.id)}
-                className="size-9 rounded-xl aria-pressed:bg-blue-600 aria-pressed:text-white [&_svg]:size-4"
+                className="size-9 rounded-xl aria-pressed:bg-brand-600 aria-pressed:text-white [&_svg]:size-4"
               >
                 {entry.icon}
               </IconButton>
@@ -538,7 +538,7 @@ export function DesignSpace() {
                         aria-label={color.name}
                         aria-pressed={current.fill === color.value}
                         onClick={() => change(current.id, { fill: color.value })}
-                        className="size-5.5 rounded-md ring-1 ring-foreground/15 outline-none ring-inset focus-visible:outline-2 focus-visible:outline-ring aria-pressed:outline-2 aria-pressed:outline-offset-1 aria-pressed:outline-blue-500"
+                        className="size-5.5 rounded-md ring-1 ring-foreground/15 outline-none ring-inset focus-visible:outline-2 focus-visible:outline-ring aria-pressed:outline-2 aria-pressed:outline-offset-1 aria-pressed:outline-brand-500"
                         style={{ background: color.value }}
                       />
                     ))}
@@ -554,7 +554,7 @@ export function DesignSpace() {
                       max={100}
                       value={current.opacity}
                       onChange={(event) => change(current.id, { opacity: Number(event.target.value) })}
-                      className="mt-1 w-full accent-blue-600"
+                      className="mt-1 w-full accent-brand-600"
                     />
                   </label>
                 </div>
@@ -606,7 +606,7 @@ function LayerToggle({ on, label, onClick, children }: { on?: boolean; label: st
       aria-label={label}
       onClick={onClick}
       className={cn(
-        "flex size-5 items-center justify-center rounded text-muted-foreground outline-none hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3",
+        "flex size-5 items-center justify-center rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3",
         !on && "opacity-0 group-hover/layer:opacity-100"
       )}
     >
@@ -697,7 +697,7 @@ function Drawing({ shape, active, zoom, onText }: { shape: Shape; active: boolea
       <span
         className={cn(
           "absolute bottom-full left-0 pb-1 text-xs whitespace-nowrap text-muted-foreground",
-          active && "text-blue-600 dark:text-blue-400"
+          active && "text-brand-600 dark:text-brand-400"
         )}
         style={{ transform: `scale(${1 / zoom})`, transformOrigin: "bottom left" }}
       >

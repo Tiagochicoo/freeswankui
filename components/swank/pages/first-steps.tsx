@@ -15,7 +15,7 @@ const looks = [
   { name: "Plum", solid: "bg-fuchsia-800", soft: "bg-fuchsia-500/15 text-fuchsia-800 dark:text-fuchsia-300" },
   { name: "Brick", solid: "bg-orange-700", soft: "bg-orange-500/15 text-orange-800 dark:text-orange-300" },
   { name: "Pine", solid: "bg-emerald-700", soft: "bg-emerald-500/15 text-emerald-800 dark:text-emerald-300" },
-  { name: "Ink", solid: "bg-blue-800", soft: "bg-blue-500/15 text-blue-800 dark:text-blue-300" },
+  { name: "Ink", solid: "bg-brand-800", soft: "bg-brand-500/15 text-brand-800 dark:text-brand-300" },
 ]
 const sizes = [
   { value: "few", label: "Up to 15", detail: "A living room" },
@@ -94,7 +94,7 @@ export function FirstSteps() {
                   type="button"
                   disabled={i >= step || step === 3}
                   onClick={() => move(i)}
-                  className="w-full rounded text-left text-xs text-muted-foreground outline-none enabled:hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                  className="w-full rounded-sm text-left text-xs text-muted-foreground outline-none enabled:hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className={cn("mb-2 block h-1 rounded-full transition-colors duration-300", i <= step ? look.solid : "bg-foreground/10")} />
                   <span className={cn("max-sm:sr-only", i === step && "font-medium text-foreground")}>{label}</span>

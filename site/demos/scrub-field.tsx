@@ -14,7 +14,7 @@ export default function Demo() {
       <div className="relative flex h-52 items-center justify-center overflow-hidden border-b border-border/70 bg-muted/40">
         <CanvasGrid />
         <div
-          className="relative overflow-hidden shadow-[0_2px_4px_rgb(0_0_0/0.12),0_18px_36px_-14px_rgb(0_0_0/0.5)] outline-[1.5px] outline-offset-3 outline-blue-500"
+          className="relative overflow-hidden shadow-[0_2px_4px_rgb(0_0_0/0.12),0_18px_36px_-14px_rgb(0_0_0/0.5)] outline-[1.5px] outline-offset-3 outline-brand-500"
           style={{ width: box.width, height: box.height, borderRadius: box.radius, rotate: `${box.angle}deg` }}
         >
           <Photo name="violet" />

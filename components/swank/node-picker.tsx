@@ -96,7 +96,7 @@ export function NodePicker({ label = "Add a step", groups, onPick, onClose, auto
                 className={cn("flex cursor-pointer items-center gap-2.5 rounded-xl p-1.5 active:bg-foreground/8", item === flat[at] && "bg-muted")}
               >
                 <span
-                  className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.35)] dark:shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent)] [&_svg]:size-4", tones[item.tone ?? "gray"].soft)}
+                  className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.35)] dark:shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent)] [&_svg]:size-4", tones[item.tone ?? "gray"].soft)}
                 >
                   {item.icon}
                 </span>

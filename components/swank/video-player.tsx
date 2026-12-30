@@ -284,7 +284,7 @@ export function VideoPlayer({ title, src, poster, captions = [], chapters = [], 
           }}
           onPointerLeave={() => setAim(null)}
           onPointerUp={(event) => event.pointerType === "touch" && setAim(null)}
-          className="group/bar relative flex h-5 cursor-pointer touch-none items-center gap-0.5 rounded outline-none focus-visible:ring-2 focus-visible:ring-white"
+          className="group/bar relative flex h-5 cursor-pointer touch-none items-center gap-0.5 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-white"
         >
           {parts.map((part, i) => {
             const end = parts[i + 1]?.start ?? length

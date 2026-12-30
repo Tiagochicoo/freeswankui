@@ -66,7 +66,7 @@ export function PromptVersions({ nodes, active, onChange, className }: PromptVer
                 cy="22"
                 r="4.5"
                 strokeWidth="2"
-                className={cn("fill-background", on ? tones.blue.stroke : tones.gray.stroke, node.id === active && "fill-blue-500")}
+                className={cn("fill-background", on ? tones.blue.stroke : tones.gray.stroke, node.id === active && "fill-brand-500")}
               />
             </svg>
             {editing === node.id ? (

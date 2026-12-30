@@ -87,7 +87,7 @@ export function AgentSteps({
               ) : active && step.asks ? (
                 <Hand className="size-2.5" strokeWidth={2.5} />
               ) : active ? (
-                <Spinner className="size-4.5 text-blue-600 dark:text-blue-400" />
+                <Spinner className="size-4.5 text-brand-600 dark:text-brand-400" />
               ) : (
                 i === completed && <Minus className="size-2.75" strokeWidth={3} />
               )}
@@ -119,7 +119,7 @@ export function AgentSteps({
               {/* The live lines grow open, so the steps under them slide instead of jumping. */}
               {step.lines && (
                 <Collapse open={active}>
-                  <ul className="mt-2 space-y-1 rounded-[10px] bg-muted/60 px-3 py-2">
+                  <ul className="mt-2 space-y-1 rounded-lg bg-muted/60 px-3 py-2">
                     {step.lines.map((text, n) => (
                       <li key={text} className="text-muted-foreground transition-opacity duration-500 motion-safe:starting:opacity-0">
                         {active && n === step.lines!.length - 1 ? <ShimmerText>{text}</ShimmerText> : text}
@@ -145,7 +145,7 @@ export function AgentSteps({
             aria-expanded={!folded}
             aria-controls={id}
             onClick={() => setFolded(!folded)}
-            className="relative -mx-1 inline-flex cursor-pointer items-center gap-1.5 rounded px-1 text-muted-foreground transition-colors outline-none after:absolute after:-inset-1.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative -mx-1 inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-1 text-muted-foreground transition-colors outline-none after:absolute after:-inset-1.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span role="status">
               {waiting ? <span className="text-foreground">Waiting for you</span> : running ? <ShimmerText className="text-foreground">Working...</ShimmerText> : done ? summary : "Stopped"}

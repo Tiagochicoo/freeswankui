@@ -37,7 +37,7 @@ export function MailMessage({ from, address, cc = [], at, body, files = [], star
               type="button"
               aria-expanded={open}
               onClick={() => setOpen(!open)}
-              className="rounded font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
             >
               {from}
             </button>
@@ -47,7 +47,7 @@ export function MailMessage({ from, address, cc = [], at, body, files = [], star
                 type="button"
                 aria-expanded={who}
                 onClick={() => setWho(!who)}
-                className="ml-1.5 inline-flex items-center gap-0.5 rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="ml-1.5 inline-flex items-center gap-0.5 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 and {cc.length} {cc.length === 1 ? "other" : "others"}
                 <ChevronDown aria-hidden className="size-3" />

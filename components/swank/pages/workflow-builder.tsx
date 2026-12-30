@@ -283,7 +283,7 @@ export function WorkflowBuilder() {
     <AppShell
       sidebar={
         <AppSidebar
-          workspace={{ name: "Tidewater Goods", mark: <Workflow />, tint: "bg-blue-600" }}
+          workspace={{ name: "Tidewater Goods", mark: <Workflow />, tint: "bg-brand-600" }}
           sections={sections}
           active={active}
           onSelect={setActive}
@@ -553,7 +553,7 @@ const results: Record<string, string> = {
 }
 
 function StateMark({ state }: { state?: RunState }) {
-  if (state === "running") return <Spinner label="Running" className="size-3.5 text-blue-600 dark:text-blue-400" />
+  if (state === "running") return <Spinner label="Running" className="size-3.5 text-brand-600 dark:text-brand-400" />
   if (state === "done") return <CircleCheck aria-label="Done" className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
   return <CircleDashed aria-label={state === "skipped" ? "Skipped" : "Waiting"} className="size-3.5 shrink-0 text-muted-foreground" />
 }
@@ -569,7 +569,7 @@ function StepBox({ node, state, active, onSelect }: { node: Step; state?: RunSta
       onClick={onSelect}
       className={cn(
         "block w-full cursor-[inherit] rounded-xl bg-card text-left shadow-sm ring-1 ring-border outline-none transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring",
-        active && "ring-2 ring-blue-500 focus-visible:ring-blue-500",
+        active && "ring-2 ring-brand-500 focus-visible:ring-brand-500",
         !node.on && "opacity-55"
       )}
     >

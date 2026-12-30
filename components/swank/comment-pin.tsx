@@ -103,9 +103,9 @@ export function CommentPin({
           onMove(x + step[0], y + step[1])
         }}
         className={cn(
-          "group absolute bottom-0 left-0 flex max-w-60 touch-none items-center rounded-full rounded-bl-[4px] bg-popover p-1 text-left text-popover-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.14),0_8px_18px_-5px_rgb(0_0_0/0.35)] ring-1 ring-border transition-[box-shadow,scale,opacity] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] outline-none origin-bottom-left after:absolute after:-inset-1 hover:scale-106 focus-visible:ring-2 focus-visible:ring-blue-500 active:scale-110 motion-reduce:transition-none starting:scale-50 starting:opacity-0",
+          "group absolute bottom-0 left-0 flex max-w-60 touch-none items-center rounded-full rounded-bl-[min(4px,var(--radius,4px))] bg-popover p-1 text-left text-popover-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.14),0_8px_18px_-5px_rgb(0_0_0/0.35)] ring-1 ring-border transition-[box-shadow,scale,opacity] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] outline-none origin-bottom-left after:absolute after:-inset-1 hover:scale-106 focus-visible:ring-2 focus-visible:ring-brand-500 active:scale-110 motion-reduce:transition-none starting:scale-50 starting:opacity-0",
           onMove && "active:cursor-grabbing",
-          open && "ring-2 ring-blue-500",
+          open && "ring-2 ring-brand-500",
           resolved && !open && "scale-90"
         )}
       >
@@ -123,7 +123,7 @@ export function CommentPin({
         {!open && !resolved && comments.length > 1 && (
           <span
             aria-hidden
-            className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-blue-600 px-1 text-[10px] font-semibold text-white tabular-nums ring-2 ring-popover"
+            className="absolute -top-1 -right-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-600 px-1 text-[10px] font-semibold text-white tabular-nums ring-2 ring-popover"
           >
             {comments.length}
           </span>

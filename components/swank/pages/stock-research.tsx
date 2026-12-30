@@ -412,7 +412,7 @@ export function StockResearch() {
                     onClick={() => setActive(title)}
                     className="flex w-full items-center gap-3 px-4 py-3 text-left text-[13px] outline-none first:rounded-t-2xl hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                   >
-                    <span aria-hidden className={cn("flex size-8 items-center justify-center rounded-[10px] text-white [&_svg]:size-4", item.tint)}>
+                    <span aria-hidden className={cn("flex size-8 items-center justify-center rounded-lg text-white [&_svg]:size-4", item.tint)}>
                       <item.icon />
                     </span>
                     <span className="min-w-0 flex-1">

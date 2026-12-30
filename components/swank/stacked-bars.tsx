@@ -103,7 +103,7 @@ export function StackedBars({
                       key={sign}
                       className={cn(
                         "absolute flex w-[56%] max-w-9 gap-0.5 overflow-hidden transition-[height,scale] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none motion-safe:starting:scale-y-0",
-                        sign > 0 ? "origin-bottom flex-col-reverse rounded-t-[5px]" : "origin-top flex-col rounded-b-[5px]"
+                        sign > 0 ? "origin-bottom flex-col-reverse rounded-t-[min(5px,var(--radius,5px))]" : "origin-top flex-col rounded-b-[min(5px,var(--radius,5px))]"
                       )}
                       style={{
                         height: `${(Math.abs(sum(i, sign)) / reach) * 100}%`,

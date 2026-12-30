@@ -249,7 +249,7 @@ export function CryptoPortfolio() {
                     <button
                       type="button"
                       onClick={() => setAmount(String(Number(held[from].toFixed(6))))}
-                      className="relative rounded font-medium text-foreground outline-none after:absolute after:-inset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                      className="relative rounded-sm font-medium text-foreground outline-none after:absolute after:-inset-2 hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       Use all {amountOf(held[from])}
                     </button>
@@ -358,7 +358,7 @@ export function CryptoPortfolio() {
                           <button
                             type="button"
                             aria-pressed={picked === item.code}
-                            className="block rounded font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="block rounded-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             {item.name}
                           </button>

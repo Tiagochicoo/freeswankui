@@ -37,17 +37,17 @@ export function AppSidebar({ workspace, sections, active, onSelect, onSearch, us
         <span
           aria-hidden
           className={cn(
-            "flex size-6 shrink-0 items-center justify-center rounded-[7px] [&_svg]:size-3.5",
+            "flex size-6 shrink-0 items-center justify-center rounded-md [&_svg]:size-3.5",
             workspace.tint
               ? cn("bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]", workspace.tint)
-              : "bg-foreground text-background"
+              : "bg-primary text-primary-foreground"
           )}
         >
           {workspace.mark}
         </span>
         <span className="truncate text-[13px] font-medium">{workspace.name}</span>
         {workspace.plan && (
-          <span className="rounded-[5px] px-1 text-[10px] leading-4 font-medium tracking-wide ring-1 ring-border text-muted-foreground uppercase">
+          <span className="rounded-[min(5px,var(--radius,5px))] px-1 text-[10px] leading-4 font-medium tracking-wide ring-1 ring-border text-muted-foreground uppercase">
             {workspace.plan}
           </span>
         )}
@@ -103,7 +103,7 @@ function SidebarItem({ item, active, onSelect }: { item: NavItem; active: string
       >
         {Icon &&
           (item.tint ? (
-            <span aria-hidden className={cn("flex size-4 shrink-0 items-center justify-center rounded-[5px] text-white", item.tint)}>
+            <span aria-hidden className={cn("flex size-4 shrink-0 items-center justify-center rounded-[min(5px,var(--radius,5px))] text-white", item.tint)}>
               <Icon className="size-2.5" strokeWidth={2.5} />
             </span>
           ) : (

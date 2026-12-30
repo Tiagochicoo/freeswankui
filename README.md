@@ -37,6 +37,20 @@ export default function Page() {
 
 To see everything you can add, run `npx shadcn@latest list Tiagochicoo/freeswankui`.
 
+## Make it yours
+
+Pick colors, corners and fonts in the **[theme studio](https://tiagochicoo.github.io/freeswankui/#/studio)** and watch real pages change with them. It checks that text stays readable, and gives you one command that sets up light and dark in your project.
+
+| Light | Dark |
+| --- | --- |
+| ![The theme studio, light](docs/studio-light.png) | ![The theme studio, dark](docs/studio-dark.png) |
+
+There are ten themes to start from, and each one installs by name:
+
+```bash
+npx shadcn@latest add --yes Tiagochicoo/freeswankui/theme-clay
+```
+
 ## Pages
 
 ### Finance Overview
@@ -167,7 +181,7 @@ Add any of them with `npx shadcn@latest add Tiagochicoo/freeswankui/<name>`.
 
 ## Themes
 
-Components use the standard shadcn/ui color tokens, so they follow your theme. Dark mode works through the `dark` class on `<html>`, which is the shadcn/ui default. The only extra colors are the blue accent and the status colors, which come from Tailwind.
+Components use the standard shadcn/ui color tokens, so they follow your theme. Dark mode works through the `dark` class on `<html>`, which is the shadcn/ui default. Highlights use `--brand-50` to `--brand-950`, which the install command adds to your CSS file and sets to Tailwind's blue. Status colors come from Tailwind.
 
 ## Good to know
 

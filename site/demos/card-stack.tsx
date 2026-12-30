@@ -16,7 +16,7 @@ export default function Demo() {
       {notes.map(({ icon: Icon, ...note }) => (
         <article key={note.title} className="w-80 max-w-[calc(100vw-5rem)] rounded-2xl bg-card p-2 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_18px_36px_-16px_rgb(0_0_0/0.3)] ring-1 ring-border dark:shadow-[0_18px_36px_-12px_black]">
           <div className="relative">
-            <img src={note.image.src} alt="" draggable={false} className="h-32 w-full rounded-[10px] object-cover" />
+            <img src={note.image.src} alt="" draggable={false} className="h-32 w-full rounded-lg object-cover" />
             <span className="absolute top-2 left-2 flex items-center gap-1.5 rounded-lg bg-black/55 px-2 py-1 text-xs font-medium text-white backdrop-blur-md"><Icon aria-hidden className="size-3.5" />{note.when}</span>
           </div>
           <div className="px-3 pt-3.5 pb-2.5">

@@ -72,7 +72,7 @@ export function QuestionPaths({
             onClick={() => onRouteChange({ ...route, [node.id]: ((route[node.id] ?? 0) + 1) % node.answers.length })}
             className={cn(
               "flex h-12 w-full items-center rounded-xl bg-card px-3 text-left leading-4.5 font-medium shadow-xs ring-1 ring-border/70 transition-[opacity,box-shadow] outline-none hover:ring-foreground/30 focus-visible:ring-2 focus-visible:ring-ring",
-              on.has(node.id) ? "ring-2 ring-blue-500" : "opacity-65"
+              on.has(node.id) ? "ring-2 ring-brand-500" : "opacity-65"
             )}
           >
             {node.ask}

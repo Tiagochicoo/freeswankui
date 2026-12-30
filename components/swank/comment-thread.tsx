@@ -22,7 +22,7 @@ export type ThreadComment = {
 export function withMentions(text: string) {
   return text.split(/(@\w+)/).map((part, i) =>
     part.startsWith("@") ? (
-      <span key={i} className="font-medium text-blue-700 dark:text-blue-400">
+      <span key={i} className="font-medium text-brand-700 dark:text-brand-400">
         {part}
       </span>
     ) : (
@@ -44,7 +44,7 @@ export function CommentBody({ comment, children }: { comment: ThreadComment; chi
         <p className="mt-0.5 leading-5 text-pretty wrap-anywhere whitespace-pre-line">{withMentions(comment.body)}</p>
         {comment.details && (
           <details className="group mt-1.5">
-            <summary className="flex w-fit cursor-pointer list-none items-center min-h-6 gap-1 rounded text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+            <summary className="flex w-fit cursor-pointer list-none items-center min-h-6 gap-1 rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
               <ChevronRight aria-hidden className="size-3 transition-[rotate] group-open:rotate-90" />
               {comment.details.label}
             </summary>

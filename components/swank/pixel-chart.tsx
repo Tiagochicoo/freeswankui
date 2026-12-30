@@ -94,7 +94,7 @@ export function PixelChart({
                         style={{ transitionDelay: `${i * 20}ms, 0ms` }}
                         className={cn(
                           "transition-[clip-path,fill] duration-500 ease-out [clip-path:inset(0)] motion-safe:starting:[clip-path:inset(100%_0_0_0)] motion-reduce:transition-none",
-                          i === active ? "fill-blue-600 dark:fill-blue-500" : "fill-blue-500/40 dark:fill-blue-500/45"
+                          i === active ? "fill-brand-600 dark:fill-brand-500" : "fill-brand-500/40 dark:fill-brand-500/45"
                         )}
                       />
                     </g>

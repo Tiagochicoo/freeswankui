@@ -165,7 +165,7 @@ export function CalendarGrid({
                 <span
                   className={cn(
                     "flex h-6 min-w-6 items-center justify-center rounded-full text-[13px] font-semibold text-foreground tabular-nums",
-                    on && "bg-blue-600 text-white"
+                    on && "bg-brand-600 text-white"
                   )}
                 >
                   {day.getDate()}
@@ -198,7 +198,7 @@ export function CalendarGrid({
           </div>
           <div ref={board} className="flex min-w-0 flex-1">
             {days.map((day, d) => (
-              <div key={+day} className={cn("relative min-w-0 flex-1 border-l border-border/60", d === today && days.length > 1 && "bg-blue-500/3")}>
+              <div key={+day} className={cn("relative min-w-0 flex-1 border-l border-border/60", d === today && days.length > 1 && "bg-brand-500/3")}>
                 {Array.from({ length: last - first }, (_, i) =>
                   onCreate ? (
                     <button
@@ -214,7 +214,7 @@ export function CalendarGrid({
                       className="group/slot absolute inset-x-0 border-b border-border/60 p-0.5 outline-none"
                       style={{ top: i * size, height: size }}
                     >
-                      <span className="flex size-full items-center justify-center rounded-md text-blue-700 opacity-0 transition-opacity group-hover/slot:bg-blue-500/8 group-hover/slot:opacity-100 group-focus-visible/slot:bg-blue-500/8 group-focus-visible/slot:opacity-100 group-focus-visible/slot:ring-2 group-focus-visible/slot:ring-ring dark:text-blue-300">
+                      <span className="flex size-full items-center justify-center rounded-md text-brand-700 opacity-0 transition-opacity group-hover/slot:bg-brand-500/8 group-hover/slot:opacity-100 group-focus-visible/slot:bg-brand-500/8 group-focus-visible/slot:opacity-100 group-focus-visible/slot:ring-2 group-focus-visible/slot:ring-ring dark:text-brand-300">
                         <Plus aria-hidden className="size-3.5" />
                       </span>
                     </button>
@@ -357,7 +357,7 @@ export function CalendarMonth({
                 onClick={() => onPickDay?.(day)}
                 className={cn(
                   "mb-1 flex size-6 items-center justify-center rounded-full font-medium tabular-nums outline-none transition-colors hover:bg-muted @max-lg:mx-auto focus-visible:ring-2 focus-visible:ring-ring",
-                  sameDay(day, today) && "bg-blue-600 text-white hover:bg-blue-600"
+                  sameDay(day, today) && "bg-brand-600 text-white hover:bg-brand-600"
                 )}
               >
                 {day.getDate()}
@@ -376,7 +376,7 @@ export function CalendarMonth({
                     aria-pressed={selected === event.id}
                     onClick={() => onSelect?.(event)}
                     className={cn(
-                      "flex w-full items-center gap-1 rounded-[5px] px-1.5 text-left leading-5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "flex w-full items-center gap-1 rounded-[min(5px,var(--radius,5px))] px-1.5 text-left leading-5 font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       tones[event.tone ?? "blue"].soft,
                       selected === event.id && "shadow-[inset_0_0_0_1.5px_currentColor]"
                     )}
@@ -392,7 +392,7 @@ export function CalendarMonth({
                   <button
                     type="button"
                     onClick={() => onPickDay?.(day)}
-                    className="rounded px-1.5 leading-5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="rounded-sm px-1.5 leading-5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {list.length - 2} more
                   </button>

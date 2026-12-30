@@ -79,7 +79,7 @@ export function JobPile({ agent, tasks, onTasksChange, defaultOpen = false, clas
                 }}
               >
                 <span className={cn("flex w-4 justify-center text-xs text-muted-foreground tabular-nums transition-opacity", covered && "opacity-0")}>
-                  {i === 0 ? <Spinner label="Working on it" className="text-blue-600 dark:text-blue-400" /> : i + 1}
+                  {i === 0 ? <Spinner label="Working on it" className="text-brand-600 dark:text-brand-400" /> : i + 1}
                 </span>
                 <span className={cn("min-w-0 flex-1 transition-opacity", covered && "opacity-0")}>
                   <span className="block truncate font-medium">{i === 0 ? <ShimmerText>{task.title}</ShimmerText> : task.title}</span>

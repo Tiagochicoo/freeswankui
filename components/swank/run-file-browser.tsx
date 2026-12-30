@@ -23,7 +23,7 @@ function Sheet({ file, small }: { file: FinderFile; small?: boolean }) {
         <path d="M6 .5H29L43.500 15V50a5.500 5.500 0 0 1-5.500 5.500H6A5.500 5.500 0 0 1 .5 50V6A5.500 5.500 0 0 1 6 .5Z" className="fill-white stroke-black/12 dark:fill-neutral-700 dark:stroke-white/15" />
         <path d="M29 .5V11a4 4 0 0 0 4 4H43.500Z" className="fill-neutral-100 stroke-black/12 dark:fill-neutral-600 dark:stroke-white/15" />
       </svg>
-      <span aria-hidden className="relative text-blue-600 dark:text-blue-400">{file.icon ?? <FileText />}</span>
+      <span aria-hidden className="relative text-brand-600 dark:text-brand-400">{file.icon ?? <FileText />}</span>
       {file.failed && !small && <span role="img" aria-label="Failed" className="absolute -right-1 -bottom-1 size-3 rounded-full bg-red-600 ring-2 ring-card" />}
     </span>
   )
@@ -90,7 +90,7 @@ export function RunFileBrowser({ folders, defaultView = "list", className }: Run
                     type="button"
                     aria-pressed={file === item.id}
                     onClick={() => press(item.id)}
-                    className="flex w-full cursor-pointer items-center gap-3 rounded-[10px] py-2 pr-2.5 pl-2.5 text-left transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-blue-500/12"
+                    className="flex w-full cursor-pointer items-center gap-3 rounded-lg py-2 pr-2.5 pl-2.5 text-left transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-brand-500/12"
                   >
                     <Sheet file={item} small />
                     <span className="min-w-0 flex-1 leading-4.5">
@@ -110,7 +110,7 @@ export function RunFileBrowser({ folders, defaultView = "list", className }: Run
                     type="button"
                     aria-pressed={file === item.id}
                     onClick={() => press(item.id)}
-                    className="flex w-full cursor-pointer flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-blue-500/12"
+                    className="flex w-full cursor-pointer flex-col items-center gap-1.5 rounded-xl p-2.5 text-center transition-colors outline-none hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-brand-500/12"
                   >
                     <Sheet file={item} />
                     <span className="line-clamp-2 text-xs break-all">{item.name}</span>

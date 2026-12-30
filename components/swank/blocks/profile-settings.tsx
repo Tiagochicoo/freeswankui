@@ -61,7 +61,7 @@ export function ProfileSettings({
               {covers.map(([scene, palette, label]) => (
                 <label
                   key={scene}
-                  className="relative aspect-4/3 cursor-pointer overflow-hidden rounded-xl ring-offset-2 ring-offset-background transition-shadow has-checked:ring-2 has-checked:ring-blue-600 has-focus-visible:ring-2 has-focus-visible:ring-ring dark:has-checked:ring-blue-500"
+                  className="relative aspect-4/3 cursor-pointer overflow-hidden rounded-xl ring-offset-2 ring-offset-background transition-shadow has-checked:ring-2 has-checked:ring-brand-600 has-focus-visible:ring-2 has-focus-visible:ring-ring dark:has-checked:ring-brand-500"
                 >
                   <input
                     type="radio"

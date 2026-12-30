@@ -72,7 +72,7 @@ export function TrustKnob({
                   strokeWidth={big ? 3 : 2}
                   strokeLinecap="round"
                   transform={`rotate(${at} 112 88)`}
-                  className={cn("transition-[stroke] duration-300", at <= angle + 0.1 ? (free ? "stroke-amber-500" : "stroke-blue-600 dark:stroke-blue-500") : "stroke-foreground/18")}
+                  className={cn("transition-[stroke] duration-300", at <= angle + 0.1 ? (free ? "stroke-amber-500" : "stroke-brand-600 dark:stroke-brand-500") : "stroke-foreground/18")}
                   style={{ transitionDelay: `${Math.abs(i - ticks / 2) * 8}ms` }}
                 />
               )
@@ -85,7 +85,7 @@ export function TrustKnob({
             style={{ rotate: `${angle}deg` }}
             className="absolute top-[46px] left-[70px] size-[84px] rounded-full bg-linear-to-b from-neutral-200 to-white transition-[rotate] duration-500 ease-[cubic-bezier(.3,1.5,.5,1)] motion-reduce:transition-none dark:from-neutral-800 dark:to-neutral-700"
           >
-            <span className={cn("absolute top-2 left-1/2 h-5 w-1.5 -translate-x-1/2 rounded-full transition-colors duration-300", free ? "bg-amber-500" : "bg-blue-600 dark:bg-blue-500")} />
+            <span className={cn("absolute top-2 left-1/2 h-5 w-1.5 -translate-x-1/2 rounded-full transition-colors duration-300", free ? "bg-amber-500" : "bg-brand-600 dark:bg-brand-500")} />
           </span>
         </div>
         <div className="flex max-w-full gap-0.5 rounded-lg bg-muted/70 p-0.5">
@@ -130,7 +130,7 @@ export function TrustKnob({
               {action.locked ? (
                 <Lock aria-label="Always asks" className="size-3.5 text-muted-foreground" />
               ) : alone(action) ? (
-                <Zap aria-hidden className="size-3.5 text-blue-600 dark:text-blue-400" />
+                <Zap aria-hidden className="size-3.5 text-brand-600 dark:text-brand-400" />
               ) : (
                 <Hand aria-hidden className="size-3.5 text-amber-700 dark:text-amber-400" />
               )}

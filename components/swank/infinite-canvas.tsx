@@ -224,8 +224,8 @@ export function InfiniteCanvas<Item extends CanvasItem>({
               <span
                 aria-hidden
                 className={cn(
-                  "pointer-events-none absolute inset-0 outline-[length:calc(1.5*var(--px))] outline-offset-[calc(5*var(--px))] outline-transparent transition-[outline-color,outline-offset] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover/item:outline-offset-0 group-hover/item:outline-blue-500/50 group-focus-visible/item:outline-offset-0 group-focus-visible/item:outline-blue-500 motion-reduce:transition-none",
-                  active && "outline-offset-0 outline-blue-500 group-hover/item:outline-blue-500"
+                  "pointer-events-none absolute inset-0 outline-[length:calc(1.5*var(--px))] outline-offset-[calc(5*var(--px))] outline-transparent transition-[outline-color,outline-offset] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover/item:outline-offset-0 group-hover/item:outline-brand-500/50 group-focus-visible/item:outline-offset-0 group-focus-visible/item:outline-brand-500 motion-reduce:transition-none",
+                  active && "outline-offset-0 outline-brand-500 group-hover/item:outline-brand-500"
                 )}
               />
             </div>
@@ -245,13 +245,13 @@ export function InfiniteCanvas<Item extends CanvasItem>({
                 data-corner={corner}
                 style={{ scale: 1 / view.zoom }}
                 className={cn(
-                  "pointer-events-auto absolute size-2.5 rounded-[3.5px] bg-linear-to-b from-white to-neutral-100 shadow-[0_1px_3px_rgb(0_0_0/0.35)] ring-[1.5px] ring-blue-500 after:absolute after:-inset-2 pointer-coarse:after:-inset-4",
+                  "pointer-events-auto absolute size-2.5 rounded-[3.5px] bg-linear-to-b from-white to-neutral-100 shadow-[0_1px_3px_rgb(0_0_0/0.35)] ring-[1.5px] ring-brand-500 after:absolute after:-inset-2 pointer-coarse:after:-inset-4",
                   corners[corner]
                 )}
               />
             ))}
             <span
-              className="absolute top-full left-1/2 origin-top rounded-md bg-blue-600 px-1.5 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap text-white tabular-nums shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_3px_rgb(0_0_0/0.25)]"
+              className="absolute top-full left-1/2 origin-top rounded-md bg-brand-600 px-1.5 py-0.5 text-[11px] leading-4 font-medium whitespace-nowrap text-white tabular-nums shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_3px_rgb(0_0_0/0.25)]"
               style={{ transform: `translate(-50%, ${10 / view.zoom}px) scale(${1 / view.zoom})` }}
             >
               {Math.round(current.width)} × {Math.round(current.height)}

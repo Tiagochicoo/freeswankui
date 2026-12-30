@@ -214,7 +214,7 @@ export function SalesAnalytics() {
                         </span>
                       </div>
                       <div aria-hidden className="h-1.5 rounded-full bg-foreground/8">
-                        <div className="h-full rounded-full bg-blue-600 dark:bg-blue-500" style={{ width: `${p.share}%` }} />
+                        <div className="h-full rounded-full bg-brand-600 dark:bg-brand-500" style={{ width: `${p.share}%` }} />
                       </div>
                     </li>
                   ))}

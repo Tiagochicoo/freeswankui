@@ -60,7 +60,7 @@ export function ActiveJobs(props: ActiveJobsProps) {
       className="p-1.5"
       trigger={
         <>
-          {running > 0 ? <Spinner className="text-blue-600 dark:text-blue-400" /> : <Pause />}
+          {running > 0 ? <Spinner className="text-brand-600 dark:text-brand-400" /> : <Pause />}
           {running} running{waiting > 0 && <Badge tone="amber">{waiting} {waiting > 1 ? "need" : "needs"} you</Badge>}
         </>
       }

@@ -81,17 +81,17 @@ export function MarqueeSelect({
         else return
         event.preventDefault()
       }}
-      className={cn("absolute inset-0 touch-none outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-inset", className)}
+      className={cn("absolute inset-0 touch-none outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-inset", className)}
     >
       {children}
       {box && (
         <span
           aria-hidden
-          className="pointer-events-none absolute top-0 left-0 z-20 rounded-[3px] bg-blue-500/10 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] ring-1 ring-blue-500"
+          className="pointer-events-none absolute top-0 left-0 z-20 rounded-[3px] bg-brand-500/10 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.25)] ring-1 ring-brand-500"
           style={{ width: box.width, height: box.height, transform: `translate(${box.x}px, ${box.y}px)` }}
         >
           {selected.length > 0 && (
-            <span className="absolute right-0 bottom-0 flex h-5 min-w-5 translate-1/2 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] font-medium text-white tabular-nums shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_3px_rgb(0_0_0/0.3)]">
+            <span className="absolute right-0 bottom-0 flex h-5 min-w-5 translate-1/2 items-center justify-center rounded-full bg-brand-600 px-1.5 text-[11px] font-medium text-white tabular-nums shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_3px_rgb(0_0_0/0.3)]">
               {selected.length}
             </span>
           )}

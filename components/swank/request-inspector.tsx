@@ -62,7 +62,7 @@ export function RequestInspector({ calls, className }: { calls: NetworkCall[]; c
                 <button
                   type="button"
                   onClick={() => setSort(sort === "ms" ? "start" : "ms")}
-                  className="flex items-center gap-1 rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex items-center gap-1 rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Time{sort === "ms" ? <ArrowDown className="size-3" /> : <ArrowUpDown className="size-3 opacity-50" />}
                 </button>
@@ -81,7 +81,7 @@ export function RequestInspector({ calls, className }: { calls: NetworkCall[]; c
                   <button
                     type="button"
                     aria-expanded={picked === item.id}
-                    className="rounded font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="rounded-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {item.name}
                   </button>

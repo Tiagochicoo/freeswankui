@@ -57,7 +57,7 @@ export function DeadlineChain({
                 <span
                   className={cn(
                     "absolute inset-y-0 flex items-center overflow-hidden rounded-lg px-1.5 text-xs @lg:px-2 font-medium tabular-nums transition-[left,width,background-color] duration-400 motion-reduce:transition-none",
-                    hot ? "bg-blue-600 text-white dark:bg-blue-500" : "bg-foreground/12"
+                    hot ? "bg-brand-600 text-white dark:bg-brand-500" : "bg-foreground/12"
                   )}
                   style={{ left: `${(start.get(task.id)! / total) * 100}%`, width: `${(task.time / total) * 100}%` }}
                 >
@@ -82,7 +82,7 @@ export function DeadlineChain({
       </ul>
       <p className="mt-4 flex gap-4 border-t border-border/70 pt-3 text-xs text-muted-foreground">
         <span className="flex items-center gap-1.5">
-          <span className="h-2 w-4 rounded-sm bg-blue-600 dark:bg-blue-500" />
+          <span className="h-2 w-4 rounded-sm bg-brand-600 dark:bg-brand-500" />
           Decides the finish
         </span>
         <span className="flex items-center gap-1.5">

@@ -33,7 +33,7 @@ export function NodeStatusMark({ status }: { status: NodeStatus }) {
           <Pause />
         </span>
       )}
-      {status === "running" && <LoaderCircle className="size-4.5 animate-spin text-blue-600 motion-reduce:animate-none dark:text-blue-400" />}
+      {status === "running" && <LoaderCircle className="size-4.5 animate-spin text-brand-600 motion-reduce:animate-none dark:text-brand-400" />}
       {status === "done" && (
         <span className={cn(shape, tones.green.soft)}>
           <Check strokeWidth={2.5} />
@@ -66,9 +66,9 @@ export function NodeCard({
     <div
       className={cn(
         "relative flex w-full flex-col rounded-2xl bg-card text-left text-[13px] text-card-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_1px_2px_rgb(0_0_0/0.06),0_6px_16px_-8px_rgb(0_0_0/0.16)] ring-1 ring-border outline-2 outline-offset-6 outline-transparent transition-[box-shadow,opacity,outline-color,outline-offset] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none",
-        status === "running" && "shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_0_0_4px_rgb(59_130_246/0.12),0_6px_16px_-8px_rgb(0_0_0/0.16)] ring-blue-500/60",
+        status === "running" && "shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_0_0_4px_--alpha(var(--brand-500)/12%),0_6px_16px_-8px_rgb(0_0_0/0.16)] ring-brand-500/60",
         status === "error" && "ring-red-500/60",
-        selected && "outline-offset-0 outline-blue-500",
+        selected && "outline-offset-0 outline-brand-500",
         // A dashed edge drawn just inside, so the card keeps its size.
         skipped && "bg-card/60 shadow-none ring-0 not-data-selected:outline-1 not-data-selected:-outline-offset-1 not-data-selected:outline-foreground/25 not-data-selected:outline-dashed",
         className
@@ -78,7 +78,7 @@ export function NodeCard({
     >
       <div className={cn("flex items-center gap-2.5 p-3", skipped && "opacity-60")}>
         {icon && (
-          <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.35)] dark:shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent)] [&_svg]:size-4", tones[tone].soft)}>{icon}</span>
+          <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.35)] dark:shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent)] [&_svg]:size-4", tones[tone].soft)}>{icon}</span>
         )}
         <span className="min-w-0 flex-1">
           <span className="block truncate leading-4.5 font-medium tracking-[-0.01em]">{title}</span>

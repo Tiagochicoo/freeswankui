@@ -59,7 +59,7 @@ export function SiteFooter({
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="relative inline-flex items-center gap-2 rounded text-muted-foreground transition-colors outline-none after:absolute after:-inset-x-2 after:-inset-y-1.5 pointer-coarse:after:-inset-y-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        className="relative inline-flex items-center gap-2 rounded-sm text-muted-foreground transition-colors outline-none after:absolute after:-inset-x-2 after:-inset-y-1.5 pointer-coarse:after:-inset-y-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {link.label}
                         {link.tag && <Badge tone="blue">{link.tag}</Badge>}

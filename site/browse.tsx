@@ -1,11 +1,14 @@
 import * as React from "react"
 
+import { Palette } from "lucide-react"
+
 import { SwankButton } from "@/components/swank/button"
 import { cn } from "@/lib/utils"
 import { items, sections } from "./catalog"
 import { setParams } from "./router"
 import { PageTitle, search } from "./shell"
-import { ItemCard } from "./ui"
+import { useSiteTheme } from "./site-theme"
+import { ItemCard, LinkButton } from "./ui"
 
 function Chip({ active, count, className, ...props }: React.ComponentProps<"button"> & { active: boolean; count: number }) {
   return (
@@ -30,13 +33,14 @@ export function Browse({ params }: { params: URLSearchParams }) {
   const section = sections.find((s) => s.id === params.get("section"))
   const category = section?.categories.find((c) => c === params.get("category"))
   const query = params.get("q") ?? ""
+  const theme = useSiteTheme()
   const groups = (section ? [section] : sections)
     .map((s) => ({ ...s, items: search(s.items.filter((item) => !category || item.category === category), query) }))
     .filter((s) => s.items.length > 0)
 
   return (
     <div className="pt-8 pb-24 lg:pt-10">
-      <PageTitle title={section?.label ?? "Components"}>Everything you can add to your project, with live previews in light and dark.</PageTitle>
+      <PageTitle title={section?.label ?? "Components"} action={<LinkButton href={theme ? `#/studio?${theme.query}` : "#/studio"} className="mt-1"><Palette aria-hidden className="size-3.5" /> {theme ? "Edit the theme" : "Try a theme"}</LinkButton>}>Everything you can add to your project, with live previews in light and dark.</PageTitle>
       <div className="mb-8 space-y-2">
         <input
           type="search"

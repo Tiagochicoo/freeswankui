@@ -167,7 +167,7 @@ function Peek({ file, className }: { file: Item; className?: string }) {
     <span
       aria-hidden
       className={cn(
-        "flex items-center justify-center bg-blue-500/6 [&_svg]:size-10 [&_svg]:fill-blue-500/20 [&_svg]:stroke-[1.25] [&_svg]:text-blue-600 dark:[&_svg]:text-blue-400",
+        "flex items-center justify-center bg-brand-500/6 [&_svg]:size-10 [&_svg]:fill-brand-500/20 [&_svg]:stroke-[1.25] [&_svg]:text-brand-600 dark:[&_svg]:text-brand-400",
         className
       )}
     >
@@ -294,7 +294,7 @@ export function FileManager() {
       <button
         type="button"
         onClick={() => setSort({ by, down: sort.by === by && !sort.down })}
-        className="inline-flex items-center gap-1 rounded outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex items-center gap-1 rounded-sm outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
       >
         {label}
         {sort.by === by && <ArrowUp aria-hidden className={cn("size-3", sort.down && "rotate-180")} />}
@@ -381,7 +381,7 @@ export function FileManager() {
                 <span className="text-muted-foreground">of 10 GB</span>
               </div>
               <div className="h-1.5 overflow-hidden rounded-full bg-foreground/8">
-                <div className="h-full rounded-full bg-blue-600" style={{ width: `${Math.min(100, used / mb / 100)}%` }} />
+                <div className="h-full rounded-full bg-brand-600" style={{ width: `${Math.min(100, used / mb / 100)}%` }} />
               </div>
             </div>
           }
@@ -478,7 +478,7 @@ export function FileManager() {
                         }
                         if (event.key === "Delete") bin(picked.includes(entry.id) ? picked : [entry.id])
                       }}
-                      className="block w-full rounded-2xl bg-card p-1.5 text-left shadow-xs ring-1 ring-border/70 outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-blue-500/6 aria-pressed:ring-2 aria-pressed:ring-blue-500"
+                      className="block w-full rounded-2xl bg-card p-1.5 text-left shadow-xs ring-1 ring-border/70 outline-none hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-brand-500/6 aria-pressed:ring-2 aria-pressed:ring-brand-500"
                     >
                       <Peek file={entry} className="aspect-4/3 w-full rounded-xl" />
                       <span className="mt-2 block truncate px-1.5 text-[13px] font-medium">{entry.name}</span>
@@ -520,7 +520,7 @@ export function FileManager() {
                       onDoubleClick={() => open(entry)}
                       className={cn(
                         "h-11 border-b border-border/50 hover:bg-muted/40",
-                        picked.includes(entry.id) && "bg-blue-500/8 hover:bg-blue-500/8"
+                        picked.includes(entry.id) && "bg-brand-500/8 hover:bg-brand-500/8"
                       )}
                     >
                       <td className="pr-3 pl-2">
@@ -540,7 +540,7 @@ export function FileManager() {
                               event.stopPropagation()
                               open(entry)
                             }}
-                            className="truncate rounded font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                            className="truncate rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             {entry.name}
                           </button>

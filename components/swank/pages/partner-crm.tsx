@@ -48,7 +48,7 @@ type Partner = {
   quiet: number
 }
 const tones = { New: "blue", "In talks": "amber", Review: "violet", Signed: "green", Lost: "gray" } as const
-const dots = { New: "bg-blue-500", "In talks": "bg-amber-500", Review: "bg-violet-500", Signed: "bg-emerald-500", Lost: "bg-foreground/30" }
+const dots = { New: "bg-brand-500", "In talks": "bg-amber-500", Review: "bg-violet-500", Signed: "bg-emerald-500", Lost: "bg-foreground/30" }
 const stages = Object.keys(tones) as Stage[]
 const levels = ["Low", "Medium", "High"]
 const first: Partner[] = (
@@ -147,7 +147,7 @@ export function PartnerCrm() {
     <AppShell
       sidebar={
         <AppSidebar
-          workspace={{ name: "Meadowlark", mark: <Bird />, tint: "bg-blue-600" }}
+          workspace={{ name: "Meadowlark", mark: <Bird />, tint: "bg-brand-600" }}
           active={active}
           onSelect={setActive}
           sections={[

@@ -145,7 +145,7 @@ export function DeskNav({
                         !!item.unread && (
                           <span
                             aria-hidden
-                            className="absolute top-1.5 right-1.5 size-2 rounded-full bg-blue-600 ring-2 ring-sidebar dark:bg-blue-500"
+                            className="absolute top-1.5 right-1.5 size-2 rounded-full bg-brand-600 ring-2 ring-sidebar dark:bg-brand-500"
                           />
                         )
                       ) : (
@@ -167,7 +167,7 @@ export function DeskNav({
                           {!!item.unread && !waiting && (
                             <span
                               aria-hidden
-                              className="absolute right-2.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-[11px] font-semibold text-white tabular-nums dark:bg-blue-500"
+                              className="absolute right-2.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-600 px-1.5 text-[11px] font-semibold text-white tabular-nums dark:bg-brand-500"
                             >
                               {item.unread}
                             </span>

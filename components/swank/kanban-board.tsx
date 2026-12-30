@@ -247,7 +247,7 @@ export function KanbanBoard<Item extends KanbanCard>({
             aria-label={column.title}
             className={cn(
               "flex min-w-52 flex-1 flex-col rounded-2xl bg-foreground/[0.03] p-1.5 inset-ring inset-ring-transparent transition-[background-color,box-shadow] duration-200 dark:bg-white/4",
-              drag?.to.column === column.id && "bg-blue-500/6 inset-ring-blue-500/25 dark:bg-blue-500/10"
+              drag?.to.column === column.id && "bg-brand-500/6 inset-ring-brand-500/25 dark:bg-brand-500/10"
             )}
           >
             <header className="flex h-9 items-center gap-2 pr-1 pl-2.5">
@@ -273,7 +273,7 @@ export function KanbanBoard<Item extends KanbanCard>({
                   onDragStart={(event) => event.preventDefault()}
                   onKeyDown={(event) => onKeyDown(event, card)}
                   className={cn(
-                    "relative cursor-grab touch-manipulation rounded-[11px] bg-card p-3 shadow-[0_1px_2px_rgb(0_0_0/0.06)] ring-1 ring-foreground/8 transition-shadow duration-150 [-webkit-touch-callout:none] hover:shadow-[0_2px_8px_-2px_rgb(0_0_0/0.12)] hover:ring-foreground/14 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring pointer-coarse:select-none",
+                    "relative cursor-grab touch-manipulation rounded-xl bg-card p-3 shadow-[0_1px_2px_rgb(0_0_0/0.06)] ring-1 ring-foreground/8 transition-shadow duration-150 [-webkit-touch-callout:none] hover:shadow-[0_2px_8px_-2px_rgb(0_0_0/0.12)] hover:ring-foreground/14 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring pointer-coarse:select-none",
                     drag?.id === card.id &&
                       "bg-foreground/5 shadow-none ring-0 outline-1 -outline-offset-1 outline-foreground/20 outline-dashed hover:shadow-none [&>*]:invisible"
                   )}
@@ -282,7 +282,7 @@ export function KanbanBoard<Item extends KanbanCard>({
                 </li>
               ))}
               {mates.length === 0 && (
-                <li aria-hidden className="absolute inset-x-0 top-0.5 flex h-16 items-center justify-center rounded-[11px] border border-dashed border-foreground/15 text-xs text-muted-foreground">
+                <li aria-hidden className="absolute inset-x-0 top-0.5 flex h-16 items-center justify-center rounded-xl border border-dashed border-foreground/15 text-xs text-muted-foreground">
                   Drop a card here
                 </li>
               )}
@@ -300,7 +300,7 @@ export function KanbanBoard<Item extends KanbanCard>({
           className="pointer-events-none fixed inset-auto m-0 overflow-visible bg-transparent text-[13px] text-foreground"
           style={{ left: drag.x, top: drag.y, width: drag.width, height: drag.height }}
         >
-          <div className="h-full rotate-2 cursor-grabbing rounded-[11px] bg-card p-3 shadow-[0_4px_8px_-2px_rgb(0_0_0/0.1),0_18px_36px_-8px_rgb(0_0_0/0.28)] ring-1 ring-foreground/12 transition-[rotate,scale] duration-200 starting:scale-98 starting:rotate-0 motion-reduce:rotate-0 dark:shadow-[0_18px_40px_-6px_rgb(0_0_0/0.8)]">
+          <div className="h-full rotate-2 cursor-grabbing rounded-xl bg-card p-3 shadow-[0_4px_8px_-2px_rgb(0_0_0/0.1),0_18px_36px_-8px_rgb(0_0_0/0.28)] ring-1 ring-foreground/12 transition-[rotate,scale] duration-200 starting:scale-98 starting:rotate-0 motion-reduce:rotate-0 dark:shadow-[0_18px_40px_-6px_rgb(0_0_0/0.8)]">
             {renderCard(lifted)}
           </div>
         </div>

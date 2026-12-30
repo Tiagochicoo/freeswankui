@@ -85,7 +85,7 @@ export function ReviewBoard({ reviews: first, className }: { reviews: ShopReview
               <legend className="sr-only">Stars</legend>
               <span className="flex">
                 {[1, 2, 3, 4, 5].map((i) => (
-                  <label key={i} className="cursor-pointer rounded p-0.5 has-focus-visible:ring-2 has-focus-visible:ring-ring">
+                  <label key={i} className="cursor-pointer rounded-sm p-0.5 has-focus-visible:ring-2 has-focus-visible:ring-ring">
                     <input
                       type="radio"
                       name={group}
@@ -139,7 +139,7 @@ export function ReviewBoard({ reviews: first, className }: { reviews: ShopReview
             <button
               type="button"
               onClick={() => setStars(undefined)}
-              className="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-sm font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Show all
             </button>

@@ -337,7 +337,7 @@ export function TaskBoard() {
                                 type="button"
                                 onClick={() => setOpen(entry.id)}
                                 className={cn(
-                                  "min-w-0 flex-1 truncate rounded text-left font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring",
+                                  "min-w-0 flex-1 truncate rounded-sm text-left font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring",
                                   entry.state === "Done" && "text-muted-foreground line-through"
                                 )}
                               >

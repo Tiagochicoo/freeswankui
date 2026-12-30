@@ -40,7 +40,7 @@ export function NoticeBar({ tag, icon, tone, children, action, onClose, open = t
         type="button"
         onClick={action.onClick}
         className={cn(
-          "relative cursor-pointer rounded font-medium underline decoration-current/35 underline-offset-3 transition-colors after:absolute after:-inset-x-1 after:-inset-y-1.5 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:after:-inset-y-2.5",
+          "relative cursor-pointer rounded-sm font-medium underline decoration-current/35 underline-offset-3 transition-colors after:absolute after:-inset-x-1 after:-inset-y-1.5 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring pointer-coarse:after:-inset-y-2.5",
           !attached && "text-foreground"
         )}
       >

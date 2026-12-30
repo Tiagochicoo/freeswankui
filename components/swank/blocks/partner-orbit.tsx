@@ -32,7 +32,7 @@ export function PartnerOrbit({
         )}
       </div>
       <div className="relative mx-auto aspect-square w-full max-w-110">
-        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,--alpha(var(--color-blue-500)/14%),transparent)]" />
+        <div aria-hidden className="absolute inset-0 bg-[radial-gradient(closest-side,--alpha(var(--brand-500)/14%),transparent)]" />
         {rings.map((ring, r) => {
           const size = 44 + (r * 48) / Math.max(1, rings.length - 1 || 1)
           const time = 46 + r * 26

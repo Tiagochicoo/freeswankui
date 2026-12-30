@@ -170,7 +170,7 @@ function Step({ step, on, next, onToggle }: { step: TrackerStep; on: boolean; ne
           {step.detail && !on && <span className="block text-muted-foreground">{step.detail}</span>}
         </span>
         {next && !action && (
-          <span className="ml-auto h-5 shrink-0 rounded-md bg-blue-500/10 px-1.5 text-[11px] leading-5 font-medium text-blue-700 dark:text-blue-400">Next</span>
+          <span className="ml-auto h-5 shrink-0 rounded-md bg-brand-500/10 px-1.5 text-[11px] leading-5 font-medium text-brand-700 dark:text-brand-400">Next</span>
         )}
       </button>
       {action && (

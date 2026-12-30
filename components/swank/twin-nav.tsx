@@ -141,7 +141,7 @@ export function TwinNav({
                             onClick={() => onSelect(item.id)}
                             className="flex h-8.5 w-full cursor-pointer items-center gap-2.5 pointer-coarse:h-10 rounded-xl px-2 text-left transition-colors outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring aria-[current=page]:bg-background aria-[current=page]:font-medium aria-[current=page]:shadow-xs aria-[current=page]:ring-1 aria-[current=page]:ring-border/70"
                           >
-                            {item.color && <span aria-hidden className="size-2.5 shrink-0 rounded-[4px]" style={{ background: item.color, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / 0.1)" }} />}
+                            {item.color && <span aria-hidden className="size-2.5 shrink-0 rounded-[min(4px,var(--radius,4px))]" style={{ background: item.color, boxShadow: "inset 0 0 0 1px rgb(0 0 0 / 0.1)" }} />}
                             <span className="min-w-0 flex-1 truncate">{item.label}</span>
                             <span className="text-xs text-muted-foreground tabular-nums">{item.meta}</span>
                           </button>

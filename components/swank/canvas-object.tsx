@@ -151,10 +151,10 @@ export function CanvasObject({
       }}
       className={cn(
         // The outline starts a little wide and springs onto the edge.
-        "absolute top-0 left-0 rounded-xl outline-2 outline-offset-6 outline-transparent transition-[outline-color,outline-offset,box-shadow] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] select-none focus-visible:outline-offset-1 focus-visible:outline-blue-500 motion-reduce:transition-none",
+        "absolute top-0 left-0 rounded-xl outline-2 outline-offset-6 outline-transparent transition-[outline-color,outline-offset,box-shadow] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] select-none focus-visible:outline-offset-1 focus-visible:outline-brand-500 motion-reduce:transition-none",
         movable && "cursor-grab touch-none active:cursor-grabbing",
-        movable && !selected && "hover:outline-offset-0 hover:outline-blue-500/40",
-        selected && "outline-offset-0 outline-blue-500",
+        movable && !selected && "hover:outline-offset-0 hover:outline-brand-500/40",
+        selected && "outline-offset-0 outline-brand-500",
         className
       )}
       style={{ width, height, transform: `translate(${x}px, ${y}px)${tilt ? ` rotate(${tilt}deg)` : ""}`, ...style }}

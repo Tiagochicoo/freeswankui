@@ -65,7 +65,7 @@ export function DraftKnockout({
             type="button"
             aria-pressed={picked === id}
             onClick={() => setPicked(id)}
-            className="block h-18 w-full overflow-hidden rounded-xl bg-card text-left shadow-xs ring-1 ring-border/70 outline-none hover:ring-foreground/30 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-blue-500"
+            className="block h-18 w-full overflow-hidden rounded-xl bg-card text-left shadow-xs ring-1 ring-border/70 outline-none hover:ring-foreground/30 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-brand-500"
           >
             {(
               [

@@ -30,7 +30,7 @@ export function FeatureRows({ rows, className }: { rows: FeatureRow[]; className
               <ul className="mt-6 space-y-3 text-sm">
                 {row.points.map((point) => (
                   <li key={point} className="flex items-start gap-3 leading-6">
-                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-blue-500/12 text-blue-600 dark:text-blue-400">
+                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-brand-500/12 text-brand-600 dark:text-brand-400">
                       <Check aria-hidden className="size-3" strokeWidth={3} />
                     </span>
                     {point}

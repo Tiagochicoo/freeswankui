@@ -92,12 +92,12 @@ export function ReorderQueue({ label, items, onReorder, lockedIcon, className }:
                 held && "z-10 cursor-grabbing bg-popover shadow-lg ring-1 ring-border hover:bg-popover"
               )}
             >
-              {i < items.length - 1 && !drag && <span aria-hidden className="absolute top-9 -bottom-2 left-[19px] w-0.5 bg-blue-500/30" />}
+              {i < items.length - 1 && !drag && <span aria-hidden className="absolute top-9 -bottom-2 left-[19px] w-0.5 bg-brand-500/30" />}
               <span
                 aria-hidden
                 className={cn(
                   "z-[1] flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-medium tabular-nums [&_svg]:size-3",
-                  item.locked ? "bg-blue-600 text-white dark:bg-blue-500" : "bg-card ring-2 ring-blue-500/40"
+                  item.locked ? "bg-brand-600 text-white dark:bg-brand-500" : "bg-card ring-2 ring-brand-500/40"
                 )}
               >
                 {item.locked && lockedIcon ? lockedIcon : place(i) + 1}

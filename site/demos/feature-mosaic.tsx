@@ -20,7 +20,7 @@ export default function Demo() {
               {Array.from({ length: 60 }, (_, i) => (
                 <span
                   key={i}
-                  className={`aspect-square rounded-t-lg rounded-b-sm transition-colors duration-500 ${[14, 15, 16, 28, 29, 41].includes(i) ? "bg-blue-600 dark:bg-blue-500" : (i * 7) % 5 < 2 ? "bg-foreground/45" : "bg-foreground/12 group-hover:bg-blue-500/30"}`}
+                  className={`aspect-square rounded-t-lg rounded-b-sm transition-colors duration-500 ${[14, 15, 16, 28, 29, 41].includes(i) ? "bg-brand-600 dark:bg-brand-500" : (i * 7) % 5 < 2 ? "bg-foreground/45" : "bg-foreground/12 group-hover:bg-brand-500/30"}`}
                 />
               ))}
             </div>
@@ -67,7 +67,7 @@ export default function Demo() {
               {bars.map((bar, i) => (
                 <span
                   key={i}
-                  className={`flex-1 rounded-t-xl transition-[height] duration-500 ${i === 7 ? "bg-blue-600 dark:bg-blue-500" : "bg-foreground/12"}`}
+                  className={`flex-1 rounded-t-xl transition-[height] duration-500 ${i === 7 ? "bg-brand-600 dark:bg-brand-500" : "bg-foreground/12"}`}
                   style={{ height: `${bar}%` }}
                 />
               ))}

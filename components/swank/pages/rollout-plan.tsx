@@ -156,7 +156,7 @@ export function RolloutPlan() {
     <AppShell
       sidebar={
         <AppSidebar
-          workspace={{ name: "Upwall", mark: <Mountain />, tint: "bg-blue-600" }}
+          workspace={{ name: "Upwall", mark: <Mountain />, tint: "bg-brand-600" }}
           sections={sections}
           active={active}
           onSelect={setActive}

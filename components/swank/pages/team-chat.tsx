@@ -186,7 +186,7 @@ export function TeamChat() {
         )}
       >
         <header className="flex h-13 items-center gap-2 px-4">
-          <span aria-hidden className="flex size-6 items-center justify-center rounded-[7px] bg-rose-600 text-white">
+          <span aria-hidden className="flex size-6 items-center justify-center rounded-md bg-rose-600 text-white">
             <MessagesSquare className="size-3.5" />
           </span>
           <h1 className="font-medium">Paperkite Team</h1>
@@ -368,7 +368,7 @@ function Bubble({
   onDelete?: () => void
 }) {
   return (
-    <article className={cn("group relative flex gap-3 px-5 py-2 hover:bg-muted/50", open && "bg-blue-500/6 hover:bg-blue-500/6")}>
+    <article className={cn("group relative flex gap-3 px-5 py-2 hover:bg-muted/50", open && "bg-brand-500/6 hover:bg-brand-500/6")}>
       <SwankAvatar name={message.who} className="mt-0.5 size-8" />
       <div className="min-w-0 flex-1 leading-5">
         <p>
@@ -400,7 +400,7 @@ function Bubble({
                 aria-label={`${emoji}, ${who.length}`}
                 aria-pressed={who.includes(me)}
                 onClick={() => onReact?.(emoji)}
-                className="flex h-6 items-center gap-1.5 rounded-full bg-muted/70 px-2 text-xs tabular-nums ring-1 ring-transparent outline-none hover:ring-border focus-visible:ring-ring aria-pressed:bg-blue-500/12 aria-pressed:text-blue-700 aria-pressed:ring-blue-500/40 dark:aria-pressed:text-blue-300"
+                className="flex h-6 items-center gap-1.5 rounded-full bg-muted/70 px-2 text-xs tabular-nums ring-1 ring-transparent outline-none hover:ring-border focus-visible:ring-ring aria-pressed:bg-brand-500/12 aria-pressed:text-brand-700 aria-pressed:ring-brand-500/40 dark:aria-pressed:text-brand-300"
               >
                 {emoji}
                 <span>{who.length}</span>
@@ -412,7 +412,7 @@ function Bubble({
           <button
             type="button"
             onClick={onThread}
-            className="mt-1.5 flex items-center gap-2 rounded-md text-xs font-medium text-blue-700 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring dark:text-blue-400"
+            className="mt-1.5 flex items-center gap-2 rounded-md text-xs font-medium text-brand-700 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring dark:text-brand-400"
           >
             <AvatarStack names={[...new Set(message.replies!.map((reply) => reply.who))]} size="size-5 text-[8px]" />
             {message.replies!.length} {message.replies!.length === 1 ? "reply" : "replies"}

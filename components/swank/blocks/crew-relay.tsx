@@ -36,7 +36,7 @@ export function CrewRelay({ heading, scenes, className }: { heading: React.React
     <section className={cn("mx-auto w-full max-w-6xl px-5 py-16", className)}>
       {heading}
       <div className="relative mt-10 overflow-hidden rounded-4xl bg-neutral-950 p-5 text-white sm:p-10 dark:bg-neutral-900">
-        <div aria-hidden className="absolute -top-40 left-1/2 h-80 w-160 -translate-x-1/2 rounded-full bg-blue-600/35 blur-3xl" />
+        <div aria-hidden className="absolute -top-40 left-1/2 h-80 w-160 -translate-x-1/2 rounded-full bg-brand-600/35 blur-3xl" />
         <div role="group" aria-label="Examples" className="relative flex flex-wrap justify-center gap-1.5 text-[13px]">
           {scenes.map((item, i) => (
             <button
@@ -94,7 +94,7 @@ export function CrewRelay({ heading, scenes, className }: { heading: React.React
                 strokeWidth="2"
                 strokeDasharray="700"
                 strokeDashoffset={on ? 0 : 700}
-                className="stroke-blue-400 transition-[stroke-dashoffset] duration-500"
+                className="stroke-brand-400 transition-[stroke-dashoffset] duration-500"
               />
             )
           })}

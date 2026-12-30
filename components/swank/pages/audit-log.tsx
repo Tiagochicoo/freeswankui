@@ -109,7 +109,7 @@ const columns = (open: (subject: string) => void): Column<Entry>[] => [
         <button
           type="button"
           onClick={() => open(e.subject)}
-          className="rounded font-medium decoration-foreground/30 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+          className="rounded-sm font-medium decoration-foreground/30 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
         >
           {e.subject}
         </button>
@@ -222,7 +222,7 @@ export function AuditLog() {
               <div
                 key={name}
                 className={cn(
-                  "group/tab flex h-8 w-44 shrink-0 items-center rounded-[10px] text-[13px] transition-colors",
+                  "group/tab flex h-8 w-44 shrink-0 items-center rounded-lg text-[13px] transition-colors",
                   current
                     ? "bg-background font-medium shadow-xs ring-1 ring-border/70 dark:bg-input/50"
                     : "bg-foreground/4 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
@@ -324,7 +324,7 @@ export function AuditLog() {
             />
             <kbd
               aria-hidden
-              className="flex size-5 items-center justify-center rounded-[5px] bg-muted font-sans text-[11px] text-muted-foreground max-sm:hidden"
+              className="flex size-5 items-center justify-center rounded-[min(5px,var(--radius,5px))] bg-muted font-sans text-[11px] text-muted-foreground max-sm:hidden"
             >
               /
             </kbd>

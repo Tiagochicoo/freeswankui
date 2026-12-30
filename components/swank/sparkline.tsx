@@ -46,7 +46,7 @@ export function Sparkline({ values, label, area = true, baseline, active, onActi
       aria-hidden={label ? undefined : true}
       onPointerMove={onActiveChange && values.length ? read : undefined}
       onPointerLeave={onActiveChange && (() => onActiveChange(null))}
-      className={cn("h-6 w-16 text-blue-600 dark:text-blue-400", className)}
+      className={cn("h-6 w-16 text-brand-600 dark:text-brand-400", className)}
       {...props}
     >
       <defs>

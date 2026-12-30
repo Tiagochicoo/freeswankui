@@ -26,7 +26,7 @@ export function JobCells({
   const failed = jobs.filter((item) => item.state === "failed")
   const color = {
     waiting: "bg-foreground/8",
-    running: "bg-blue-500/60 animate-pulse motion-reduce:animate-none",
+    running: "bg-brand-500/60 animate-pulse motion-reduce:animate-none",
     done: "bg-emerald-600 dark:bg-emerald-500",
     failed: "bg-red-600 dark:bg-red-500",
   }
@@ -54,7 +54,7 @@ export function JobCells({
             onClick={() => setPicked(item.id)}
             onMouseEnter={() => setPicked(item.id)}
             className={cn(
-              "aspect-square rounded-[4px] transition-[background-color,scale] duration-300 outline-none hover:scale-115 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground/60 aria-pressed:ring-offset-1 aria-pressed:ring-offset-card",
+              "aspect-square rounded-[min(4px,var(--radius,4px))] transition-[background-color,scale] duration-300 outline-none hover:scale-115 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground/60 aria-pressed:ring-offset-1 aria-pressed:ring-offset-card",
               color[item.state]
             )}
           />

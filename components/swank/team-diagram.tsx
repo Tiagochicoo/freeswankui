@@ -28,7 +28,7 @@ function CrewCard({ member }: { member: CrewMember }) {
       <div className="mt-2 flex items-center gap-2 text-xs text-muted-foreground tabular-nums">
         <span role="img" aria-label={`Memory ${member.context}% full`} className="h-1 flex-1 overflow-hidden rounded-full bg-foreground/10">
           <span
-            className={cn("block h-full rounded-full", member.context > 80 ? "bg-amber-500" : "bg-blue-600 dark:bg-blue-500")}
+            className={cn("block h-full rounded-full", member.context > 80 ? "bg-amber-500" : "bg-brand-600 dark:bg-brand-500")}
             style={{ width: `${member.context}%` }}
           />
         </span>

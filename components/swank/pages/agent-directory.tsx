@@ -418,7 +418,7 @@ export function AgentDirectory() {
                           <button
                             type="button"
                             aria-current={picked === row.name || undefined}
-                            className="block max-w-full truncate rounded font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            className="block max-w-full truncate rounded-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
                             {row.name}
                           </button>
@@ -668,7 +668,7 @@ function WeekBars({ values }: { values: number[] }) {
             <span
               className={cn(
                 "rounded-md transition-[height] duration-300 motion-reduce:transition-none",
-                i === 6 ? "bg-blue-600 dark:bg-blue-500" : "bg-blue-500/30 dark:bg-blue-500/35"
+                i === 6 ? "bg-brand-600 dark:bg-brand-500" : "bg-brand-500/30 dark:bg-brand-500/35"
               )}
               style={{ height: `${Math.max(4, (value / max) * 60)}px` }}
             />

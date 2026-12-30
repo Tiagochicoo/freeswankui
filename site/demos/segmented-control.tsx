@@ -23,7 +23,7 @@ export default function Demo() {
       <p className="text-muted-foreground">visits {when}</p>
       <div aria-hidden className="mt-4 flex h-20 items-end gap-1">
         {bars.map((bar, i) => (
-          <span key={i} className="flex-1 rounded-t-[3px] bg-foreground/12 last:bg-blue-600 dark:last:bg-blue-500" style={{ height: `${bar}%` }} />
+          <span key={i} className="flex-1 rounded-t-[3px] bg-foreground/12 last:bg-brand-600 dark:last:bg-brand-500" style={{ height: `${bar}%` }} />
         ))}
       </div>
     </div>

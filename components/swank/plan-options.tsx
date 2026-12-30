@@ -23,12 +23,12 @@ export function PlanOptions({ label, options, value, onValueChange, format = Str
       {options.map((option) => (
         <label
           key={option.value}
-          className="flex cursor-pointer gap-3 rounded-xl p-3 inset-ring inset-ring-transparent transition-[background-color,box-shadow] duration-200 hover:bg-foreground/4 has-checked:bg-blue-500/7 has-checked:inset-ring-blue-600/25 has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-ring dark:has-checked:bg-blue-500/12 dark:has-checked:inset-ring-blue-400/30"
+          className="flex cursor-pointer gap-3 rounded-xl p-3 inset-ring inset-ring-transparent transition-[background-color,box-shadow] duration-200 hover:bg-foreground/4 has-checked:bg-brand-500/7 has-checked:inset-ring-brand-600/25 has-focus-visible:outline-2 has-focus-visible:outline-offset-1 has-focus-visible:outline-ring dark:has-checked:bg-brand-500/12 dark:has-checked:inset-ring-brand-400/30"
         >
           <input type="radio" name={name} checked={option.value === value} onChange={() => onValueChange(option.value)} className="peer sr-only" />
           <span
             aria-hidden
-            className="mt-0.5 size-4 shrink-0 rounded-full bg-background ring-1 ring-foreground/25 transition-[box-shadow] ring-inset peer-checked:ring-[5px] peer-checked:ring-blue-600 dark:peer-checked:ring-blue-500"
+            className="mt-0.5 size-4 shrink-0 rounded-full bg-background ring-1 ring-foreground/25 transition-[box-shadow] ring-inset peer-checked:ring-[5px] peer-checked:ring-brand-600 dark:peer-checked:ring-brand-500"
           />
           <span className="min-w-0 flex-1">
             <span className="flex justify-between gap-3 font-medium">
@@ -40,7 +40,7 @@ export function PlanOptions({ label, options, value, onValueChange, format = Str
               <span
                 className={cn(
                   "block h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none",
-                  option.value === value ? "bg-blue-600 dark:bg-blue-500" : "bg-foreground/30"
+                  option.value === value ? "bg-brand-600 dark:bg-brand-500" : "bg-foreground/30"
                 )}
                 style={{ width: `${(option.amount / most) * 100}%` }}
               />

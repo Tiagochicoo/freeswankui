@@ -72,7 +72,7 @@ export function BillingDesk({
                     <span
                       className={cn(
                         "block h-full rounded-full",
-                        share > 0.9 ? "bg-red-500" : share > 0.75 ? "bg-amber-500" : "bg-blue-600 dark:bg-blue-500"
+                        share > 0.9 ? "bg-red-500" : share > 0.75 ? "bg-amber-500" : "bg-brand-600 dark:bg-brand-500"
                       )}
                       style={{ width: `${Math.min(1, share) * 100}%` }}
                     />

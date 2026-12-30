@@ -31,7 +31,7 @@ export default function Demo() {
   return (
     <FolderNav
       workspaces={[
-        { name: "Night Garden", note: "14 people", mark: <MoonStar />, tint: "bg-indigo-600" },
+        { name: "Night Garden", note: "14 people", mark: <MoonStar />, tint: "bg-brand-600" },
         { name: "Day Garden", note: "31 people", mark: <Sun />, tint: "bg-amber-600" },
       ]}
       workspace={workspace}
@@ -49,7 +49,7 @@ export default function Demo() {
       <div className="rounded-2xl bg-background p-3 ring-1 ring-border/70">
         <p className="font-medium">3 beds left on this plan</p>
         <span aria-hidden className="mt-2 block h-1.5 overflow-hidden rounded-full bg-foreground/8">
-          <span className="block h-full w-7/10 rounded-full bg-indigo-600 dark:bg-indigo-500" />
+          <span className="block h-full w-7/10 rounded-full bg-brand-600 dark:bg-indigo-500" />
         </span>
         <SwankButton size="sm" className="mt-3 w-full">
           Add more beds

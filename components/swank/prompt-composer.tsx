@@ -154,7 +154,7 @@ export function PromptComposer({
       </div>
       {footer && <div className="flex items-center gap-2 px-4.5 py-2.5 text-xs text-muted-foreground">{footer}</div>}
       {over && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 rounded-3xl bg-card/90 text-[13px] font-medium text-blue-700 ring-2 ring-blue-500 backdrop-blur-sm ring-inset dark:text-blue-400">
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 rounded-3xl bg-card/90 text-[13px] font-medium text-brand-700 ring-2 ring-brand-500 backdrop-blur-sm ring-inset dark:text-brand-400">
           <Upload aria-hidden className="size-4" />
           Drop to attach
         </div>
@@ -184,7 +184,7 @@ export function ComposerFile({ name, detail, image, icon, loading, failed, onRem
         className
       )}
     >
-      <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-muted text-muted-foreground [&_svg]:size-4">
+      <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-muted text-muted-foreground [&_svg]:size-4">
         {loading ? (
           <LoaderCircle aria-hidden className="animate-spin motion-reduce:animate-none" />
         ) : image ? (

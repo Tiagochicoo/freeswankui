@@ -137,7 +137,7 @@ export function TreeSelect({
                 fold(option, !isOpen(option))
               }}
               className={cn(
-                "-mr-1 flex size-6 shrink-0 items-center justify-center rounded text-muted-foreground hover:text-foreground",
+                "-mr-1 flex size-6 shrink-0 items-center justify-center rounded-sm text-muted-foreground hover:text-foreground",
                 !option.options && "invisible"
               )}
             >
@@ -149,7 +149,7 @@ export function TreeSelect({
               <span
                 aria-hidden
                 className={cn(
-                  "flex size-4 shrink-0 items-center justify-center rounded-[5px] ring-1 transition-colors duration-150",
+                  "flex size-4 shrink-0 items-center justify-center rounded-[min(5px,var(--radius,5px))] ring-1 transition-colors duration-150",
                   state === "none" ? "bg-background ring-foreground/20 dark:bg-input/30" : "bg-primary text-primary-foreground ring-primary"
                 )}
               >
@@ -226,7 +226,7 @@ export function TreeSelect({
                   <button
                     type="button"
                     onClick={() => onValueChange([])}
-                    className="cursor-pointer rounded text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="cursor-pointer rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     Clear
                   </button>
@@ -257,7 +257,7 @@ export function TreeSelect({
               : chosen.map((one) => (
                   <span
                     key={one.value}
-                    className="pointer-events-none relative inline-flex h-6 max-w-full items-center gap-0.5 rounded-[5px] bg-foreground/7 pr-0.5 pl-2 text-xs font-medium transition-[scale,opacity] duration-200 dark:bg-white/12 starting:scale-90 starting:opacity-0 motion-reduce:transition-none"
+                    className="pointer-events-none relative inline-flex h-6 max-w-full items-center gap-0.5 rounded-[min(5px,var(--radius,5px))] bg-foreground/7 pr-0.5 pl-2 text-xs font-medium transition-[scale,opacity] duration-200 dark:bg-white/12 starting:scale-90 starting:opacity-0 motion-reduce:transition-none"
                   >
                     <span className="truncate">{one.label}</span>
                     <button
@@ -268,7 +268,7 @@ export function TreeSelect({
                         const all = ends(one)
                         onValueChange(value.filter((item) => !all.includes(item)))
                       }}
-                      className="pointer-events-auto relative cursor-pointer rounded p-0.5 text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                      className="pointer-events-auto relative cursor-pointer rounded-sm p-0.5 text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <X aria-hidden className="size-3" />
                     </button>

@@ -10,7 +10,7 @@ export default function Demo() {
     <div className="w-full max-w-sm rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border/70">
       <div aria-hidden className="mb-4 flex h-28 items-center justify-center rounded-lg bg-muted/70">
         <span
-          className="size-16 bg-linear-to-br from-blue-400 to-blue-700 shadow-lg shadow-blue-900/25"
+          className="size-16 bg-linear-to-br from-brand-400 to-brand-700 shadow-lg shadow-brand-900/25"
           style={{ opacity: size / 100, borderRadius: corner, filter: `hue-rotate(${warmth * 180 - 72}deg)` }}
         />
       </div>

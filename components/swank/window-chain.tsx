@@ -58,7 +58,7 @@ export function WindowChain({
                     {n < done ? (
                       <Check aria-label="Done" className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                     ) : n === done && started ? (
-                      <Spinner className="size-3.5 text-blue-600 dark:text-blue-400" />
+                      <Spinner className="size-3.5 text-brand-600 dark:text-brand-400" />
                     ) : (
                       <span className="mx-1 size-1.5 rounded-full bg-foreground/20" />
                     )}

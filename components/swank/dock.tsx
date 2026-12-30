@@ -21,7 +21,7 @@ export function Dock({ items, size = 44, zoom = 1.6, className, ...props }: Reac
   }
   return (
     <nav aria-label="Dock" className={cn("w-fit", className)} onPointerMove={(event) => event.pointerType === "mouse" && swell(event.clientX)} onPointerLeave={() => swell(null)} {...props}>
-      <ul ref={row} className="flex items-end gap-2 rounded-[20px] bg-card/60 p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.12),0_20px_36px_-14px_rgb(0_0_0/0.45)] ring-1 ring-black/10 backdrop-blur-xl backdrop-saturate-150 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_20px_36px_-12px_black] dark:ring-white/14" style={{ height: size + 16 }}>
+      <ul ref={row} className="flex items-end gap-2 rounded-2xl bg-card/60 p-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.5),0_1px_2px_rgb(0_0_0/0.12),0_20px_36px_-14px_rgb(0_0_0/0.45)] ring-1 ring-black/10 backdrop-blur-xl backdrop-saturate-150 dark:shadow-[inset_0_1px_0_rgb(255_255_255/0.14),0_20px_36px_-12px_black] dark:ring-white/14" style={{ height: size + 16 }}>
         {items.map(({ label, icon, href, onSelect, active, color, badge }) => {
           const Tag = href ? "a" : "button"
           return (

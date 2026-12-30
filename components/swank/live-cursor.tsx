@@ -44,7 +44,7 @@ export function LiveCursor({ name, x, y, color, message, scale = 1, className }:
       {/* A new message pops in at the corner that touches the pointer. */}
       <span
         key={message ?? name}
-        className="absolute top-4.5 left-3.5 origin-top-left rounded-full rounded-tl-[5px] px-2.5 py-1 text-[11px] leading-4 font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.2),0_6px_14px_-4px_rgb(0_0_0/0.3)] transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none starting:scale-75 starting:opacity-0"
+        className="absolute top-4.5 left-3.5 origin-top-left rounded-full rounded-tl-[min(5px,var(--radius,5px))] px-2.5 py-1 text-[11px] leading-4 font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.2),0_6px_14px_-4px_rgb(0_0_0/0.3)] transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none starting:scale-75 starting:opacity-0"
         style={{ background: color, backgroundImage: message ? undefined : lit }}
       >
         {message ?? name}

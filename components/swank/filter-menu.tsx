@@ -24,7 +24,7 @@ export function FilterMenu({ groups, value, onValueChange, className }: FilterMe
     <div className={cn("flex flex-wrap items-center gap-1.5 text-[13px]", className)}>
       <SwankButton popoverTarget={id} aria-haspopup="dialog">
         <ListFilter />
-        Filter{active.length > 0 && <span className="-mr-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-[5px] bg-primary px-1 text-[11px] text-primary-foreground tabular-nums">{active.length}</span>}
+        Filter{active.length > 0 && <span className="-mr-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-[min(5px,var(--radius,5px))] bg-primary px-1 text-[11px] text-primary-foreground tabular-nums">{active.length}</span>}
       </SwankButton>
       <div
         id={id}

@@ -54,7 +54,7 @@ export function DraftRefiner({
             strokeWidth="2"
             strokeLinejoin="round"
             vectorEffect="non-scaling-stroke"
-            className="stroke-blue-600 dark:stroke-blue-500"
+            className="stroke-brand-600 dark:stroke-brand-500"
           />
         </svg>
         <span className="absolute left-0 -translate-y-full pb-0.5 text-[11px] text-emerald-700 dark:text-emerald-400" style={{ top: `${y(goal)}%` }}>
@@ -73,7 +73,7 @@ export function DraftRefiner({
             <span
               className={cn(
                 "rounded-full ring-2 transition-[width,height] duration-200",
-                at === i ? "size-3.5 bg-blue-600 ring-card dark:bg-blue-500" : "size-2.5 bg-card ring-blue-600 dark:ring-blue-500"
+                at === i ? "size-3.5 bg-brand-600 ring-card dark:bg-brand-500" : "size-2.5 bg-card ring-brand-600 dark:ring-brand-500"
               )}
             />
           </button>

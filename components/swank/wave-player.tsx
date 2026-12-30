@@ -15,7 +15,7 @@ export function WavePlayer({
   cover,
   peaks,
   skip = 10,
-  color = "#6366f1",
+  color = "var(--brand-500)",
   onEnded,
   className,
   ...props

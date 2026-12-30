@@ -88,7 +88,7 @@ export const examples = Object.fromEntries(
 )
 
 const uses = Object.fromEntries(
-  registry.items.map((item) => [item.name, item.registryDependencies.filter((d) => d.includes("/")).map((d) => d.split("/").pop()!)])
+  registry.items.map((item) => [item.name, (item.registryDependencies ?? []).filter((d) => d.includes("/")).map((d) => d.split("/").pop()!)])
 )
 const present = (list: (Item | undefined)[]) => list.filter((item): item is Item => Boolean(item))
 export const usedBy = (name: string) => items.filter((item) => uses[item.name]?.includes(name))

@@ -132,7 +132,7 @@ export function AgentChat() {
         <>
           <input ref={picker} type="file" multiple hidden onChange={(event) => { attach(event.target.files ?? []); event.target.value = "" }} />
           <SwankButton variant="ghost" size="icon" aria-label="Attach a file" onClick={() => picker.current?.click()}><Paperclip /></SwankButton>
-          <SwankButton variant="ghost" aria-pressed={web} onClick={() => setWeb(!web)} className="aria-pressed:bg-blue-500/10 aria-pressed:text-blue-700 max-sm:hidden dark:aria-pressed:text-blue-300"><Globe />Search</SwankButton>
+          <SwankButton variant="ghost" aria-pressed={web} onClick={() => setWeb(!web)} className="aria-pressed:bg-brand-500/10 aria-pressed:text-brand-700 max-sm:hidden dark:aria-pressed:text-brand-300"><Globe />Search</SwankButton>
         </>
       }
       trailing={<MenuSelect label="Agent" variant="ghost" side="top" align="end" options={agents} value={agent} onValueChange={setAgent} />}
@@ -142,7 +142,7 @@ export function AgentChat() {
 
   return (
     <AppShell
-      sidebar={<AppSidebar workspace={{ name: "Lantern", mark: <Compass />, tint: "bg-indigo-600" }} sections={sections} active={active} onSelect={openChat} user={{ name: "Mina Okoye", detail: "mina@example.com", action: (
+      sidebar={<AppSidebar workspace={{ name: "Lantern", mark: <Compass />, tint: "bg-brand-600" }} sections={sections} active={active} onSelect={openChat} user={{ name: "Mina Okoye", detail: "mina@example.com", action: (
         <DropdownMenu label="Settings" placement="top-end" trigger={<Settings />} triggerProps={{ variant: "ghost", size: "icon-sm", "aria-label": "Settings" }} items={[
           { label: "Search the web", icon: <Globe />, checked: web, onSelect: () => setWeb(!web) },
           { label: "Remember past chats", icon: <Lightbulb />, checked: memory, onSelect: () => setMemory(!memory) },

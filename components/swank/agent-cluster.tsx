@@ -24,7 +24,7 @@ export function AgentCluster({ lead, members, message, defaultOpen = false, clas
     <div
       className={cn(
         "w-full overflow-hidden bg-card text-[13px] shadow-sm ring-1 ring-border/70 transition-[max-width,border-radius] duration-350 ease-out motion-reduce:transition-none",
-        open ? "max-w-sm rounded-[20px]" : "max-w-60 rounded-[20px]",
+        open ? "max-w-sm rounded-2xl" : "max-w-60 rounded-2xl",
         className
       )}
     >
@@ -32,7 +32,7 @@ export function AgentCluster({ lead, members, message, defaultOpen = false, clas
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="flex h-10 w-full items-center gap-2 rounded-[20px] px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+        className="flex h-10 w-full items-center gap-2 rounded-2xl px-3 outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
       >
         <AgentMark name={lead} working={busy > 0} />
         <span className="font-medium">{lead}</span>

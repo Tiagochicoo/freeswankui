@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /** A small window onto a picture that opens to full size as you scroll past. */
-export function ScrollWindow({ src, alt, shape = "rounded", intro, className, children, ...props }: React.ComponentProps<"section"> & { src: string; alt: string; shape?: "rounded" | "circle"; /** Shown over the small window at the start. It fades as the picture opens. */ intro?: React.ReactNode }) {
+export function ScrollWindow({ src, alt, shape = "rounded-sm", intro, className, children, ...props }: React.ComponentProps<"section"> & { src: string; alt: string; shape?: "rounded-sm" | "circle"; /** Shown over the small window at the start. It fades as the picture opens. */ intro?: React.ReactNode }) {
   const track = React.useRef<HTMLElement>(null)
   const view = React.useRef<HTMLDivElement>(null)
   const first = React.useRef<HTMLDivElement>(null)

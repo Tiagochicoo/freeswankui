@@ -62,7 +62,7 @@ export function WelcomeBack({
         <div className="m-auto w-full max-w-84 py-10">
           {state === "sent" || state === "in" ? (
             <div role="status" className="transition-[opacity,translate] duration-400 starting:translate-y-2 starting:opacity-0">
-              <span className="flex size-12 items-center justify-center rounded-2xl bg-blue-600 text-white dark:bg-blue-500">
+              <span className="flex size-12 items-center justify-center rounded-2xl bg-brand-600 text-white dark:bg-brand-500">
                 {state === "sent" ? <MailCheck aria-hidden className="size-6" /> : <Check aria-hidden className="size-6" />}
               </span>
               <h2 className="mt-5 text-2xl font-semibold tracking-[-0.03em]">{state === "sent" ? "Look in your inbox" : "You are in"}</h2>
@@ -135,7 +135,7 @@ export function WelcomeBack({
             First time here?{" "}
             <a
               href={joinHref}
-              className="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-sm font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               Create an account
             </a>

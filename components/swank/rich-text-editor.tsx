@@ -451,7 +451,7 @@ export function RichTextEditor({
           }}
           className={cn(
             "max-h-96 min-h-44 overflow-y-auto px-6 py-5 text-[15px] leading-7 outline-none",
-            "[&>*+*]:mt-3 [&_a]:text-blue-700 [&_a]:underline [&_a]:decoration-blue-700/35 [&_a]:underline-offset-3 dark:[&_a]:text-blue-400 dark:[&_a]:decoration-blue-400/40",
+            "[&>*+*]:mt-3 [&_a]:text-brand-700 [&_a]:underline [&_a]:decoration-brand-700/35 [&_a]:underline-offset-3 dark:[&_a]:text-brand-400 dark:[&_a]:decoration-brand-400/40",
             "[&_h2]:text-xl [&_h2]:leading-7 [&_h2]:font-semibold [&_h2]:tracking-[-0.015em] [&>*+h2]:mt-6 [&_h3]:text-base [&_h3]:font-semibold [&>*+h3]:mt-5",
             "[&_li]:pl-1 [&_li+li]:mt-1 [&_li::marker]:text-muted-foreground [&_ol]:list-decimal [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:pl-5",
             "[&_blockquote]:border-l-2 [&_blockquote]:border-foreground/25 [&_blockquote]:pl-4 [&_blockquote]:text-muted-foreground [&_blockquote+blockquote]:mt-0",

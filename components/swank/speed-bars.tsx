@@ -51,7 +51,7 @@ export function SpeedBars({ title, hours, target, className, ...props }: SpeedBa
                 <span
                   className={cn(
                     "absolute left-1/2 w-[46%] max-w-4 min-w-1.5 -translate-x-1/2 overflow-hidden rounded-full transition-[background-color,height,bottom,scale] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:scale-y-0 motion-reduce:transition-none",
-                    i === active ? "bg-blue-600 dark:bg-blue-500" : "bg-blue-500/40 dark:bg-blue-500/45"
+                    i === active ? "bg-brand-600 dark:bg-brand-500" : "bg-brand-500/40 dark:bg-brand-500/45"
                   )}
                   style={{ bottom: `${y(hour.p50)}%`, height: `${Math.max(3, y(hour.p95 - hour.p50))}%` }}
                 >
@@ -69,7 +69,7 @@ export function SpeedBars({ title, hours, target, className, ...props }: SpeedBa
               className="pointer-events-none absolute inset-x-0 border-t border-dashed border-red-500/70"
               style={{ bottom: `${y(target)}%` }}
             >
-              <span className="absolute right-0 bottom-0.5 rounded bg-card/85 px-1 text-[11px] leading-4 text-red-700 dark:text-red-400">
+              <span className="absolute right-0 bottom-0.5 rounded-sm bg-card/85 px-1 text-[11px] leading-4 text-red-700 dark:text-red-400">
                 Target {target}s
               </span>
             </span>

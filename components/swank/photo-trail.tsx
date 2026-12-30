@@ -72,7 +72,7 @@ export function PhotoTrail({ images, gap = 70, idle = false, className, children
     <div ref={area} className={cn("relative isolate overflow-hidden", className)} {...props}>
       <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
         {Array.from({ length: Math.max(12, images.length) }, (_, i) => (
-          <img key={i} data-print src={images[i % images.length].src} alt="" className="absolute top-0 left-0 h-36 w-28 rounded-[4px] border-[5px] border-b-[18px] border-white object-cover opacity-0 shadow-[0_1px_2px_rgb(0_0_0/0.18),0_12px_28px_-6px_rgb(0_0_0/0.35)]" />
+          <img key={i} data-print src={images[i % images.length].src} alt="" className="absolute top-0 left-0 h-36 w-28 rounded-[min(4px,var(--radius,4px))] border-[5px] border-b-[18px] border-white object-cover opacity-0 shadow-[0_1px_2px_rgb(0_0_0/0.18),0_12px_28px_-6px_rgb(0_0_0/0.35)]" />
         ))}
       </div>
       {children}

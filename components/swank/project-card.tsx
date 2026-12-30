@@ -55,7 +55,7 @@ export function ProjectCard({
               strokeDashoffset={(-turn * i) / tasks.length}
               className={cn(
                 "transition-[stroke]",
-                task.done ? "stroke-blue-600 dark:stroke-blue-500" : "stroke-foreground/12",
+                task.done ? "stroke-brand-600 dark:stroke-brand-500" : "stroke-foreground/12",
                 who && task.who !== who && "opacity-30"
               )}
             />
@@ -111,7 +111,7 @@ export function ProjectCard({
                   title={name}
                   onClick={() => setWho(who === name ? undefined : name)}
                   className={cn(
-                    "rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-blue-500",
+                    "rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-brand-500",
                     who && who !== name && "opacity-40"
                   )}
                 >

@@ -40,7 +40,7 @@ export function BatonPass({
           <span
             className={cn(
               "flex size-7 items-center justify-center rounded-lg text-white shadow-md transition-colors",
-              finished ? "bg-emerald-600" : "bg-blue-600 dark:bg-blue-500"
+              finished ? "bg-emerald-600" : "bg-brand-600 dark:bg-brand-500"
             )}
           >
             {finished ? <Check className="size-4" /> : <FileText className="size-4" />}
@@ -54,7 +54,7 @@ export function BatonPass({
                   aria-hidden
                   className={cn(
                     "absolute top-3.5 right-[calc(-50%+22px)] left-[calc(50%+22px)] h-0.5 rounded-full transition-colors duration-500",
-                    i < at ? "bg-blue-600 dark:bg-blue-500" : "bg-border"
+                    i < at ? "bg-brand-600 dark:bg-brand-500" : "bg-border"
                   )}
                 />
               )}

@@ -34,7 +34,7 @@ export function StepsPath({
       {heading && <div className="mb-14">{heading}</div>}
       <ol ref={list} className="relative space-y-12">
         <span aria-hidden className="absolute top-2 bottom-2 left-5 w-0.5 -translate-x-1/2 overflow-hidden rounded-full bg-border">
-          <span className="block h-full origin-top bg-blue-600 dark:bg-blue-500" style={{ scale: `1 ${part}` }} />
+          <span className="block h-full origin-top bg-brand-600 dark:bg-brand-500" style={{ scale: `1 ${part}` }} />
         </span>
         {steps.map((step, i) => {
           const on = part >= i / steps.length + 0.02
@@ -44,7 +44,7 @@ export function StepsPath({
                 aria-hidden
                 className={cn(
                   "absolute top-0 left-0 flex size-10 items-center justify-center rounded-full text-sm font-semibold tabular-nums ring-4 ring-background transition-colors duration-500",
-                  on ? "bg-blue-600 text-white dark:bg-blue-500" : "bg-muted text-muted-foreground"
+                  on ? "bg-brand-600 text-white dark:bg-brand-500" : "bg-muted text-muted-foreground"
                 )}
               >
                 {i + 1}

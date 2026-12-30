@@ -76,7 +76,7 @@ export function LiveStatus({ agent, task, done, current, cost, command, onAllow,
             {command ? (
               <Hand aria-hidden className="size-3.5 text-amber-700 dark:text-amber-400" />
             ) : (
-              <Spinner className="size-3.5 text-blue-600 dark:text-blue-400" />
+              <Spinner className="size-3.5 text-brand-600 dark:text-brand-400" />
             )}
             {command ? current : <ShimmerText>{current}</ShimmerText>}
           </li>

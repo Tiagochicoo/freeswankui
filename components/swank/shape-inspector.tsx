@@ -160,7 +160,7 @@ export function ShapeInspector({ title = "Shape", shape, onShapeChange, onAlign,
           onClick={() => setLinked(!linked)}
           className={cn(
             "flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-10 [&_svg]:size-3.5",
-            linked && "bg-blue-500/12 text-blue-700 hover:bg-blue-500/16 hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-300"
+            linked && "bg-brand-500/12 text-brand-700 hover:bg-brand-500/16 hover:text-brand-700 dark:text-brand-300 dark:hover:text-brand-300"
           )}
         >
           {linked ? <Link2 aria-hidden /> : <Unlink2 aria-hidden />}

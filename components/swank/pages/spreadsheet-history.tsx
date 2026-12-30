@@ -224,7 +224,7 @@ export function SpreadsheetHistory() {
                           "relative z-20 mt-1 size-2.5 shrink-0 rounded-full",
                           version
                             ? "bg-[color-mix(in_oklab,var(--foreground)_30%,var(--background))]"
-                            : "border-2 border-blue-600 bg-background dark:border-blue-400"
+                            : "border-2 border-brand-600 bg-background dark:border-brand-400"
                         )}
                       />
                       <span className="min-w-0 flex-1">
@@ -268,7 +268,7 @@ export function SpreadsheetHistory() {
             role="status"
             className={cn(
               "flex min-h-11 shrink-0 items-center gap-2 border-b border-border/70 px-4 text-xs text-muted-foreground",
-              past && "bg-blue-500/8 text-foreground"
+              past && "bg-brand-500/8 text-foreground"
             )}
           >
             {past ? <Eye aria-hidden className="size-3.5 shrink-0" /> : <Pencil aria-hidden className="size-3.5 shrink-0" />}

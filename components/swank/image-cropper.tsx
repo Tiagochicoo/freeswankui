@@ -207,7 +207,7 @@ export function ImageCropper({
           change(moves[event.key])
         }}
         className={cn(
-          "relative h-72 touch-none overflow-hidden bg-neutral-950 outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500 sm:h-80",
+          "relative h-72 touch-none overflow-hidden bg-neutral-950 outline-none select-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand-500 sm:h-80",
           moving ? "cursor-grabbing" : "cursor-grab"
         )}
       >

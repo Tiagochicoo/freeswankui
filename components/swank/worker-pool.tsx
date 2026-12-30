@@ -47,7 +47,7 @@ export function WorkerPool({ waiting, workers, done, failed, depth, className }:
               >
                 <span
                   aria-hidden
-                  className="absolute inset-y-0 left-0 bg-blue-500/12 transition-[width] duration-700 motion-reduce:transition-none"
+                  className="absolute inset-y-0 left-0 bg-brand-500/12 transition-[width] duration-700 motion-reduce:transition-none"
                   style={{ width: `${worker.job ? (worker.progress ?? 0) : 0}%` }}
                 />
                 <AgentMark name={worker.name} working={Boolean(worker.job)} className="relative" />
@@ -78,7 +78,7 @@ export function WorkerPool({ waiting, workers, done, failed, depth, className }:
         {depth.map((value, i) => (
           <span
             key={i}
-            className={cn("flex-1 rounded-[3px] transition-[height] duration-300", i === depth.length - 1 ? tones.blue.solid : "bg-blue-500/30")}
+            className={cn("flex-1 rounded-[3px] transition-[height] duration-300", i === depth.length - 1 ? tones.blue.solid : "bg-brand-500/30")}
             style={{ height: `${Math.max(4, (value / max) * 100)}%` }}
           />
         ))}

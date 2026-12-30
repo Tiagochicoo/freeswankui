@@ -84,6 +84,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -111,6 +112,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
@@ -159,6 +161,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/spinner"
@@ -204,6 +207,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button"
@@ -229,6 +233,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button"
       ],
@@ -278,6 +283,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/elapsed-time",
@@ -371,6 +377,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge"
       ],
@@ -395,6 +402,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/prompt-composer",
@@ -423,6 +431,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/icon-button"
       ],
@@ -545,6 +554,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/dropdown-menu"
@@ -611,7 +621,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -632,6 +643,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
@@ -655,6 +667,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/card",
         "Tiagochicoo/freeswankui/badge"
@@ -768,6 +781,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/switch"
@@ -793,6 +807,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/icon-button",
@@ -820,6 +835,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/segmented-control",
@@ -846,6 +862,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
@@ -896,6 +913,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/product-art",
@@ -946,6 +964,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark"
       ],
       "files": [
@@ -1061,7 +1080,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -1104,6 +1124,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/action-link",
         "Tiagochicoo/freeswankui/section-heading"
       ],
@@ -1126,6 +1147,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/collapse"
       ],
       "files": [
@@ -1149,6 +1171,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/checkbox",
         "Tiagochicoo/freeswankui/date-picker",
@@ -1224,6 +1247,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/action-link",
         "Tiagochicoo/freeswankui/section-heading"
       ],
@@ -1272,6 +1296,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar"
       ],
       "files": [
@@ -1295,6 +1320,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
@@ -1368,6 +1394,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
@@ -1499,6 +1526,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/action-link",
         "Tiagochicoo/freeswankui/product-art",
         "Tiagochicoo/freeswankui/badge"
@@ -1522,6 +1550,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/action-link",
         "Tiagochicoo/freeswankui/section-heading"
       ],
@@ -1569,6 +1598,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/action-link"
       ],
       "files": [
@@ -1592,6 +1622,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/like-row",
         "Tiagochicoo/freeswankui/segmented-control"
@@ -1617,6 +1648,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/shop-card"
@@ -1668,6 +1700,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/product-art",
@@ -1692,6 +1725,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/cover-art",
@@ -1744,6 +1778,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/icon-button"
       ],
@@ -1790,6 +1825,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/segmented-control"
       ],
@@ -1859,6 +1895,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/like-row"
       ],
       "files": [
@@ -1879,7 +1916,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -1901,7 +1939,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -1998,6 +2037,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/cover-art",
@@ -2024,6 +2064,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/alignment-guides",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -2128,7 +2169,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -2151,6 +2193,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/elapsed-time",
@@ -2220,6 +2263,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -2248,6 +2292,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/time-lanes"
@@ -2273,6 +2318,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
@@ -2315,6 +2361,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/canvas-object"
       ],
@@ -2358,6 +2405,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/canvas-object",
         "Tiagochicoo/freeswankui/infinite-canvas",
         "Tiagochicoo/freeswankui/selection-box"
@@ -2380,7 +2428,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -2401,6 +2450,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/canvas-object",
         "Tiagochicoo/freeswankui/infinite-canvas"
       ],
@@ -2423,6 +2473,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/canvas-object"
       ],
@@ -2467,6 +2518,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/kbd",
         "Tiagochicoo/freeswankui/popover",
         "Tiagochicoo/freeswankui/tooltip"
@@ -2577,6 +2629,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge"
@@ -2602,6 +2655,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/card",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/spinner"
@@ -2646,6 +2700,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/card"
       ],
       "files": [
@@ -2712,6 +2767,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -2762,6 +2818,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button"
       ],
       "files": [
@@ -2904,6 +2961,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/form-field",
         "Tiagochicoo/freeswankui/popover"
       ],
@@ -2951,6 +3009,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/canvas-object",
@@ -2977,6 +3036,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -3001,6 +3061,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/collapse"
@@ -3210,6 +3271,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge"
       ],
@@ -3382,6 +3444,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/line-chart"
       ],
@@ -3406,6 +3469,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/skeleton"
@@ -3507,6 +3571,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/icon-button"
       ],
@@ -3529,6 +3594,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/card"
       ],
       "files": [
@@ -3600,6 +3666,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/kbd",
@@ -3777,6 +3844,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/flow-canvas",
         "Tiagochicoo/freeswankui/time-lanes"
@@ -3802,6 +3870,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/card"
@@ -3872,6 +3941,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button"
       ],
       "files": [
@@ -3937,6 +4007,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/icon-button",
@@ -4067,6 +4138,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/collapse"
       ],
@@ -4112,6 +4184,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button"
       ],
       "files": [
@@ -4315,6 +4388,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button"
       ],
@@ -4338,7 +4412,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -4401,6 +4476,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/letters"
       ],
       "files": [
@@ -4424,6 +4500,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/dropdown-menu",
         "Tiagochicoo/freeswankui/icon-button"
@@ -4449,6 +4526,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/collapse"
       ],
       "files": [
@@ -4492,6 +4570,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/code-block",
         "Tiagochicoo/freeswankui/collapse",
@@ -4518,6 +4597,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
@@ -4751,6 +4831,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -4863,7 +4944,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -4930,6 +5012,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/badge"
@@ -4994,7 +5077,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -5017,6 +5101,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
@@ -5064,6 +5149,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/tooltip"
       ],
       "files": [
@@ -5087,6 +5173,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/segmented-control",
         "Tiagochicoo/freeswankui/slider"
@@ -5155,6 +5242,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/flow-canvas",
         "Tiagochicoo/freeswankui/like-row"
@@ -5180,6 +5268,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button"
       ],
       "files": [
@@ -5294,6 +5383,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/card"
       ],
@@ -5345,6 +5435,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/icon-button",
@@ -5372,6 +5463,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button"
       ],
@@ -5459,7 +5551,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -5482,6 +5575,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -5609,7 +5703,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -5768,6 +5863,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -5840,6 +5936,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/canvas-object",
         "Tiagochicoo/freeswankui/infinite-canvas"
       ],
@@ -5953,6 +6050,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/form-field",
         "Tiagochicoo/freeswankui/popover"
       ],
@@ -6116,6 +6214,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/popover",
         "Tiagochicoo/freeswankui/segmented-control",
@@ -6142,6 +6241,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button"
       ],
       "files": [
@@ -6165,6 +6265,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button"
@@ -6209,6 +6310,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/cursor-area"
       ],
       "files": [
@@ -6274,6 +6376,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
@@ -6297,6 +6400,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/canvas-object"
       ],
@@ -6461,6 +6565,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/spinner"
@@ -6510,6 +6615,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-node",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/badge",
@@ -6551,6 +6657,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-question",
         "Tiagochicoo/freeswankui/agent-steps",
         "Tiagochicoo/freeswankui/app-shell",
@@ -6583,6 +6690,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/badge",
@@ -6619,6 +6727,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/activity-heatmap",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/badge",
@@ -6683,6 +6792,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/bar-chart",
@@ -6735,6 +6845,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -6764,6 +6875,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -6799,6 +6911,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -6866,6 +6979,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -6899,6 +7013,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -6934,6 +7049,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/bar-chart",
@@ -6974,6 +7090,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/canvas-grid",
@@ -7035,6 +7152,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -7073,6 +7191,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -7184,6 +7303,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -7252,6 +7372,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -7318,6 +7439,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -7383,6 +7505,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -7451,6 +7574,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
@@ -7489,6 +7613,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/icon-button",
@@ -7518,6 +7643,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
@@ -7627,6 +7753,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/cover-art",
@@ -7699,6 +7826,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
@@ -7805,6 +7933,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
@@ -7846,6 +7975,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/comment-thread",
@@ -7876,6 +8006,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -7910,6 +8041,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/dialog",
@@ -7943,6 +8075,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -8048,6 +8181,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
@@ -8218,6 +8352,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
@@ -8301,7 +8436,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -8346,6 +8482,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/chat-message",
         "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/icon-button",
@@ -8483,6 +8620,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/popover"
@@ -8505,7 +8643,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -8528,6 +8667,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/tick-progress"
       ],
@@ -8552,6 +8692,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/checkbox",
@@ -8577,6 +8718,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button"
       ],
       "files": [
@@ -8600,6 +8742,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button"
       ],
       "files": [
@@ -8623,6 +8766,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/dropdown-menu"
       ],
       "files": [
@@ -8670,6 +8814,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/icon-button"
       ],
@@ -8741,6 +8886,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/flow-canvas"
       ],
@@ -8789,6 +8935,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button"
@@ -8858,6 +9005,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/elapsed-time",
@@ -8925,6 +9073,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/card",
@@ -8951,7 +9100,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -9026,6 +9176,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/flow-canvas"
@@ -9051,6 +9202,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -9076,7 +9228,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -9099,6 +9252,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/dropdown-menu"
       ],
@@ -9123,6 +9277,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/save-points",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/branch-graph",
@@ -9150,6 +9305,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/spinner",
@@ -9176,6 +9332,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/popover"
       ],
@@ -9329,6 +9486,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -9376,6 +9534,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/time-lanes"
       ],
@@ -9398,6 +9557,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/cursor-area"
       ],
       "files": [
@@ -9421,6 +9581,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/segmented-control"
@@ -9563,6 +9724,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/line-chart"
       ],
@@ -9743,7 +9905,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -9763,7 +9926,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -9831,6 +9995,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/canvas-object"
       ],
       "files": [
@@ -9876,6 +10041,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
@@ -9945,6 +10111,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/canvas-object",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/scrub-field"
@@ -10132,6 +10299,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/button"
       ],
@@ -10245,7 +10413,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -10305,7 +10474,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -10396,6 +10566,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/elapsed-time",
@@ -10466,7 +10637,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -10487,6 +10659,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/line-chart"
       ],
@@ -10638,7 +10811,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -10810,6 +10984,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/flow-canvas"
       ],
@@ -10854,6 +11029,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/elapsed-time",
@@ -10880,6 +11056,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/card",
@@ -10907,6 +11084,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/dropdown-menu",
@@ -11068,6 +11246,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/collapse",
@@ -11094,6 +11273,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/letters"
       ],
       "files": [
@@ -11117,6 +11297,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/shimmer-text"
       ],
@@ -11159,7 +11340,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -11182,6 +11364,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/form-field"
       ],
       "files": [
@@ -11279,6 +11462,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/flow-canvas",
@@ -11303,6 +11487,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/time-lanes"
       ],
@@ -11353,6 +11538,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/letters"
       ],
       "files": [
@@ -11376,6 +11562,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/segmented-control",
@@ -11495,6 +11682,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/shimmer-text"
       ],
@@ -11538,6 +11726,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
@@ -11558,7 +11747,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -11579,6 +11769,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
@@ -11779,6 +11970,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/flow-canvas",
         "Tiagochicoo/freeswankui/time-lanes"
       ],
@@ -11872,6 +12064,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/icon-button"
@@ -11917,6 +12110,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/segmented-control"
       ],
@@ -12007,6 +12201,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge"
       ],
@@ -12031,6 +12226,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/card"
       ],
       "files": [
@@ -12230,6 +12426,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/sparkline"
       ],
@@ -12252,6 +12449,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/line-chart"
       ],
       "files": [
@@ -12273,6 +12471,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/shimmer-text"
       ],
       "files": [
@@ -12342,6 +12541,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/icon-button"
@@ -12410,7 +12610,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
       ],
       "files": [
         {
@@ -12475,6 +12676,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/spinner"
@@ -12568,6 +12770,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/like-row"
@@ -12593,6 +12796,7 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/spinner",
         "Tiagochicoo/freeswankui/time-lanes"
@@ -12625,6 +12829,1042 @@
           "target": "components/swank/year-grid.tsx"
         }
       ]
+    },
+    {
+      "name": "brand-colors",
+      "type": "registry:theme",
+      "title": "Brand colors",
+      "description": "The highlight color of every component, in eleven steps. It starts as Tailwind's blue.",
+      "dependencies": [],
+      "cssVars": {
+        "light": {
+          "brand-50": "var(--color-blue-50)",
+          "brand-100": "var(--color-blue-100)",
+          "brand-200": "var(--color-blue-200)",
+          "brand-300": "var(--color-blue-300)",
+          "brand-400": "var(--color-blue-400)",
+          "brand-500": "var(--color-blue-500)",
+          "brand-600": "var(--color-blue-600)",
+          "brand-700": "var(--color-blue-700)",
+          "brand-800": "var(--color-blue-800)",
+          "brand-900": "var(--color-blue-900)",
+          "brand-950": "var(--color-blue-950)"
+        }
+      }
+    },
+    {
+      "name": "theme-ink",
+      "title": "Ink theme",
+      "description": "Black buttons, blue highlights and clean white pages. This is how the library looks out of the box.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/geist"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Geist Variable\", sans-serif",
+          "font-heading": "var(--font-sans)"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.145 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0 0)",
+          "primary": "oklch(0.205 0 0)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.97 0 0)",
+          "secondary-foreground": "oklch(0.145 0 0)",
+          "muted": "oklch(0.97 0 0)",
+          "muted-foreground": "oklch(0.51 0 0)",
+          "accent": "oklch(0.97 0 0)",
+          "accent-foreground": "oklch(0.145 0 0)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.922 0 0)",
+          "input": "oklch(0.922 0 0)",
+          "ring": "oklch(0.623 0.204 259.2)",
+          "chart-1": "oklch(0.623 0.204 259.2)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.68 0.24 335)",
+          "sidebar": "oklch(0.985 0 0)",
+          "sidebar-foreground": "oklch(0.145 0 0)",
+          "sidebar-primary": "oklch(0.205 0 0)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.97 0 0)",
+          "sidebar-accent-foreground": "oklch(0.145 0 0)",
+          "sidebar-border": "oklch(0.922 0 0)",
+          "sidebar-ring": "oklch(0.623 0.204 259.2)",
+          "radius": "0.625rem",
+          "brand-50": "oklch(0.97 0.014 259.2)",
+          "brand-100": "oklch(0.932 0.033 259.2)",
+          "brand-200": "oklch(0.883 0.058 259.2)",
+          "brand-300": "oklch(0.811 0.095 259.2)",
+          "brand-400": "oklch(0.709 0.153 259.2)",
+          "brand-500": "oklch(0.623 0.204 259.2)",
+          "brand-600": "oklch(0.54 0.213 259.2)",
+          "brand-700": "oklch(0.478 0.189 259.2)",
+          "brand-800": "oklch(0.417 0.165 259.2)",
+          "brand-900": "oklch(0.377 0.15 259.2)",
+          "brand-950": "oklch(0.281 0.099 259.2)",
+          "series-2": "oklch(0.704 0.126 182.5)",
+          "series-3": "oklch(0.769 0.167 70.1)",
+          "series-4": "oklch(0.645 0.244 16.4)",
+          "series-5": "oklch(0.68 0.24 335)"
+        },
+        "dark": {
+          "background": "oklch(0.145 0 0)",
+          "foreground": "oklch(0.985 0 0)",
+          "card": "oklch(0.185 0 0)",
+          "card-foreground": "oklch(0.985 0 0)",
+          "popover": "oklch(0.205 0 0)",
+          "popover-foreground": "oklch(0.985 0 0)",
+          "primary": "oklch(0.922 0 0)",
+          "primary-foreground": "oklch(0.18 0 0)",
+          "secondary": "oklch(0.269 0 0)",
+          "secondary-foreground": "oklch(0.985 0 0)",
+          "muted": "oklch(0.269 0 0)",
+          "muted-foreground": "oklch(0.708 0 0)",
+          "accent": "oklch(0.269 0 0)",
+          "accent-foreground": "oklch(0.985 0 0)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.709 0.153 259.2)",
+          "chart-1": "oklch(0.623 0.204 259.2)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.68 0.24 335)",
+          "sidebar": "oklch(0.17 0 0)",
+          "sidebar-foreground": "oklch(0.985 0 0)",
+          "sidebar-primary": "oklch(0.922 0 0)",
+          "sidebar-primary-foreground": "oklch(0.18 0 0)",
+          "sidebar-accent": "oklch(0.269 0 0)",
+          "sidebar-accent-foreground": "oklch(0.985 0 0)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.709 0.153 259.2)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/geist\"": {}
+      }
+    },
+    {
+      "name": "theme-moss",
+      "title": "Moss theme",
+      "description": "Deep green on soft, slightly green grays.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/figtree"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Figtree Variable\", sans-serif",
+          "font-heading": "var(--font-sans)"
+        },
+        "light": {
+          "background": "oklch(0.988 0.005 150)",
+          "foreground": "oklch(0.145 0.007 150)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0.007 150)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0.007 150)",
+          "primary": "oklch(0.485 0.09 156.1)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.957 0.007 150)",
+          "secondary-foreground": "oklch(0.145 0.007 150)",
+          "muted": "oklch(0.957 0.007 150)",
+          "muted-foreground": "oklch(0.51 0.008 150)",
+          "accent": "oklch(0.957 0.007 150)",
+          "accent-foreground": "oklch(0.145 0.007 150)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.908 0.008 150)",
+          "input": "oklch(0.908 0.008 150)",
+          "ring": "oklch(0.599 0.148 155.1)",
+          "chart-1": "oklch(0.599 0.148 155.1)",
+          "chart-2": "oklch(0.606 0.236 292.7)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.68 0.24 335)",
+          "sidebar": "oklch(0.975 0.006 150)",
+          "sidebar-foreground": "oklch(0.145 0.007 150)",
+          "sidebar-primary": "oklch(0.485 0.09 156.1)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.957 0.007 150)",
+          "sidebar-accent-foreground": "oklch(0.145 0.007 150)",
+          "sidebar-border": "oklch(0.908 0.008 150)",
+          "sidebar-ring": "oklch(0.599 0.148 155.1)",
+          "radius": "0.75rem",
+          "brand-50": "oklch(0.969 0.01 155.1)",
+          "brand-100": "oklch(0.93 0.023 155.1)",
+          "brand-200": "oklch(0.878 0.042 155.1)",
+          "brand-300": "oklch(0.802 0.074 155.1)",
+          "brand-400": "oklch(0.693 0.117 155.1)",
+          "brand-500": "oklch(0.599 0.148 155.1)",
+          "brand-600": "oklch(0.516 0.128 155.1)",
+          "brand-700": "oklch(0.457 0.113 155.1)",
+          "brand-800": "oklch(0.398 0.099 155.1)",
+          "brand-900": "oklch(0.36 0.09 155.1)",
+          "brand-950": "oklch(0.27 0.064 155.1)",
+          "series-2": "oklch(0.606 0.236 292.7)",
+          "series-3": "oklch(0.769 0.167 70.1)",
+          "series-4": "oklch(0.645 0.244 16.4)",
+          "series-5": "oklch(0.68 0.24 335)"
+        },
+        "dark": {
+          "background": "oklch(0.168 0.01 150)",
+          "foreground": "oklch(0.985 0.004 150)",
+          "card": "oklch(0.208 0.01 150)",
+          "card-foreground": "oklch(0.985 0.004 150)",
+          "popover": "oklch(0.228 0.01 150)",
+          "popover-foreground": "oklch(0.985 0.004 150)",
+          "primary": "oklch(0.485 0.09 156.1)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.285 0.013 150)",
+          "secondary-foreground": "oklch(0.985 0.004 150)",
+          "muted": "oklch(0.285 0.013 150)",
+          "muted-foreground": "oklch(0.708 0.015 150)",
+          "accent": "oklch(0.285 0.013 150)",
+          "accent-foreground": "oklch(0.985 0.004 150)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.693 0.117 155.1)",
+          "chart-1": "oklch(0.599 0.148 155.1)",
+          "chart-2": "oklch(0.606 0.236 292.7)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.68 0.24 335)",
+          "sidebar": "oklch(0.19 0.012 150)",
+          "sidebar-foreground": "oklch(0.985 0.004 150)",
+          "sidebar-primary": "oklch(0.485 0.09 156.1)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.285 0.013 150)",
+          "sidebar-accent-foreground": "oklch(0.985 0.004 150)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.693 0.117 155.1)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/figtree\"": {}
+      }
+    },
+    {
+      "name": "theme-clay",
+      "title": "Clay theme",
+      "description": "Baked orange on warm paper, with a soft serif for titles.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/instrument-sans",
+        "@fontsource-variable/fraunces"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Instrument Sans Variable\", sans-serif",
+          "font-heading": "\"Fraunces Variable\", serif"
+        },
+        "light": {
+          "background": "oklch(0.966 0.013 65)",
+          "foreground": "oklch(0.195 0.018 65)",
+          "card": "oklch(0.99 0.007 65)",
+          "card-foreground": "oklch(0.195 0.018 65)",
+          "popover": "oklch(0.99 0.007 65)",
+          "popover-foreground": "oklch(0.195 0.018 65)",
+          "primary": "oklch(0.537 0.142 39.1)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.932 0.016 65)",
+          "secondary-foreground": "oklch(0.195 0.018 65)",
+          "muted": "oklch(0.932 0.016 65)",
+          "muted-foreground": "oklch(0.51 0.019 65)",
+          "accent": "oklch(0.932 0.016 65)",
+          "accent-foreground": "oklch(0.195 0.018 65)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.88 0.019 65)",
+          "input": "oklch(0.88 0.019 65)",
+          "ring": "oklch(0.632 0.159 43.8)",
+          "chart-1": "oklch(0.632 0.159 43.8)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.606 0.236 292.7)",
+          "chart-4": "oklch(0.68 0.24 335)",
+          "chart-5": "oklch(0.769 0.167 70.1)",
+          "sidebar": "oklch(0.95 0.015 65)",
+          "sidebar-foreground": "oklch(0.195 0.018 65)",
+          "sidebar-primary": "oklch(0.537 0.142 39.1)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.932 0.016 65)",
+          "sidebar-accent-foreground": "oklch(0.195 0.018 65)",
+          "sidebar-border": "oklch(0.88 0.019 65)",
+          "sidebar-ring": "oklch(0.632 0.159 43.8)",
+          "radius": "0.5rem",
+          "brand-50": "oklch(0.971 0.01 43.8)",
+          "brand-100": "oklch(0.935 0.024 43.8)",
+          "brand-200": "oklch(0.887 0.044 43.8)",
+          "brand-300": "oklch(0.817 0.078 43.8)",
+          "brand-400": "oklch(0.718 0.123 43.8)",
+          "brand-500": "oklch(0.632 0.159 43.8)",
+          "brand-600": "oklch(0.547 0.161 43.8)",
+          "brand-700": "oklch(0.484 0.142 43.8)",
+          "brand-800": "oklch(0.422 0.125 43.8)",
+          "brand-900": "oklch(0.382 0.109 43.8)",
+          "brand-950": "oklch(0.284 0.068 43.8)",
+          "series-2": "oklch(0.704 0.126 182.5)",
+          "series-3": "oklch(0.606 0.236 292.7)",
+          "series-4": "oklch(0.68 0.24 335)",
+          "series-5": "oklch(0.769 0.167 70.1)"
+        },
+        "dark": {
+          "background": "oklch(0.205 0.016 65)",
+          "foreground": "oklch(0.985 0.006 65)",
+          "card": "oklch(0.245 0.016 65)",
+          "card-foreground": "oklch(0.985 0.006 65)",
+          "popover": "oklch(0.262 0.016 65)",
+          "popover-foreground": "oklch(0.985 0.006 65)",
+          "primary": "oklch(0.537 0.142 39.1)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.315 0.021 65)",
+          "secondary-foreground": "oklch(0.985 0.006 65)",
+          "muted": "oklch(0.315 0.021 65)",
+          "muted-foreground": "oklch(0.708 0.024 65)",
+          "accent": "oklch(0.315 0.021 65)",
+          "accent-foreground": "oklch(0.985 0.006 65)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.718 0.123 43.8)",
+          "chart-1": "oklch(0.632 0.159 43.8)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.606 0.236 292.7)",
+          "chart-4": "oklch(0.68 0.24 335)",
+          "chart-5": "oklch(0.769 0.167 70.1)",
+          "sidebar": "oklch(0.225 0.018 65)",
+          "sidebar-foreground": "oklch(0.985 0.006 65)",
+          "sidebar-primary": "oklch(0.537 0.142 39.1)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.315 0.021 65)",
+          "sidebar-accent-foreground": "oklch(0.985 0.006 65)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.718 0.123 43.8)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/instrument-sans\"": {},
+        "@import \"@fontsource-variable/fraunces\"": {},
+        "@layer base": {
+          "h1, h2": {
+            "font-family": "var(--font-heading)"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme-royal",
+      "title": "Royal theme",
+      "description": "A strong blue with crisp, small corners.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/inter"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Inter Variable\", sans-serif",
+          "font-heading": "var(--font-sans)"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.145 0.008 255)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0.008 255)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0.008 255)",
+          "primary": "oklch(0.476 0.221 266.4)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.97 0.007 255)",
+          "secondary-foreground": "oklch(0.145 0.008 255)",
+          "muted": "oklch(0.97 0.007 255)",
+          "muted-foreground": "oklch(0.51 0.008 255)",
+          "accent": "oklch(0.97 0.007 255)",
+          "accent-foreground": "oklch(0.145 0.008 255)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.922 0.008 255)",
+          "input": "oklch(0.922 0.008 255)",
+          "ring": "oklch(0.626 0.201 266.2)",
+          "chart-1": "oklch(0.626 0.201 266.2)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.68 0.24 335)",
+          "sidebar": "oklch(0.985 0.006 255)",
+          "sidebar-foreground": "oklch(0.145 0.008 255)",
+          "sidebar-primary": "oklch(0.476 0.221 266.4)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.97 0.007 255)",
+          "sidebar-accent-foreground": "oklch(0.145 0.008 255)",
+          "sidebar-border": "oklch(0.922 0.008 255)",
+          "sidebar-ring": "oklch(0.626 0.201 266.2)",
+          "radius": "0.375rem",
+          "brand-50": "oklch(0.97 0.014 266.2)",
+          "brand-100": "oklch(0.933 0.032 266.2)",
+          "brand-200": "oklch(0.884 0.056 266.2)",
+          "brand-300": "oklch(0.812 0.094 266.2)",
+          "brand-400": "oklch(0.711 0.15 266.2)",
+          "brand-500": "oklch(0.626 0.201 266.2)",
+          "brand-600": "oklch(0.549 0.249 266.2)",
+          "brand-700": "oklch(0.493 0.267 266.2)",
+          "brand-800": "oklch(0.427 0.219 266.2)",
+          "brand-900": "oklch(0.381 0.161 266.2)",
+          "brand-950": "oklch(0.283 0.1 266.2)",
+          "series-2": "oklch(0.704 0.126 182.5)",
+          "series-3": "oklch(0.769 0.167 70.1)",
+          "series-4": "oklch(0.645 0.244 16.4)",
+          "series-5": "oklch(0.68 0.24 335)"
+        },
+        "dark": {
+          "background": "oklch(0.145 0.007 255)",
+          "foreground": "oklch(0.985 0.002 255)",
+          "card": "oklch(0.185 0.007 255)",
+          "card-foreground": "oklch(0.985 0.002 255)",
+          "popover": "oklch(0.205 0.007 255)",
+          "popover-foreground": "oklch(0.985 0.002 255)",
+          "primary": "oklch(0.476 0.221 266.4)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.269 0.009 255)",
+          "secondary-foreground": "oklch(0.985 0.002 255)",
+          "muted": "oklch(0.269 0.009 255)",
+          "muted-foreground": "oklch(0.708 0.01 255)",
+          "accent": "oklch(0.269 0.009 255)",
+          "accent-foreground": "oklch(0.985 0.002 255)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.711 0.15 266.2)",
+          "chart-1": "oklch(0.626 0.201 266.2)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.68 0.24 335)",
+          "sidebar": "oklch(0.17 0.008 255)",
+          "sidebar-foreground": "oklch(0.985 0.002 255)",
+          "sidebar-primary": "oklch(0.476 0.221 266.4)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.269 0.009 255)",
+          "sidebar-accent-foreground": "oklch(0.985 0.002 255)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.711 0.15 266.2)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/inter\"": {}
+      }
+    },
+    {
+      "name": "theme-plum",
+      "title": "Plum theme",
+      "description": "Violet with large, friendly corners.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/plus-jakarta-sans"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Plus Jakarta Sans Variable\", sans-serif",
+          "font-heading": "var(--font-sans)"
+        },
+        "light": {
+          "background": "oklch(0.988 0.005 325)",
+          "foreground": "oklch(0.145 0.007 325)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0.007 325)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0.007 325)",
+          "primary": "oklch(0.505 0.222 293.1)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.957 0.007 325)",
+          "secondary-foreground": "oklch(0.145 0.007 325)",
+          "muted": "oklch(0.957 0.007 325)",
+          "muted-foreground": "oklch(0.51 0.008 325)",
+          "accent": "oklch(0.957 0.007 325)",
+          "accent-foreground": "oklch(0.145 0.007 325)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.908 0.008 325)",
+          "input": "oklch(0.908 0.008 325)",
+          "ring": "oklch(0.64 0.222 297)",
+          "chart-1": "oklch(0.64 0.222 297)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.623 0.204 259.8)",
+          "sidebar": "oklch(0.975 0.006 325)",
+          "sidebar-foreground": "oklch(0.145 0.007 325)",
+          "sidebar-primary": "oklch(0.505 0.222 293.1)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.957 0.007 325)",
+          "sidebar-accent-foreground": "oklch(0.145 0.007 325)",
+          "sidebar-border": "oklch(0.908 0.008 325)",
+          "sidebar-ring": "oklch(0.64 0.222 297)",
+          "radius": "1rem",
+          "brand-50": "oklch(0.971 0.015 297)",
+          "brand-100": "oklch(0.935 0.035 297)",
+          "brand-200": "oklch(0.888 0.062 297)",
+          "brand-300": "oklch(0.819 0.104 297)",
+          "brand-400": "oklch(0.722 0.166 297)",
+          "brand-500": "oklch(0.64 0.222 297)",
+          "brand-600": "oklch(0.565 0.27 297)",
+          "brand-700": "oklch(0.506 0.267 297)",
+          "brand-800": "oklch(0.438 0.219 297)",
+          "brand-900": "oklch(0.389 0.161 297)",
+          "brand-950": "oklch(0.288 0.1 297)",
+          "series-2": "oklch(0.704 0.126 182.5)",
+          "series-3": "oklch(0.769 0.167 70.1)",
+          "series-4": "oklch(0.645 0.244 16.4)",
+          "series-5": "oklch(0.623 0.204 259.8)"
+        },
+        "dark": {
+          "background": "oklch(0.168 0.01 325)",
+          "foreground": "oklch(0.985 0.004 325)",
+          "card": "oklch(0.208 0.01 325)",
+          "card-foreground": "oklch(0.985 0.004 325)",
+          "popover": "oklch(0.228 0.01 325)",
+          "popover-foreground": "oklch(0.985 0.004 325)",
+          "primary": "oklch(0.505 0.222 293.1)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.285 0.013 325)",
+          "secondary-foreground": "oklch(0.985 0.004 325)",
+          "muted": "oklch(0.285 0.013 325)",
+          "muted-foreground": "oklch(0.708 0.015 325)",
+          "accent": "oklch(0.285 0.013 325)",
+          "accent-foreground": "oklch(0.985 0.004 325)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.722 0.166 297)",
+          "chart-1": "oklch(0.64 0.222 297)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.623 0.204 259.8)",
+          "sidebar": "oklch(0.19 0.012 325)",
+          "sidebar-foreground": "oklch(0.985 0.004 325)",
+          "sidebar-primary": "oklch(0.505 0.222 293.1)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.285 0.013 325)",
+          "sidebar-accent-foreground": "oklch(0.985 0.004 325)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.722 0.166 297)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/plus-jakarta-sans\"": {}
+      }
+    },
+    {
+      "name": "theme-signal",
+      "title": "Signal theme",
+      "description": "Black with orange highlights and square corners.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/space-grotesk"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Space Grotesk Variable\", sans-serif",
+          "font-heading": "var(--font-sans)"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.145 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0 0)",
+          "primary": "oklch(0.205 0 0)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.97 0 0)",
+          "secondary-foreground": "oklch(0.145 0 0)",
+          "muted": "oklch(0.97 0 0)",
+          "muted-foreground": "oklch(0.51 0 0)",
+          "accent": "oklch(0.97 0 0)",
+          "accent-foreground": "oklch(0.145 0 0)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.922 0 0)",
+          "input": "oklch(0.922 0 0)",
+          "ring": "oklch(0.639 0.211 37.7)",
+          "chart-1": "oklch(0.639 0.211 37.7)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.606 0.236 292.7)",
+          "chart-4": "oklch(0.68 0.24 335)",
+          "chart-5": "oklch(0.769 0.167 70.1)",
+          "sidebar": "oklch(0.985 0 0)",
+          "sidebar-foreground": "oklch(0.145 0 0)",
+          "sidebar-primary": "oklch(0.205 0 0)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.97 0 0)",
+          "sidebar-accent-foreground": "oklch(0.145 0 0)",
+          "sidebar-border": "oklch(0.922 0 0)",
+          "sidebar-ring": "oklch(0.639 0.211 37.7)",
+          "radius": "0rem",
+          "brand-50": "oklch(0.972 0.014 37.7)",
+          "brand-100": "oklch(0.936 0.034 37.7)",
+          "brand-200": "oklch(0.889 0.06 37.7)",
+          "brand-300": "oklch(0.821 0.103 37.7)",
+          "brand-400": "oklch(0.725 0.175 37.7)",
+          "brand-500": "oklch(0.639 0.211 37.7)",
+          "brand-600": "oklch(0.551 0.182 37.7)",
+          "brand-700": "oklch(0.488 0.162 37.7)",
+          "brand-800": "oklch(0.425 0.142 37.7)",
+          "brand-900": "oklch(0.385 0.128 37.7)",
+          "brand-950": "oklch(0.288 0.098 37.7)",
+          "series-2": "oklch(0.704 0.126 182.5)",
+          "series-3": "oklch(0.606 0.236 292.7)",
+          "series-4": "oklch(0.68 0.24 335)",
+          "series-5": "oklch(0.769 0.167 70.1)"
+        },
+        "dark": {
+          "background": "oklch(0.145 0 0)",
+          "foreground": "oklch(0.985 0 0)",
+          "card": "oklch(0.185 0 0)",
+          "card-foreground": "oklch(0.985 0 0)",
+          "popover": "oklch(0.205 0 0)",
+          "popover-foreground": "oklch(0.985 0 0)",
+          "primary": "oklch(0.922 0 0)",
+          "primary-foreground": "oklch(0.18 0 0)",
+          "secondary": "oklch(0.269 0 0)",
+          "secondary-foreground": "oklch(0.985 0 0)",
+          "muted": "oklch(0.269 0 0)",
+          "muted-foreground": "oklch(0.708 0 0)",
+          "accent": "oklch(0.269 0 0)",
+          "accent-foreground": "oklch(0.985 0 0)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.725 0.175 37.7)",
+          "chart-1": "oklch(0.639 0.211 37.7)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.606 0.236 292.7)",
+          "chart-4": "oklch(0.68 0.24 335)",
+          "chart-5": "oklch(0.769 0.167 70.1)",
+          "sidebar": "oklch(0.17 0 0)",
+          "sidebar-foreground": "oklch(0.985 0 0)",
+          "sidebar-primary": "oklch(0.922 0 0)",
+          "sidebar-primary-foreground": "oklch(0.18 0 0)",
+          "sidebar-accent": "oklch(0.269 0 0)",
+          "sidebar-accent-foreground": "oklch(0.985 0 0)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.725 0.175 37.7)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/space-grotesk\"": {}
+      }
+    },
+    {
+      "name": "theme-tide",
+      "title": "Tide theme",
+      "description": "Deep sea teal on cool grays.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/manrope"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Manrope Variable\", sans-serif",
+          "font-heading": "var(--font-sans)"
+        },
+        "light": {
+          "background": "oklch(0.988 0.006 255)",
+          "foreground": "oklch(0.145 0.01 255)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0.01 255)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0.01 255)",
+          "primary": "oklch(0.463 0.08 219)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.957 0.009 255)",
+          "secondary-foreground": "oklch(0.145 0.01 255)",
+          "muted": "oklch(0.957 0.009 255)",
+          "muted-foreground": "oklch(0.51 0.01 255)",
+          "accent": "oklch(0.957 0.009 255)",
+          "accent-foreground": "oklch(0.145 0.01 255)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.908 0.01 255)",
+          "input": "oklch(0.908 0.01 255)",
+          "ring": "oklch(0.606 0.107 213.4)",
+          "chart-1": "oklch(0.606 0.107 213.4)",
+          "chart-2": "oklch(0.606 0.236 292.7)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.7 0.18 145)",
+          "sidebar": "oklch(0.975 0.008 255)",
+          "sidebar-foreground": "oklch(0.145 0.01 255)",
+          "sidebar-primary": "oklch(0.463 0.08 219)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.957 0.009 255)",
+          "sidebar-accent-foreground": "oklch(0.145 0.01 255)",
+          "sidebar-border": "oklch(0.908 0.01 255)",
+          "sidebar-ring": "oklch(0.606 0.107 213.4)",
+          "radius": "0.625rem",
+          "brand-50": "oklch(0.97 0.008 213.4)",
+          "brand-100": "oklch(0.931 0.018 213.4)",
+          "brand-200": "oklch(0.88 0.033 213.4)",
+          "brand-300": "oklch(0.805 0.058 213.4)",
+          "brand-400": "oklch(0.698 0.091 213.4)",
+          "brand-500": "oklch(0.606 0.107 213.4)",
+          "brand-600": "oklch(0.523 0.092 213.4)",
+          "brand-700": "oklch(0.462 0.082 213.4)",
+          "brand-800": "oklch(0.403 0.071 213.4)",
+          "brand-900": "oklch(0.365 0.065 213.4)",
+          "brand-950": "oklch(0.272 0.049 213.4)",
+          "series-2": "oklch(0.606 0.236 292.7)",
+          "series-3": "oklch(0.769 0.167 70.1)",
+          "series-4": "oklch(0.645 0.244 16.4)",
+          "series-5": "oklch(0.7 0.18 145)"
+        },
+        "dark": {
+          "background": "oklch(0.168 0.014 255)",
+          "foreground": "oklch(0.985 0.005 255)",
+          "card": "oklch(0.208 0.014 255)",
+          "card-foreground": "oklch(0.985 0.005 255)",
+          "popover": "oklch(0.228 0.014 255)",
+          "popover-foreground": "oklch(0.985 0.005 255)",
+          "primary": "oklch(0.463 0.08 219)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.285 0.018 255)",
+          "secondary-foreground": "oklch(0.985 0.005 255)",
+          "muted": "oklch(0.285 0.018 255)",
+          "muted-foreground": "oklch(0.708 0.021 255)",
+          "accent": "oklch(0.285 0.018 255)",
+          "accent-foreground": "oklch(0.985 0.005 255)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.698 0.091 213.4)",
+          "chart-1": "oklch(0.606 0.107 213.4)",
+          "chart-2": "oklch(0.606 0.236 292.7)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.7 0.18 145)",
+          "sidebar": "oklch(0.19 0.016 255)",
+          "sidebar-foreground": "oklch(0.985 0.005 255)",
+          "sidebar-primary": "oklch(0.463 0.08 219)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.285 0.018 255)",
+          "sidebar-accent-foreground": "oklch(0.985 0.005 255)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.698 0.091 213.4)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/manrope\"": {}
+      }
+    },
+    {
+      "name": "theme-rosewood",
+      "title": "Rosewood theme",
+      "description": "Dark rose on tinted paper, with titles like a magazine.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/dm-sans",
+        "@fontsource-variable/newsreader"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"DM Sans Variable\", sans-serif",
+          "font-heading": "\"Newsreader Variable\", serif"
+        },
+        "light": {
+          "background": "oklch(0.966 0.014 325)",
+          "foreground": "oklch(0.195 0.019 325)",
+          "card": "oklch(0.99 0.008 325)",
+          "card-foreground": "oklch(0.195 0.019 325)",
+          "popover": "oklch(0.99 0.008 325)",
+          "popover-foreground": "oklch(0.195 0.019 325)",
+          "primary": "oklch(0.476 0.16 5.2)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.932 0.018 325)",
+          "secondary-foreground": "oklch(0.195 0.019 325)",
+          "muted": "oklch(0.932 0.018 325)",
+          "muted-foreground": "oklch(0.51 0.02 325)",
+          "accent": "oklch(0.932 0.018 325)",
+          "accent-foreground": "oklch(0.195 0.019 325)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.88 0.02 325)",
+          "input": "oklch(0.88 0.02 325)",
+          "ring": "oklch(0.643 0.202 1.1)",
+          "chart-1": "oklch(0.643 0.202 1.1)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.606 0.236 292.7)",
+          "chart-4": "oklch(0.769 0.167 70.1)",
+          "chart-5": "oklch(0.623 0.204 259.8)",
+          "sidebar": "oklch(0.95 0.016 325)",
+          "sidebar-foreground": "oklch(0.195 0.019 325)",
+          "sidebar-primary": "oklch(0.476 0.16 5.2)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.932 0.018 325)",
+          "sidebar-accent-foreground": "oklch(0.195 0.019 325)",
+          "sidebar-border": "oklch(0.88 0.02 325)",
+          "sidebar-ring": "oklch(0.643 0.202 1.1)",
+          "radius": "0.875rem",
+          "brand-50": "oklch(0.972 0.013 1.1)",
+          "brand-100": "oklch(0.936 0.03 1.1)",
+          "brand-200": "oklch(0.89 0.056 1.1)",
+          "brand-300": "oklch(0.823 0.099 1.1)",
+          "brand-400": "oklch(0.726 0.156 1.1)",
+          "brand-500": "oklch(0.643 0.202 1.1)",
+          "brand-600": "oklch(0.561 0.227 1.1)",
+          "brand-700": "oklch(0.496 0.201 1.1)",
+          "brand-800": "oklch(0.432 0.176 1.1)",
+          "brand-900": "oklch(0.389 0.138 1.1)",
+          "brand-950": "oklch(0.288 0.086 1.1)",
+          "series-2": "oklch(0.704 0.126 182.5)",
+          "series-3": "oklch(0.606 0.236 292.7)",
+          "series-4": "oklch(0.769 0.167 70.1)",
+          "series-5": "oklch(0.623 0.204 259.8)"
+        },
+        "dark": {
+          "background": "oklch(0.205 0.017 325)",
+          "foreground": "oklch(0.985 0.006 325)",
+          "card": "oklch(0.245 0.017 325)",
+          "card-foreground": "oklch(0.985 0.006 325)",
+          "popover": "oklch(0.262 0.017 325)",
+          "popover-foreground": "oklch(0.985 0.006 325)",
+          "primary": "oklch(0.514 0.16 5.2)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.315 0.022 325)",
+          "secondary-foreground": "oklch(0.985 0.006 325)",
+          "muted": "oklch(0.315 0.022 325)",
+          "muted-foreground": "oklch(0.708 0.026 325)",
+          "accent": "oklch(0.315 0.022 325)",
+          "accent-foreground": "oklch(0.985 0.006 325)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.726 0.156 1.1)",
+          "chart-1": "oklch(0.643 0.202 1.1)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.606 0.236 292.7)",
+          "chart-4": "oklch(0.769 0.167 70.1)",
+          "chart-5": "oklch(0.623 0.204 259.8)",
+          "sidebar": "oklch(0.225 0.02 325)",
+          "sidebar-foreground": "oklch(0.985 0.006 325)",
+          "sidebar-primary": "oklch(0.514 0.16 5.2)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.315 0.022 325)",
+          "sidebar-accent-foreground": "oklch(0.985 0.006 325)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.726 0.156 1.1)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/dm-sans\"": {},
+        "@import \"@fontsource-variable/newsreader\"": {},
+        "@layer base": {
+          "h1, h2": {
+            "font-family": "var(--font-heading)"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme-citrus",
+      "title": "Citrus theme",
+      "description": "Warm grays with a sharp yellow-green for highlights.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/bricolage-grotesque"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"Bricolage Grotesque Variable\", sans-serif",
+          "font-heading": "var(--font-sans)"
+        },
+        "light": {
+          "background": "oklch(0.988 0.005 65)",
+          "foreground": "oklch(0.145 0.007 65)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0.007 65)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0.007 65)",
+          "primary": "oklch(0.205 0.005 65)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.957 0.006 65)",
+          "secondary-foreground": "oklch(0.145 0.007 65)",
+          "muted": "oklch(0.957 0.006 65)",
+          "muted-foreground": "oklch(0.51 0.007 65)",
+          "accent": "oklch(0.957 0.006 65)",
+          "accent-foreground": "oklch(0.145 0.007 65)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.908 0.007 65)",
+          "input": "oklch(0.908 0.007 65)",
+          "ring": "oklch(0.607 0.149 122.9)",
+          "chart-1": "oklch(0.607 0.149 122.9)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.606 0.236 292.7)",
+          "chart-4": "oklch(0.769 0.167 70.1)",
+          "chart-5": "oklch(0.645 0.244 16.4)",
+          "sidebar": "oklch(0.975 0.005 65)",
+          "sidebar-foreground": "oklch(0.145 0.007 65)",
+          "sidebar-primary": "oklch(0.205 0.005 65)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.957 0.006 65)",
+          "sidebar-accent-foreground": "oklch(0.145 0.007 65)",
+          "sidebar-border": "oklch(0.908 0.007 65)",
+          "sidebar-ring": "oklch(0.607 0.149 122.9)",
+          "radius": "0.875rem",
+          "brand-50": "oklch(0.969 0.013 122.9)",
+          "brand-100": "oklch(0.93 0.03 122.9)",
+          "brand-200": "oklch(0.879 0.055 122.9)",
+          "brand-300": "oklch(0.803 0.099 122.9)",
+          "brand-400": "oklch(0.696 0.155 122.9)",
+          "brand-500": "oklch(0.607 0.149 122.9)",
+          "brand-600": "oklch(0.523 0.129 122.9)",
+          "brand-700": "oklch(0.463 0.114 122.9)",
+          "brand-800": "oklch(0.404 0.1 122.9)",
+          "brand-900": "oklch(0.365 0.091 122.9)",
+          "brand-950": "oklch(0.273 0.069 122.9)",
+          "series-2": "oklch(0.704 0.126 182.5)",
+          "series-3": "oklch(0.606 0.236 292.7)",
+          "series-4": "oklch(0.769 0.167 70.1)",
+          "series-5": "oklch(0.645 0.244 16.4)"
+        },
+        "dark": {
+          "background": "oklch(0.168 0.009 65)",
+          "foreground": "oklch(0.985 0.003 65)",
+          "card": "oklch(0.208 0.009 65)",
+          "card-foreground": "oklch(0.985 0.003 65)",
+          "popover": "oklch(0.228 0.009 65)",
+          "popover-foreground": "oklch(0.985 0.003 65)",
+          "primary": "oklch(0.922 0.009 65)",
+          "primary-foreground": "oklch(0.18 0.002 65)",
+          "secondary": "oklch(0.285 0.012 65)",
+          "secondary-foreground": "oklch(0.985 0.003 65)",
+          "muted": "oklch(0.285 0.012 65)",
+          "muted-foreground": "oklch(0.708 0.014 65)",
+          "accent": "oklch(0.285 0.012 65)",
+          "accent-foreground": "oklch(0.985 0.003 65)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.696 0.155 122.9)",
+          "chart-1": "oklch(0.607 0.149 122.9)",
+          "chart-2": "oklch(0.704 0.126 182.5)",
+          "chart-3": "oklch(0.606 0.236 292.7)",
+          "chart-4": "oklch(0.769 0.167 70.1)",
+          "chart-5": "oklch(0.645 0.244 16.4)",
+          "sidebar": "oklch(0.19 0.011 65)",
+          "sidebar-foreground": "oklch(0.985 0.003 65)",
+          "sidebar-primary": "oklch(0.922 0.009 65)",
+          "sidebar-primary-foreground": "oklch(0.18 0.002 65)",
+          "sidebar-accent": "oklch(0.285 0.012 65)",
+          "sidebar-accent-foreground": "oklch(0.985 0.003 65)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.696 0.155 122.9)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/bricolage-grotesque\"": {}
+      }
+    },
+    {
+      "name": "theme-console",
+      "title": "Console theme",
+      "description": "Monospace text and green highlights, like a terminal.",
+      "type": "registry:theme",
+      "dependencies": [
+        "@fontsource-variable/jetbrains-mono"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "\"JetBrains Mono Variable\", monospace",
+          "font-heading": "var(--font-sans)"
+        },
+        "light": {
+          "background": "oklch(1 0 0)",
+          "foreground": "oklch(0.145 0 0)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.145 0 0)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.145 0 0)",
+          "primary": "oklch(0.205 0 0)",
+          "primary-foreground": "oklch(0.985 0 0)",
+          "secondary": "oklch(0.97 0 0)",
+          "secondary-foreground": "oklch(0.145 0 0)",
+          "muted": "oklch(0.97 0 0)",
+          "muted-foreground": "oklch(0.51 0 0)",
+          "accent": "oklch(0.97 0 0)",
+          "accent-foreground": "oklch(0.145 0 0)",
+          "destructive": "oklch(0.577 0.245 27.3)",
+          "border": "oklch(0.922 0 0)",
+          "input": "oklch(0.922 0 0)",
+          "ring": "oklch(0.599 0.159 151.5)",
+          "chart-1": "oklch(0.599 0.159 151.5)",
+          "chart-2": "oklch(0.606 0.236 292.7)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.68 0.24 335)",
+          "sidebar": "oklch(0.985 0 0)",
+          "sidebar-foreground": "oklch(0.145 0 0)",
+          "sidebar-primary": "oklch(0.205 0 0)",
+          "sidebar-primary-foreground": "oklch(0.985 0 0)",
+          "sidebar-accent": "oklch(0.97 0 0)",
+          "sidebar-accent-foreground": "oklch(0.145 0 0)",
+          "sidebar-border": "oklch(0.922 0 0)",
+          "sidebar-ring": "oklch(0.599 0.159 151.5)",
+          "radius": "0.25rem",
+          "brand-50": "oklch(0.969 0.012 151.5)",
+          "brand-100": "oklch(0.929 0.028 151.5)",
+          "brand-200": "oklch(0.877 0.052 151.5)",
+          "brand-300": "oklch(0.8 0.092 151.5)",
+          "brand-400": "oklch(0.69 0.145 151.5)",
+          "brand-500": "oklch(0.599 0.159 151.5)",
+          "brand-600": "oklch(0.516 0.138 151.5)",
+          "brand-700": "oklch(0.456 0.122 151.5)",
+          "brand-800": "oklch(0.398 0.107 151.5)",
+          "brand-900": "oklch(0.36 0.097 151.5)",
+          "brand-950": "oklch(0.269 0.073 151.5)",
+          "series-2": "oklch(0.606 0.236 292.7)",
+          "series-3": "oklch(0.769 0.167 70.1)",
+          "series-4": "oklch(0.645 0.244 16.4)",
+          "series-5": "oklch(0.68 0.24 335)"
+        },
+        "dark": {
+          "background": "oklch(0.145 0 0)",
+          "foreground": "oklch(0.985 0 0)",
+          "card": "oklch(0.185 0 0)",
+          "card-foreground": "oklch(0.985 0 0)",
+          "popover": "oklch(0.205 0 0)",
+          "popover-foreground": "oklch(0.985 0 0)",
+          "primary": "oklch(0.922 0 0)",
+          "primary-foreground": "oklch(0.18 0 0)",
+          "secondary": "oklch(0.269 0 0)",
+          "secondary-foreground": "oklch(0.985 0 0)",
+          "muted": "oklch(0.269 0 0)",
+          "muted-foreground": "oklch(0.708 0 0)",
+          "accent": "oklch(0.269 0 0)",
+          "accent-foreground": "oklch(0.985 0 0)",
+          "destructive": "oklch(0.704 0.191 22.2)",
+          "border": "oklch(1 0 0 / 12%)",
+          "input": "oklch(1 0 0 / 15%)",
+          "ring": "oklch(0.69 0.145 151.5)",
+          "chart-1": "oklch(0.599 0.159 151.5)",
+          "chart-2": "oklch(0.606 0.236 292.7)",
+          "chart-3": "oklch(0.769 0.167 70.1)",
+          "chart-4": "oklch(0.645 0.244 16.4)",
+          "chart-5": "oklch(0.68 0.24 335)",
+          "sidebar": "oklch(0.17 0 0)",
+          "sidebar-foreground": "oklch(0.985 0 0)",
+          "sidebar-primary": "oklch(0.922 0 0)",
+          "sidebar-primary-foreground": "oklch(0.18 0 0)",
+          "sidebar-accent": "oklch(0.269 0 0)",
+          "sidebar-accent-foreground": "oklch(0.985 0 0)",
+          "sidebar-border": "oklch(1 0 0 / 12%)",
+          "sidebar-ring": "oklch(0.69 0.145 151.5)"
+        }
+      },
+      "css": {
+        "@import \"@fontsource-variable/jetbrains-mono\"": {}
+      }
     }
   ]
 }

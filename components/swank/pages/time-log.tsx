@@ -125,7 +125,7 @@ export function TimeLog() {
       variant="inset"
       sidebar={
         <AppSidebar
-          workspace={{ name: "Two Desks Studio", mark: <Timer />, tint: "bg-indigo-600" }}
+          workspace={{ name: "Two Desks Studio", mark: <Timer />, tint: "bg-brand-600" }}
           sections={sections}
           active={active}
           onSelect={setActive}
@@ -211,7 +211,7 @@ export function TimeLog() {
                                   <button
                                     type="button"
                                     onClick={() => setEditing(item)}
-                                    className="min-w-0 flex-1 rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                    className="min-w-0 flex-1 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                                   >
                                     <span className="block truncate font-medium">{item.what}</span>
                                     <span className="block truncate text-xs text-muted-foreground">{item.client}</span>

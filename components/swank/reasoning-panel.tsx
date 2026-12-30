@@ -40,7 +40,7 @@ export function ReasoningPanel({ steps, step: given, speed = 1500, finished = fa
         onClick={() => setPick(!open)}
         className="group -mx-2 flex min-h-8 items-center gap-2 rounded-lg px-2 text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <Brain aria-hidden className={cn("size-4 transition-colors", working && "text-blue-600 dark:text-blue-400")} />
+        <Brain aria-hidden className={cn("size-4 transition-colors", working && "text-brand-600 dark:text-brand-400")} />
         <span className="flex gap-1 font-medium tabular-nums">
           {working ? <ShimmerText>Thinking</ShimmerText> : "Thought"} <span>for {clock(Math.max(1, seconds))}</span>
         </span>
@@ -60,7 +60,7 @@ export function ReasoningPanel({ steps, step: given, speed = 1500, finished = fa
             >
               {i < all.length - 1 && <span aria-hidden className="absolute top-6 bottom-0.5 left-[7.5px] w-px bg-border" />}
               <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center text-muted-foreground [&_svg]:size-3.5">
-                {working && i === step ? <Spinner className="text-blue-600 dark:text-blue-400" /> : (item.icon ?? <Check />)}
+                {working && i === step ? <Spinner className="text-brand-600 dark:text-brand-400" /> : (item.icon ?? <Check />)}
               </span>
               <div className="min-w-0">
                 <p className={cn("leading-5 transition-colors duration-300", working && i === step ? "font-medium" : "text-foreground/85")}>{item.label}</p>

@@ -46,7 +46,7 @@ export default function Demo() {
                   setSelected((old) => (add ? (old.includes(item.id) ? old.filter((id) => id !== item.id) : [...old, item.id]) : [item.id]))
                 }
                 onMove={(x, y) => move(item.id, x, y)}
-                className="rounded-[6px]"
+                className="rounded-sm"
               >
                 <Shot number={i + 1} photo={item.photo} text={item.text} crop={item.crop} />
               </CanvasObject>

@@ -67,7 +67,7 @@ export function ModelList({ models, value, onValueChange, effort, onEffortChange
               onFocus={() => setOver(model.name)}
               onClick={() => onValueChange(model.name)}
               className={cn(
-                "flex w-full items-center gap-3 rounded-[10px] px-2.5 py-2 text-left transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
+                "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50",
                 on && "bg-muted/70"
               )}
             >
@@ -79,13 +79,13 @@ export function ModelList({ models, value, onValueChange, effort, onEffortChange
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-1.5 leading-4.5 font-medium">
                   {model.name}
-                  {model.tag && <span className="rounded-full bg-blue-500/12 px-1.5 text-[11px] leading-4 text-blue-700 dark:text-blue-300">{model.tag}</span>}
+                  {model.tag && <span className="rounded-full bg-brand-500/12 px-1.5 text-[11px] leading-4 text-brand-700 dark:text-brand-300">{model.tag}</span>}
                 </span>
                 <span className="block truncate text-xs leading-4.5 text-muted-foreground">{model.detail}</span>
               </span>
               <Check
                 aria-hidden
-                className={cn("size-4 shrink-0 text-blue-600 transition-[opacity,scale] duration-200 motion-reduce:transition-none dark:text-blue-400", !on && "scale-50 opacity-0")}
+                className={cn("size-4 shrink-0 text-brand-600 transition-[opacity,scale] duration-200 motion-reduce:transition-none dark:text-brand-400", !on && "scale-50 opacity-0")}
               />
             </button>
           )

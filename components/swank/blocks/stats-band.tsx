@@ -52,7 +52,7 @@ export function StatsBand({
         {!plain && (
           <div
             aria-hidden
-            className="absolute inset-0 -z-10 bg-[radial-gradient(50%_80%_at_85%_0%,--alpha(var(--color-blue-500)/45%),transparent),radial-gradient(40%_70%_at_10%_110%,--alpha(var(--color-violet-500)/40%),transparent)]"
+            className="absolute inset-0 -z-10 bg-[radial-gradient(50%_80%_at_85%_0%,--alpha(var(--brand-500)/45%),transparent),radial-gradient(40%_70%_at_10%_110%,--alpha(var(--color-violet-500)/40%),transparent)]"
           />
         )}
         <h2 className="max-w-xl text-3xl leading-[1.12] font-semibold tracking-[-0.035em] text-balance sm:text-4xl">{title}</h2>

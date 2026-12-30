@@ -89,7 +89,7 @@ export function Planner() {
         className="flex shrink-0 flex-col gap-3 lg:gap-5 border-border/70 bg-sidebar p-4 max-lg:border-b lg:w-72 lg:overflow-y-auto lg:border-r"
       >
         <header className="flex items-center gap-2">
-          <span aria-hidden className="flex size-6 items-center justify-center rounded-[7px] bg-fuchsia-600 text-white">
+          <span aria-hidden className="flex size-6 items-center justify-center rounded-md bg-fuchsia-600 text-white">
             <CalendarRange className="size-3.5" />
           </span>
           <h1 className="text-sm font-medium">My week</h1>

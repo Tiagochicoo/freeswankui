@@ -105,7 +105,7 @@ export function TwoFactorSetup({ uri, secret, backupCodes, onVerify, onDone, cla
                 type="button"
                 aria-expanded={byHand}
                 onClick={() => setByHand(!byHand)}
-                className="cursor-pointer rounded text-muted-foreground underline decoration-foreground/25 underline-offset-3 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="cursor-pointer rounded-sm text-muted-foreground underline decoration-foreground/25 underline-offset-3 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 I can't scan it
               </button>

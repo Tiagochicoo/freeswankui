@@ -22,7 +22,7 @@ export function PricingMatrix({
             <tr className="border-b border-border/70">
               <th className="w-[34%] p-5 align-bottom font-normal text-muted-foreground">Compare the plans</th>
               {plans.map((plan) => (
-                <th key={plan.name} scope="col" className={cn("p-5 font-normal", plan.best && "bg-blue-500/6")}>
+                <th key={plan.name} scope="col" className={cn("p-5 font-normal", plan.best && "bg-brand-500/6")}>
                   <span className="font-semibold">{plan.name}</span>
                   <span className="mt-0.5 block text-muted-foreground">{plan.price}</span>
                   <ActionLink href={plan.action.href} tone={plan.best ? "solid" : "outline"} className="mt-4 h-9 w-full px-3 text-[13px]">
@@ -46,9 +46,9 @@ export function PricingMatrix({
                     {row.hint && <span className="block text-[13px] text-muted-foreground">{row.hint}</span>}
                   </th>
                   {row.values.map((value, i) => (
-                    <td key={plans[i].name} className={cn("px-5 py-3.5 tabular-nums", plans[i].best && "bg-blue-500/6")}>
+                    <td key={plans[i].name} className={cn("px-5 py-3.5 tabular-nums", plans[i].best && "bg-brand-500/6")}>
                       {value === true ? (
-                        <Check aria-label="Included" className="size-4.5 text-blue-600 dark:text-blue-400" />
+                        <Check aria-label="Included" className="size-4.5 text-brand-600 dark:text-brand-400" />
                       ) : value === false ? (
                         <Minus aria-label="Not included" className="size-4 text-muted-foreground/50" />
                       ) : (

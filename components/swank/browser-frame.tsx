@@ -98,8 +98,8 @@ export function BrowserFrame({
             <span className="truncate">{url}</span>
           </span>
           <Share className="hidden size-4 sm:block" />
-          <span className="hidden size-5 rounded-full bg-linear-to-br from-indigo-400 to-indigo-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] sm:block" />
-          <span className={cn("absolute bottom-0 left-0 h-0.5 bg-indigo-500 transition-[width,opacity] duration-700 ease-out motion-reduce:transition-none", loading ? "w-4/5" : "w-full opacity-0")} />
+          <span className="hidden size-5 rounded-full bg-linear-to-br from-brand-400 to-brand-600 shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] sm:block" />
+          <span className={cn("absolute bottom-0 left-0 h-0.5 bg-brand-500 transition-[width,opacity] duration-700 ease-out motion-reduce:transition-none", loading ? "w-4/5" : "w-full opacity-0")} />
         </div>
       </div>
       <div id={`${id}-page`} role={live ? "tabpanel" : undefined} aria-label={live ? list[active]?.title : undefined} className="min-h-0 flex-1">

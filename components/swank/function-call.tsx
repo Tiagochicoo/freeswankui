@@ -50,7 +50,7 @@ export function FunctionCall({
           <span className="flex items-center gap-2 [&_svg]:size-3.5">
             {call.state === "running" ? <ElapsedTime from={call.seconds} /> : `${call.seconds}s`}
             {call.state === "running" ? (
-              <Spinner label="Running" className="text-blue-600 dark:text-blue-400" />
+              <Spinner label="Running" className="text-brand-600 dark:text-brand-400" />
             ) : call.state === "done" ? (
               <Check aria-label="Done" className="text-emerald-600 dark:text-emerald-400" />
             ) : (

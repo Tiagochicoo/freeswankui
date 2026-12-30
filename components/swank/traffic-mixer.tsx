@@ -7,7 +7,7 @@ import { SegmentedControl } from "@/components/swank/segmented-control"
 import { cn } from "@/lib/utils"
 
 export type RouterModel = { name: string; /** Cents per thousand requests. */ price: number; /** 0 to 100 */ quality: number; ms: number }
-const ink = ["text-blue-600 dark:text-blue-400", "text-violet-600 dark:text-violet-400", "text-emerald-600 dark:text-emerald-400", "text-amber-600 dark:text-amber-400"]
+const ink = ["text-brand-600 dark:text-brand-400", "text-violet-600 dark:text-violet-400", "text-emerald-600 dark:text-emerald-400", "text-amber-600 dark:text-amber-400"]
 
 type Goal = "Cost" | "Balanced" | "Quality"
 

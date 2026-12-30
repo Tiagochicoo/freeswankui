@@ -25,8 +25,8 @@ const fileTones: Record<string, string> = {
   pdf: "bg-red-600",
   csv: "bg-emerald-600",
   xlsx: "bg-emerald-600",
-  doc: "bg-blue-600",
-  docx: "bg-blue-600",
+  doc: "bg-brand-600",
+  docx: "bg-brand-600",
   png: "bg-violet-600",
   jpg: "bg-violet-600",
   mp4: "bg-orange-600",
@@ -83,7 +83,7 @@ export function Dropzone({ files, onAdd, onRemove, onRetry, hint = "Any file up 
         }}
         className={cn(
           "flex cursor-pointer flex-col items-center rounded-2xl border border-dashed border-foreground/25 bg-muted/30 px-4 py-6 text-center transition-[background-color,border-color,scale] duration-200 hover:border-foreground/40 hover:bg-muted/60 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring has-disabled:pointer-events-none has-disabled:opacity-50 motion-reduce:transition-none",
-          over && "scale-[1.01] border-blue-600 bg-blue-500/8 dark:border-blue-400"
+          over && "scale-[1.01] border-brand-600 bg-brand-500/8 dark:border-brand-400"
         )}
       >
         <input
@@ -102,7 +102,7 @@ export function Dropzone({ files, onAdd, onRemove, onRetry, hint = "Any file up 
           aria-hidden
           className={cn(
             "mb-3 flex size-10 items-center justify-center rounded-xl bg-background bg-linear-to-b from-foreground/0 to-foreground/4 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_10px_-3px_rgb(0_0_0/0.12)] ring-1 ring-foreground/10 transition-transform duration-300 ease-[cubic-bezier(0.2,1.5,0.4,1)] motion-reduce:transition-none dark:bg-input/40",
-            over && "-translate-y-1.5 text-blue-600 dark:text-blue-400"
+            over && "-translate-y-1.5 text-brand-600 dark:text-brand-400"
           )}
         >
           <Upload className="size-4" />
@@ -149,7 +149,7 @@ export function Dropzone({ files, onAdd, onRemove, onRetry, hint = "Any file up 
                             className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-foreground/10"
                           >
                             <span
-                              className="block h-full rounded-full bg-blue-600 transition-[width] duration-300 motion-reduce:transition-none dark:bg-blue-500"
+                              className="block h-full rounded-full bg-brand-600 transition-[width] duration-300 motion-reduce:transition-none dark:bg-brand-500"
                               style={{ width: `${file.progress}%` }}
                             />
                           </span>

@@ -105,7 +105,7 @@ export function AssignTasks({
               {...zone(agent.name, full, () => dragging && onAssign(dragging, agent.name))}
               className={cn(
                 "rounded-2xl bg-card p-3 shadow-xs ring-1 ring-border/70 transition-[box-shadow,opacity]",
-                over === agent.name && "ring-2 ring-blue-500",
+                over === agent.name && "ring-2 ring-brand-500",
                 dragging && full && "opacity-50"
               )}
             >

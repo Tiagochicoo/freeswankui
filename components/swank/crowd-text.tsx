@@ -30,7 +30,7 @@ export function CrowdText({ text, people = crew, className, style, ...props }: O
             style={{ left: `${50 + Math.cos(angle) * 52}%`, top: `${46 + Math.sin(angle) * 78}%`, animationDuration: `${5 + i * 1.3}s`, animationDelay: `${-i * 1.7}s` }}
           >
             <svg viewBox="0 0 20 20" className="size-5" style={{ color }}><path d="M3.400 2.300c-.7-.3-1.400.4-1.100 1.100l5 13.300c.3.8 1.400.8 1.700 0l1.900-5a1 1 0 0 1 .6-.6l5-1.900c.8-.3.8-1.400 0-1.700Z" fill="currentColor" stroke="white" strokeWidth="1.500" strokeLinejoin="round" /></svg>
-            <span className={cn("block w-max rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium tracking-normal text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_2px_8px_-1px_rgb(0_0_0/0.3)]", inward ? "ml-1 -translate-x-full rounded-tr-[5px]" : "ml-3 rounded-tl-[5px]")} style={{ background: `color-mix(in oklab, ${color}, black 18%)` }}>{name}</span>
+            <span className={cn("block w-max rounded-full px-2 py-0.5 text-[11px] leading-4 font-medium tracking-normal text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_2px_8px_-1px_rgb(0_0_0/0.3)]", inward ? "ml-1 -translate-x-full rounded-tr-[min(5px,var(--radius,5px))]" : "ml-3 rounded-tl-[min(5px,var(--radius,5px))]")} style={{ background: `color-mix(in oklab, ${color}, black 18%)` }}>{name}</span>
           </span>
         )
       })}

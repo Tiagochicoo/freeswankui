@@ -47,7 +47,7 @@ export function ClashRadar({
         <span aria-hidden className="absolute inset-x-0 top-1/2 h-px bg-border/70" />
         <span
           aria-hidden
-          className="absolute inset-0 animate-spin rounded-full bg-[conic-gradient(transparent_75%,var(--color-blue-500))] opacity-20 [animation-duration:5s] motion-reduce:hidden"
+          className="absolute inset-0 animate-spin rounded-full bg-[conic-gradient(transparent_75%,var(--brand-500))] opacity-20 [animation-duration:5s] motion-reduce:hidden"
         />
         {clashes.map((item) => {
           const r = 46 * (1 - item.near) + 3

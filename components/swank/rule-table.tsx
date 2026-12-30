@@ -83,7 +83,7 @@ export function RuleTable({
             <li
               key={row.id}
               aria-current={row === hit || undefined}
-              className={cn("border-t border-border/70 px-4 py-3 transition-colors first:border-t-0", row === hit && "bg-blue-500/8")}
+              className={cn("border-t border-border/70 px-4 py-3 transition-colors first:border-t-0", row === hit && "bg-brand-500/8")}
             >
               <p className="flex items-center justify-between">
                 <span className="text-xs text-muted-foreground tabular-nums">Rule {i + 1}</span>
@@ -121,7 +121,7 @@ export function RuleTable({
               <tr
                 key={row.id}
                 aria-current={row === hit || undefined}
-                className={cn("border-t border-border/70 transition-colors", row === hit && "bg-blue-500/8")}
+                className={cn("border-t border-border/70 transition-colors", row === hit && "bg-brand-500/8")}
               >
                 <td className="h-11 pl-4 text-muted-foreground tabular-nums">{i + 1}</td>
                 {columns.map((column) => (

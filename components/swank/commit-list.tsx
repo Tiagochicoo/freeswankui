@@ -25,12 +25,12 @@ export function CommitList({ commits, className }: { commits: TrailCommit[]; cla
     <ol className={cn("w-full text-[13px]", className)}>
       {commits.map((commit, i) => (
         <li key={commit.id} className="relative pl-7">
-          {i < commits.length - 1 && <span aria-hidden className="absolute top-5 -bottom-2.5 left-[7px] w-0.5 bg-blue-500/50" />}
+          {i < commits.length - 1 && <span aria-hidden className="absolute top-5 -bottom-2.5 left-[7px] w-0.5 bg-brand-500/50" />}
           <span
             aria-hidden
             className={cn(
-              "absolute top-3 left-0.5 size-3 rounded-full border-2 border-blue-500 bg-background transition-colors",
-              open === commit.id && "bg-blue-500"
+              "absolute top-3 left-0.5 size-3 rounded-full border-2 border-brand-500 bg-background transition-colors",
+              open === commit.id && "bg-brand-500"
             )}
           />
           <button

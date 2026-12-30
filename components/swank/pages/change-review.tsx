@@ -416,7 +416,7 @@ export function ChangeReview() {
                               const number = line.now ?? line.old ?? 0
                               return line.kind === "gap" ? (
                                 <tr key={i}>
-                                  <td colSpan={3} className="bg-blue-500/6 px-3 py-1 text-[11px] text-muted-foreground">
+                                  <td colSpan={3} className="bg-brand-500/6 px-3 py-1 text-[11px] text-muted-foreground">
                                     {line.text}
                                   </td>
                                 </tr>
@@ -434,7 +434,7 @@ export function ChangeReview() {
                                             setWriting({ path: file.path, line: number })
                                             setText("")
                                           }}
-                                          className="absolute top-0 -right-2 flex size-5 items-center justify-center rounded-md bg-blue-600 text-white opacity-0 outline-none group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+                                          className="absolute top-0 -right-2 flex size-5 items-center justify-center rounded-md bg-brand-600 text-white opacity-0 outline-none group-hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
                                         >
                                           <Plus className="size-3" />
                                         </button>
@@ -483,7 +483,7 @@ export function ChangeReview() {
                     <button
                       type="button"
                       onClick={() => jump(entry.path)}
-                      className="mt-1 rounded font-mono text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                      className="mt-1 rounded-sm font-mono text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {entry.path}, line {entry.line}
                     </button>

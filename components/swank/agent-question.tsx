@@ -145,7 +145,7 @@ export function AgentQuestion({
               onFocus={() => setOver(i)}
               onClick={() => press(i)}
               className={cn(
-                "flex w-full cursor-pointer items-start gap-3 rounded-[10px] px-2.5 py-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "flex w-full cursor-pointer items-start gap-3 rounded-lg px-2.5 py-2 text-left transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
                 on ? "bg-muted" : over === i ? "bg-muted/60" : ""
               )}
             >

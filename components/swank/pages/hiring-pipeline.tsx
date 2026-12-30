@@ -284,7 +284,7 @@ export function HiringPipeline() {
                   <span
                     className={cn(
                       "mt-2.5 flex items-center gap-1.5 text-xs",
-                      next(person)!.when.startsWith("Today") ? "font-medium text-blue-700 dark:text-blue-300" : "text-muted-foreground"
+                      next(person)!.when.startsWith("Today") ? "font-medium text-brand-700 dark:text-brand-300" : "text-muted-foreground"
                     )}
                   >
                     <CalendarDays aria-hidden className="size-3.5 shrink-0" />
@@ -331,7 +331,7 @@ export function HiringPipeline() {
                       aria-label={`Move to ${stage.title}`}
                       aria-current={i === at ? "step" : undefined}
                       onClick={() => patch(current.id, { column: stage.id })}
-                      className="block w-full rounded py-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="block w-full rounded-sm py-2 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <span className={cn("block h-1.5 rounded-full", i <= at ? "bg-emerald-600 dark:bg-emerald-500" : "bg-foreground/10")} />
                     </button>

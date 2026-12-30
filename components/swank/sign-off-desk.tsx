@@ -83,7 +83,7 @@ export function SignOffDesk({
                   <CornerUpLeft aria-label="Sent back" className="size-3.5 text-amber-700 dark:text-amber-400" />
                 )
               ) : (
-                <span aria-hidden className="size-1.5 rounded-full bg-blue-600 dark:bg-blue-500" />
+                <span aria-hidden className="size-1.5 rounded-full bg-brand-600 dark:bg-brand-500" />
               )}
             </button>
           ))}

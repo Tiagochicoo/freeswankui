@@ -167,7 +167,7 @@ export function FlowCanvas<Node extends FlowNode>({
                 className={cn("transition-[stroke]", line.tone && line.tone !== "gray" ? tones[line.tone].stroke : "[stroke:color-mix(in_oklab,var(--foreground)_30%,var(--background))]")}
               />
               {line.live && (
-                <circle r="3" className="fill-blue-500 motion-reduce:hidden">
+                <circle r="3" className="fill-brand-500 motion-reduce:hidden">
                   <animateMotion dur="1.800s" repeatCount="indefinite" path={line.path} />
                 </circle>
               )}
@@ -253,7 +253,7 @@ export function FlowBox({
     <div
       className={cn(
         "flex h-full min-h-[inherit] flex-col justify-center rounded-xl bg-card px-3 py-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_1px_2px_rgb(0_0_0/0.05),0_5px_12px_-7px_rgb(0_0_0/0.15)] ring-1 ring-border transition-shadow",
-        active && "ring-2 ring-blue-500",
+        active && "ring-2 ring-brand-500",
         className
       )}
     >

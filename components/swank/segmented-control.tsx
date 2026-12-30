@@ -33,14 +33,14 @@ export function SegmentedControl<T extends string>({ label, options, value, onVa
       role="radiogroup"
       aria-label={label}
       className={cn(
-        "relative isolate inline-flex h-8 items-center gap-0.5 rounded-[9px] bg-foreground/[0.055] p-0.5 inset-shadow-[0_1px_2px_rgb(0_0_0/0.05)] dark:bg-white/8 dark:inset-shadow-[0_1px_2px_rgb(0_0_0/0.3)]",
+        "relative isolate inline-flex h-8 items-center gap-0.5 rounded-lg bg-foreground/[0.055] p-0.5 inset-shadow-[0_1px_2px_rgb(0_0_0/0.05)] dark:bg-white/8 dark:inset-shadow-[0_1px_2px_rgb(0_0_0/0.3)]",
         className
       )}
     >
       {thumb && (
         <span
           aria-hidden
-          className="absolute inset-y-0.5 -z-10 rounded-[7px] bg-background shadow-[0_1px_1px_rgb(0_0_0/0.05),0_2px_4px_rgb(0_0_0/0.08)] ring-1 ring-foreground/7 transition-[left,width] duration-250 ease-[cubic-bezier(0.25,1.15,0.5,1)] motion-reduce:transition-none dark:bg-white/16 dark:shadow-[0_1px_3px_rgb(0_0_0/0.4)] dark:ring-white/6 dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.08)]"
+          className="absolute inset-y-0.5 -z-10 rounded-md bg-background shadow-[0_1px_1px_rgb(0_0_0/0.05),0_2px_4px_rgb(0_0_0/0.08)] ring-1 ring-foreground/7 transition-[left,width] duration-250 ease-[cubic-bezier(0.25,1.15,0.5,1)] motion-reduce:transition-none dark:bg-white/16 dark:shadow-[0_1px_3px_rgb(0_0_0/0.4)] dark:ring-white/6 dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.08)]"
           style={thumb}
         />
       )}
@@ -49,7 +49,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onVa
         return (
           <label
             key={item.value}
-            className="relative flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-[7px] px-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors select-none hover:text-foreground has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring has-disabled:pointer-events-none has-disabled:opacity-45 before:absolute before:inset-x-0 before:-inset-y-0.5 pointer-coarse:before:-inset-y-1.5 [&_svg]:size-3.5"
+            className="relative flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors select-none hover:text-foreground has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring has-disabled:pointer-events-none has-disabled:opacity-45 before:absolute before:inset-x-0 before:-inset-y-0.5 pointer-coarse:before:-inset-y-1.5 [&_svg]:size-3.5"
           >
             <input
               type="radio"

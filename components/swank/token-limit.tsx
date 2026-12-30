@@ -33,9 +33,9 @@ export function TokenLimit({ runs, limit, className }: { runs: TokenRun[]; limit
             onMouseEnter={() => setOver(run)}
             className={cn("flex h-full flex-1 flex-col justify-end transition-opacity", over && over !== run && "opacity-35")}
           >
-            {run.tokens > limit && <span className="rounded-t-[4px] bg-pink-500" style={{ height: `${((run.tokens - limit) / max) * 100}%` }} />}
+            {run.tokens > limit && <span className="rounded-t-[min(4px,var(--radius,4px))] bg-pink-500" style={{ height: `${((run.tokens - limit) / max) * 100}%` }} />}
             <span
-              className={cn(run.tokens <= limit && "rounded-t-[4px]", tones[order[models.indexOf(run.model) % 3]].solid)}
+              className={cn(run.tokens <= limit && "rounded-t-[min(4px,var(--radius,4px))]", tones[order[models.indexOf(run.model) % 3]].solid)}
               style={{ height: `${(Math.min(run.tokens, limit) / max) * 100}%` }}
             />
           </span>

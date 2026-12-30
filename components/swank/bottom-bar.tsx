@@ -106,7 +106,7 @@ export function BottomBar({ label, items, value, onValueChange, action, fixed, c
               type="button"
               aria-label={action.label}
               onClick={action.onPress}
-              className="flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-primary bg-linear-to-b from-white/15 to-white/0 text-primary-foreground shadow-[0_2px_4px_rgb(0_0_0/0.15),0_8px_18px_-4px_rgb(0_0_0/0.35)] inset-shadow-[0_1px_0_rgb(255_255_255/0.2)] outline-none transition-[scale,background-color] duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-92 motion-reduce:transition-none dark:from-white/70 [&_svg]:size-5"
+              className="flex size-12 cursor-pointer touch-manipulation items-center justify-center rounded-full bg-primary bg-linear-to-b from-white/15 to-white/0 text-primary-foreground shadow-[0_2px_4px_rgb(0_0_0/0.15),0_8px_18px_-4px_rgb(0_0_0/0.35)] inset-shadow-[0_1px_0_rgb(255_255_255/0.2)] outline-none transition-[scale,background-color] duration-200 hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-92 motion-reduce:transition-none [&_svg]:size-5"
             >
               {action.icon}
             </button>

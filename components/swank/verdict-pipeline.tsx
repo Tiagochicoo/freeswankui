@@ -32,7 +32,7 @@ export function VerdictPipeline({ stages, className }: { stages: VerdictStage[];
                   aria-hidden
                   className={cn(
                     "h-0.5 flex-1 rounded-full",
-                    i === 0 ? "opacity-0" : stages[i - 1].state === "done" ? "bg-blue-600 dark:bg-blue-500" : "bg-border"
+                    i === 0 ? "opacity-0" : stages[i - 1].state === "done" ? "bg-brand-600 dark:bg-brand-500" : "bg-border"
                   )}
                 />
                 <button
@@ -43,9 +43,9 @@ export function VerdictPipeline({ stages, className }: { stages: VerdictStage[];
                   className={cn(
                     "relative mx-1 flex size-10 @xl:mx-2 @xl:size-11 shrink-0 items-center justify-center rounded-2xl ring-1 transition-[background-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4.5",
                     passed
-                      ? "bg-blue-600 text-white ring-blue-600 dark:bg-blue-500 dark:ring-blue-500"
+                      ? "bg-brand-600 text-white ring-brand-600 dark:bg-brand-500 dark:ring-brand-500"
                       : stage.state === "running"
-                        ? "text-blue-600 ring-2 ring-blue-500 dark:text-blue-400"
+                        ? "text-brand-600 ring-2 ring-brand-500 dark:text-brand-400"
                         : stage.state === "stopped"
                           ? "bg-red-600 text-white ring-red-600"
                           : "text-muted-foreground ring-border",
@@ -58,7 +58,7 @@ export function VerdictPipeline({ stages, className }: { stages: VerdictStage[];
                   aria-hidden
                   className={cn(
                     "h-0.5 flex-1 rounded-full",
-                    i === stages.length - 1 ? "opacity-0" : passed ? "bg-blue-600 dark:bg-blue-500" : "bg-border"
+                    i === stages.length - 1 ? "opacity-0" : passed ? "bg-brand-600 dark:bg-brand-500" : "bg-border"
                   )}
                 />
               </div>

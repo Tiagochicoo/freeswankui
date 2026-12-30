@@ -93,7 +93,7 @@ export function ProductShowcase({
           <span className="text-xl font-medium tabular-nums">{money(product.price)}</span>
           <a
             href="#reviews"
-            className="flex items-center gap-1.5 rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="flex items-center gap-1.5 rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Star aria-hidden className="size-4 fill-amber-400 text-amber-400" />
             <span className="tabular-nums">{product.rating}</span> from {product.reviews} reviews
@@ -175,7 +175,7 @@ export function ProductShowcase({
             }}
             className={cn(
               "flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl px-4 font-medium transition-[background-color,scale] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-99",
-              added ? "bg-emerald-600 text-white" : "bg-foreground text-background hover:bg-foreground/88"
+              added ? "bg-emerald-600 text-white" : "bg-primary text-primary-foreground hover:bg-primary/85"
             )}
           >
             {added ? (

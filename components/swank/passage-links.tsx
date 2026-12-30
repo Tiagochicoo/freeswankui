@@ -66,7 +66,7 @@ export function PassageLinks({ text, fields, className }: { text: string; fields
               data-from={part.name}
               onMouseEnter={() => setOver(part.name)}
               onMouseLeave={() => setOver(undefined)}
-              className={cn("rounded-sm bg-blue-500/15 px-0.5 text-foreground transition-colors", over === part.name && "bg-blue-500/35")}
+              className={cn("rounded-sm bg-brand-500/15 px-0.5 text-foreground transition-colors", over === part.name && "bg-brand-500/35")}
             >
               {part.from}
             </mark>
@@ -83,7 +83,7 @@ export function PassageLinks({ text, fields, className }: { text: string; fields
             onMouseLeave={() => setOver(undefined)}
             className={cn(
               "relative z-10 rounded-xl bg-card px-3 py-2 shadow-xs ring-1 ring-border/70 transition-shadow",
-              over === field.name && "ring-blue-500"
+              over === field.name && "ring-brand-500"
             )}
           >
             <dt className="flex justify-between text-xs text-muted-foreground">
@@ -108,7 +108,7 @@ export function PassageLinks({ text, fields, className }: { text: string; fields
           />
         ))}
         {lines.map((line) => (
-          <circle key={line.name} cx={line.x - 1} cy={line.y} r="3" className="fill-blue-600 transition-opacity dark:fill-blue-500" opacity={!over || over === line.name ? 1 : 0.2} />
+          <circle key={line.name} cx={line.x - 1} cy={line.y} r="3" className="fill-brand-600 transition-opacity dark:fill-brand-500" opacity={!over || over === line.name ? 1 : 0.2} />
         ))}
       </svg>
     </div>

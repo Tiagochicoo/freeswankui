@@ -32,7 +32,7 @@ export function AnswerControls({ state, onStop, onResume, onRetry, onSend, queue
         <div role="status" className="flex h-10 items-center gap-2">
           {running ? (
             <>
-              <Spinner className="size-3.5 text-blue-600 dark:text-blue-400" />
+              <Spinner className="size-3.5 text-brand-600 dark:text-brand-400" />
               <ShimmerText>Working</ShimmerText>
             </>
           ) : state === "failed" ? (

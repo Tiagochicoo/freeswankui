@@ -81,7 +81,7 @@ export function TeamGantt({
                         className={cn("absolute inset-y-0 overflow-hidden rounded-full bg-card ring-1 ring-foreground/15 ring-inset", item.late && "rounded-r-none")}
                         style={{ left: `${(item.start / weeks) * 100}%`, width: `${((item.end - item.start) / weeks) * 100}%` }}
                       >
-                        <span className="absolute inset-y-0 left-0 bg-blue-500/70" style={{ width: `${item.progress * 100}%` }} />
+                        <span className="absolute inset-y-0 left-0 bg-brand-500/70" style={{ width: `${item.progress * 100}%` }} />
                       </span>
                     </span>
                   </li>
@@ -90,19 +90,19 @@ export function TeamGantt({
                   {item.late && (
                     <span
                       aria-hidden
-                      className="absolute inset-y-0 rounded-r-[10px] border border-l-0 border-dashed border-amber-500 bg-amber-500/12"
+                      className="absolute inset-y-0 rounded-r-lg border border-l-0 border-dashed border-amber-500 bg-amber-500/12"
                       style={{ left: `${(item.end / weeks) * 100}%`, width: `${(item.late / weeks) * 100}%` }}
                     />
                   )}
                   <span
                     title={`${item.title}, ${Math.round(item.progress * 100)}% done${item.late ? `, ${item.late} weeks late` : ""}`}
                     className={cn(
-                      "absolute inset-y-0 flex items-center gap-2 overflow-hidden rounded-[10px] bg-card px-2.5 shadow-xs ring-1 ring-border ring-inset",
+                      "absolute inset-y-0 flex items-center gap-2 overflow-hidden rounded-lg bg-card px-2.5 shadow-xs ring-1 ring-border ring-inset",
                       item.late && "rounded-r-none"
                     )}
                     style={{ left: `${(item.start / weeks) * 100}%`, width: `${((item.end - item.start) / weeks) * 100}%` }}
                   >
-                    <span aria-hidden className="absolute inset-y-0 left-0 bg-blue-500/15" style={{ width: `${item.progress * 100}%` }} />
+                    <span aria-hidden className="absolute inset-y-0 left-0 bg-brand-500/15" style={{ width: `${item.progress * 100}%` }} />
                     <AgentMark name={item.agent} className="relative" />
                     <span className="relative truncate font-medium">{item.title}</span>
                     {item.late && <span className="relative ml-auto shrink-0 text-xs text-amber-800 dark:text-amber-400">+{item.late}w</span>}

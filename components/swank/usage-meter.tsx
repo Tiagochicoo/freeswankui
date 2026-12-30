@@ -5,7 +5,7 @@ import { Sparkline } from "@/components/swank/sparkline"
 import { cn } from "@/lib/utils"
 
 export type UsagePart = { label: string; value: number }
-const partColors = ["bg-blue-600 dark:bg-blue-500", "bg-teal-500", "bg-violet-500", "bg-amber-500", "bg-foreground/40"]
+const partColors = ["bg-brand-600 dark:bg-brand-500", "bg-[var(--series-2,var(--color-teal-500))]", "bg-[var(--series-3,var(--color-violet-500))]", "bg-[var(--series-4,var(--color-amber-500))]", "bg-foreground/40"]
 
 export function UsageMeter({
   title,

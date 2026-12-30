@@ -53,9 +53,9 @@ export function RulerCursor({ className, children, onPointerDown, ...props }: Om
         <div className="absolute inset-x-0 top-0 h-5 border-b border-border bg-background/80 [background-image:repeating-linear-gradient(to_right,currentColor_0_1px,transparent_1px_50px),repeating-linear-gradient(to_right,currentColor_0_1px,transparent_1px_10px)] [background-position:0_100%,0_100%] [background-size:100%_10px,100%_5px] bg-no-repeat" />
         <div className="absolute inset-y-0 left-0 w-5 border-r border-border bg-background/80 [background-image:repeating-linear-gradient(to_bottom,currentColor_0_1px,transparent_1px_50px),repeating-linear-gradient(to_bottom,currentColor_0_1px,transparent_1px_10px)] [background-position:100%_0,100%_0] [background-size:10px_100%,5px_100%] bg-no-repeat" />
         <div className="absolute top-0 left-0 size-5 border-r border-b border-border bg-background" />
-        <div ref={across} className="absolute inset-x-0 top-0 h-px bg-indigo-500/70" />
-        <div ref={down} className="absolute inset-y-0 left-0 w-px bg-indigo-500/70" />
-        <div ref={box} hidden className="absolute rounded-[1px] bg-indigo-500/12 ring-1 ring-indigo-500" />
+        <div ref={across} className="absolute inset-x-0 top-0 h-px bg-brand-500/70" />
+        <div ref={down} className="absolute inset-y-0 left-0 w-px bg-brand-500/70" />
+        <div ref={box} hidden className="absolute rounded-[1px] bg-brand-500/12 ring-1 ring-brand-500" />
       </div>
     </CursorArea>
   )

@@ -10,7 +10,8 @@ export const repo = "Tiagochicoo/freeswankui"
 export const managers = ["npm", "pnpm", "yarn", "bun"] as const
 export type Manager = (typeof managers)[number]
 const runners: Record<Manager, string> = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx --bun" }
-export const installCommand = (name: string, manager: Manager = "npm") => `${runners[manager]} shadcn@latest add ${repo}/${name}`
+export const addCommand = (source: string, manager: Manager = "npm") => `${runners[manager]} shadcn@latest add ${source}`
+export const installCommand = (name: string, manager: Manager = "npm") => addCommand(`${repo}/${name}`, manager)
 
 export type Theme = "light" | "dark"
 const ThemeContext = React.createContext<{ theme: Theme; toggle: () => void }>({ theme: "light", toggle: () => {} })

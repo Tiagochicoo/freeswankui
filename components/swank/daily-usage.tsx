@@ -76,16 +76,16 @@ export function DailyUsage({
                 <div key={i} className="relative min-w-0 flex-1">
                   {open && expected !== undefined && expected > day.value && (
                     <span
-                      className="absolute inset-x-[12%] bottom-0 rounded-t-[4px] border border-b-0 border-dashed border-blue-500/60"
+                      className="absolute inset-x-[12%] bottom-0 rounded-t-[min(4px,var(--radius,4px))] border border-b-0 border-dashed border-brand-500/60"
                       style={{ height: tall(expected) }}
                     />
                   )}
                   <span
                     className={cn(
-                      "absolute inset-x-[12%] bottom-0 origin-bottom rounded-t-[4px] transition-[height,background-color,scale] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:scale-y-0 motion-reduce:transition-none",
-                      i === at ? "bg-blue-600 dark:bg-blue-400" : at !== null || open ? "bg-blue-500/45" : "bg-blue-500",
+                      "absolute inset-x-[12%] bottom-0 origin-bottom rounded-t-[min(4px,var(--radius,4px))] transition-[height,background-color,scale] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:scale-y-0 motion-reduce:transition-none",
+                      i === at ? "bg-brand-600 dark:bg-brand-400" : at !== null || open ? "bg-brand-500/45" : "bg-brand-500",
                       // Stripes say that the day is not over.
-                      open && "bg-[repeating-linear-gradient(135deg,var(--color-blue-500)_0_2px,transparent_2px_5px)]"
+                      open && "bg-[repeating-linear-gradient(135deg,var(--brand-500)_0_2px,transparent_2px_5px)]"
                     )}
                     style={{ height: tall(day.value), minHeight: day.value > 0 ? 2 : 0 }}
                   />

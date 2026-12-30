@@ -95,7 +95,7 @@ export function AlertPreferences({
                               topic.always
                                 ? "text-muted-foreground"
                                 : on
-                                  ? "bg-blue-600 text-white dark:bg-blue-500"
+                                  ? "bg-brand-600 text-white dark:bg-brand-500"
                                   : "bg-muted text-transparent hover:text-muted-foreground"
                             )}
                           >

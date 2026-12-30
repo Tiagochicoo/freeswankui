@@ -20,8 +20,8 @@ export type SummaryCardProps = {
 export function SummaryCard({ title = "Summary", children, from, onRefresh, className }: SummaryCardProps) {
   const [busy, setBusy] = React.useState(false)
   return (
-    <section aria-busy={busy} className={cn("w-full rounded-2xl bg-blue-500/6 p-4 text-[13px] ring-1 ring-blue-500/20", className)}>
-      <header className="flex h-6 items-center gap-2 font-medium text-blue-800 dark:text-blue-300">
+    <section aria-busy={busy} className={cn("w-full rounded-2xl bg-brand-500/6 p-4 text-[13px] ring-1 ring-brand-500/20", className)}>
+      <header className="flex h-6 items-center gap-2 font-medium text-brand-800 dark:text-brand-300">
         <Sparkles aria-hidden className="size-3.5" />
         {busy ? <ShimmerText>Reading again</ShimmerText> : title}
         {onRefresh && (

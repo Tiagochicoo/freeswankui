@@ -15,7 +15,7 @@ export default function Demo() {
       {days.map(({ day, place, far, image }) => (
         <button key={day} type="button" className="block w-36 rounded-2xl bg-white p-1.5 text-left text-zinc-900 shadow-[0_1px_1px_rgb(0_0_0/0.12),0_12px_24px_-10px_rgb(0_0_0/0.4)] ring-1 ring-black/10 outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:bg-[#f3f1ec]">
           <span className="relative block">
-            <img src={image.src} alt={image.alt} className="h-38 w-full rounded-[10px] object-cover shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]" />
+            <img src={image.src} alt={image.alt} className="h-38 w-full rounded-lg object-cover shadow-[inset_0_0_0_1px_rgb(0_0_0/0.1)]" />
             <span className="absolute top-1.5 left-1.5 rounded-md bg-white/90 px-1.5 py-0.5 text-[11px] font-semibold">{day}</span>
           </span>
           <span className="block px-1.5 pt-2 pb-1">

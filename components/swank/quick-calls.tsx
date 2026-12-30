@@ -48,7 +48,7 @@ export function QuickCalls({
                       setAnswered({ ...answered, [decision.id]: "" })
                       onUndo?.(decision.id)
                     }}
-                    className="rounded px-1 py-0.5 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="rounded-sm px-1 py-0.5 text-xs text-muted-foreground underline-offset-2 hover:text-foreground hover:underline outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     Undo
                   </button>

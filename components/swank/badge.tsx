@@ -2,14 +2,14 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** One set of tones for badges, bars, lines and marks. */
+/** One set of tones for badges, bars, lines and marks. "blue" is the highlight color, so it follows your theme. */
 export const tones = {
   gray: { soft: "bg-foreground/7 text-foreground/75", solid: "bg-foreground/35", stroke: "stroke-foreground/30", text: "text-muted-foreground" },
   blue: {
-    soft: "bg-blue-500/12 text-blue-700 dark:text-blue-300",
-    solid: "bg-blue-600 dark:bg-blue-500",
-    stroke: "stroke-blue-500",
-    text: "text-blue-700 dark:text-blue-400",
+    soft: "bg-brand-500/12 text-brand-700 dark:text-brand-300",
+    solid: "bg-brand-600 dark:bg-brand-500",
+    stroke: "stroke-brand-500",
+    text: "text-brand-700 dark:text-brand-400",
   },
   green: {
     soft: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",

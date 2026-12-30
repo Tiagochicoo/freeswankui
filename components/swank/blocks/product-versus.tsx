@@ -44,7 +44,7 @@ export function ProductVersus({
       <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
         <h2 className="text-3xl font-semibold tracking-[-0.035em]">{title}</h2>
         <label className="flex cursor-pointer items-center gap-2.5">
-          <input type="checkbox" checked={only} onChange={(event) => setOnly(event.target.checked)} className="size-4 accent-blue-600" />
+          <input type="checkbox" checked={only} onChange={(event) => setOnly(event.target.checked)} className="size-4 accent-brand-600" />
           Only what differs
         </label>
       </div>

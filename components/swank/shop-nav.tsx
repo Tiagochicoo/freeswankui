@@ -171,7 +171,7 @@ export function ShopNav({
                 <button
                   type="button"
                   onClick={() => ask(failed)}
-                  className="relative cursor-pointer rounded font-medium underline underline-offset-3 after:absolute after:-inset-1.5 focus-visible:outline-2 focus-visible:outline-ring"
+                  className="relative cursor-pointer rounded-sm font-medium underline underline-offset-3 after:absolute after:-inset-1.5 focus-visible:outline-2 focus-visible:outline-ring"
                 >
                   Ask again
                 </button>

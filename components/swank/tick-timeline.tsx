@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils"
 
 export type TickPhase = { label: string; length: number; tone: keyof typeof fills }
 
-const fills = { soft: "bg-blue-500/35", solid: "bg-blue-600 dark:bg-blue-500", quiet: "bg-foreground/25", late: "bg-red-600 dark:bg-red-500" }
+const fills = { soft: "bg-brand-500/35", solid: "bg-brand-600 dark:bg-brand-500", quiet: "bg-foreground/25", late: "bg-red-600 dark:bg-red-500" }
 
 export type TickTimelineProps = Omit<React.ComponentProps<"div">, "children"> & {
   /** Describes the bar for screen readers. */

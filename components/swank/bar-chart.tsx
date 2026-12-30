@@ -38,7 +38,7 @@ export type BarChartProps = Omit<React.ComponentProps<"figure">, "title"> & {
 }
 
 const fills = {
-  primary: ["bg-blue-600 dark:bg-blue-500", "bg-blue-500/45 dark:bg-blue-500/50"],
+  primary: ["bg-brand-600 dark:bg-brand-500", "bg-brand-500/45 dark:bg-brand-500/50"],
   secondary: ["bg-foreground/35", "bg-foreground/15"],
 }
 
@@ -75,7 +75,7 @@ export function BarChart({
         )}
       >
         <span
-          className={cn(value < 0 ? "origin-top rounded-b-[4px]" : "origin-bottom rounded-t-[4px]", fills[kind][i === active ? 0 : 1])}
+          className={cn(value < 0 ? "origin-top rounded-b-[min(4px,var(--radius,4px))]" : "origin-bottom rounded-t-[min(4px,var(--radius,4px))]", fills[kind][i === active ? 0 : 1])}
           style={{ height: `${size}%`, bottom: `${value < 0 ? zero - size : zero}%`, minHeight: value ? 2 : 0 }}
         />
       </span>
@@ -89,7 +89,7 @@ export function BarChart({
             (label, i) =>
               label && (
                 <span key={label} className="flex items-center gap-1.5">
-                  <span aria-hidden className={cn("size-2 rounded-[3px]", i ? "bg-foreground/35" : "bg-blue-600 dark:bg-blue-500")} />
+                  <span aria-hidden className={cn("size-2 rounded-[3px]", i ? "bg-foreground/35" : "bg-brand-600 dark:bg-brand-500")} />
                   {label}
                 </span>
               )
@@ -121,7 +121,7 @@ export function BarChart({
                 x={((at + 0.5) / data.length) * 100}
                 title={data[at].label}
                 rows={[
-                  { label: primaryLabel, value: say(data[at].primary), color: "var(--color-blue-500)" },
+                  { label: primaryLabel, value: say(data[at].primary), color: "var(--brand-500)" },
                   ...(data[at].secondary === undefined
                     ? []
                     : [

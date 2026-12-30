@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client"
 
 import { demos, find, pages } from "./catalog"
 import { useRoute } from "./router"
+import { refreshSiteTheme } from "./site-theme"
 import { Stage, stages } from "./stage"
 import { Boundary, LinkButton, ThemeProvider } from "./ui"
 import "./index.css"
@@ -16,6 +17,9 @@ const Guide = React.lazy(async () => {
 })
 const Detail = React.lazy(() => import("./detail").then((m) => ({ default: m.Detail })))
 
+const Studio = React.lazy(() => import("./studio/studio").then((m) => ({ default: m.Studio })))
+const Kit = React.lazy(() => import("./studio/kit").then((m) => ({ default: m.Kit })))
+
 const guideTitles: Record<string, string | undefined> = { installation: "Installation", theming: "Theming" }
 
 function Screen() {
@@ -25,10 +29,12 @@ function Screen() {
   const item = find(name ?? "")
 
   React.useEffect(() => {
-    const page = item?.title ?? guide ?? (section === "components" ? "Components" : undefined)
+    const page = item?.title ?? guide ?? (section === "components" ? "Components" : section === "studio" ? "Theme studio" : undefined)
     document.title = page ? `${page} · FreeSwankUI` : "FreeSwankUI: free shadcn pages and components"
   }, [item, guide, section])
 
+  if (section === "preview" && name === "studio-kit") return <Kit />
+  if (section === "studio") return <Studio params={params} />
   if (section === "preview" && item) {
     const Page = pages[item.name]
     if (Page) return <Page />
@@ -77,6 +83,8 @@ addEventListener("vite:preloadError", async (event) => {
   await Promise.race([Promise.allSettled(missing.map((href) => fetch(href))), new Promise((done) => setTimeout(done, 3000))])
   location.reload()
 })
+
+refreshSiteTheme()
 
 createRoot(document.getElementById("root")!).render(
   <Boundary>

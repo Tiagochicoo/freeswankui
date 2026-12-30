@@ -73,7 +73,7 @@ export function InboxDispatcher({
             <div
               className={cn(
                 "flex h-11 items-center gap-2.5 rounded-xl bg-card px-3 shadow-xs ring-1 ring-border/70 transition-shadow",
-                team === place.id && (place.you ? "ring-2 ring-amber-500" : "ring-2 ring-blue-500")
+                team === place.id && (place.you ? "ring-2 ring-amber-500" : "ring-2 ring-brand-500")
               )}
             >
               {place.you ? (

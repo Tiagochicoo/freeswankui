@@ -28,8 +28,8 @@ export function EmptyState({ icon, title, description, action, framed, className
       {icon && (
         <span aria-hidden className="relative mb-5 flex h-12 w-24 items-end justify-center">
           {/* Two blank cards fanned out behind the icon. */}
-          <span className={cn(sheet, "absolute bottom-1 left-3 size-9 -rotate-14 rounded-[10px] opacity-75")} />
-          <span className={cn(sheet, "absolute right-3 bottom-1 size-9 rotate-14 rounded-[10px] opacity-75")} />
+          <span className={cn(sheet, "absolute bottom-1 left-3 size-9 -rotate-14 rounded-lg opacity-75")} />
+          <span className={cn(sheet, "absolute right-3 bottom-1 size-9 rotate-14 rounded-lg opacity-75")} />
           <span className={cn(sheet, "relative flex size-11 items-center justify-center rounded-xl text-foreground/80 [&_svg]:size-5")}>{icon}</span>
         </span>
       )}

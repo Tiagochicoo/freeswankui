@@ -35,7 +35,7 @@ function LogTail({ log, working }: { log: string; working?: boolean }) {
             )}
             style={{ translate: `0 ${(lines.length === 1 ? 1 : back) * -100}%`, opacity: back > 1 ? 0 : 1 }}
           >
-            <span aria-hidden className={cn(back === 0 && working ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground")}>
+            <span aria-hidden className={cn(back === 0 && working ? "text-brand-600 dark:text-brand-400" : "text-muted-foreground")}>
               ›
             </span>
             <span className="truncate">{line.text}</span>
@@ -73,7 +73,7 @@ export function OutputColumn({ title, tasks, className }: { title: string; tasks
                 <AgentMark name={task.agent} working={task.working} />
                 <span className="min-w-0 flex-1 truncate">{task.title}</span>
                 {task.working ? (
-                  <Spinner label="Working" className="size-3.5 text-blue-600 dark:text-blue-400" />
+                  <Spinner label="Working" className="size-3.5 text-brand-600 dark:text-brand-400" />
                 ) : (
                   <Check aria-label="Done" className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                 )}

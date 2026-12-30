@@ -18,7 +18,7 @@ export default function Demo() {
         <p className="text-muted-foreground">Next good hour</p>
         <p className="mt-0.5 text-xl font-semibold tracking-[-0.03em] tabular-nums">6:42 to 7:50</p>
         <p className="mt-2 flex items-center gap-1.5">
-          <Waves className="size-3.5 text-blue-600 dark:text-blue-400" />
+          <Waves className="size-3.5 text-brand-600 dark:text-brand-400" />
           Calm, 17 degrees
         </p>
       </div>

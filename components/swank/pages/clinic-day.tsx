@@ -279,7 +279,7 @@ export function ClinicDay() {
                           "absolute flex flex-col overflow-hidden rounded-xl bg-card px-2.5 text-left text-xs shadow-xs ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           entry.long < 30 ? "justify-center" : "pt-1.5",
                           entry.state === "done" && "opacity-70",
-                          entry.state === "inside" && "ring-2 ring-blue-500/70",
+                          entry.state === "inside" && "ring-2 ring-brand-500/70",
                           moving && "z-10 cursor-grabbing opacity-100 shadow-xl",
                           bad && "ring-2 ring-red-500"
                         )}
@@ -330,7 +330,7 @@ export function ClinicDay() {
                   <button
                     type="button"
                     onClick={() => setOpen(entry.id)}
-                    className="truncate rounded font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                    className="truncate rounded-sm font-medium outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     {entry.who}
                   </button>

@@ -322,13 +322,13 @@ export function PostStudio() {
                     }}
                     className={cn(
                       "min-h-44 space-y-2 border-r border-border/60 p-2 transition-colors last:border-r-0",
-                      over === (day ?? -1) && "bg-blue-500/10",
+                      over === (day ?? -1) && "bg-brand-500/10",
                       day === undefined && "bg-background"
                     )}
                   >
                     <p className={cn("flex h-5 items-center px-1 text-xs text-muted-foreground", day === 2 && "font-medium text-foreground")}>
                       {day === undefined ? `Ideas ${ideas.length}` : days[day]}
-                      {day === 2 && <span className="ml-1.5 size-1.5 rounded-full bg-blue-600" />}
+                      {day === 2 && <span className="ml-1.5 size-1.5 rounded-full bg-brand-600" />}
                     </p>
                     {posts.filter((entry) => entry.day === day).map(card)}
                   </div>

@@ -35,7 +35,7 @@ export function BrowserMirror({ agent, address, title, fields, steps, button = "
       aria-label={`${agent} at work`}
       className={cn(
         "w-full overflow-hidden rounded-2xl bg-card text-[13px] shadow-sm ring-1 ring-border/70",
-        mine && "shadow-[0_0_0_4px_--alpha(var(--color-blue-500)/15%)] ring-2 ring-blue-500",
+        mine && "shadow-[0_0_0_4px_--alpha(var(--brand-500)/15%)] ring-2 ring-brand-500",
         className
       )}
     >
@@ -65,7 +65,7 @@ export function BrowserMirror({ agent, address, title, fields, steps, button = "
                   onChange={(event) => setTyped({ ...typed, [i]: event.target.value })}
                   className={cn(
                     "h-9 w-full rounded-lg bg-card px-3 ring-1 ring-border transition-shadow outline-none",
-                    mine ? "focus:ring-2 focus:ring-ring" : !done && now.field === i && "shadow-[0_0_0_4px_--alpha(var(--color-blue-500)/15%)] ring-2 ring-blue-500"
+                    mine ? "focus:ring-2 focus:ring-ring" : !done && now.field === i && "shadow-[0_0_0_4px_--alpha(var(--brand-500)/15%)] ring-2 ring-brand-500"
                   )}
                 />
               </label>
@@ -92,8 +92,8 @@ export function BrowserMirror({ agent, address, title, fields, steps, button = "
               className="pointer-events-none absolute left-1/2 transition-[top] duration-700 ease-[cubic-bezier(.5,0,.2,1)] motion-reduce:transition-none"
               style={{ top: 78 + now.field * 68 + (now.field >= fields.length ? -8 : 0) }}
             >
-              <MousePointer2 className="size-5 fill-blue-600 stroke-white drop-shadow" />
-              <span className="ml-3.5 block w-fit rounded-md bg-blue-600 px-1.5 py-0.5 text-[11px] font-medium text-white">{agent}</span>
+              <MousePointer2 className="size-5 fill-brand-600 stroke-white drop-shadow" />
+              <span className="ml-3.5 block w-fit rounded-md bg-brand-600 px-1.5 py-0.5 text-[11px] font-medium text-white">{agent}</span>
             </span>
           )}
         </div>

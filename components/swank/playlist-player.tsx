@@ -190,7 +190,7 @@ export function PlaylistPlayer({ title, by, cover, tracks, onTrackChange, classN
             type="button"
             aria-label={playing ? "Pause" : "Play"}
             onClick={toggle}
-            className="flex size-13 cursor-pointer items-center justify-center rounded-full bg-primary bg-linear-to-b from-white/15 to-white/0 text-primary-foreground shadow-[0_8px_16px_-6px_rgb(0_0_0/0.45)] inset-shadow-[0_1px_0_rgb(255_255_255/0.2)] outline-none transition-[scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-94 motion-reduce:transition-none dark:from-white/70 [&_svg]:size-5"
+            className="flex size-13 cursor-pointer items-center justify-center rounded-full bg-primary bg-linear-to-b from-white/15 to-white/0 text-primary-foreground shadow-[0_8px_16px_-6px_rgb(0_0_0/0.45)] inset-shadow-[0_1px_0_rgb(255_255_255/0.2)] outline-none transition-[scale] duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-94 motion-reduce:transition-none [&_svg]:size-5"
           >
             {playing ? <Pause className="fill-current" /> : <Play className="ml-0.5 fill-current" />}
           </button>

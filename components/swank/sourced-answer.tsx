@@ -73,7 +73,7 @@ export function AIAnswer({ question, text, sources, followUps = [], onAsk, onReg
           const source = sources[n - 1]
           return source ? (
             <HoverCard key={i} card={<SourceCard source={source} n={n} />} href={source.href}>
-              <span className="relative ml-1 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-md bg-blue-500/12 px-1 align-[1px] text-[11px] font-semibold text-blue-700 tabular-nums transition-colors before:absolute before:-inset-1.5 hover:bg-blue-600 hover:text-white dark:text-blue-300 dark:hover:bg-blue-500 dark:hover:text-white">
+              <span className="relative ml-1 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-md bg-brand-500/12 px-1 align-[1px] text-[11px] font-semibold text-brand-700 tabular-nums transition-colors before:absolute before:-inset-1.5 hover:bg-brand-600 hover:text-white dark:text-brand-300 dark:hover:bg-brand-500 dark:hover:text-white">
                 {n}
               </span>
             </HoverCard>
@@ -94,7 +94,7 @@ export function AIAnswer({ question, text, sources, followUps = [], onAsk, onReg
                 <button
                   type="button"
                   onClick={() => onAsk?.(item)}
-                  className="group flex min-h-10 w-full items-center gap-2.5 text-left transition-colors outline-none hover:text-blue-700 focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-blue-400"
+                  className="group flex min-h-10 w-full items-center gap-2.5 text-left transition-colors outline-none hover:text-brand-700 focus-visible:rounded-lg focus-visible:ring-2 focus-visible:ring-ring dark:hover:text-brand-400"
                 >
                   <CornerDownRight aria-hidden className="size-3.5 shrink-0 text-muted-foreground transition-[translate,color] group-hover:translate-x-0.5 group-hover:text-current motion-reduce:transition-none" />
                   {item}

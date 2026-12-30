@@ -23,7 +23,7 @@ export default function Demo() {
           <div className="space-y-2">
             {week.map(([job, time, tone]) => (
               <div key={job} className="flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 ring-border/70">
-                <span className={`size-2 rounded-full ${["", "bg-blue-500", "bg-amber-500", "bg-emerald-500"][tone]}`} />
+                <span className={`size-2 rounded-full ${["", "bg-brand-500", "bg-amber-500", "bg-emerald-500"][tone]}`} />
                 <span className="font-medium">{job}</span>
                 <span className="ml-auto text-muted-foreground tabular-nums">{time}</span>
               </div>

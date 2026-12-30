@@ -149,7 +149,7 @@ export function ProjectDocument() {
   return (
     <div className="flex h-dvh flex-col bg-background text-sm text-foreground">
       <header className="flex h-13 shrink-0 items-center gap-2 border-b border-border/70 px-3 sm:px-4">
-        <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-sky-600 text-white">
+        <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-md bg-sky-600 text-white">
           <FileText className="size-3.5" />
         </span>
         <div className="min-w-0 truncate text-[13px]">

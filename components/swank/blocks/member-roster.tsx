@@ -67,7 +67,7 @@ export function MemberRoster({
           </p>
           <span aria-hidden className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-foreground/8">
             <span
-              className={cn("block h-full rounded-full transition-[width] duration-400", full ? "bg-amber-500" : "bg-blue-600 dark:bg-blue-500")}
+              className={cn("block h-full rounded-full transition-[width] duration-400", full ? "bg-amber-500" : "bg-brand-600 dark:bg-brand-500")}
               style={{ width: `${(members.length / seats) * 100}%` }}
             />
           </span>
@@ -170,7 +170,7 @@ export function MemberRoster({
               if (gone) onMembersChange([...members, gone])
               setGone(undefined)
             }}
-            className="rounded font-medium underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm font-medium underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Undo
           </button>
@@ -178,7 +178,7 @@ export function MemberRoster({
             type="button"
             aria-label="Dismiss"
             onClick={() => setGone(undefined)}
-            className="rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X aria-hidden className="size-4" />
           </button>

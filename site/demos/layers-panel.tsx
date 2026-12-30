@@ -31,7 +31,7 @@ export default function Demo() {
       <div className={`relative aspect-[3/4.1] w-44 shrink-0 rounded-[3px] max-sm:w-28 ${sheet}`}>
         <Poster hide={hidden} className="overflow-hidden rounded-[3px]" />
         {selected.map((id) => (
-          <span key={id} aria-hidden className={cn("pointer-events-none absolute ring-[1.5px] ring-blue-500", spots[id])} />
+          <span key={id} aria-hidden className={cn("pointer-events-none absolute ring-[1.5px] ring-brand-500", spots[id])} />
         ))}
       </div>
       <Panel className="w-56 min-w-0 p-1.5 shadow-md">

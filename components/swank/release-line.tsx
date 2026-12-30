@@ -52,7 +52,7 @@ export function ReleaseLine({
           >
             <span className="relative z-10 mt-0.5 flex size-[19px] shrink-0 items-center justify-center rounded-full bg-card">
               {change.state === "testing" ? (
-                <Spinner className="size-4 text-blue-600 dark:text-blue-400" />
+                <Spinner className="size-4 text-brand-600 dark:text-brand-400" />
               ) : change.state === "waiting" ? (
                 <span role="img" aria-label="Waiting" className="size-2.5 rounded-full border-2 border-foreground/25 bg-card" />
               ) : (
@@ -80,7 +80,7 @@ export function ReleaseLine({
               {change.state === "testing" && (
                 <span aria-hidden className="mt-2 block h-1 overflow-hidden rounded-full bg-foreground/8">
                   <span
-                    className="block h-full rounded-full bg-blue-600 transition-[width] duration-300 dark:bg-blue-500"
+                    className="block h-full rounded-full bg-brand-600 transition-[width] duration-300 dark:bg-brand-500"
                     style={{ width: `${(change.progress ?? 0) * 100}%` }}
                   />
                 </span>

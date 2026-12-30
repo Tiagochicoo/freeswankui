@@ -57,7 +57,7 @@ export function StateDiagram({
               detail={loop ? `${loop.count} retries` : undefined}
               tone={state.tone ?? "gray"}
               active={state.id === current}
-              className={cn(state.id === current && "shadow-[0_0_24px] shadow-blue-500/30")}
+              className={cn(state.id === current && "shadow-[0_0_24px] shadow-brand-500/30")}
             />
           )
         }}

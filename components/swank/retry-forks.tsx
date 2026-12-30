@@ -93,8 +93,8 @@ export function RetryForks({ points, active, onRewind, className }: RetryForksPr
               <span
                 className={cn(
                   "mx-auto block size-4 rounded-full border-[3px] bg-card ring-offset-2 ring-offset-card transition-[scale] duration-200 ease-[cubic-bezier(.3,1.6,.5,1)] motion-reduce:transition-none group-hover:scale-125 group-focus-visible:ring-2 group-focus-visible:ring-ring",
-                  on ? "border-blue-600 dark:border-blue-500" : "border-foreground/35",
-                  point.id === active && "bg-blue-600 shadow-[0_0_0_4px_--alpha(var(--color-blue-500)/18%)] group-hover:scale-100 dark:bg-blue-500"
+                  on ? "border-brand-600 dark:border-brand-500" : "border-foreground/35",
+                  point.id === active && "bg-brand-600 shadow-[0_0_0_4px_--alpha(var(--brand-500)/18%)] group-hover:scale-100 dark:bg-brand-500"
                 )}
               />
               <span className="mt-1.5 block truncate px-1 text-xs font-medium">{point.label}</span>

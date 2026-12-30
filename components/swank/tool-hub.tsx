@@ -58,7 +58,7 @@ export function ToolHub({ agent, tools, onReplay, className, ...props }: ToolHub
                     className={cn("transition-[stroke-width] duration-200", tones[tone[item.state]].stroke)}
                   />
                   {item.state === "active" && (
-                    <circle r="1.2" className="fill-blue-500 motion-reduce:hidden">
+                    <circle r="1.2" className="fill-brand-500 motion-reduce:hidden">
                       <animateMotion dur="1.2s" repeatCount="indefinite" path={`M50 50L${x} ${y}`} />
                     </circle>
                   )}
@@ -81,7 +81,7 @@ export function ToolHub({ agent, tools, onReplay, className, ...props }: ToolHub
                 onClick={() => setOpen(item.id)}
                 style={{ left: `${x}%`, top: `${y}%` }}
                 className={cn(
-                  "group absolute flex size-11 -translate-1/2 items-center justify-center rounded-[14px] bg-card shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.10)] ring-1 ring-border transition-[box-shadow,scale] duration-150 outline-none hover:ring-foreground/30 focus-visible:ring-2 focus-visible:ring-ring active:scale-95 [&_svg]:size-4.5",
+                  "group absolute flex size-11 -translate-1/2 items-center justify-center rounded-xl bg-card shadow-[0_1px_2px_rgb(0_0_0/0.06),0_4px_12px_-4px_rgb(0_0_0/0.10)] ring-1 ring-border transition-[box-shadow,scale] duration-150 outline-none hover:ring-foreground/30 focus-visible:ring-2 focus-visible:ring-ring active:scale-95 [&_svg]:size-4.5",
                   item.state === "unused" && "text-muted-foreground",
                   open === item.id && "ring-2 ring-foreground hover:ring-foreground"
                 )}

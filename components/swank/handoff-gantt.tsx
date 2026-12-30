@@ -19,8 +19,8 @@ export type GanttRow = {
 export type GanttGroup = { title: string; rows: GanttRow[] }
 
 const looks = {
-  work: "h-3 bg-blue-500/35",
-  shared: "h-3 bg-blue-600 dark:bg-blue-500",
+  work: "h-3 bg-brand-500/35",
+  shared: "h-3 bg-brand-600 dark:bg-brand-500",
   late: "h-3 bg-red-600 dark:bg-red-500",
   wait: "h-px bg-foreground/30",
 }
@@ -72,7 +72,7 @@ export function HandoffGantt({ label, groups, start, end, ticks, formatTick, res
                     key={row.id}
                     className={cn(
                       "relative grid grid-cols-[11rem_1fr_7rem] items-center border-b border-border/50 last:border-0",
-                      row.id === selected && "bg-blue-500/6"
+                      row.id === selected && "bg-brand-500/6"
                     )}
                     style={{ height: rowHeight }}
                   >
@@ -84,7 +84,7 @@ export function HandoffGantt({ label, groups, start, end, ticks, formatTick, res
                             type="button"
                             aria-pressed={row.id === selected}
                             onClick={() => onSelect(row.id)}
-                            className="block max-w-full truncate rounded font-medium outline-none after:absolute after:inset-0 after:z-10 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
+                            className="block max-w-full truncate rounded-sm font-medium outline-none after:absolute after:inset-0 after:z-10 focus-visible:after:ring-2 focus-visible:after:ring-ring focus-visible:after:ring-inset"
                           >
                             {row.label}
                           </button>
@@ -110,7 +110,7 @@ export function HandoffGantt({ label, groups, start, end, ticks, formatTick, res
                             <span
                               key={s}
                               className={cn(
-                                "absolute top-1/2 -translate-y-1/2 rounded-[4px] border-x border-card bg-clip-padding transition-[left,width] duration-300 motion-reduce:transition-none",
+                                "absolute top-1/2 -translate-y-1/2 rounded-[min(4px,var(--radius,4px))] border-x border-card bg-clip-padding transition-[left,width] duration-300 motion-reduce:transition-none",
                                 looks[segment.kind]
                               )}
                               style={{ left: `${at(segment.start)}%`, width: `${at(segment.end) - at(segment.start)}%` }}
@@ -119,7 +119,7 @@ export function HandoffGantt({ label, groups, start, end, ticks, formatTick, res
                       )}
                       {mine && next && (
                         <span
-                          className="absolute z-[1] rounded-bl-lg border-b-[1.5px] border-l-[1.5px] border-blue-600 transition-[left,width] duration-300 motion-reduce:transition-none dark:border-blue-500"
+                          className="absolute z-[1] rounded-bl-lg border-b-[1.5px] border-l-[1.5px] border-brand-600 transition-[left,width] duration-300 motion-reduce:transition-none dark:border-brand-500"
                           style={{
                             top: rowHeight / 2,
                             height: rowHeight,

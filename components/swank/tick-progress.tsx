@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const tones = {
-  info: "bg-blue-600 dark:bg-blue-500",
+  info: "bg-brand-600 dark:bg-brand-500",
   success: "bg-emerald-600 dark:bg-emerald-500",
   warning: "bg-amber-500",
   danger: "bg-red-600 dark:bg-red-500",

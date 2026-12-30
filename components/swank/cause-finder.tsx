@@ -14,7 +14,7 @@ export function CauseFinder({ symptom, causes, className }: { symptom: string; c
   const [closed, setClosed] = React.useState<string[]>([])
   const mark = {
     "ruled-out": <X aria-label="Ruled out" className="size-3.5 text-muted-foreground" />,
-    checking: <Spinner className="size-3.5 text-blue-600 dark:text-blue-400" />,
+    checking: <Spinner className="size-3.5 text-brand-600 dark:text-brand-400" />,
     likely: <CircleHelp aria-label="Likely" className="size-3.5 text-amber-600 dark:text-amber-400" />,
     found: <Target aria-label="Cause" className="size-3.5 text-red-600 dark:text-red-400" />,
     open: <Circle aria-label="Not checked" className="size-3.5 text-muted-foreground/60" />,

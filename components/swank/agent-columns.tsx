@@ -30,7 +30,7 @@ function HelperState({ agent, done }: { agent: FleetAgent; done?: boolean }) {
   if (agent.state === "Needs you") return <Hand aria-label="Waits for you" className="size-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
   if (agent.state === "Failed") return <X aria-label="Failed" className="size-3.5 shrink-0 text-red-600 dark:text-red-400" />
   if (agent.state === "Done") return <CircleDashed aria-label="Skipped" className="size-3.5 shrink-0 text-muted-foreground" />
-  return <Spinner label="Working" className="size-3.5 shrink-0 text-blue-600 dark:text-blue-400" />
+  return <Spinner label="Working" className="size-3.5 shrink-0 text-brand-600 dark:text-brand-400" />
 }
 
 export function AgentColumns({ agents, open: given, defaultOpen, onOpenChange, className }: AgentColumnsProps) {

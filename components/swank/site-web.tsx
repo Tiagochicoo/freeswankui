@@ -140,7 +140,7 @@ export function SiteWeb({ label, nodes, links, selected, onSelect, className, ..
                   vectorEffect="non-scaling-stroke"
                   className={cn(
                     "transition-[stroke,opacity] duration-200",
-                    on ? "stroke-blue-500" : "stroke-foreground/18",
+                    on ? "stroke-brand-500" : "stroke-foreground/18",
                     focus && !on && "opacity-40"
                   )}
                 />
@@ -193,11 +193,11 @@ export function SiteWeb({ label, nodes, links, selected, onSelect, className, ..
                   "shrink-0 rounded-full shadow-[inset_0_1px_1px_rgb(255_255_255/0.45),inset_0_-2px_3px_rgb(0_0_0/0.12),0_1px_2px_rgb(0_0_0/0.25)] outline-2 outline-offset-2 outline-transparent transition-[scale,outline-color] duration-200 group-hover:scale-115 group-focus-visible:outline-ring motion-reduce:transition-none",
                   node.id === selected && "outline-foreground/70"
                 )}
-                style={{ width: wide, height: wide, background: node.color ?? "var(--color-blue-500)" }}
+                style={{ width: wide, height: wide, background: node.color ?? "var(--brand-500)" }}
               />
               <span
                 className={cn(
-                  "pointer-events-none absolute rounded bg-card/85 px-1 leading-4 whitespace-nowrap",
+                  "pointer-events-none absolute rounded-sm bg-card/85 px-1 leading-4 whitespace-nowrap",
                   (node.weight ?? 1) > 1 || node.id === hover || node.id === selected ? "font-medium text-foreground" : "text-muted-foreground"
                 )}
                 style={{ top: 16 + wide / 2 + 3 }}

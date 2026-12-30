@@ -18,7 +18,7 @@ export type HeroSpotlightProps = {
 export function HeroSpotlight({ notice, title, text, primary, secondary, children, className }: HeroSpotlightProps) {
   return (
     <section className={cn("relative isolate w-full overflow-hidden px-5 pt-20 sm:pt-24", className)}>
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,--alpha(var(--color-blue-500)/18%),transparent)]" />
+      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_50%_0%,--alpha(var(--brand-500)/18%),transparent)]" />
       <div
         aria-hidden
         className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,var(--color-border)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-border)_1px,transparent_1px)] mask-[radial-gradient(70%_60%_at_50%_0%,#000,transparent)] bg-size-[56px_56px] opacity-60"
@@ -29,7 +29,7 @@ export function HeroSpotlight({ notice, title, text, primary, secondary, childre
             href={notice.href}
             className="group flex items-center gap-2 rounded-full bg-background/80 py-1 pr-3 pl-1.5 text-[13px] shadow-xs ring-1 ring-border backdrop-blur transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="rounded-full bg-blue-600 px-2 py-0.5 text-xs font-medium text-white dark:bg-blue-500">New</span>
+            <span className="rounded-full bg-brand-600 px-2 py-0.5 text-xs font-medium text-white dark:bg-brand-500">New</span>
             {notice.text}
             <ChevronRight aria-hidden className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
           </a>

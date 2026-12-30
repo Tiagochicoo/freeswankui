@@ -180,7 +180,7 @@ export function CardNumberField({
             <div className={cn(face, network.paint, "rotate-y-180")}>
               {shine}
               <div className="relative mt-[9%] h-[20%] bg-black/70" />
-              <div className="relative mx-[7%] mt-[7%] flex h-[17%] items-center justify-end rounded bg-white/90 px-3 font-mono text-sm text-neutral-900 italic tabular-nums">
+              <div className="relative mx-[7%] mt-[7%] flex h-[17%] items-center justify-end rounded-sm bg-white/90 px-3 font-mono text-sm text-neutral-900 italic tabular-nums">
                 {value.code.padEnd(network.code, "•")}
               </div>
             </div>

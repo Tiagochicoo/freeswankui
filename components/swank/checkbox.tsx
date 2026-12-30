@@ -35,7 +35,7 @@ export function Checkbox({ label, description, error, checked, indeterminate = f
             if (node) node.indeterminate = indeterminate
           }}
           onChange={(event) => onCheckedChange(event.target.checked)}
-          className="peer size-4 cursor-[inherit] appearance-none rounded-[5px] bg-background shadow-[inset_0_1px_2px_rgb(0_0_0/0.07)] ring-1 ring-foreground/28 transition-[background-color,box-shadow] duration-150 ring-inset checked:bg-primary checked:shadow-[0_1px_2px_rgb(0_0_0/0.2)] checked:ring-primary indeterminate:bg-primary indeterminate:ring-primary group-hover/box:not-checked:not-indeterminate:not-disabled:ring-foreground/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:not-checked:ring-red-500 motion-reduce:transition-none dark:not-checked:not-indeterminate:bg-input/30"
+          className="peer size-4 cursor-[inherit] appearance-none rounded-[min(5px,var(--radius,5px))] bg-background shadow-[inset_0_1px_2px_rgb(0_0_0/0.07)] ring-1 ring-foreground/28 transition-[background-color,box-shadow] duration-150 ring-inset checked:bg-primary checked:shadow-[0_1px_2px_rgb(0_0_0/0.2)] checked:ring-primary indeterminate:bg-primary indeterminate:ring-primary group-hover/box:not-checked:not-indeterminate:not-disabled:ring-foreground/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:not-checked:ring-red-500 motion-reduce:transition-none dark:not-checked:not-indeterminate:bg-input/30"
           {...props}
         />
         <svg

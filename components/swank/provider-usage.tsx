@@ -41,7 +41,7 @@ export function ProviderUsage({ usage, className }: { usage: ProviderUsage[]; cl
                       key={model.name}
                       onMouseEnter={() => setOver(`${model.name}: ${show(model[unit])}`)}
                       title={model.name}
-                      className={cn("rounded-[5px] transition-[width] duration-500 hover:brightness-110 motion-reduce:transition-none", tones[tone].solid)}
+                      className={cn("rounded-[min(5px,var(--radius,5px))] transition-[width] duration-500 hover:brightness-110 motion-reduce:transition-none", tones[tone].solid)}
                       style={{ width: `${(model[unit] / max) * 100}%`, opacity: 1 - i * 0.28 }}
                     />
                   ))}

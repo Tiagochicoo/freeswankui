@@ -24,7 +24,7 @@ export function SectionHeading({ label, title, align = "center", as: Tag = "h2",
   const center = align === "center"
   const text = (
     <>
-      {label && <p className={cn("text-sm font-medium text-blue-600 dark:text-blue-400", size === "sm" ? "mb-2" : "mb-3")}>{label}</p>}
+      {label && <p className={cn("text-sm font-medium text-brand-600 dark:text-brand-400", size === "sm" ? "mb-2" : "mb-3")}>{label}</p>}
       <Tag className={cn("font-semibold tracking-[-0.035em] text-balance", sizes[size])}>{title}</Tag>
       {children && (
         <div className={cn("text-pretty text-muted-foreground", { lg: "mt-5 text-base leading-7 sm:text-lg sm:leading-8", md: "mt-4 text-base leading-7", sm: "mt-2 text-sm leading-6" }[size])}>

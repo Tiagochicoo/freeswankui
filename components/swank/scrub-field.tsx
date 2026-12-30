@@ -54,7 +54,7 @@ export function ScrubField({ label, mark, value, onValueChange, min = -Infinity,
     <div
       className={cn(
         "group flex h-8 min-w-0 items-center rounded-lg bg-muted text-xs ring-1 ring-transparent transition-shadow ring-inset focus-within:ring-2 focus-within:ring-ring hover:not-focus-within:ring-foreground/10 pointer-coarse:h-10",
-        held && "ring-2 ring-blue-500 hover:not-focus-within:ring-blue-500",
+        held && "ring-2 ring-brand-500 hover:not-focus-within:ring-brand-500",
         disabled && "pointer-events-none opacity-50",
         className
       )}
@@ -85,7 +85,7 @@ export function ScrubField({ label, mark, value, onValueChange, min = -Infinity,
         }}
         className={cn(
           "flex h-full w-8 shrink-0 cursor-ew-resize touch-none items-center justify-center font-medium text-muted-foreground transition-colors select-none hover:text-foreground pointer-coarse:w-10 [&_svg]:size-3.5",
-          held && "text-blue-600 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-400"
+          held && "text-brand-600 hover:text-brand-600 dark:text-brand-400 dark:hover:text-brand-400"
         )}
       >
         {mark}

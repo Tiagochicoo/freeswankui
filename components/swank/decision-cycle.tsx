@@ -33,7 +33,7 @@ export function DecisionCycle({
             strokeLinecap="round"
             strokeDasharray={length}
             strokeDashoffset={length * (1 - at / stages.length)}
-            className="stroke-blue-600 transition-[stroke-dashoffset] duration-600 ease-in-out motion-reduce:transition-none dark:stroke-blue-500"
+            className="stroke-brand-600 transition-[stroke-dashoffset] duration-600 ease-in-out motion-reduce:transition-none dark:stroke-brand-500"
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center">
@@ -52,9 +52,9 @@ export function DecisionCycle({
             className={cn(
               "absolute flex size-11 -translate-1/2 items-center justify-center rounded-full bg-card ring-1 transition-[background-color,color,scale] duration-300 [&_svg]:size-4.5",
               i === at
-                ? "scale-110 bg-blue-600 text-white ring-blue-600 dark:bg-blue-500 dark:ring-blue-500"
+                ? "scale-110 bg-brand-600 text-white ring-brand-600 dark:bg-brand-500 dark:ring-brand-500"
                 : i < at
-                  ? "text-blue-600 ring-blue-500/50 dark:text-blue-400"
+                  ? "text-brand-600 ring-brand-500/50 dark:text-brand-400"
                   : "text-muted-foreground ring-border"
             )}
             style={{ left: size / 2 + r * Math.cos(angle(i)), top: size / 2 + r * Math.sin(angle(i)) }}

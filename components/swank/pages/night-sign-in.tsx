@@ -145,7 +145,7 @@ export function NightSignIn() {
     code: ["Look in your mail", `We sent six digits to ${mail || "you"}.`],
     done: [`Good evening${name ? `, ${name.split(" ")[0]}` : ""}`, "Your next train leaves at 22:40 from platform 3."],
   }[mode]
-  const link = "rounded font-medium text-foreground underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+  const link = "rounded-sm font-medium text-foreground underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
   return (
     <main className="grid min-h-dvh bg-background text-sm text-foreground lg:grid-cols-[minmax(26rem,5fr)_7fr]">
       <div className="flex flex-col px-6 py-6 sm:px-10">

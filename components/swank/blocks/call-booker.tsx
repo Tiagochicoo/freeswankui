@@ -125,7 +125,7 @@ export function CallBooker({
                   role="radio"
                   aria-checked={chosen === slot}
                   onClick={() => setAt(slot)}
-                  className="h-10 rounded-xl font-medium tabular-nums ring-1 ring-border transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-checked:bg-blue-600 aria-checked:text-white aria-checked:ring-blue-600 dark:aria-checked:bg-blue-500"
+                  className="h-10 rounded-xl font-medium tabular-nums ring-1 ring-border transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-checked:bg-brand-600 aria-checked:text-white aria-checked:ring-brand-600 dark:aria-checked:bg-brand-500"
                 >
                   {time(slot)}
                 </button>

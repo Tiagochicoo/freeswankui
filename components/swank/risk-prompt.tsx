@@ -76,7 +76,7 @@ export function RiskPrompt({ agent, action, reason, risk = "Medium", autoAfter, 
         {left !== undefined && (
           <span
             aria-hidden
-            className={cn("absolute -top-px left-0 h-0.5 transition-[width] duration-1000 ease-linear motion-reduce:transition-none", held ? "bg-foreground/25" : "bg-blue-600 dark:bg-blue-500")}
+            className={cn("absolute -top-px left-0 h-0.5 transition-[width] duration-1000 ease-linear motion-reduce:transition-none", held ? "bg-foreground/25" : "bg-brand-600 dark:bg-brand-500")}
             style={{ width: `${(left / autoAfter!) * 100}%` }}
           />
         )}

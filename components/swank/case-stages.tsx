@@ -41,7 +41,7 @@ export function CaseStages({
                   key={task.id}
                   className={cn(
                     "rounded-xl bg-card p-2.5 ring-1 ring-border/70",
-                    task.state === "active" && "ring-2 ring-blue-500",
+                    task.state === "active" && "ring-2 ring-brand-500",
                     task.state === "optional" && "border border-dashed border-foreground/30 bg-transparent ring-0",
                     task.state === "locked" && "opacity-75"
                   )}
@@ -63,7 +63,7 @@ export function CaseStages({
                     <button
                       type="button"
                       onClick={() => onStart?.(task.id)}
-                      className="mt-1.5 flex items-center gap-1 rounded text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                      className="mt-1.5 flex items-center gap-1 rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <Plus aria-hidden className="size-3" />
                       Add to the plan

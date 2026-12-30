@@ -4,7 +4,7 @@ import { cn } from "@/lib/utils"
 
 const tones = {
   neutral: "text-foreground",
-  blue: "text-blue-600 dark:text-blue-400",
+  blue: "text-brand-600 dark:text-brand-400",
   green: "text-emerald-600 dark:text-emerald-400",
   amber: "text-amber-500 dark:text-amber-400",
   red: "text-red-600 dark:text-red-400",

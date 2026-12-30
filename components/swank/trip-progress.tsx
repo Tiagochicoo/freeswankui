@@ -36,7 +36,7 @@ export function TripProgress({ agent, from, to, progress, left, status = "On the
         className="relative mt-7 mb-1 h-1.5 rounded-full bg-foreground/10"
       >
         <div
-          className="h-full rounded-full bg-blue-600 transition-[width] duration-700 ease-linear dark:bg-blue-500"
+          className="h-full rounded-full bg-brand-600 transition-[width] duration-700 ease-linear dark:bg-brand-500"
           style={{ width: `calc(16px + ${Math.min(1, progress)} * (100% - 32px))` }}
         />
         <span

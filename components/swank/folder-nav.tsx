@@ -145,7 +145,7 @@ export function FolderNav({
                         setAdding(undefined)
                       }}
                       onBlur={(event) => save(node.id, event.target.value)}
-                      className="h-6.5 min-w-0 flex-1 rounded-md bg-background px-1.5 ring-2 ring-blue-600 outline-none pointer-coarse:text-base dark:ring-blue-500"
+                      className="h-6.5 min-w-0 flex-1 rounded-md bg-background px-1.5 ring-2 ring-brand-600 outline-none pointer-coarse:text-base dark:ring-brand-500"
                     />
                   </form>
                 </li>
@@ -173,7 +173,7 @@ export function FolderNav({
         className="w-full"
         trigger={
           <span className="flex w-full min-w-0 items-center gap-2.5 text-left">
-            <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)] [&_svg]:size-4.5", here.tint)}>
+            <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)] [&_svg]:size-4.5", here.tint)}>
               {here.mark}
             </span>
             <span className="min-w-0 flex-1 leading-tight">
@@ -204,7 +204,7 @@ export function FolderNav({
             type="button"
             aria-label="Clear filter"
             onClick={() => setQuery("")}
-            className="relative cursor-pointer rounded text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative cursor-pointer rounded-sm text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X aria-hidden className="size-3.5" />
           </button>

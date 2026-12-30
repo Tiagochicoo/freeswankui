@@ -90,7 +90,7 @@ export function TerminalReplay({
           const last = i === lines.length - 1 && done && !still
           return (
             <div key={i} className={cn("flex min-h-6 gap-2", tones[kind], at < 0 && "invisible", kind === "command" && i > 0 && "mt-2")}>
-              {kind === "command" ? <span className="shrink-0 font-semibold text-indigo-600 select-none dark:text-indigo-400">{prompt}</span> : <span className="w-[1ch] shrink-0 select-none">{busy ? frames[Math.floor(at / 2.5) % frames.length] : kind === "success" || wait ? <span className="text-emerald-700 dark:text-emerald-400">✓</span> : kind === "error" ? "✕" : ""}</span>}
+              {kind === "command" ? <span className="shrink-0 font-semibold text-brand-600 select-none dark:text-brand-400">{prompt}</span> : <span className="w-[1ch] shrink-0 select-none">{busy ? frames[Math.floor(at / 2.5) % frames.length] : kind === "success" || wait ? <span className="text-emerald-700 dark:text-emerald-400">✓</span> : kind === "error" ? "✕" : ""}</span>}
               <span className="min-w-0 flex-1 break-words whitespace-pre-wrap">
                 {kind === "command" ? text.slice(0, Math.max(0, at)) : text}
                 {(typing || last) && <span className={cn("ml-px inline-block h-[1.15em] w-[0.58em] translate-y-[0.22em] rounded-[1px] bg-foreground/75", last && "animate-pulse")} />}

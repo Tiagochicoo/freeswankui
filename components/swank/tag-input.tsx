@@ -48,9 +48,9 @@ export function TagInput({ label, value, onValueChange, validate, hint, disabled
             <span
               key={tag}
               className={cn(
-                "inline-flex h-6 max-w-full items-center gap-0.5 rounded-[5px] bg-foreground/7 pr-0.5 pl-2 text-xs font-medium transition-[background-color,scale,opacity] duration-200 dark:bg-white/12 starting:scale-90 starting:opacity-0 motion-reduce:transition-none",
+                "inline-flex h-6 max-w-full items-center gap-0.5 rounded-[min(5px,var(--radius,5px))] bg-foreground/7 pr-0.5 pl-2 text-xs font-medium transition-[background-color,scale,opacity] duration-200 dark:bg-white/12 starting:scale-90 starting:opacity-0 motion-reduce:transition-none",
                 validate?.(tag) && "bg-red-500/10 text-red-700 dark:text-red-400",
-                repeat === tag && "scale-105 bg-blue-500/25 dark:bg-blue-500/35"
+                repeat === tag && "scale-105 bg-brand-500/25 dark:bg-brand-500/35"
               )}
             >
               <span className="truncate">{tag}</span>
@@ -59,7 +59,7 @@ export function TagInput({ label, value, onValueChange, validate, hint, disabled
                 disabled={disabled}
                 aria-label={`Remove ${tag}`}
                 onClick={() => onValueChange(value.filter((item) => item !== tag))}
-                className="relative rounded p-0.5 opacity-60 outline-none after:absolute after:-inset-x-1.5 after:-inset-y-2 pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3 hover:bg-foreground/10 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+                className="relative rounded-sm p-0.5 opacity-60 outline-none after:absolute after:-inset-x-1.5 after:-inset-y-2 pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3 hover:bg-foreground/10 hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X aria-hidden className="size-3" />
               </button>

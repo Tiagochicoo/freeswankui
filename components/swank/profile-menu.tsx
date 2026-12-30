@@ -42,7 +42,7 @@ export function ProfileMenu({ user, complete, onComplete, items, onSignOut, clas
             Finish your profile<span className="text-muted-foreground tabular-nums">{complete}%</span>
           </span>
           <span className="mt-2 block h-1.5 overflow-hidden rounded-full bg-foreground/10">
-            <span className="block h-full rounded-full bg-blue-600 dark:bg-blue-500" style={{ width: `${complete}%` }} />
+            <span className="block h-full rounded-full bg-brand-600 dark:bg-brand-500" style={{ width: `${complete}%` }} />
           </span>
         </button>
       )}

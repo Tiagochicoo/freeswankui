@@ -11,7 +11,7 @@ export default function Demo() {
       mark={<Soup />}
       rings={[
         [
-          { name: "Till", icon: <CreditCard className="text-blue-600 dark:text-blue-400" /> },
+          { name: "Till", icon: <CreditCard className="text-brand-600 dark:text-brand-400" /> },
           { name: "Fridge sensor", icon: <Thermometer className="text-sky-500" /> },
           { name: "Reservations", icon: <CalendarCheck className="text-emerald-600 dark:text-emerald-400" /> },
         ],

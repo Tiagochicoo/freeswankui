@@ -115,7 +115,7 @@ function ToolGroup({
             {tool.icon}
             {tool.label}
             <span className="ml-auto flex items-center gap-1.5">
-              {tool.id === shown.id && <span aria-hidden className="size-1.5 rounded-full bg-blue-500" />}
+              {tool.id === shown.id && <span aria-hidden className="size-1.5 rounded-full bg-brand-500" />}
               {tool.keys && <Kbd keys={tool.keys} />}
             </span>
           </button>

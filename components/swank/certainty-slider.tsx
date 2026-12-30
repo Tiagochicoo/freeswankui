@@ -28,11 +28,11 @@ export function CertaintySlider({
             return (
               <span
                 key={i}
-                className={cn("flex flex-1 flex-col justify-end overflow-hidden rounded-t-[4px] transition-opacity", !on && "opacity-30")}
+                className={cn("flex flex-1 flex-col justify-end overflow-hidden rounded-t-[min(4px,var(--radius,4px))] transition-opacity", !on && "opacity-30")}
                 style={{ height: `${(bin.length / most) * 100}%` }}
               >
                 <span className="bg-red-500" style={{ height: bin.length ? `${(bad / bin.length) * 100}%` : 0 }} />
-                <span className="flex-1 bg-blue-600 dark:bg-blue-500" />
+                <span className="flex-1 bg-brand-600 dark:bg-brand-500" />
               </span>
             )
           })}
@@ -49,7 +49,7 @@ export function CertaintySlider({
           onChange={(event) => onValueChange(Number(event.target.value) / 100)}
           className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0 peer"
         />
-        <div className="mt-1 flex justify-between rounded text-xs text-muted-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
+        <div className="mt-1 flex justify-between rounded-sm text-xs text-muted-foreground peer-focus-visible:ring-2 peer-focus-visible:ring-ring">
           <span>Unsure</span>
           <span>Certain</span>
         </div>

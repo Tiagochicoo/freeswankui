@@ -31,7 +31,7 @@ function Match({ text, query }: { text: string; query: string }) {
   return (
     <>
       {text.slice(0, at)}
-      <mark className="rounded-sm bg-blue-500/20 text-inherit">{text.slice(at, at + query.length)}</mark>
+      <mark className="rounded-sm bg-brand-500/20 text-inherit">{text.slice(at, at + query.length)}</mark>
       {text.slice(at + query.length)}
     </>
   )
@@ -83,14 +83,14 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
           <div className={cn(fieldClass, "relative cursor-text flex-wrap gap-1.5 py-1 pr-9 pl-1.5")} onClick={() => input.current?.focus()}>
             {multiple &&
               picked.map((option) => (
-                <span key={option.value} className="inline-flex h-6 items-center gap-0.5 rounded-[5px] bg-foreground/7 pr-0.5 pl-2 text-xs font-medium transition-[scale,opacity] duration-200 dark:bg-white/12 starting:scale-90 starting:opacity-0 motion-reduce:transition-none">
+                <span key={option.value} className="inline-flex h-6 items-center gap-0.5 rounded-[min(5px,var(--radius,5px))] bg-foreground/7 pr-0.5 pl-2 text-xs font-medium transition-[scale,opacity] duration-200 dark:bg-white/12 starting:scale-90 starting:opacity-0 motion-reduce:transition-none">
                   {option.label}
                   <button
                     type="button"
                     aria-label={`Remove ${option.label}`}
                     onClick={() => onValueChange(value.filter((v) => v !== option.value))}
                     disabled={disabled}
-                    className="relative rounded p-0.5 text-muted-foreground outline-none after:absolute after:-inset-x-1.5 after:-inset-y-2 pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="relative rounded-sm p-0.5 text-muted-foreground outline-none after:absolute after:-inset-x-1.5 after:-inset-y-2 pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <X aria-hidden className="size-3" />
                   </button>

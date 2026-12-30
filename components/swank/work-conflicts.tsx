@@ -117,7 +117,7 @@ export function WorkConflicts({
                 type="button"
                 aria-pressed={picked === item.id}
                 onClick={() => setPicked(item.id)}
-                className="flex min-w-0 flex-1 items-center gap-3 rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex min-w-0 flex-1 items-center gap-3 rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="w-14 shrink-0">
                   <Badge tone={urgencyTone[item.urgency]}>{item.urgency}</Badge>

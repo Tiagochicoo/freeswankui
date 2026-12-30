@@ -48,8 +48,8 @@ export type MonthGridProps = {
 const cell =
   "relative flex w-full before:absolute before:inset-x-0 before:-inset-y-px cursor-pointer items-center justify-center rounded-lg tabular-nums transition-colors duration-100 hover:bg-foreground/8 focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-ring aria-disabled:cursor-default aria-disabled:text-muted-foreground/45 aria-disabled:hover:bg-transparent"
 const chosen =
-  "bg-primary bg-linear-to-b from-white/13 to-white/0 font-medium text-primary-foreground shadow-[0_1px_3px_rgb(0_0_0/0.25)] hover:bg-primary dark:from-white/70"
-const now = "font-semibold after:absolute after:bottom-[3px] after:h-0.5 after:w-2.5 after:rounded-full after:bg-blue-500"
+  "bg-primary bg-linear-to-b from-white/13 to-white/0 font-medium text-primary-foreground shadow-[0_1px_3px_rgb(0_0_0/0.25)] hover:bg-primary"
+const now = "font-semibold after:absolute after:bottom-[3px] after:h-0.5 after:w-2.5 after:rounded-full after:bg-brand-500"
 
 /** Arrow keys move by day and week, Page Up and Page Down by month, and by year with Shift. The title opens a list of years and months. */
 export function MonthGrid({

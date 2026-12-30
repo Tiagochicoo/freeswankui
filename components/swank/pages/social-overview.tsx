@@ -91,7 +91,7 @@ const accounts: Record<AccountName, Account> = {
     handle: "Friends of Little Proof",
     icon: Users,
     tint: "bg-blue-600",
-    color: "var(--color-blue-500)",
+    color: "var(--brand-500)",
     followers: [6300, 6400, 6450, 6600, 6700, 6720, 6850, 6900, 7050, 7100, 7240, 7400],
     reach: [21900, 20800, 22400, 23100, 22900, 21700, 24800, 25200, 24100, 26900, 28300, 27600],
     ages: [
@@ -406,7 +406,7 @@ export function SocialOverview() {
                   Women <span className="font-medium tabular-nums">{women}%</span>
                 </span>
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-xs bg-blue-500" />
+                  <span className="size-2 rounded-xs bg-brand-500" />
                   Men <span className="font-medium tabular-nums">{100 - women}%</span>
                 </span>
               </div>
@@ -416,14 +416,14 @@ export function SocialOverview() {
                     <span className="flex items-center justify-end gap-1.5">
                       {a}%
                       <span
-                        className="h-5 rounded-l-[5px] rounded-r-[2px] bg-pink-500 transition-[width] duration-300 motion-reduce:transition-none"
+                        className="h-5 rounded-l-[min(5px,var(--radius,5px))] rounded-r-[2px] bg-pink-500 transition-[width] duration-300 motion-reduce:transition-none"
                         style={{ width: `${(a / widest) * 74}%` }}
                       />
                     </span>
                     <span className="text-center text-muted-foreground">{age}</span>
                     <span className="flex items-center gap-1.5">
                       <span
-                        className="h-5 rounded-l-[2px] rounded-r-[5px] bg-blue-500 transition-[width] duration-300 motion-reduce:transition-none"
+                        className="h-5 rounded-l-[2px] rounded-r-[min(5px,var(--radius,5px))] bg-brand-500 transition-[width] duration-300 motion-reduce:transition-none"
                         style={{ width: `${(b / widest) * 74}%` }}
                       />
                       {b}%
@@ -461,7 +461,7 @@ export function SocialOverview() {
               <ul className="divide-y divide-border/70">
                 {planned.map((item) => (
                   <li key={item.id} className="flex items-center gap-3 p-3 pl-4 text-[13px]">
-                    {mark(item.account, "size-8 rounded-[10px] [&_svg]:size-4")}
+                    {mark(item.account, "size-8 rounded-lg [&_svg]:size-4")}
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-2 leading-5">{item.text}</p>
                       <p className="text-xs text-muted-foreground tabular-nums">

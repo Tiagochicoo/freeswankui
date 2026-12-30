@@ -69,7 +69,7 @@ export function AllowedHours({ agent, value: [start, end], onValueChange, now, c
           aria-label={`Window from ${hourText(start)} to ${hourText(end)}. Use the arrow keys to move it.`}
           {...grip("move")}
           style={{ left: `${(start / 24) * 100}%`, width: `${((end - start) / 24) * 100}%` }}
-          className="absolute inset-y-1 flex cursor-grab touch-none items-center justify-center rounded-lg bg-blue-500/20 ring-1 ring-blue-500/60 outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
+          className="absolute inset-y-1 flex cursor-grab touch-none items-center justify-center rounded-lg bg-brand-500/20 ring-1 ring-brand-500/60 outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing"
         >
           <AgentMark name={agent} />
         </button>
@@ -80,9 +80,9 @@ export function AllowedHours({ agent, value: [start, end], onValueChange, now, c
             aria-label={`Change the ${kind}. ${hourText(kind === "start" ? start : end)}`}
             {...grip(kind)}
             style={{ left: `calc(${((kind === "start" ? start : end) / 24) * 100}% - ${kind === "start" ? 0 : 12}px)` }}
-            className="absolute inset-y-1 flex w-3 cursor-ew-resize touch-none items-center justify-center rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute inset-y-1 flex w-3 cursor-ew-resize touch-none items-center justify-center rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span aria-hidden className="h-4 w-[3px] rounded-full bg-blue-600 before:absolute before:-inset-x-2 before:inset-y-0 dark:bg-blue-400" />
+            <span aria-hidden className="h-4 w-[3px] rounded-full bg-brand-600 before:absolute before:-inset-x-2 before:inset-y-0 dark:bg-brand-400" />
           </button>
         ))}
         {now !== undefined && (

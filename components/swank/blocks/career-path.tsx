@@ -70,7 +70,7 @@ export function CareerPath({ title, stops, className }: { title: string; stops: 
                       type="button"
                       aria-expanded={on}
                       onClick={() => setOpen(on ? undefined : i)}
-                      className="mt-3 flex items-center gap-1.5 rounded text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="mt-3 flex items-center gap-1.5 rounded-sm text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       <ChevronDown aria-hidden className={cn("size-4 transition-transform", on && "rotate-180")} />
                       {on ? "Less" : "What I did there"}

@@ -77,7 +77,7 @@ export function SubtaskCard({
               {task.state === "done" ? (
                 <Check aria-label="Done" className="size-3.5 text-emerald-600 dark:text-emerald-400" />
               ) : task.state === "running" ? (
-                <Spinner label="Running" className="size-3.5 text-blue-600 dark:text-blue-400" />
+                <Spinner label="Running" className="size-3.5 text-brand-600 dark:text-brand-400" />
               ) : task.state === "failed" ? (
                 <X aria-label="Failed" className="size-3.5 text-red-600 dark:text-red-400" />
               ) : (

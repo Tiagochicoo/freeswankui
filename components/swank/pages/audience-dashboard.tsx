@@ -22,7 +22,7 @@ type Channel = (typeof channels)[number]
 type View = "All" | Channel
 const icons = { Newsletter: Mail, Podcast: AudioLines, Video: MonitorPlay }
 const tints = {
-  Newsletter: "bg-blue-500/12 text-blue-700 dark:text-blue-300",
+  Newsletter: "bg-brand-500/12 text-brand-700 dark:text-brand-300",
   Podcast: "bg-violet-500/12 text-violet-700 dark:text-violet-300",
   Video: "bg-rose-500/12 text-rose-700 dark:text-rose-300",
 }
@@ -200,7 +200,7 @@ export function AudienceDashboard() {
                       </span>
                       <span aria-hidden className="mt-1.5 ml-auto block h-1 overflow-hidden rounded-full bg-foreground/8">
                         <span
-                          className="block h-full rounded-full bg-blue-600 transition-[width] duration-300 motion-reduce:transition-none dark:bg-blue-500"
+                          className="block h-full rounded-full bg-brand-600 transition-[width] duration-300 motion-reduce:transition-none dark:bg-brand-500"
                           style={{ width: `${(value / best) * 100}%` }}
                         />
                       </span>
@@ -227,7 +227,7 @@ export function AudienceDashboard() {
                     </div>
                     <div aria-hidden className="mt-1.5 h-1 rounded-full bg-foreground/8">
                       <div
-                        className="h-full rounded-full bg-blue-600 transition-[width] duration-300 motion-reduce:transition-none dark:bg-blue-500"
+                        className="h-full rounded-full bg-brand-600 transition-[width] duration-300 motion-reduce:transition-none dark:bg-brand-500"
                         style={{ width: `${(value / most) * 100}%` }}
                       />
                     </div>

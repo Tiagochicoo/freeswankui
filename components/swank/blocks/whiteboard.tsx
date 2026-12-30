@@ -449,7 +449,7 @@ function NewPin({ x, y, zoom, onSend, onCancel }: { x: number; y: number; zoom: 
       }}
       onKeyDown={(event) => event.key === "Escape" && onCancel()}
     >
-      <div className="absolute top-0 left-0 flex w-64 items-center gap-1 rounded-2xl rounded-tl-[3px] bg-popover p-1.5 pl-3 shadow-lg ring-2 ring-blue-500">
+      <div className="absolute top-0 left-0 flex w-64 items-center gap-1 rounded-2xl rounded-tl-[min(3px,var(--radius,3px))] bg-popover p-1.5 pl-3 shadow-lg ring-2 ring-brand-500">
         <input
           autoFocus
           aria-label="New comment"

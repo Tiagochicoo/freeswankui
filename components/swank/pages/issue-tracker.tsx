@@ -364,7 +364,7 @@ export function IssueTracker() {
               renderCard={(card) => (
                 <button
                   type="button"
-                  className="block w-full rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="block w-full rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => setOpen(Number(card.id))}
                 >
                   <span className="text-xs text-muted-foreground">TUG-{card.id}</span>
@@ -402,7 +402,7 @@ export function IssueTracker() {
                           .map((issue) => (
                             <li
                               key={issue.id}
-                              className="relative flex h-11 items-center gap-2 border-b border-border/50 px-3 text-[13px] hover:bg-muted/40 has-[[data-row]:focus-visible]:bg-blue-500/6"
+                              className="relative flex h-11 items-center gap-2 border-b border-border/50 px-3 text-[13px] hover:bg-muted/40 has-[[data-row]:focus-visible]:bg-brand-500/6"
                             >
                               <PriorityMenu value={issue.priority} onChange={(priority) => patch(issue.id, { priority })} />
                               <span className="w-14 shrink-0 text-xs text-muted-foreground tabular-nums max-sm:hidden">TUG-{issue.id}</span>

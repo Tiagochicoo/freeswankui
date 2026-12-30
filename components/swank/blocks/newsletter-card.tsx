@@ -41,7 +41,7 @@ export function NewsletterCard({
               <button
                 type="button"
                 onClick={() => setEmail(undefined)}
-                className="mt-2 rounded underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="mt-2 rounded-sm underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Use another address
               </button>

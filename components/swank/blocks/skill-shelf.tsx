@@ -47,7 +47,7 @@ export function SkillShelf({ title, text, skills, className }: { title: string; 
         <p className="mt-1 text-sm text-muted-foreground">years of {skill.name.toLowerCase()}</p>
         <span aria-hidden className="mt-5 block h-2 overflow-hidden rounded-full bg-foreground/8">
           <span
-            className="block h-full rounded-full bg-blue-600 transition-[width] duration-500 ease-out dark:bg-blue-500"
+            className="block h-full rounded-full bg-brand-600 transition-[width] duration-500 ease-out dark:bg-brand-500"
             style={{ width: `${(skill.years / most) * 100}%` }}
           />
         </span>
@@ -59,7 +59,7 @@ export function SkillShelf({ title, text, skills, className }: { title: string; 
               <li key={project} className={cn("flex h-9 items-center gap-3 text-[15px] transition-opacity duration-300", !on && "opacity-30")}>
                 <span
                   aria-hidden
-                  className={cn("size-2 rounded-full transition-colors duration-300", on ? "bg-blue-600 dark:bg-blue-500" : "bg-foreground/30")}
+                  className={cn("size-2 rounded-full transition-colors duration-300", on ? "bg-brand-600 dark:bg-brand-500" : "bg-foreground/30")}
                 />
                 {project}
                 {!on && <span className="sr-only">, not used</span>}

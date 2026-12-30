@@ -102,7 +102,7 @@ export function SelfWritingEmail({
           </SwankButton>
         )}
         {state === "sending" && (
-          <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-blue-600 transition-[scale] scale-x-0 ease-linear starting:scale-x-100 motion-reduce:hidden dark:bg-blue-500" style={{ transitionDuration: `${undoSeconds}s` }} />
+          <span aria-hidden className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-brand-600 transition-[scale] scale-x-0 ease-linear starting:scale-x-100 motion-reduce:hidden dark:bg-brand-500" style={{ transitionDuration: `${undoSeconds}s` }} />
         )}
       </section>
     )

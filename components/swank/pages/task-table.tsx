@@ -176,7 +176,7 @@ export function TaskTable() {
       type="button"
       onClick={() => show(task)}
       className={cn(
-        "min-w-0 cursor-pointer truncate rounded text-left font-medium underline-offset-3 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring",
+        "min-w-0 cursor-pointer truncate rounded-sm text-left font-medium underline-offset-3 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring",
         task.column === "done" && "font-normal text-muted-foreground line-through",
         className
       )}
@@ -190,7 +190,7 @@ export function TaskTable() {
       <header className="sticky top-0 z-30 flex h-13 shrink-0 items-center gap-2 border-b border-border/70 bg-background/85 px-4 text-[13px] backdrop-blur-md sm:px-6">
         <span
           aria-hidden
-          className="mr-0.5 flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-indigo-600 bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]"
+          className="mr-0.5 flex size-6 shrink-0 items-center justify-center rounded-md bg-indigo-600 bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]"
         >
           <ListChecks className="size-3.5" />
         </span>
@@ -239,7 +239,7 @@ export function TaskTable() {
                     style={{ flex: Math.max(1, list.length) }}
                   >
                     <span
-                      className="block h-full rounded-full bg-indigo-600 transition-[width] duration-500 motion-reduce:transition-none dark:bg-indigo-400"
+                      className="block h-full rounded-full bg-brand-600 transition-[width] duration-500 motion-reduce:transition-none dark:bg-brand-400"
                       style={{ width: `${part * 100}%` }}
                     />
                   </span>

@@ -1,6 +1,8 @@
 // Writes registry.json from the component files. Pass --check to fail when it is out of date.
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 
+import { brandColors, presets, toRegistryItem } from "../site/studio/theme.ts"
+
 const repo = "Tiagochicoo/freeswankui"
 const meta = JSON.parse(readFileSync("registry.meta.json", "utf8"))
 const folders = { component: "components/swank", block: "components/swank/blocks", page: "components/swank/pages" }
@@ -31,11 +33,16 @@ const items = files.map(({ kind, path }) => {
     dependencies: imports.includes("lucide-react") ? ["lucide-react"] : [],
     registryDependencies: [
       "utils",
+      // The highlight colors. Without them brand-500 and the rest would mean nothing in a new project.
+      ...(/\bbrand-\d/.test(source) ? [`${repo}/${brandColors.name}`] : []),
       ...imports.filter((i) => i.startsWith("@/components/swank/")).map((i) => `${repo}/${i.split("/").pop()}`),
     ],
     files: [{ path, type: "registry:component", target: path }],
   }
 })
+
+// Points at Tailwind's blue. The shadcn CLI leaves these alone when a theme has already set them.
+items.push(brandColors, ...presets.map(({ id, name, about, theme }) => toRegistryItem(theme, { name: `theme-${id}`, title: `${name} theme`, description: about })))
 
 const names = new Set(items.map((item) => item.name))
 if (names.size !== items.length) throw new Error("Two files share a name")

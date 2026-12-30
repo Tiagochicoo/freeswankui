@@ -37,7 +37,7 @@ export function BreadcrumbNav({
           event.preventDefault()
           onNavigate(item)
         }}
-        className="relative flex min-w-0 items-center gap-1.5 rounded text-muted-foreground transition-colors after:absolute after:-inset-x-1 after:-inset-y-2 pointer-coarse:after:-inset-y-2.5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring [&_svg]:size-3.5"
+        className="relative flex min-w-0 items-center gap-1.5 rounded-[min(4px,var(--radius,4px))] text-muted-foreground transition-colors after:absolute after:-inset-x-1 after:-inset-y-2 pointer-coarse:after:-inset-y-2.5 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring [&_svg]:size-3.5"
       >
         {item.icon}
         <span className="max-w-32 truncate">{item.label}</span>

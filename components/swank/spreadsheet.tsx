@@ -152,7 +152,7 @@ export function Spreadsheet({
   }
   const line = "border-r border-b border-border/70"
   const title = "bg-[color-mix(in_oklab,var(--muted)_65%,var(--card))] text-muted-foreground transition-colors"
-  const lit = "bg-[color-mix(in_oklab,var(--color-blue-500)_14%,var(--card))] text-foreground"
+  const lit = "bg-[color-mix(in_oklab,var(--brand-500)_14%,var(--card))] text-foreground"
 
   return (
     <div className={cn("flex w-full min-w-0 flex-col text-xs", className)} {...props}>
@@ -267,11 +267,11 @@ export function Spreadsheet({
                       onPointerEnter={(event) => event.buttons === 1 && draft === undefined && event.pointerType === "mouse" && go(r, c, true)}
                       onDoubleClick={() => edit(value)}
                       className={cn(
-                        "relative h-8 min-w-20 scroll-mt-9 scroll-ml-11 px-2.5 whitespace-nowrap [--edge:var(--color-blue-600)] dark:[--edge:var(--color-blue-400)]",
+                        "relative h-8 min-w-20 scroll-mt-9 scroll-ml-11 px-2.5 whitespace-nowrap [--edge:var(--brand-600)] dark:[--edge:var(--brand-400)]",
                         line,
                         numeric.includes(c) && "text-right tabular-nums",
                         cellClass?.(r, c, value),
-                        within && !single && !active && "bg-blue-500/10"
+                        within && !single && !active && "bg-brand-500/10"
                       )}
                       style={edge ? { boxShadow: edge.filter(Boolean).join(", ") || undefined } : undefined}
                     >

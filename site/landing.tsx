@@ -5,7 +5,11 @@ import { SegmentedControl } from "@/components/swank/segmented-control"
 import { cn } from "@/lib/utils"
 import { demos, find, items, type Item } from "./catalog"
 import { Header } from "./shell"
-import { Boundary, Install, ItemCard, LinkButton, Logo, repo, ScaledFrame } from "./ui"
+import { siteCss } from "./studio/fonts"
+import { ThemedFrame } from "./studio/frame"
+import { ThemeCard } from "./studio/theme-card"
+import { presets, toParams } from "./studio/theme.ts"
+import { Boundary, Install, ItemCard, LinkButton, Logo, repo, ScaledFrame, useNear, useTheme } from "./ui"
 
 const pick = (names: string[]) => names.map(find).filter((item): item is Item => Boolean(item))
 const stage = pick(["finance-overview", "agent-chat", "audit-log"])
@@ -46,6 +50,8 @@ export function Landing() {
             <LinkButton href="#/components" className="h-10 rounded-xl px-4 text-sm">See the whole library <ArrowRight aria-hidden className="size-4" /></LinkButton>
           </div>
         </section>
+
+        <Themes />
 
         <section aria-labelledby="install" className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
           <div className="grid items-center gap-10 rounded-3xl bg-muted/60 p-6 sm:p-12 lg:grid-cols-2 lg:gap-16 dark:bg-card">
@@ -123,6 +129,38 @@ function Floating({ side, names }: { side: "left" | "right"; names: string[] }) 
   )
 }
 
+const shown = ["clay", "moss", "plum", "signal", "rosewood", "tide"].map((id) => presets.find((preset) => preset.id === id)!)
+
+/** A real page that changes with the theme you pick. */
+function Themes() {
+  const { theme: mode } = useTheme()
+  const [preset, setPreset] = React.useState(shown[0])
+  const [ref, near] = useNear<HTMLDivElement>()
+  const [loaded, setLoaded] = React.useState(false)
+  React.useEffect(() => {
+    if (near) setLoaded(true)
+  }, [near])
+  const css = React.useMemo(() => siteCss(preset.theme), [preset])
+  return (
+    <section aria-labelledby="themes" className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
+      <SectionTitle id="themes" title="Your colors, on all of it">
+        Pick colors, corners and fonts, and every page follows. Then one command puts your theme in your project.
+      </SectionTitle>
+      <div ref={ref} className="mt-10 grid gap-3 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-6">
+        <div className="flex flex-col gap-4">
+          <div role="group" aria-label="Theme" className="grid grid-cols-3 gap-2.5 lg:grid-cols-2">
+            {shown.map((entry) => <ThemeCard key={entry.id} preset={entry} active={entry === preset} onClick={() => setPreset(entry)} />)}
+          </div>
+          <LinkButton look="primary" href={`#/studio?${new URLSearchParams(toParams(preset.theme))}`} className="h-10 rounded-xl px-4 text-sm max-lg:order-last lg:mt-auto">Make your own <ArrowRight aria-hidden className="size-4" /></LinkButton>
+        </div>
+        <div className="aspect-[4/5] overflow-hidden rounded-2xl shadow-xl shadow-black/5 ring-1 ring-border sm:aspect-[16/10] dark:shadow-black/40">
+          {loaded && <ThemedFrame name="studio-kit" title={`Components in the ${preset.name} theme`} css={css} mode={mode} width={matchMedia("(max-width: 40rem)").matches ? 390 : 1280} still className="size-full" />}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /** One page shown twice, light on the left of the handle and dark on the right. */
 function Stage() {
   const [name, setName] = React.useState(stage[0]?.name ?? "")
@@ -157,10 +195,10 @@ function Stage() {
           onChange={(event) => setSplit(Number(event.target.value))}
           className="peer absolute inset-0 size-full cursor-ew-resize touch-pan-y opacity-0"
         />
-        <div aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-blue-500 peer-focus-visible:w-0.5" style={{ left: `${split}%` }} />
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-brand-500 peer-focus-visible:w-0.5" style={{ left: `${split}%` }} />
         <div
           aria-hidden
-          className="pointer-events-none absolute top-1/2 flex size-10 -translate-1/2 items-center justify-center rounded-full bg-blue-600 text-white shadow-lg peer-focus-visible:ring-4 peer-focus-visible:ring-blue-500/40"
+          className="pointer-events-none absolute top-1/2 flex size-10 -translate-1/2 items-center justify-center rounded-full bg-brand-600 text-white shadow-lg peer-focus-visible:ring-4 peer-focus-visible:ring-brand-500/40"
           style={{ left: `${split}%` }}
         >
           <ChevronsLeftRight className="size-4" />

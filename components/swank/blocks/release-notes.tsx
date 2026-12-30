@@ -39,7 +39,7 @@ export function ReleaseNotes({ heading, releases, className }: { heading?: React
             <span aria-hidden className="absolute top-2 bottom-0 left-[149.500px] w-px bg-border max-sm:hidden" />
             <span
               aria-hidden
-              className="absolute top-1.5 left-[145px] size-2.5 rounded-full bg-blue-600 ring-4 ring-background max-sm:hidden dark:bg-blue-500"
+              className="absolute top-1.5 left-[145px] size-2.5 rounded-full bg-brand-600 ring-4 ring-background max-sm:hidden dark:bg-brand-500"
             />
             <article>
               {release.art && <div className="mb-5 h-44 overflow-hidden rounded-3xl">{release.art}</div>}

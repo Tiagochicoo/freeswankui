@@ -482,7 +482,7 @@ export function AgentBuilder() {
                             ) : (
                               <LoaderCircle
                                 aria-label="Working"
-                                className="size-4 animate-spin text-blue-600 motion-reduce:animate-none dark:text-blue-400"
+                                className="size-4 animate-spin text-brand-600 motion-reduce:animate-none dark:text-brand-400"
                               />
                             )}
                             <span>{item.label}</span>
@@ -592,7 +592,7 @@ export function AgentBuilder() {
               <span className="text-[13px] text-muted-foreground">{changed ? "Not saved yet" : "Nothing to save"}</span>
             </div>
             <p className="absolute bottom-3 left-3 flex h-8 items-center gap-2 rounded-xl bg-popover px-3 text-xs text-muted-foreground shadow-sm ring-1 ring-border">
-              <span aria-hidden className="h-2.5 w-4 rounded-[3px] border border-dashed border-blue-500" />
+              <span aria-hidden className="h-2.5 w-4 rounded-[3px] border border-dashed border-brand-500" />
               Used in this run
             </p>
             <div className="absolute right-3 bottom-3 flex items-center rounded-xl bg-popover p-1 shadow-md ring-1 ring-border">

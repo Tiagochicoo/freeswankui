@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
 
 const variants = {
   primary:
-    "bg-primary bg-linear-to-b from-white/13 to-white/0 text-primary-foreground shadow-[0_1px_1px_rgb(0_0_0/0.12),0_2px_5px_-1px_rgb(0_0_0/0.22)] inset-shadow-[0_1px_0_rgb(255_255_255/0.2)] hover:bg-primary/85 active:bg-primary/90 active:shadow-none dark:from-white/70 dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.9)]",
+    "bg-primary bg-linear-to-b from-white/13 to-white/0 text-primary-foreground shadow-[0_1px_1px_rgb(0_0_0/0.12),0_2px_5px_-1px_rgb(0_0_0/0.22)] inset-shadow-[0_1px_0_rgb(255_255_255/0.2)] hover:bg-primary/85 active:bg-primary/90 active:shadow-none dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.35)]",
   outline:
     "bg-background bg-linear-to-b from-foreground/0 to-foreground/[0.025] text-foreground shadow-[0_1px_2px_rgb(0_0_0/0.07)] ring-1 ring-border hover:bg-muted/60 hover:ring-foreground/18 active:bg-muted active:shadow-none dark:bg-input/40 dark:from-white/5 dark:to-white/0 dark:shadow-[0_1px_2px_rgb(0_0_0/0.4)] dark:hover:bg-input/70 [&:has(+:popover-open:not([role=tooltip]))]:bg-muted [&:has(+:popover-open:not([role=tooltip]))]:shadow-none dark:[&:has(+:popover-open:not([role=tooltip]))]:bg-input",
   secondary: "bg-foreground/[0.055] text-secondary-foreground hover:bg-foreground/9 active:bg-foreground/12 dark:bg-white/10 dark:hover:bg-white/15 dark:active:bg-white/18",
@@ -18,7 +18,7 @@ const variants = {
 const sizes = {
   sm: "h-7 gap-1.5 rounded-md px-2.5 text-xs",
   md: "h-8 gap-2 px-3 text-[13px]",
-  lg: "h-10 gap-2 rounded-[10px] px-4 text-sm [&_svg]:size-4",
+  lg: "h-10 gap-2 rounded-lg px-4 text-sm [&_svg]:size-4",
   icon: "size-8",
   "icon-sm": "size-7 rounded-md",
 }

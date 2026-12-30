@@ -68,7 +68,7 @@ export function TokenGameNet({
             type="button"
             disabled={!ready(step)}
             onClick={() => fire(step)}
-            className="flex h-10 w-full items-center justify-center rounded-lg bg-blue-600 px-2 font-medium text-white shadow-sm transition-[background-color,scale] outline-none hover:bg-blue-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-96 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none dark:bg-blue-500 dark:disabled:bg-muted"
+            className="flex h-10 w-full items-center justify-center rounded-lg bg-brand-600 px-2 font-medium text-white shadow-sm transition-[background-color,scale] outline-none hover:bg-brand-700 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-96 disabled:bg-muted disabled:text-muted-foreground disabled:shadow-none dark:bg-brand-500 dark:disabled:bg-muted"
           >
             {step.label}
           </button>

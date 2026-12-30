@@ -17,7 +17,7 @@ export function QuoteSpotlight({ quotes, className }: { quotes: SpotlightQuote[]
     <section aria-roledescription="carousel" aria-label="Customer quotes" className={cn("mx-auto w-full max-w-6xl px-5 py-16", className)}>
       <div className="grid overflow-hidden rounded-4xl bg-card shadow-xs ring-1 ring-border/70 md:min-h-100 md:grid-cols-[1fr_340px]">
         <div className="flex flex-col p-7 sm:p-10">
-          <Quote aria-hidden className="size-8 fill-current text-blue-600 dark:text-blue-500" />
+          <Quote aria-hidden className="size-8 fill-current text-brand-600 dark:text-brand-500" />
           <figure
             key={at}
             aria-live="polite"

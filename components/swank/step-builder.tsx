@@ -54,7 +54,7 @@ export function StepBuilder({
               <div
                 className={cn(
                   "group/s flex items-center gap-3 rounded-2xl bg-card p-2.5 pr-3 shadow-xs ring-1 ring-border/70 transition-[box-shadow,opacity]",
-                  lit && "ring-2 ring-blue-500",
+                  lit && "ring-2 ring-brand-500",
                   step.off && "opacity-50"
                 )}
               >
@@ -66,7 +66,7 @@ export function StepBuilder({
                   <p className="truncate text-xs text-muted-foreground">{i === 0 ? `Starts when: ${step.detail}` : step.detail}</p>
                 </div>
                 {lit ? (
-                  <Spinner className="size-4 text-blue-600 dark:text-blue-400" />
+                  <Spinner className="size-4 text-brand-600 dark:text-brand-400" />
                 ) : passed ? (
                   <Check aria-label="Passed" className="size-4 text-emerald-600 dark:text-emerald-400" />
                 ) : (

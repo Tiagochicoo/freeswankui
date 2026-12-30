@@ -34,7 +34,7 @@ export function EstimateCheck({ steps, className }: { steps: ComparedStep[]; cla
             Plan
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="h-2 w-4 rounded-sm bg-blue-600 dark:bg-blue-500" />
+            <span className="h-2 w-4 rounded-sm bg-brand-600 dark:bg-brand-500" />
             Actual
           </span>
         </span>
@@ -50,7 +50,7 @@ export function EstimateCheck({ steps, className }: { steps: ComparedStep[]; cla
                 disabled={!step.why}
                 aria-expanded={step.why ? open === step.id : undefined}
                 onClick={() => setOpen(open === step.id ? undefined : step.id)}
-                className="grid w-full grid-cols-[1fr_72px] items-center gap-x-4 gap-y-2 rounded py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[190px_1fr_72px]"
+                className="grid w-full grid-cols-[1fr_72px] items-center gap-x-4 gap-y-2 rounded-sm py-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring sm:grid-cols-[190px_1fr_72px]"
               >
                 <span className={cn("flex min-w-0 items-center gap-2", kind === "Skipped" && "text-muted-foreground")}>
                   <span className={cn("truncate font-medium", kind === "Skipped" && "line-through")}>{step.title}</span>
@@ -66,7 +66,7 @@ export function EstimateCheck({ steps, className }: { steps: ComparedStep[]; cla
                   <span
                     className={cn(
                       "block h-2 rounded-sm transition-[width] duration-500",
-                      kind ? "bg-violet-500" : over > 0 ? "bg-red-500" : "bg-blue-600 dark:bg-blue-500"
+                      kind ? "bg-violet-500" : over > 0 ? "bg-red-500" : "bg-brand-600 dark:bg-brand-500"
                     )}
                     style={{ width: `${((step.actual ?? 0) / most) * 100}%` }}
                   />

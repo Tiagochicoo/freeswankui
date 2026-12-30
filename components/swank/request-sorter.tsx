@@ -65,7 +65,7 @@ export function RequestSorter({
             <div
               className={cn(
                 "flex h-13 items-center gap-3 rounded-xl bg-card px-3 shadow-xs ring-1 ring-border/70 transition-[opacity,box-shadow]",
-                chosen.id === target.id ? "ring-2 ring-blue-500" : "opacity-70"
+                chosen.id === target.id ? "ring-2 ring-brand-500" : "opacity-70"
               )}
             >
               {target.person ? (

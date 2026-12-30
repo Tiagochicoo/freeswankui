@@ -54,8 +54,8 @@ export function HumanTakeover({ agent, customer, reason, summary, tried, next, o
             </li>
           ))}
         </ul>
-        <p className="mt-4 flex gap-2.5 rounded-xl bg-blue-500/8 p-3 leading-5">
-          <Lightbulb aria-hidden className="mt-0.5 size-4 shrink-0 text-blue-600 dark:text-blue-400" />
+        <p className="mt-4 flex gap-2.5 rounded-xl bg-brand-500/8 p-3 leading-5">
+          <Lightbulb aria-hidden className="mt-0.5 size-4 shrink-0 text-brand-600 dark:text-brand-400" />
           {next}
         </p>
         <div className="mt-4 grid grid-cols-2 gap-2">
@@ -81,7 +81,7 @@ export function HumanTakeover({ agent, customer, reason, summary, tried, next, o
           <button
             type="button"
             onClick={() => reply(undefined)}
-            className="ml-auto rounded text-muted-foreground underline-offset-3 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+            className="ml-auto rounded-sm text-muted-foreground underline-offset-3 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
           >
             Undo
           </button>

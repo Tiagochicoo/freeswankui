@@ -146,7 +146,7 @@ export function RecordsTable() {
         <div className="mx-auto flex h-13 max-w-6xl items-center gap-2 px-4 sm:px-8">
           <span
             aria-hidden
-            className="flex size-6 items-center justify-center rounded-[7px] bg-teal-700 bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]"
+            className="flex size-6 items-center justify-center rounded-md bg-teal-700 bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]"
           >
             <Store className="size-3.5" />
           </span>

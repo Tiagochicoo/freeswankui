@@ -55,7 +55,7 @@ export function JournalGrid({ heading, posts, className }: { heading?: React.Rea
               </div>
               <div className={cn(!lead && "mt-4", lead && "max-md:mt-4")}>
                 <p className="text-[13px] text-muted-foreground">
-                  <span className="font-medium text-blue-600 dark:text-blue-400">{post.topic}</span>, {post.minutes} min read
+                  <span className="font-medium text-brand-600 dark:text-brand-400">{post.topic}</span>, {post.minutes} min read
                 </p>
                 <h3
                   className={cn(

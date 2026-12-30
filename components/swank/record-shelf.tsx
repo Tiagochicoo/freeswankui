@@ -19,7 +19,7 @@ export function RecordShelf({ albums, className, ...props }: Omit<React.Componen
                 {/* The shine stays put while the record turns under it. */}
                 <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_20deg,transparent_4%,rgb(255_255_255/0.3)_10%,transparent_17%_52%,rgb(255_255_255/0.22)_60%,transparent_68%)] [mask-image:radial-gradient(circle,transparent_27.5%,#000_28%)]" />
               </span>
-              <span className="relative block size-full overflow-hidden rounded-[5px] shadow-[0_1px_2px_rgb(0_0_0/0.3),0_18px_28px_-14px_rgb(0_0_0/0.6)] ring-1 ring-black/15 transition-transform duration-500 ease-[cubic-bezier(0.2,1,0.3,1)] group-hover/album:-translate-x-1 group-focus-visible/album:ring-2 group-focus-visible/album:ring-ring motion-reduce:transition-none">
+              <span className="relative block size-full overflow-hidden rounded-[min(5px,var(--radius,5px))] shadow-[0_1px_2px_rgb(0_0_0/0.3),0_18px_28px_-14px_rgb(0_0_0/0.6)] ring-1 ring-black/15 transition-transform duration-500 ease-[cubic-bezier(0.2,1,0.3,1)] group-hover/album:-translate-x-1 group-focus-visible/album:ring-2 group-focus-visible/album:ring-ring motion-reduce:transition-none">
                 <img src={album.src} alt="" className="size-full object-cover" />
                 {/* Cardboard: a folded spine on the left, an open edge on the right, and wear where the record presses. */}
                 <span className="absolute inset-0 bg-[linear-gradient(90deg,rgb(0_0_0/0.3),rgb(255_255_255/0.28)_1.5%,transparent_4%,transparent_97%,rgb(0_0_0/0.22)),radial-gradient(circle,transparent_66%,rgb(255_255_255/0.13)_67.5%,transparent_69%)] shadow-[inset_0_1px_0_rgb(255_255_255/0.3)]" />

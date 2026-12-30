@@ -65,7 +65,7 @@ export function ProductShelf({
             step={10}
             value={limit}
             onChange={(event) => setLimit(Number(event.target.value))}
-            className="w-24 accent-blue-600"
+            className="w-24 accent-brand-600"
           />
           <span className="w-10 tabular-nums">{money(limit)}</span>
         </label>

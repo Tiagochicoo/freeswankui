@@ -400,7 +400,7 @@ export function SalesPipeline() {
                     <button
                       type="button"
                       onClick={() => show(item.id)}
-                      className="cursor-pointer rounded text-left font-medium underline-offset-3 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                      className="cursor-pointer rounded-sm text-left font-medium underline-offset-3 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                     >
                       {item.name}
                     </button>
@@ -439,7 +439,7 @@ export function SalesPipeline() {
                         type="button"
                         aria-current={row.id === picked || undefined}
                         onClick={() => show(row.id)}
-                        className="block max-w-full cursor-pointer rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="block max-w-full cursor-pointer rounded-sm text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <span className="block truncate font-medium underline-offset-3 hover:underline">{row.name}</span>
                         <span className="block truncate text-xs text-muted-foreground sm:hidden">{row.company}</span>

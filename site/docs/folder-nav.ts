@@ -4,7 +4,7 @@ export default {
   usage: `import { FolderNav } from "@/components/swank/folder-nav"
 
 <FolderNav
-  workspaces={[{ name: "Night Garden", note: "14 people", mark: <MoonStar />, tint: "bg-indigo-600" }]}
+  workspaces={[{ name: "Night Garden", note: "14 people", mark: <MoonStar />, tint: "bg-brand-600" }]}
   workspace="Night Garden"
   onWorkspaceChange={setWorkspace}
   links={[{ id: "today", label: "Tonight", icon: <Sunset />, count: 4 }]}

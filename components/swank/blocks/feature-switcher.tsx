@@ -57,7 +57,7 @@ export function FeatureSwitcher({
               className="relative block w-full overflow-hidden rounded-2xl p-4 text-left transition-colors outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring aria-selected:bg-muted/70"
             >
               <span className="flex items-center gap-3 [&_svg]:size-4.5">
-                <span className={cn("transition-colors", at === i ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground")}>{item.icon}</span>
+                <span className={cn("transition-colors", at === i ? "text-brand-600 dark:text-brand-400" : "text-muted-foreground")}>{item.icon}</span>
                 <span className={cn("font-semibold tracking-[-0.01em]", at !== i && "text-muted-foreground")}>{item.title}</span>
               </span>
               <Collapse open={at === i}>
@@ -66,7 +66,7 @@ export function FeatureSwitcher({
               {at === i && !manual && (
                 <span aria-hidden className="absolute inset-x-4 bottom-0 h-0.5 overflow-hidden rounded-full motion-reduce:hidden">
                   <span
-                    className="block h-full origin-left animate-[swank-fill_linear_both] rounded-full bg-blue-600 dark:bg-blue-500"
+                    className="block h-full origin-left animate-[swank-fill_linear_both] rounded-full bg-brand-600 dark:bg-brand-500"
                     style={{ animationDuration: `${seconds}s` }}
                   />
                 </span>

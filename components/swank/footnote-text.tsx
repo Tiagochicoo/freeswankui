@@ -31,7 +31,7 @@ export function FootnoteText({ sentences, sources, defaultOpen = 0, className, .
             onMouseLeave={() => setOver(undefined)}
             className={cn(
               "rounded-md box-decoration-clone py-1 transition-colors duration-200",
-              sentence.source !== undefined && sentence.source === lit && "bg-blue-500/12"
+              sentence.source !== undefined && sentence.source === lit && "bg-brand-500/12"
             )}
           >
             {sentence.text}
@@ -43,7 +43,7 @@ export function FootnoteText({ sentences, sources, defaultOpen = 0, className, .
                 onFocus={() => setOver(sentence.source)}
                 onBlur={() => setOver(undefined)}
                 onClick={() => setOpen(open === sentence.source ? undefined : sentence.source)}
-                className="relative ml-1 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-md bg-foreground/8 px-1 align-[1px] text-[11px] font-semibold text-foreground/80 tabular-nums transition-colors outline-none before:absolute before:-inset-2 hover:bg-blue-600 hover:text-white focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-blue-600 aria-pressed:text-white"
+                className="relative ml-1 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-md bg-foreground/8 px-1 align-[1px] text-[11px] font-semibold text-foreground/80 tabular-nums transition-colors outline-none before:absolute before:-inset-2 hover:bg-brand-600 hover:text-white focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-brand-600 aria-pressed:text-white"
               >
                 {sentence.source + 1}
               </button>
@@ -57,7 +57,7 @@ export function FootnoteText({ sentences, sources, defaultOpen = 0, className, .
             key={source.title}
             onMouseEnter={() => setOver(i)}
             onMouseLeave={() => setOver(undefined)}
-            className={cn("rounded-xl bg-card shadow-xs ring-1 ring-border transition-shadow duration-200", lit === i && "shadow-[0_8px_24px_-12px_rgb(37_99_235/0.35)] ring-blue-500/60")}
+            className={cn("rounded-xl bg-card shadow-xs ring-1 ring-border transition-shadow duration-200", lit === i && "shadow-[0_8px_24px_-12px_--alpha(var(--brand-600)/35%)] ring-brand-500/60")}
           >
             <button
               type="button"
@@ -68,7 +68,7 @@ export function FootnoteText({ sentences, sources, defaultOpen = 0, className, .
               <span
                 className={cn(
                   "flex size-5 shrink-0 items-center justify-center rounded-md text-[11px] font-semibold tabular-nums transition-colors",
-                  lit === i ? "bg-blue-600 text-white" : "bg-foreground/8"
+                  lit === i ? "bg-brand-600 text-white" : "bg-foreground/8"
                 )}
               >
                 {i + 1}
@@ -80,10 +80,10 @@ export function FootnoteText({ sentences, sources, defaultOpen = 0, className, .
               <ChevronDown aria-hidden className={cn("size-3.5 shrink-0 text-muted-foreground transition-[rotate] duration-200 motion-reduce:transition-none", open === i && "rotate-180")} />
             </button>
             <Collapse open={open === i}>
-              <blockquote className="mr-3 mb-3 ml-[21px] border-l-2 border-blue-500/40 pl-5 leading-5 text-pretty text-muted-foreground">
+              <blockquote className="mr-3 mb-3 ml-[21px] border-l-2 border-brand-500/40 pl-5 leading-5 text-pretty text-muted-foreground">
                 {source.passage.split("**").map((part, j) =>
                   j % 2 ? (
-                    <mark key={j} className="rounded-sm bg-blue-500/15 box-decoration-clone py-0.5 text-foreground">
+                    <mark key={j} className="rounded-sm bg-brand-500/15 box-decoration-clone py-0.5 text-foreground">
                       {part}
                     </mark>
                   ) : (

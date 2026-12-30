@@ -21,7 +21,7 @@ export type UsageOutlookProps = Omit<React.ComponentProps<"figure">, "title"> & 
   limit?: { value: number; label: string }
 }
 
-const line = "stroke-blue-600 dark:stroke-blue-400"
+const line = "stroke-brand-600 dark:stroke-brand-400"
 
 export function UsageOutlook({ title, past, forecast, note, unit = "M tokens", labels, limit, className, ...props }: UsageOutlookProps) {
   const now = past.length - 1
@@ -54,8 +54,8 @@ export function UsageOutlook({ title, past, forecast, note, unit = "M tokens", l
         </div>
         <div aria-hidden className="flex gap-3 pt-0.5 text-xs text-muted-foreground">
           {[
-            ["Likely", "bg-blue-500/40"],
-            ["Possible", "bg-blue-500/15"],
+            ["Likely", "bg-brand-500/40"],
+            ["Possible", "bg-brand-500/15"],
           ].map(([name, color]) => (
             <span key={name} className="flex items-center gap-1.5">
               <span className={cn("size-2 rounded-[3px]", color)} />
@@ -84,8 +84,8 @@ export function UsageOutlook({ title, past, forecast, note, unit = "M tokens", l
             >
               {past.length > 0 && forecast.length > 0 && (
                 <>
-                  <path d={fan("low", "high")} className="fill-blue-500/12" />
-                  <path d={fan("likelyLow", "likelyHigh")} className="fill-blue-500/22" />
+                  <path d={fan("low", "high")} className="fill-brand-500/12" />
+                  <path d={fan("likelyLow", "likelyHigh")} className="fill-brand-500/22" />
                   <path
                     d={linePath([[x(now), y(start)], ...forecast.map((p, i): [number, number] => [x(past.length + i), y(p.mid)])])}
                     fill="none"
@@ -114,7 +114,7 @@ export function UsageOutlook({ title, past, forecast, note, unit = "M tokens", l
                 className="pointer-events-none absolute inset-x-0 border-t border-dashed border-red-500/70"
                 style={{ top: `${y(limit.value)}%` }}
               >
-                <span className="absolute bottom-0.5 left-0 rounded bg-card/85 px-1 text-[11px] leading-4 text-red-700 dark:text-red-400">
+                <span className="absolute bottom-0.5 left-0 rounded-sm bg-card/85 px-1 text-[11px] leading-4 text-red-700 dark:text-red-400">
                   {limit.label}
                 </span>
               </span>
@@ -130,13 +130,13 @@ export function UsageOutlook({ title, past, forecast, note, unit = "M tokens", l
               >
                 {note.label}
                 <span className="mt-1 h-3 w-px bg-foreground/30" />
-                <span className="-mb-1 size-2 rounded-full border-2 border-blue-600 bg-card dark:border-blue-400" />
+                <span className="-mb-1 size-2 rounded-full border-2 border-brand-600 bg-card dark:border-brand-400" />
               </span>
             )}
             {at === null && past.length > 0 && (
               <span
                 aria-hidden
-                className="pointer-events-none absolute size-2.5 -translate-1/2 rounded-full bg-blue-600 ring-2 ring-card dark:bg-blue-400"
+                className="pointer-events-none absolute size-2.5 -translate-1/2 rounded-full bg-brand-600 ring-2 ring-card dark:bg-brand-400"
                 style={{ left: `${x(now)}%`, top: `${y(start)}%` }}
               />
             )}
@@ -145,7 +145,7 @@ export function UsageOutlook({ title, past, forecast, note, unit = "M tokens", l
                 <span aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-foreground/25" style={{ left: `${x(at)}%` }} />
                 <span
                   aria-hidden
-                  className="pointer-events-none absolute size-2.5 -translate-1/2 rounded-full bg-blue-600 ring-2 ring-card dark:bg-blue-400"
+                  className="pointer-events-none absolute size-2.5 -translate-1/2 rounded-full bg-brand-600 ring-2 ring-card dark:bg-brand-400"
                   style={{ left: `${x(at)}%`, top: `${y(ahead?.mid ?? past[at])}%` }}
                 />
                 <ChartTip

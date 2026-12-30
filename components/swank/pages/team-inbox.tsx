@@ -192,7 +192,7 @@ export function TeamInbox() {
   return (
     <div className="flex h-dvh overflow-hidden bg-background text-[13px] text-foreground">
       <nav aria-label="Main" className="flex w-13 shrink-0 flex-col items-center gap-1 border-r border-border/70 bg-sidebar py-3 max-sm:hidden">
-        <span aria-hidden className="mb-3 flex size-8 items-center justify-center rounded-[10px] bg-teal-600 text-white">
+        <span aria-hidden className="mb-3 flex size-8 items-center justify-center rounded-lg bg-teal-600 text-white">
           <Headset className="size-4" />
         </span>
         <IconButton label="Inbox" pressed={part === "Inbox"} onClick={() => setPart("Inbox")}>
@@ -284,7 +284,7 @@ export function TeamInbox() {
                         {ticket.tags.map((tag) => (
                           <Badge key={tag}>{tag}</Badge>
                         ))}
-                        {ticket.unread && <span role="img" aria-label="Unread" className="ml-auto size-2 rounded-full bg-blue-500" />}
+                        {ticket.unread && <span role="img" aria-label="Unread" className="ml-auto size-2 rounded-full bg-brand-500" />}
                       </span>
                     </span>
                   </button>
@@ -341,7 +341,7 @@ export function TeamInbox() {
                   ) : (
                     <article key={entry.id} className={cn("flex gap-3", entry.kind === "team" && "flex-row-reverse")}>
                       <SwankAvatar name={entry.from} className="size-8" />
-                      <div className={cn("max-w-[85%] rounded-2xl p-4", entry.kind === "team" ? "bg-blue-600 text-white" : "bg-muted/70")}>
+                      <div className={cn("max-w-[85%] rounded-2xl p-4", entry.kind === "team" ? "bg-brand-600 text-white" : "bg-muted/70")}>
                         <p className={cn("mb-1 text-xs", entry.kind === "team" ? "text-white/80" : "text-muted-foreground")}>
                           {entry.from}, {entry.at}
                         </p>

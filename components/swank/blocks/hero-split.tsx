@@ -50,7 +50,7 @@ export function HeroSplit({ title, text, formLabel = "Your email", action = "Joi
               />
               <button
                 type="submit"
-                className="h-10 rounded-full bg-foreground px-5 text-sm font-medium text-background transition-[background-color,scale] outline-none hover:bg-foreground/88 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-98"
+                className="h-10 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-[background-color,scale] outline-none hover:bg-primary/85 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 active:scale-98"
               >
                 {action}
               </button>

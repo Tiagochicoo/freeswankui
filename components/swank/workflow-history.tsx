@@ -39,7 +39,7 @@ export function WorkflowHistory({
     const has = (state: string) => run.phases.some((phase) => phase.state === state)
     if (has("failed")) return <X aria-label="Failed" className="size-3.5 text-red-600 dark:text-red-400" />
     if (has("waiting")) return <Hand aria-label="Waits for you" className="size-3.5 text-amber-700 dark:text-amber-400" />
-    if (has("running")) return <Spinner label="Running" className="size-3.5 text-blue-600 dark:text-blue-400" />
+    if (has("running")) return <Spinner label="Running" className="size-3.5 text-brand-600 dark:text-brand-400" />
     return <Check aria-label="Done" className="size-3.5 text-emerald-600 dark:text-emerald-400" />
   }
   const waiting = runs.filter((run) => run.phases.some((phase) => phase.state === "waiting"))

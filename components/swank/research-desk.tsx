@@ -60,18 +60,18 @@ export function ResearchDesk({ question, sources, sections, speed = 900, startAt
                 <div
                   className={cn(
                     "flex h-full items-center gap-2.5 rounded-lg px-2.5 text-xs text-muted-foreground ring-1 ring-border/70 ring-inset",
-                    i === found && "ring-blue-500/50"
+                    i === found && "ring-brand-500/50"
                   )}
                 >
                   {i === found ? (
                     <>
-                      <Spinner className="size-5 p-0.5 text-blue-600 dark:text-blue-400" />
+                      <Spinner className="size-5 p-0.5 text-brand-600 dark:text-brand-400" />
                       <ShimmerText>Reading the next source</ShimmerText>
                     </>
                   ) : (
                     <>
                       <span aria-hidden className="size-5 rounded-md bg-foreground/6" />
-                      <span aria-hidden className="h-2 w-2/5 rounded bg-foreground/6" />
+                      <span aria-hidden className="h-2 w-2/5 rounded-sm bg-foreground/6" />
                     </>
                   )}
                 </div>
@@ -80,7 +80,7 @@ export function ResearchDesk({ question, sources, sections, speed = 900, startAt
                   onMouseEnter={() => setOver(source.section)}
                   className={cn(
                     "flex h-full items-center gap-2.5 rounded-lg bg-muted/60 px-2.5 transition-[opacity,translate,background-color] duration-300 motion-safe:starting:-translate-x-2 motion-safe:starting:opacity-0",
-                    over === source.section && "bg-blue-500/12"
+                    over === source.section && "bg-brand-500/12"
                   )}
                 >
                   <SwankAvatar shape="square" name={source.site} className="size-5 text-[8px]" />
@@ -124,7 +124,7 @@ export function ResearchDesk({ question, sources, sections, speed = 900, startAt
                   onMouseEnter={() => setOver(i)}
                   className={cn(
                     "flex h-full flex-col justify-center rounded-xl px-3.5 max-sm:py-3 ring-1 ring-border/70 transition-shadow ring-inset",
-                    over === i && "ring-blue-500/60"
+                    over === i && "ring-brand-500/60"
                   )}
                 >
                   <p className="flex justify-between font-medium">
@@ -139,8 +139,8 @@ export function ResearchDesk({ question, sources, sections, speed = 900, startAt
                     </p>
                   ) : (
                     <span aria-hidden className="mt-2 space-y-1.5">
-                      <span className="block h-2 w-full rounded bg-foreground/6" />
-                      <span className="block h-2 w-2/3 rounded bg-foreground/6" />
+                      <span className="block h-2 w-full rounded-sm bg-foreground/6" />
+                      <span className="block h-2 w-2/3 rounded-sm bg-foreground/6" />
                     </span>
                   )}
                 </div>

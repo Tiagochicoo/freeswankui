@@ -23,7 +23,7 @@ export function LogoStrip({
     >
       {logo.mark}
       {logo.href ? (
-        <a href={logo.href} className="rounded outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <a href={logo.href} className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring">
           {logo.name}
         </a>
       ) : (

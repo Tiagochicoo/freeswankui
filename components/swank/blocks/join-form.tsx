@@ -130,7 +130,7 @@ export function JoinForm({
                 Been here before?{" "}
                 <a
                   href={signInHref}
-                  className="rounded font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-sm font-medium text-foreground underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Sign in
                 </a>

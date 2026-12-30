@@ -109,7 +109,7 @@ export function ColorPanel({ label, value, onValueChange, presets = [], classNam
         style={{ "--hue": `hsl(${hsv.h} 100% 50%)` } as React.CSSProperties}
       />
       <div className={cn(fieldClass, "gap-1 pr-1 pl-2.5")}>
-        <span aria-hidden className="size-4 shrink-0 rounded-[5px] inset-ring inset-ring-black/12 dark:inset-ring-white/20" style={{ background: toHex(hsv) }} />
+        <span aria-hidden className="size-4 shrink-0 rounded-[min(5px,var(--radius,5px))] inset-ring inset-ring-black/12 dark:inset-ring-white/20" style={{ background: toHex(hsv) }} />
         <input
         aria-label={`${label}, hex value`}
         spellCheck={false}
@@ -178,7 +178,7 @@ export function ColorPicker(props: ColorPickerProps) {
   return (
     <>
       <SwankButton popoverTarget={id} aria-haspopup="dialog" aria-label={`${props.label}: ${props.value}`} className={props.className}>
-        <span aria-hidden className="-ml-1 size-4 rounded ring-1 ring-black/10 ring-inset dark:ring-white/20" style={{ background: props.value }} />
+        <span aria-hidden className="-ml-1 size-4 rounded-[min(4px,var(--radius,4px))] ring-1 ring-black/10 ring-inset dark:ring-white/20" style={{ background: props.value }} />
         <span className="font-mono text-xs uppercase">{props.value}</span>
       </SwankButton>
       <div id={id} popover="auto" role="dialog" aria-label={props.label} onToggle={(event) => event.newState === "open" && aim(event.currentTarget)} className={floating()}>

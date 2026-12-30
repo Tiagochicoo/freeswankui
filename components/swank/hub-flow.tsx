@@ -15,7 +15,7 @@ export function HubFlow({
   title,
   left,
   right,
-  color = "#6366f1",
+  color = "var(--brand-500)",
   labels = true,
   className,
   ...props
@@ -42,7 +42,7 @@ export function HubFlow({
           )}
         >
           <span
-            className={cn("flex size-10 shrink-0 items-center justify-center rounded-[10px] shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_0_0_1px_rgb(0_0_0/0.06)] [&>svg]:size-5", spot.color ? "text-white" : "bg-muted text-foreground dark:shadow-none")}
+            className={cn("flex size-10 shrink-0 items-center justify-center rounded-lg shadow-[inset_0_1px_0_rgb(255_255_255/0.35),inset_0_0_0_1px_rgb(0_0_0/0.06)] [&>svg]:size-5", spot.color ? "text-white" : "bg-muted text-foreground dark:shadow-none")}
             style={spot.color ? { background: `linear-gradient(color-mix(in oklab, ${spot.color} 82%, white), ${spot.color})` } : undefined}
           >
             {spot.icon}
@@ -92,10 +92,10 @@ export function HubFlow({
         {wires(left, "left")}
         <div className="relative z-10 self-center" aria-labelledby={title ? id : undefined} role={title ? "group" : undefined}>
           {[0, 1].map((ring) => (
-            <span key={ring} aria-hidden className="absolute inset-0 rounded-[22px] opacity-0 motion-safe:animate-[swank-hub-ring_ease-out_infinite]" style={{ background: `color-mix(in oklab, ${color} 28%, transparent)`, animationDuration: `${loop / 2}s`, animationDelay: `${loop * 0.3 + ring * 0.35}s` }} />
+            <span key={ring} aria-hidden className="absolute inset-0 rounded-3xl opacity-0 motion-safe:animate-[swank-hub-ring_ease-out_infinite]" style={{ background: `color-mix(in oklab, ${color} 28%, transparent)`, animationDuration: `${loop / 2}s`, animationDelay: `${loop * 0.3 + ring * 0.35}s` }} />
           ))}
           <div
-            className="relative flex size-20 items-center justify-center rounded-[22px] text-white [&>svg]:size-9"
+            className="relative flex size-20 items-center justify-center rounded-3xl text-white [&>svg]:size-9"
             style={{
               background: `radial-gradient(120% 90% at 50% 0%, color-mix(in oklab, ${color} 62%, white), ${color} 55%, color-mix(in oklab, ${color} 82%, black))`,
               boxShadow: `inset 0 1px 0 rgb(255 255 255 / 0.5), inset 0 -2px 4px rgb(0 0 0 / 0.18), 0 0 0 5px var(--card), 0 0 0 6px var(--border), 0 16px 28px -8px color-mix(in oklab, ${color} 60%, transparent)`,

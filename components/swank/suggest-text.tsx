@@ -25,7 +25,7 @@ export function SuggestText({
       <span aria-hidden className="[grid-area:1/1]">
         {still ? typed : typed.slice(0, step)}
         {taken && suggestion}
-        <span className="mx-px inline-block h-[1em] w-[0.065em] translate-y-[0.16em] rounded-full bg-indigo-500 motion-reduce:hidden" />
+        <span className="mx-px inline-block h-[1em] w-[0.065em] translate-y-[0.16em] rounded-full bg-brand-500 motion-reduce:hidden" />
         {!taken && step >= offer && (
           <span className="text-muted-foreground/70">
             {suggestion}

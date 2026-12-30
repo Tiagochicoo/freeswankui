@@ -55,7 +55,7 @@ export function ParcelTracker({
             strokeDasharray={`${part} 100`}
             className={cn(
               "transition-[stroke-dasharray] duration-1000 ease-in-out motion-reduce:transition-none",
-              done ? "stroke-emerald-600" : "stroke-blue-600 dark:stroke-blue-500"
+              done ? "stroke-emerald-600" : "stroke-brand-600 dark:stroke-brand-500"
             )}
           />
           {stops.map((stop, i) => (
@@ -67,7 +67,7 @@ export function ParcelTracker({
               strokeWidth="3"
               className={cn(
                 "fill-card transition-colors duration-700",
-                i <= at ? (done ? "stroke-emerald-600" : "stroke-blue-600 dark:stroke-blue-500") : "stroke-foreground/25"
+                i <= at ? (done ? "stroke-emerald-600" : "stroke-brand-600 dark:stroke-brand-500") : "stroke-foreground/25"
               )}
             />
           ))}
@@ -75,7 +75,7 @@ export function ParcelTracker({
             style={{ offsetPath: `path("${line}")`, offsetDistance: `${part}%`, offsetRotate: "0deg" } as React.CSSProperties}
             className="transition-[offset-distance] duration-1000 ease-in-out motion-reduce:transition-none"
           >
-            <circle r="19" className={done ? "fill-emerald-600" : "fill-blue-600 dark:fill-blue-500"} />
+            <circle r="19" className={done ? "fill-emerald-600" : "fill-brand-600 dark:fill-brand-500"} />
             <g transform="translate(-9 -9)" className="text-white">
               {done ? <PackageCheck size={18} /> : <Truck size={18} />}
             </g>
@@ -96,7 +96,7 @@ export function ParcelTracker({
                   aria-hidden
                   className={cn(
                     "mt-1 size-[11px] shrink-0 rounded-full",
-                    i < at ? "bg-foreground" : i === at ? "bg-blue-600 ring-4 ring-blue-500/20 dark:bg-blue-500" : "bg-border"
+                    i < at ? "bg-foreground" : i === at ? "bg-brand-600 ring-4 ring-brand-500/20 dark:bg-brand-500" : "bg-border"
                   )}
                 />
                 <span className="flex-1">

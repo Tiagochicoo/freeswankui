@@ -59,7 +59,7 @@ export default function Demo() {
               selected={selected === thing.id}
               onSelect={() => setSelected(thing.id)}
               onMove={(x, y) => change(thing.id, { x, y })}
-              className="rounded-[10px]"
+              className="rounded-lg"
             >
               <Furniture kind={thing.kind} color={thing.color} />
             </CanvasObject>

@@ -80,7 +80,7 @@ export function AnswerTools({
               {[0, 1, 2, 3].map((i) => (
                 <span
                   key={i}
-                  className="h-full w-0.5 animate-pulse rounded-full bg-blue-600 motion-reduce:animate-none dark:bg-blue-400"
+                  className="h-full w-0.5 animate-pulse rounded-full bg-brand-600 motion-reduce:animate-none dark:bg-brand-400"
                   style={{ animationDelay: `${i * 160}ms`, animationDuration: "0.8s" }}
                 />
               ))}

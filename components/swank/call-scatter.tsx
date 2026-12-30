@@ -49,7 +49,7 @@ export function CallScatter({
       >
         <span
           aria-hidden
-          className="absolute inset-y-0 rounded-md bg-blue-500/10 ring-1 ring-blue-500/50"
+          className="absolute inset-y-0 rounded-md bg-brand-500/10 ring-1 ring-brand-500/50"
           style={{ left: `${(low / end) * 100}%`, width: `${((high - low) / end) * 100}%` }}
         />
         {calls.map((call, i) => (

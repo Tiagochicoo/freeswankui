@@ -126,9 +126,9 @@ export function CanvasShape({
         <path
           d={path}
           className={cn(
-            "fill-none stroke-transparent stroke-[14] transition-[stroke,stroke-width] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-focus-visible:stroke-blue-500 group-focus-visible:stroke-[5.5] motion-reduce:transition-none",
-            props.onMove && !props.locked && !selected && "group-hover:stroke-blue-500/30 group-hover:stroke-[5.5]",
-            selected && "stroke-blue-500 stroke-[5.5]"
+            "fill-none stroke-transparent stroke-[14] transition-[stroke,stroke-width] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-focus-visible:stroke-brand-500 group-focus-visible:stroke-[5.5] motion-reduce:transition-none",
+            props.onMove && !props.locked && !selected && "group-hover:stroke-brand-500/30 group-hover:stroke-[5.5]",
+            selected && "stroke-brand-500 stroke-[5.5]"
           )}
         />
         <path d={path} strokeWidth="1.5" strokeDasharray={dashed ? "5 4" : undefined} className={paints[tone]} />

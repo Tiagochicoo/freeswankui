@@ -73,7 +73,7 @@ export function AlertPile({ notices, onDismiss, onAction, onClear, defaultOpen =
                 {notice.icon && (
                   <span
                     aria-hidden
-                    className="flex size-9 shrink-0 items-center justify-center rounded-[10px] bg-background bg-linear-to-b from-foreground/0 to-foreground/5 shadow-[0_1px_2px_rgb(0_0_0/0.07)] ring-1 ring-foreground/9 dark:from-white/12 dark:to-white/5 [&_svg]:size-4"
+                    className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-background bg-linear-to-b from-foreground/0 to-foreground/5 shadow-[0_1px_2px_rgb(0_0_0/0.07)] ring-1 ring-foreground/9 dark:from-white/12 dark:to-white/5 [&_svg]:size-4"
                   >
                     {notice.icon}
                   </span>

@@ -26,7 +26,7 @@ export function AgentNode({ icon, name, handle, status, running, description, st
       aria-label={name}
       className={cn(
         "w-full rounded-2xl bg-card p-3 text-xs shadow-md ring-1 ring-border transition-shadow duration-300 motion-reduce:transition-none",
-        running && "shadow-[0_0_0_4px_--alpha(var(--color-blue-500)/15%)] ring-blue-500/70",
+        running && "shadow-[0_0_0_4px_--alpha(var(--brand-500)/15%)] ring-brand-500/70",
         className
       )}
     >
@@ -46,8 +46,8 @@ export function AgentNode({ icon, name, handle, status, running, description, st
       </div>
       <p role="status" className="mt-2.5 flex items-center gap-1.5 font-medium">
         <span aria-hidden className="relative flex size-2">
-          {running && <span className="absolute inset-0 animate-ping rounded-full bg-blue-500/60 motion-reduce:hidden" />}
-          <span className={cn("relative size-2 rounded-full", running ? "bg-blue-500" : "bg-muted-foreground/40")} />
+          {running && <span className="absolute inset-0 animate-ping rounded-full bg-brand-500/60 motion-reduce:hidden" />}
+          <span className={cn("relative size-2 rounded-full", running ? "bg-brand-500" : "bg-muted-foreground/40")} />
         </span>
         {status}
       </p>

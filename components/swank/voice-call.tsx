@@ -41,7 +41,7 @@ export function VoiceCall({ agent, lines, talking: live, target = 800, speed = 1
   const meter = (who: "you" | "agent", name: string) => {
     const on = speaking === who && !(who === "you" && muted)
     return (
-      <div className={cn("rounded-xl px-3 pt-3 pb-2 transition-colors duration-300", on ? (who === "you" ? "bg-foreground/5" : "bg-blue-500/10") : "bg-transparent")}>
+      <div className={cn("rounded-xl px-3 pt-3 pb-2 transition-colors duration-300", on ? (who === "you" ? "bg-foreground/5" : "bg-brand-500/10") : "bg-transparent")}>
         <span aria-hidden className="flex h-8 items-center justify-center gap-[3px]">
           {Array.from({ length: 21 }, (_, i) => {
             // Taller in the middle, like a voice.
@@ -49,7 +49,7 @@ export function VoiceCall({ agent, lines, talking: live, target = 800, speed = 1
             return (
               <span key={i} className="flex h-full w-[3px] items-center transition-[scale] duration-300 ease-out motion-reduce:transition-none" style={{ scale: on ? "1 1" : "1 .1" }}>
                 <span
-                  className={cn("w-full rounded-full transition-colors duration-300", who === "you" ? "bg-foreground/70" : "bg-blue-600 dark:bg-blue-400", !on && "bg-foreground/35 dark:bg-foreground/35", on && "motion-safe:animate-[swank-voice_var(--time)_ease-in-out_infinite]")}
+                  className={cn("w-full rounded-full transition-colors duration-300", who === "you" ? "bg-foreground/70" : "bg-brand-600 dark:bg-brand-400", !on && "bg-foreground/35 dark:bg-foreground/35", on && "motion-safe:animate-[swank-voice_var(--time)_ease-in-out_infinite]")}
                   style={{ height: `${tall * (38 + ((i * 53) % 63))}%`, "--time": `${0.6 + ((i * 29) % 10) / 16}s`, animationDelay: `${-((i * 43) % 13) / 10}s` } as React.CSSProperties}
                 />
               </span>
@@ -102,7 +102,7 @@ export function VoiceCall({ agent, lines, talking: live, target = 800, speed = 1
                   key={i}
                   className={cn(
                     "w-fit max-w-[85%] rounded-2xl px-3 py-2 leading-5 transition-[opacity,translate] duration-300 motion-safe:starting:translate-y-2 motion-safe:starting:opacity-0",
-                    line.from === "you" ? "ml-auto rounded-br-md bg-muted" : "rounded-bl-md bg-blue-600 text-white"
+                    line.from === "you" ? "ml-auto rounded-br-md bg-muted" : "rounded-bl-md bg-brand-600 text-white"
                   )}
                 >
                   {said}

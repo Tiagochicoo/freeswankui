@@ -144,7 +144,7 @@ export function ProjectPortfolio() {
     <div className="min-h-dvh bg-sidebar text-sm text-foreground">
       <header className="sticky top-0 z-30 flex min-h-13 flex-wrap items-center gap-x-6 gap-y-2 border-b border-border/70 bg-background px-4 py-2 sm:px-6">
         <span className="flex items-center gap-2 font-medium">
-          <span aria-hidden className="flex size-6 items-center justify-center rounded-[7px] bg-orange-600 text-white">
+          <span aria-hidden className="flex size-6 items-center justify-center rounded-md bg-orange-600 text-white">
             <Layers className="size-3.5" />
           </span>
           Tidewater
@@ -303,7 +303,7 @@ export function ProjectPortfolio() {
                     max={100}
                     value={Math.round(current.progress * 100)}
                     onChange={(event) => patch(current.id, { progress: Number(event.target.value) / 100 })}
-                    className="mt-2 w-full accent-blue-600"
+                    className="mt-2 w-full accent-brand-600"
                   />
                 </label>
               </div>

@@ -51,7 +51,7 @@ export function AgentNetwork({ nodes, links, active = [], onAnswer, answer = "Al
               <g key={`${a}-${b}`} className={cn("transition-opacity duration-200", over && over !== a && over !== b && "opacity-25")}>
                 <path d={d} strokeWidth="1.5" className={cn("transition-[stroke] duration-300", on ? tones.blue.stroke : "stroke-foreground/18")} />
                 {on && (
-                  <circle r="3" className="fill-blue-500 motion-reduce:hidden">
+                  <circle r="3" className="fill-brand-500 motion-reduce:hidden">
                     <animateMotion dur="0.9s" repeatCount="indefinite" path={d} />
                   </circle>
                 )}
@@ -70,8 +70,8 @@ export function AgentNetwork({ nodes, links, active = [], onAnswer, answer = "Al
               className={cn(
                 "absolute flex -translate-1/2 items-center bg-card whitespace-nowrap ring-1 ring-border transition-[box-shadow,opacity] duration-200 [&_svg]:shrink-0",
                 node.kind === "agent" ? "h-10 gap-2 rounded-xl pr-3.5 pl-2.5 font-medium shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_16px_-6px_rgb(0_0_0/0.12)]" : "h-8 gap-1.5 rounded-full pr-3 pl-2.5 text-xs shadow-xs",
-                slim && (node.kind === "agent" ? "h-9 gap-1.5 rounded-[10px] pr-2.5 pl-2 text-xs" : "h-7 gap-1 pr-2 pl-1.5 text-[11px]"),
-                busy && "ring-blue-500",
+                slim && (node.kind === "agent" ? "h-9 gap-1.5 rounded-lg pr-2.5 pl-2 text-xs" : "h-7 gap-1 pr-2 pl-1.5 text-[11px]"),
+                busy && "ring-brand-500",
                 node.kind === "agent" && busy && "ring-2",
                 node.asks && "ring-2 ring-amber-500",
                 !near(node.id) && "opacity-40"

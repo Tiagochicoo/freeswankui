@@ -226,7 +226,7 @@ export function CareRounds() {
               const visit = rounds.find((entry) => entry.id === event.dataTransfer.getData("text/plain"))
               if (visit?.nurse) give(visit, undefined)
             }}
-            className={cn("border-b border-border/70 p-4 transition-colors", over === "open" && "bg-blue-500/8")}
+            className={cn("border-b border-border/70 p-4 transition-colors", over === "open" && "bg-brand-500/8")}
           >
             <h2 className="mb-3 text-[13px] font-medium">
               Open visits <span className="font-normal text-muted-foreground">{open.length || "none left"}</span>
@@ -240,7 +240,7 @@ export function CareRounds() {
                     onDragStart={(event) => event.dataTransfer.setData("text/plain", visit.id)}
                     aria-pressed={visit.id === picked}
                     onClick={() => pick(visit.id)}
-                    className="w-full cursor-grab rounded-2xl bg-card p-3 text-left text-[13px] shadow-xs ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-blue-500"
+                    className="w-full cursor-grab rounded-2xl bg-card p-3 text-left text-[13px] shadow-xs ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-brand-500"
                   >
                     <span className="flex items-center gap-2">
                       <span className={cn("size-2 rounded-full", tones[areaTone[visit.area]].solid)} />
@@ -315,7 +315,7 @@ export function CareRounds() {
                         const visit = rounds.find((entry) => entry.id === event.dataTransfer.getData("text/plain"))
                         if (visit && visit.nurse !== nurse.id) give(visit, nurse)
                       }}
-                      className={cn("relative h-24 flex-1 border-l border-border/60 transition-colors", over === nurse.id && "bg-blue-500/8")}
+                      className={cn("relative h-24 flex-1 border-l border-border/60 transition-colors", over === nurse.id && "bg-brand-500/8")}
                       style={{
                         backgroundImage: "linear-gradient(to right, color-mix(in oklab, var(--border) 45%, transparent) 1px, transparent 1px)",
                         backgroundSize: `${100 / ((last - first) / 60)}% 100%`,
@@ -347,7 +347,7 @@ export function CareRounds() {
                       {trial && !trial.problem && current && (
                         <span
                           aria-hidden
-                          className="absolute inset-y-2.5 rounded-xl border-[1.5px] border-dashed border-blue-500 bg-blue-500/8"
+                          className="absolute inset-y-2.5 rounded-xl border-[1.5px] border-dashed border-brand-500 bg-brand-500/8"
                           style={{ left: share(current.start), width: `${(current.long / (last - first)) * 100}%` }}
                         />
                       )}

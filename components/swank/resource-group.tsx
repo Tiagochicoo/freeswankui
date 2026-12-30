@@ -52,7 +52,7 @@ export function ResourceGroup({
       className={cn(
         "w-full rounded-2xl bg-muted/50 shadow-xs",
         roomy ? "text-[13px]" : "text-xs",
-        inUse ? "outline-[1.5px] -outline-offset-1 outline-blue-500/60 outline-dashed" : "ring-1 ring-border",
+        inUse ? "outline-[1.5px] -outline-offset-1 outline-brand-500/60 outline-dashed" : "ring-1 ring-border",
         className
       )}
     >
@@ -87,9 +87,9 @@ export function ResourceGroup({
               <li
                 key={item.id}
                 className={cn(
-                  "group relative flex h-[30px] items-center gap-2 rounded-[10px] bg-card px-2 ring-1 ring-border/70 transition-colors",
+                  "group relative flex h-[30px] items-center gap-2 rounded-lg bg-card px-2 ring-1 ring-border/70 transition-colors",
                   roomy && "h-11 gap-2.5 pr-1 pl-3",
-                  item.state === "running" && "bg-blue-500/8 ring-blue-500/60",
+                  item.state === "running" && "bg-brand-500/8 ring-brand-500/60",
                   item.state === "unused" && "text-muted-foreground"
                 )}
               >
@@ -101,7 +101,7 @@ export function ResourceGroup({
                 <span className="shrink-0 truncate font-medium">{item.label}</span>
                 <span className="min-w-0 flex-1 truncate text-muted-foreground">{item.detail}</span>
                 {item.state === "running" ? (
-                  <LoaderCircle aria-label="In use" className="size-3.5 animate-spin text-blue-600 motion-reduce:animate-none dark:text-blue-400" />
+                  <LoaderCircle aria-label="In use" className="size-3.5 animate-spin text-brand-600 motion-reduce:animate-none dark:text-brand-400" />
                 ) : (
                   item.state === "done" && (
                     <Check
@@ -119,7 +119,7 @@ export function ResourceGroup({
                       "flex items-center justify-center bg-card outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
                       roomy
                         ? "size-9 shrink-0 rounded-lg text-muted-foreground"
-                        : "absolute right-1.5 size-5 rounded opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+                        : "absolute right-1.5 size-5 rounded-sm opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
                     )}
                   >
                     <X className="size-3" />
@@ -129,7 +129,7 @@ export function ResourceGroup({
             ))}
           </ul>
         ) : (
-          <p className="mx-1.5 mb-1.5 flex h-14 items-center rounded-[10px] border border-dashed border-border px-2.5 leading-4 text-muted-foreground">
+          <p className="mx-1.5 mb-1.5 flex h-14 items-center rounded-lg border border-dashed border-border px-2.5 leading-4 text-muted-foreground">
             {empty}
           </p>
         ))}

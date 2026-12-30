@@ -53,7 +53,7 @@ export type NodeLinksProps = {
 
 const toneFill: Record<Tone, string> = {
   gray: "fill-foreground/45",
-  blue: "fill-blue-500",
+  blue: "fill-brand-500",
   green: "fill-emerald-500",
   amber: "fill-amber-500",
   red: "fill-red-500",
@@ -158,15 +158,15 @@ function PortButton({
           (picking || active) && "scale-130"
         )}
       >
-        {(picking || active) && <circle cx="7" cy="7" r="9.5" className={cn("fill-blue-500/18", picking && "animate-pulse motion-reduce:animate-none")} />}
+        {(picking || active) && <circle cx="7" cy="7" r="9.5" className={cn("fill-brand-500/18", picking && "animate-pulse motion-reduce:animate-none")} />}
         <circle
           cx="7"
           cy="7"
           r="5"
           strokeWidth="1.5"
           className={cn(
-            "fill-card transition-[stroke] group-hover:stroke-blue-500 group-focus-visible:stroke-blue-500 group-focus-visible:stroke-[2.5]",
-            picking || active ? "stroke-blue-500" : tint
+            "fill-card transition-[stroke] group-hover:stroke-brand-500 group-focus-visible:stroke-brand-500 group-focus-visible:stroke-[2.5]",
+            picking || active ? "stroke-brand-500" : tint
           )}
         />
         <circle
@@ -174,7 +174,7 @@ function PortButton({
           cy="7"
           r={linked || active ? 2.5 : 0}
           strokeWidth="0"
-          className={cn("transition-[r] duration-200 group-hover:fill-blue-500", active ? "fill-blue-500" : port.tone ? toneFill[port.tone] : "fill-foreground/55")}
+          className={cn("transition-[r] duration-200 group-hover:fill-brand-500", active ? "fill-brand-500" : port.tone ? toneFill[port.tone] : "fill-foreground/55")}
         />
       </svg>
       {port.label && (
@@ -255,7 +255,7 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
               className={cn(
                 "transition-[stroke]",
                 hot === line.id
-                  ? "stroke-blue-500"
+                  ? "stroke-brand-500"
                   : line.tone && line.tone !== "gray"
                     ? tones[line.tone].stroke
                     : "[stroke:color-mix(in_oklab,var(--foreground)_32%,var(--background))]"
@@ -263,13 +263,13 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
             />
             {line.live && (
               <g className="motion-reduce:hidden">
-                <path d={line.path} pathLength="100" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="14 186" className="stroke-blue-500/60">
+                <path d={line.path} pathLength="100" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="14 186" className="stroke-brand-500/60">
                   <animate attributeName="stroke-dashoffset" from="14" to="-86" dur="1.8s" repeatCount="indefinite" />
                 </path>
-                <circle r="7" className="fill-blue-500/20">
+                <circle r="7" className="fill-brand-500/20">
                   <animateMotion dur="1.8s" repeatCount="indefinite" path={line.path} />
                 </circle>
-                <circle r="3" className="fill-blue-500">
+                <circle r="3" className="fill-brand-500">
                   <animateMotion dur="1.8s" repeatCount="indefinite" path={line.path} />
                 </circle>
               </g>
@@ -294,7 +294,7 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
             strokeWidth="2"
             strokeLinecap="round"
             strokeDasharray={draft.to ? undefined : "2 6"}
-            className="stroke-blue-500"
+            className="stroke-brand-500"
           />
         )}
       </svg>

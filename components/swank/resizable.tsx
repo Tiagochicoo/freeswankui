@@ -87,7 +87,7 @@ export function Resizable({
           } else if (event.key === "Enter" && collapsible) setSize(size ? 0 : defaultSize)
         }}
         className={cn(
-          "group relative z-10 shrink-0 touch-none bg-border transition-colors duration-150 outline-none select-none after:absolute hover:bg-blue-500 focus-visible:bg-blue-500 active:bg-blue-500",
+          "group relative z-10 shrink-0 touch-none bg-border transition-colors duration-150 outline-none select-none after:absolute hover:bg-brand-500 focus-visible:bg-brand-500 active:bg-brand-500",
           across
             ? "w-px cursor-col-resize after:inset-y-0 after:-left-2 after:w-4 pointer-coarse:after:-left-4 pointer-coarse:after:w-8"
             : "h-px cursor-row-resize after:inset-x-0 after:-top-2 after:h-4 pointer-coarse:after:-top-4 pointer-coarse:after:h-8"
@@ -96,7 +96,7 @@ export function Resizable({
         <span
           aria-hidden
           className={cn(
-            "absolute top-1/2 left-1/2 flex -translate-1/2 items-center justify-center gap-[2px] rounded-[5px] bg-background text-foreground/35 shadow-[0_1px_2px_rgb(0_0_0/0.1)] ring-1 ring-foreground/12 transition-[background-color,color,scale,box-shadow] duration-150 group-hover:bg-blue-500 group-hover:text-white group-hover:ring-blue-500 group-focus-visible:bg-blue-500 group-focus-visible:text-white group-focus-visible:ring-3 group-focus-visible:ring-blue-500/30 group-active:scale-110 motion-reduce:transition-none dark:bg-neutral-800",
+            "absolute top-1/2 left-1/2 flex -translate-1/2 items-center justify-center gap-[2px] rounded-[min(5px,var(--radius,5px))] bg-background text-foreground/35 shadow-[0_1px_2px_rgb(0_0_0/0.1)] ring-1 ring-foreground/12 transition-[background-color,color,scale,box-shadow] duration-150 group-hover:bg-brand-500 group-hover:text-white group-hover:ring-brand-500 group-focus-visible:bg-brand-500 group-focus-visible:text-white group-focus-visible:ring-3 group-focus-visible:ring-brand-500/30 group-active:scale-110 motion-reduce:transition-none dark:bg-neutral-800",
             across ? "h-6 w-2.5 flex-col" : "h-2.5 w-6"
           )}
         >

@@ -17,7 +17,7 @@ export default function Demo() {
   return (
     <div className="w-full max-w-sm rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70">
       <div className="flex gap-3 p-4">
-        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-700 dark:text-blue-400">
+        <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-brand-500/10 text-brand-700 dark:text-brand-400">
           <FileText aria-hidden className="size-4" />
         </span>
         <div className="min-w-0 leading-5">

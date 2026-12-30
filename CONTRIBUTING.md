@@ -26,8 +26,13 @@ Commit, then run `npm run check` before you push. It runs what the deploy runs, 
 
 - Write it yourself. Don't copy code, text, images or logos from paid or closed libraries.
 - Use the shadcn/ui color tokens, and check it in light and dark.
+- Follow the theme. Use `brand-500` and its other steps for highlights, never `blue-500`. Use `rounded-sm` to `rounded-4xl` for corners, never a fixed size. To check, open the theme studio, pick a square theme with a red highlight and press "Try on this site".
 - Make it work with a keyboard and at phone width.
 - Avoid new packages.
+
+## Add a starting theme
+
+Add it to `presets` in `site/studio/theme.ts` and run `npm run registry`. It appears in the studio, and installs as `theme-<id>`.
 
 ## Update the README images
 

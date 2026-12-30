@@ -41,14 +41,14 @@ export function ThresholdBars({ title, note, data, limit, format = String, heigh
           return (
             <div key={i} className="relative min-w-0 flex-1">
               <span
-                className="absolute inset-x-[10%] bottom-0 mx-auto max-w-9 origin-bottom overflow-hidden rounded-t-[3px] transition-[height,scale] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:scale-y-0 motion-reduce:transition-none"
+                className="absolute inset-x-[10%] bottom-0 mx-auto max-w-9 origin-bottom overflow-hidden rounded-t-[min(3px,var(--radius,3px))] transition-[height,scale] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-safe:starting:scale-y-0 motion-reduce:transition-none"
                 style={{ height: `${tall}%`, minHeight: item.value > 0 ? 2 : 0 }}
               >
                 <span
                   className={cn(
                     "absolute inset-0",
                     "transition-colors",
-                    item.off ? "bg-foreground/12" : at === null ? "bg-blue-500/50" : at === i ? "bg-blue-500" : "bg-blue-500/30"
+                    item.off ? "bg-foreground/12" : at === null ? "bg-brand-500/50" : at === i ? "bg-brand-500" : "bg-brand-500/30"
                   )}
                 />
                 {item.value > limit && (

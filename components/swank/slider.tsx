@@ -20,7 +20,7 @@ const track =
 const thumb =
   "[&::-webkit-slider-thumb]:-mt-[6px] [&::-webkit-slider-thumb]:size-4.5 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-white [&::-webkit-slider-thumb]:bg-linear-to-b [&::-webkit-slider-thumb]:from-white [&::-webkit-slider-thumb]:to-neutral-100 [&::-webkit-slider-thumb]:shadow-(--thumb) [&::-webkit-slider-thumb]:transition-shadow [&::-webkit-slider-thumb]:duration-150 [&::-moz-range-thumb]:size-4.5 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-white [&::-moz-range-thumb]:shadow-(--thumb) [&::-moz-range-thumb]:transition-shadow"
 const halo =
-  "[--halo:0_0_0_0_transparent] hover:[--halo:0_0_0_4px_rgb(59_130_246/0.16)] focus-visible:[--halo:0_0_0_3px_rgb(59_130_246/0.45)] active:[--halo:0_0_0_6px_rgb(59_130_246/0.22)]"
+  "[--halo:0_0_0_0_transparent] hover:[--halo:0_0_0_4px_--alpha(var(--brand-500)/16%)] focus-visible:[--halo:0_0_0_3px_--alpha(var(--brand-500)/45%)] active:[--halo:0_0_0_6px_--alpha(var(--brand-500)/22%)]"
 
 export function Slider({ label, value, onValueChange, min = 0, max = 100, step = 1, format = String, className, id: given, style, ...props }: SliderProps) {
   const own = React.useId()
@@ -45,7 +45,7 @@ export function Slider({ label, value, onValueChange, min = 0, max = 100, step =
         className={cn("h-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent outline-none disabled:cursor-not-allowed", track, thumb, halo)}
         style={
           {
-            "--track": `linear-gradient(to right, var(--color-blue-600) ${stop}, color-mix(in oklab, currentColor 13%, transparent) ${stop})`,
+            "--track": `linear-gradient(to right, var(--brand-600) ${stop}, color-mix(in oklab, currentColor 13%, transparent) ${stop})`,
             "--thumb": "var(--halo), 0 0 0 0.5px rgb(0 0 0 / 0.14), 0 1px 1px rgb(0 0 0 / 0.1), 0 2px 5px rgb(0 0 0 / 0.2)",
             ...style,
           } as React.CSSProperties

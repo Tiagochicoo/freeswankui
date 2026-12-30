@@ -4,13 +4,13 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-/** In an order that keeps neighbors apart, also for people who are color-blind. */
+/** In an order that keeps neighbors apart, also for people who are color-blind. A theme can change them with `--series-2` to `--series-5`. */
 export const seriesColors = [
-  "var(--color-blue-500)",
-  "var(--color-teal-500)",
-  "var(--color-violet-500)",
-  "var(--color-amber-500)",
-  "var(--color-rose-500)",
+  "var(--brand-500)",
+  "var(--series-2, var(--color-teal-500))",
+  "var(--series-3, var(--color-violet-500))",
+  "var(--series-4, var(--color-amber-500))",
+  "var(--series-5, var(--color-rose-500))",
 ]
 
 export type Series = { label: string; values: number[]; /** Any CSS color. */ color?: string; dashed?: boolean }

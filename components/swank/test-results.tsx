@@ -108,7 +108,7 @@ export function TestResults({
                   <span
                     className={cn(
                       "block h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none",
-                      rate === best ? "bg-blue-600 dark:bg-blue-500" : "bg-foreground/30"
+                      rate === best ? "bg-brand-600 dark:bg-brand-500" : "bg-foreground/30"
                     )}
                     style={{ width: `${best ? (rate / best) * 100 : 0}%` }}
                   />

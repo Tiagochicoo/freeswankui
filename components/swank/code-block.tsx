@@ -24,7 +24,7 @@ const patterns: [RegExp, string][] = [
     "text-violet-700 dark:text-violet-400",
   ],
   [/^\b\d[\d_.]*\b/, "text-amber-700 dark:text-amber-400"],
-  [/^[A-Za-z_$][\w$]*(?=\()/, "text-blue-700 dark:text-blue-400"],
+  [/^[A-Za-z_$][\w$]*(?=\()/, "text-brand-700 dark:text-brand-400"],
   [/^[A-Za-z_$][\w$]*/, ""],
 ]
 
@@ -79,7 +79,7 @@ export function CodeBlock({ code, title, lineNumbers = true, highlight = [], cla
               key={i}
               className={cn(
                 "flex border-l-2 border-transparent px-4",
-                highlight.includes(i + 1) && "border-blue-600 bg-blue-500/8 dark:border-blue-400"
+                highlight.includes(i + 1) && "border-brand-600 bg-brand-500/8 dark:border-brand-400"
               )}
             >
               {lineNumbers && (

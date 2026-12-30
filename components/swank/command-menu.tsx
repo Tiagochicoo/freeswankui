@@ -80,7 +80,7 @@ export function CommandList({ commands, onRun, placeholder = "Where do you want 
               onPointerMove={() => i !== cursor && setCursor(i)}
               onClick={() => run(command)}
               className={cn(
-                "flex h-9 cursor-pointer items-center gap-3 rounded-[10px] px-2.5 pointer-coarse:h-11 [&_svg]:size-4 [&_svg]:shrink-0",
+                "flex h-9 cursor-pointer items-center gap-3 rounded-lg px-2.5 pointer-coarse:h-11 [&_svg]:size-4 [&_svg]:shrink-0",
                 i === cursor && "bg-accent text-accent-foreground"
               )}
             >

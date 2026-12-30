@@ -360,7 +360,7 @@ export function RoomPlanner() {
                         height={box.h + 6}
                         rx="9"
                         fill="none"
-                        stroke={crowded.includes(one) ? "#dc2626" : "#2563eb"}
+                        stroke={crowded.includes(one) ? "#dc2626" : "var(--brand-600)"}
                         strokeWidth="2.5"
                       />
                     )}
@@ -368,7 +368,7 @@ export function RoomPlanner() {
                 )
               })}
               {guide && (
-                <g pointerEvents="none" className="fill-blue-700 text-[11px] font-medium" stroke="#2563eb" strokeWidth="1" strokeDasharray="3 3">
+                <g pointerEvents="none" className="fill-brand-700 text-[11px] font-medium" stroke="var(--brand-600)" strokeWidth="1" strokeDasharray="3 3">
                   {guide.x > 14 && <path d={`M0 ${guide.y + guide.h / 2}H${guide.x}`} />}
                   {guide.y > 14 && <path d={`M${guide.x + guide.w / 2} 0V${guide.y}`} />}
                   {guide.x > 34 && (

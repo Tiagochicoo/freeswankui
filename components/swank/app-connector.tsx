@@ -27,7 +27,7 @@ export function AppConnector({
   const found = items.filter((item) => `${item.name} ${item.group}`.toLowerCase().includes(query.toLowerCase()))
   const item = items.find((entry) => entry.id === picked) ?? items[0]
   const on = connected.includes(item.id)
-  const tile = "flex size-12 items-center justify-center rounded-[14px] bg-background bg-linear-to-b from-foreground/0 to-foreground/4 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-4px_rgb(0_0_0/0.12)] ring-1 ring-foreground/10 dark:from-white/9 dark:to-white/3 dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.08)] [&_svg]:size-5"
+  const tile = "flex size-12 items-center justify-center rounded-xl bg-background bg-linear-to-b from-foreground/0 to-foreground/4 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_6px_14px_-4px_rgb(0_0_0/0.12)] ring-1 ring-foreground/10 dark:from-white/9 dark:to-white/3 dark:inset-shadow-[0_1px_0_rgb(255_255_255/0.08)] [&_svg]:size-5"
   return (
     <section
       className={cn(

@@ -91,7 +91,7 @@ export function TaskCard({
           <button
             type="button"
             onClick={onOpen}
-            className="rounded text-left outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm text-left outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
           >
             {title}
           </button>
@@ -112,7 +112,7 @@ export function TaskCard({
             type="button"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="mt-1.5 flex items-center gap-1.5 rounded text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="mt-1.5 flex items-center gap-1.5 rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ListTree aria-hidden className="size-3.5" />
             {subtasks.length} steps

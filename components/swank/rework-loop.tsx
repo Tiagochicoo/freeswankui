@@ -48,7 +48,7 @@ export function ReworkLoop({
                 style={{ height: row }}
                 className={cn(
                   "flex items-center gap-3 rounded-2xl bg-card px-3.5 shadow-xs ring-1 ring-border/70",
-                  step.state === "working" && "ring-2 ring-blue-500",
+                  step.state === "working" && "ring-2 ring-brand-500",
                   step.state === "waiting" && "opacity-75"
                 )}
               >
@@ -95,7 +95,7 @@ export function ReworkLoop({
             key={step.label}
             className={cn(
               "absolute top-0.5 h-24 rounded-2xl bg-card p-3 shadow-xs ring-1 ring-border/70",
-              step.state === "working" && "ring-2 ring-blue-500",
+              step.state === "working" && "ring-2 ring-brand-500",
               step.state === "waiting" && "opacity-75"
             )}
             style={{ left: i * cell + 8, width: cell - 16 }}

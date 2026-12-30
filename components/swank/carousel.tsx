@@ -51,7 +51,7 @@ export function Carousel({ label, slideClassName = "basis-full", auto, className
       <div className="mt-3 flex items-center justify-between">
         <div className="flex">
           {Array.from({ length: stops }, (_, i) => (
-            <button key={i} type="button" aria-label={`Go to slide ${i + 1}`} aria-current={i === at || undefined} onClick={() => go(i)} className="group/dot rounded px-1 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <button key={i} type="button" aria-label={`Go to slide ${i + 1}`} aria-current={i === at || undefined} onClick={() => go(i)} className="group/dot rounded-sm px-1 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <span className={cn("block h-1.5 rounded-full transition-all duration-300", i === at ? "w-5 bg-foreground" : "w-1.5 bg-muted-foreground/35 group-hover/dot:bg-muted-foreground")} />
             </button>
           ))}

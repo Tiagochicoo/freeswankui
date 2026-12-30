@@ -60,7 +60,7 @@ export function Gauge({ label, value, min = 0, max = 100, caption, bands, target
               style={{ transitionDelay: `${i * 7}ms` }}
               className={cn(
                 "transition-[stroke,opacity] duration-300 motion-safe:starting:stroke-foreground/10 motion-reduce:transition-none",
-                on ? (band ? tones[band.tone].stroke : "stroke-blue-600 dark:stroke-blue-500") : "stroke-foreground/10"
+                on ? (band ? tones[band.tone].stroke : "stroke-brand-600 dark:stroke-brand-500") : "stroke-foreground/10"
               )}
             />
           )

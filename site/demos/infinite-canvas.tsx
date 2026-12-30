@@ -17,9 +17,9 @@ const first: Piece[] = [
 const colors = ["#7c2d1b", "#d9653b", "#f0b482", "#f6e7d3", "#3a4a5a"]
 
 function Item({ item }: { item: Piece }) {
-  if (item.photo) return <Photo name={item.photo} className="rounded-[6px] shadow-md" />
+  if (item.photo) return <Photo name={item.photo} className="rounded-sm shadow-md" />
   return (
-    <div className={`@container size-full overflow-hidden rounded-[6px] text-neutral-900 ${sheet}`}>
+    <div className={`@container size-full overflow-hidden rounded-sm text-neutral-900 ${sheet}`}>
       {item.id === "palette" && (
         <div className="flex size-full flex-col">
           {colors.map((color) => (

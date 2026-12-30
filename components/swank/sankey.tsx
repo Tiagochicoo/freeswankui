@@ -19,7 +19,7 @@ export type SankeyProps = Omit<React.ComponentProps<"div">, "children"> & {
 
 const colors: Record<Tone, string> = {
   gray: "color-mix(in oklab, var(--foreground) 45%, transparent)",
-  blue: "var(--color-blue-500)",
+  blue: "var(--brand-500)",
   green: "var(--color-emerald-500)",
   amber: "var(--color-amber-500)",
   red: "var(--color-red-500)",

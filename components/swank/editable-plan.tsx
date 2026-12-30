@@ -54,7 +54,7 @@ export function EditablePlan({ steps, onStepsChange, onRun, onRetry, running = f
             {running ? (
               <span className="flex size-5 shrink-0 items-center justify-center">
                 {step.state === "running" ? (
-                  <Spinner label="Running" className="size-3.5 text-blue-600 dark:text-blue-400" />
+                  <Spinner label="Running" className="size-3.5 text-brand-600 dark:text-brand-400" />
                 ) : step.state === "done" ? (
                   <Check aria-label="Done" className="size-3.5 text-emerald-600 dark:text-emerald-400" />
                 ) : step.state === "failed" ? (
@@ -74,7 +74,7 @@ export function EditablePlan({ steps, onStepsChange, onRun, onRetry, running = f
                     move(i, i + by)
                   }
                 }}
-                className="flex size-5 shrink-0 cursor-grab items-center justify-center rounded text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="flex size-5 shrink-0 cursor-grab items-center justify-center rounded-sm text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span className="text-xs tabular-nums group-hover:hidden group-focus-within:hidden">{i + 1}</span>
                 <GripVertical className="hidden size-3.5 group-focus-within:block group-hover:block" />
@@ -134,7 +134,7 @@ export function EditablePlan({ steps, onStepsChange, onRun, onRetry, running = f
         <div className="p-4 pt-3">
           <div className="h-1 overflow-hidden rounded-full bg-foreground/8">
             <div
-              className="h-full rounded-full bg-blue-600 transition-[width] duration-500 dark:bg-blue-500"
+              className="h-full rounded-full bg-brand-600 transition-[width] duration-500 dark:bg-brand-500"
               style={{ width: `${(done / Math.max(1, steps.length)) * 100}%` }}
             />
           </div>

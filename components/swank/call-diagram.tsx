@@ -94,7 +94,7 @@ export function CallDiagram({ actors, messages, className }: CallDiagramProps) {
                   width="8"
                   height={span[1] - span[0] + 12}
                   rx="4"
-                  className={actor.kind === "tool" ? "fill-muted stroke-foreground/25" : "fill-blue-100 stroke-blue-500/60 dark:fill-blue-950"}
+                  className={actor.kind === "tool" ? "fill-muted stroke-foreground/25" : "fill-brand-100 stroke-brand-500/60 dark:fill-brand-950"}
                 />
               )
             )
@@ -110,7 +110,7 @@ export function CallDiagram({ actors, messages, className }: CallDiagramProps) {
                 className={cn(
                   "transition-opacity",
                   over !== undefined && over !== i && "opacity-40",
-                  message.failed ? "stroke-red-500" : message.reply ? "stroke-foreground/55" : "stroke-blue-600 dark:stroke-blue-400"
+                  message.failed ? "stroke-red-500" : message.reply ? "stroke-foreground/55" : "stroke-brand-600 dark:stroke-brand-400"
                 )}
               >
                 <rect x={Math.min(a, b)} y={y - 18} width={Math.abs(a - b)} height="26" fill="transparent" stroke="none" />

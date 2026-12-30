@@ -1,11 +1,12 @@
 import * as React from "react"
-import { Bot, ChartColumn, Component, Frame, LayoutGrid, LayoutTemplate, Menu, PanelsTopLeft, Search, WandSparkles, Waves, type LucideIcon } from "lucide-react"
+import { Bot, ChartColumn, Component, Frame, LayoutGrid, LayoutTemplate, Menu, PanelsTopLeft, Search, WandSparkles, Waves, X, type LucideIcon } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { cn } from "@/lib/utils"
 import { find, items, sectionOf, sections, type Item, type Section as ItemSection } from "./catalog"
 import { HoverPreview } from "./hover-preview"
 import { setParams } from "./router"
+import { setSiteTheme, useSiteTheme } from "./site-theme"
 import { LinkButton, Logo, repo, ThemeButton } from "./ui"
 
 const icons: Record<string, LucideIcon> = {
@@ -22,6 +23,7 @@ const icons: Record<string, LucideIcon> = {
 const guides = [
   { title: "Installation", href: "#/docs/installation" },
   { title: "Theming", href: "#/docs/theming" },
+  { title: "Theme studio", href: "#/studio" },
   { title: "All components", href: "#/components" },
 ]
 
@@ -209,6 +211,23 @@ function SearchDialog() {
   )
 }
 
+/** Shows which theme the site is wearing, with a way back to the studio and a way out. */
+function ThemePill() {
+  const theme = useSiteTheme()
+  if (!theme) return null
+  return (
+    <div className="flex h-8 items-center rounded-lg bg-brand-500/12 text-[13px] font-medium text-brand-700 dark:text-brand-300">
+      <a href={`#/studio?${theme.query}`} aria-label={`Site theme: ${theme.name}. Open the theme studio`} className="flex h-full items-center gap-1.5 rounded-lg pl-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+        <span aria-hidden className="size-2.5 rounded-full bg-primary ring-2 ring-brand-500" />
+        <span className="max-w-24 truncate max-sm:sr-only">{theme.name}</span>
+      </a>
+      <button type="button" aria-label="Go back to the normal site colors" title="Go back to the normal site colors" onClick={() => setSiteTheme(undefined)} className="flex size-8 cursor-pointer items-center justify-center rounded-lg outline-none hover:bg-brand-500/12 focus-visible:ring-2 focus-visible:ring-ring">
+        <X aria-hidden className="size-3.5" />
+      </button>
+    </div>
+  )
+}
+
 export function Header({ menu, className }: { menu?: React.ReactNode; className?: string }) {
   return (
     <header className="sticky top-0 z-30 bg-background/85 backdrop-blur-md">
@@ -218,8 +237,10 @@ export function Header({ menu, className }: { menu?: React.ReactNode; className?
         <nav aria-label="Main" className="ml-3 max-md:hidden">
           <LinkButton look="quiet" href="#/docs/installation">Docs</LinkButton>
           <LinkButton look="quiet" href="#/components">Components</LinkButton>
+          <LinkButton look="quiet" href="#/studio">Themes</LinkButton>
         </nav>
         <div className="ml-auto flex items-center gap-1">
+          <ThemePill />
           <SearchDialog />
           <LinkButton look="quiet" href={`https://github.com/${repo}`} className="max-sm:hidden">GitHub</LinkButton>
           <ThemeButton />

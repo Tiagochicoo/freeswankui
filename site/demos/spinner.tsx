@@ -7,7 +7,7 @@ export default function Demo() {
       <div className="flex h-24 items-center justify-center gap-8">
         <Spinner label="Loading" className="size-3.5" />
         <Spinner className="size-5" />
-        <Spinner className="size-7 text-blue-600 dark:text-blue-400" />
+        <Spinner className="size-7 text-brand-600 dark:text-brand-400" />
         <Spinner className="size-10 text-muted-foreground" strokeWidth={1.25} />
       </div>
       <div className="flex h-13 items-center justify-between px-4">

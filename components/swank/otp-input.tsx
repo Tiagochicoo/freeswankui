@@ -71,7 +71,7 @@ export function OtpInput({ label, length = 6, value, onValueChange, onComplete, 
           key={i}
           aria-hidden
           className={cn(
-            "flex h-12 w-10 shrink items-center justify-center rounded-[10px] bg-background text-xl font-semibold tabular-nums shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-border transition-[box-shadow,outline-color] duration-150 outline-3 outline-transparent motion-reduce:transition-none dark:bg-input/30",
+            "flex h-12 w-10 shrink items-center justify-center rounded-lg bg-background text-xl font-semibold tabular-nums shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-border transition-[box-shadow,outline-color] duration-150 outline-3 outline-transparent motion-reduce:transition-none dark:bg-input/30",
             length === 6 && i === 3 && "ml-3.5",
             value[i] && "ring-foreground/25",
             status === "error" && "text-red-700 ring-red-500 dark:text-red-400",

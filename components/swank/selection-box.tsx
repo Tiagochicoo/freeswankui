@@ -120,7 +120,7 @@ function ResizeHandle({
       {(corner || grip) && (
         <span
           className={cn(
-            "bg-linear-to-b from-white to-neutral-100 shadow-[0_1px_3px_rgb(0_0_0/0.35)] ring-[1.5px] ring-blue-500 transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover:scale-125 group-focus-visible:scale-125 group-focus-visible:ring-3 group-active:scale-110 motion-reduce:transition-none pointer-coarse:scale-125",
+            "bg-linear-to-b from-white to-neutral-100 shadow-[0_1px_3px_rgb(0_0_0/0.35)] ring-[1.5px] ring-brand-500 transition-[scale,box-shadow] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover:scale-125 group-focus-visible:scale-125 group-focus-visible:ring-3 group-active:scale-110 motion-reduce:transition-none pointer-coarse:scale-125",
             corner ? "size-2.5 rounded-[3.5px]" : handle.h ? "h-5 w-1.5 rounded-full" : "h-1.5 w-5 rounded-full"
           )}
         />
@@ -153,8 +153,8 @@ export function SelectionBox({ rect, onResize, angle = 0, onRotate, zoom = 1, mi
         transformOrigin: "0 0",
       }}
     >
-      <div className="absolute inset-0 ring-[1.5px] ring-blue-500 transition-[inset,opacity] duration-250 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none starting:-inset-2 starting:opacity-0" />
-      {onRotate && <span aria-hidden className="absolute bottom-full left-1/2 h-4 w-px -translate-x-1/2 bg-blue-500" />}
+      <div className="absolute inset-0 ring-[1.5px] ring-brand-500 transition-[inset,opacity] duration-250 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none starting:-inset-2 starting:opacity-0" />
+      {onRotate && <span aria-hidden className="absolute bottom-full left-1/2 h-4 w-px -translate-x-1/2 bg-brand-500" />}
       {onResize && handles.map((handle) => <ResizeHandle key={handle.name} handle={handle} box={{ rect, onResize, angle, minSize, zoom }} />)}
       {onRotate && (
         <button
@@ -173,12 +173,12 @@ export function SelectionBox({ rect, onResize, angle = 0, onRotate, zoom = 1, mi
             event.stopPropagation()
             onRotate(((angle + (step[0] || -step[1]) * (event.shiftKey ? 1.5 : 1) + 540) % 360) - 180)
           }}
-          className="pointer-events-auto absolute -top-11 left-1/2 flex size-7 -translate-x-1/2 cursor-grab touch-none items-center justify-center rounded-full bg-popover text-popover-foreground shadow-[0_1px_2px_rgb(0_0_0/0.12),0_4px_10px_-3px_rgb(0_0_0/0.25)] ring-1 ring-border outline-none after:absolute after:-inset-1.5 hover:text-blue-600 focus-visible:ring-2 focus-visible:ring-blue-500 active:cursor-grabbing active:bg-blue-600 active:text-white dark:hover:text-blue-400 dark:active:text-white"
+          className="pointer-events-auto absolute -top-11 left-1/2 flex size-7 -translate-x-1/2 cursor-grab touch-none items-center justify-center rounded-full bg-popover text-popover-foreground shadow-[0_1px_2px_rgb(0_0_0/0.12),0_4px_10px_-3px_rgb(0_0_0/0.25)] ring-1 ring-border outline-none after:absolute after:-inset-1.5 hover:text-brand-600 focus-visible:ring-2 focus-visible:ring-brand-500 active:cursor-grabbing active:bg-brand-600 active:text-white dark:hover:text-brand-400 dark:active:text-white"
         >
           <RotateCw aria-hidden className="size-3.5" />
         </button>
       )}
-      {!hideLabel && <span className="absolute top-full left-1/2 mt-2.5 -translate-x-1/2 rounded-md bg-blue-600 px-1.5 py-0.5 text-[11px] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_3px_rgb(0_0_0/0.25)] leading-4 font-medium whitespace-nowrap text-white tabular-nums">
+      {!hideLabel && <span className="absolute top-full left-1/2 mt-2.5 -translate-x-1/2 rounded-md bg-brand-600 px-1.5 py-0.5 text-[11px] shadow-[inset_0_1px_0_rgb(255_255_255/0.2),0_1px_3px_rgb(0_0_0/0.25)] leading-4 font-medium whitespace-nowrap text-white tabular-nums">
         {label ?? `${Math.round(rect.width)} × ${Math.round(rect.height)}${angle ? ` · ${angle < 0 ? "−" : ""}${Math.abs(angle)}°` : ""}`}
       </span>}
     </div>

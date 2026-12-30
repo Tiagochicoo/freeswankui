@@ -29,7 +29,7 @@ export function Switch({ label, description, checked, onCheckedChange, row, clas
           role="switch"
           checked={checked}
           onChange={(event) => onCheckedChange(event.target.checked)}
-          className="peer h-5 w-8.5 cursor-[inherit] appearance-none rounded-full bg-foreground/18 inset-shadow-[0_1px_2px_rgb(0_0_0/0.14)] transition-colors duration-200 group-hover:not-checked:not-disabled:bg-foreground/26 checked:bg-blue-600 dark:bg-white/18 dark:group-hover:not-checked:not-disabled:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:checked:bg-blue-500"
+          className="peer h-5 w-8.5 cursor-[inherit] appearance-none rounded-full bg-foreground/18 inset-shadow-[0_1px_2px_rgb(0_0_0/0.14)] transition-colors duration-200 group-hover:not-checked:not-disabled:bg-foreground/26 checked:bg-brand-600 dark:bg-white/18 dark:group-hover:not-checked:not-disabled:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:checked:bg-brand-500"
           {...props}
         />
         <span

@@ -48,13 +48,13 @@ export function ConversationList({ items, selected, onSelect, empty = "No conver
                   type="button"
                   aria-current={item.id === selected || undefined}
                   onClick={() => onSelect(item.id)}
-                  className="relative flex w-full gap-3 px-4 py-3 cursor-pointer text-left transition-colors outline-none hover:bg-foreground/3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current]:bg-foreground/5 aria-[current]:before:absolute aria-[current]:before:inset-y-0 aria-[current]:before:left-0 aria-[current]:before:my-2.5 aria-[current]:before:w-[3px] aria-[current]:before:rounded-r-full aria-[current]:before:bg-blue-600 dark:aria-[current]:before:bg-blue-500"
+                  className="relative flex w-full gap-3 px-4 py-3 cursor-pointer text-left transition-colors outline-none hover:bg-foreground/3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current]:bg-foreground/5 aria-[current]:before:absolute aria-[current]:before:inset-y-0 aria-[current]:before:left-0 aria-[current]:before:my-2.5 aria-[current]:before:w-[3px] aria-[current]:before:rounded-r-full aria-[current]:before:bg-brand-600 dark:aria-[current]:before:bg-brand-500"
                 >
                   <SwankAvatar name={item.name} className="size-9 text-xs" />
                   <span className="min-w-0 flex-1 leading-[1.125rem]">
                     <span className="flex items-center gap-2">
                       <span className={cn("truncate", item.unread ? "font-semibold" : "font-medium")}>{item.name}</span>
-                      {item.unread && <span role="img" aria-label="Unread" className="size-1.5 rounded-full bg-blue-500" />}
+                      {item.unread && <span role="img" aria-label="Unread" className="size-1.5 rounded-full bg-brand-500" />}
                     </span>
                     <span className="block truncate text-xs text-muted-foreground">{item.subject}</span>
                     <span className="mt-1.5 flex items-center gap-2 text-xs text-muted-foreground">

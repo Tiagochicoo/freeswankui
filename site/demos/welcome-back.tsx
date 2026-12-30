@@ -8,7 +8,7 @@ export default function Demo() {
     <WelcomeBack
       brand={
         <>
-          <Sailboat className="size-5 text-blue-600 dark:text-blue-400" />
+          <Sailboat className="size-5 text-brand-600 dark:text-brand-400" />
           Slipway
         </>
       }

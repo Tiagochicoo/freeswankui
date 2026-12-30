@@ -81,7 +81,7 @@ export function BagDrawer({
             <span
               className={cn(
                 "block h-full rounded-full transition-[width,background-color] duration-500",
-                free ? "bg-emerald-600" : "bg-blue-600 dark:bg-blue-500"
+                free ? "bg-emerald-600" : "bg-brand-600 dark:bg-brand-500"
               )}
               style={{ width: `${Math.min(100, (sum / freeFrom) * 100)}%` }}
             />
@@ -113,7 +113,7 @@ export function BagDrawer({
                 <button
                   type="button"
                   onClick={() => drop(line)}
-                  className="rounded text-[13px] text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                  className="rounded-sm text-[13px] text-muted-foreground underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   Remove
                 </button>
@@ -138,7 +138,7 @@ export function BagDrawer({
               if (gone) onLinesChange([...lines.slice(0, gone.at), gone.line, ...lines.slice(gone.at)])
               setGone(undefined)
             }}
-            className="rounded font-medium underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm font-medium underline underline-offset-4 outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             Put it back
           </button>
@@ -146,7 +146,7 @@ export function BagDrawer({
             type="button"
             aria-label="Dismiss"
             onClick={() => setGone(undefined)}
-            className="rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="rounded-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X aria-hidden className="size-3.5" />
           </button>
@@ -161,7 +161,7 @@ export function BagDrawer({
               <button
                 type="button"
                 onClick={() => setUsed(undefined)}
-                className="ml-auto rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                className="ml-auto rounded-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
               >
                 Remove code
               </button>

@@ -51,7 +51,7 @@ export function MorningReport({
         preserveAspectRatio="none"
         role="img"
         aria-label={busiest ? `Most active around ${busiest.hour}` : "No activity"}
-        className="mt-3 h-18 w-full text-blue-600 dark:text-blue-400"
+        className="mt-3 h-18 w-full text-brand-600 dark:text-brand-400"
       >
         <path d={`${line}V42H0Z`} fill="currentColor" opacity="0.1" />
         <path d={line} fill="none" stroke="currentColor" strokeWidth="1.5" vectorEffect="non-scaling-stroke" />

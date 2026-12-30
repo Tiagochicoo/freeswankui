@@ -63,7 +63,7 @@ export function CanvasMinimap({ label = "Map", items, view, screen, onViewChange
         onViewChange?.({ ...view, x: view.x - step[0] * far, y: view.y - step[1] * far })
       }}
       className={cn(
-        "relative cursor-pointer touch-none overflow-hidden rounded-xl bg-popover/97 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_10px_28px_-8px_rgb(0_0_0/0.28)] ring-1 ring-border outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-blue-500",
+        "relative cursor-pointer touch-none overflow-hidden rounded-xl bg-popover/97 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_10px_28px_-8px_rgb(0_0_0/0.28)] ring-1 ring-border outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-brand-500",
         className
       )}
       style={{ width, height }}
@@ -99,7 +99,7 @@ export function CanvasMinimap({ label = "Map", items, view, screen, onViewChange
           <rect {...seen} rx={5 / zoom} fill="black" />
         </mask>
         <rect x={left} y={top} width={width / zoom} height={height / zoom} mask={`url(#${id})`} className="fill-background/45" />
-        <rect {...seen} rx={5 / zoom} strokeWidth={1.75 / zoom} className={cn("cursor-grab fill-blue-500/5 stroke-blue-500", held && "cursor-grabbing fill-blue-500/10")} />
+        <rect {...seen} rx={5 / zoom} strokeWidth={1.75 / zoom} className={cn("cursor-grab fill-brand-500/5 stroke-brand-500", held && "cursor-grabbing fill-brand-500/10")} />
       </svg>
     </div>
   )

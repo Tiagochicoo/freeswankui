@@ -58,7 +58,7 @@ export function StepPalette({ title = "Steps", groups, onAdd, className }: StepP
                     event.dataTransfer.setData(stepDataType, step.id)
                     event.dataTransfer.effectAllowed = "copy"
                   }}
-                  className="flex h-9 w-full pointer-coarse:h-10 cursor-grab items-center gap-2 rounded-[10px] bg-card px-1.5 text-left shadow-[0_1px_2px_rgb(0_0_0/0.06)] ring-1 ring-border outline-none transition-[background-color,box-shadow,scale] duration-150 hover:ring-foreground/20 hover:shadow-[0_2px_6px_-1px_rgb(0_0_0/0.1)] active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] motion-reduce:transition-none"
+                  className="flex h-9 w-full pointer-coarse:h-10 cursor-grab items-center gap-2 rounded-lg bg-card px-1.5 text-left shadow-[0_1px_2px_rgb(0_0_0/0.06)] ring-1 ring-border outline-none transition-[background-color,box-shadow,scale] duration-150 hover:ring-foreground/20 hover:shadow-[0_2px_6px_-1px_rgb(0_0_0/0.1)] active:cursor-grabbing focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] motion-reduce:transition-none"
                 >
                   <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-md bg-foreground/6 [&_svg]:size-3.5 dark:bg-white/10">
                     {step.icon}

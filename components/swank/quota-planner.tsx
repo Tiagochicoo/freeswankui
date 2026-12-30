@@ -60,9 +60,9 @@ export function QuotaPlanner({ runs, onRunsChange, limit, className }: QuotaPlan
       <div className="pl-16">
         <div className="relative flex h-24 items-end gap-px">
           {slots.map((value, i) => (
-            <span key={i} className="flex h-full flex-1 flex-col justify-end overflow-hidden rounded-t-[3px]">
+            <span key={i} className="flex h-full flex-1 flex-col justify-end overflow-hidden rounded-t-[min(3px,var(--radius,3px))]">
               <span className="bg-red-500/80 transition-[height] duration-300" style={{ height: `${(Math.max(0, value - limit) / max) * 100}%` }} />
-              <span className="bg-blue-500/70 transition-[height] duration-300" style={{ height: `${(Math.min(value, limit) / max) * 100}%` }} />
+              <span className="bg-brand-500/70 transition-[height] duration-300" style={{ height: `${(Math.min(value, limit) / max) * 100}%` }} />
             </span>
           ))}
           <span aria-hidden className="absolute inset-x-0 border-t border-dashed border-red-500" style={{ bottom: `${(limit / max) * 100}%` }} />
@@ -89,7 +89,7 @@ export function QuotaPlanner({ runs, onRunsChange, limit, className }: QuotaPlan
                 }}
                 style={{ left: `${(run.start / 24) * 100}%`, width: `${(run.hours / 24) * 100}%` }}
                 className={cn(
-                  "absolute inset-y-1 cursor-grab touch-none @container truncate rounded-lg px-1.5 shadow-xs ring-1 ring-blue-500/25 transition-shadow ring-inset hover:ring-blue-500/60 text-left text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
+                  "absolute inset-y-1 cursor-grab touch-none @container truncate rounded-lg px-1.5 shadow-xs ring-1 ring-brand-500/25 transition-shadow ring-inset hover:ring-brand-500/60 text-left text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
                   tones.blue.soft
                 )}
               >

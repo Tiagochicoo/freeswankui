@@ -307,7 +307,7 @@ export function FinanceOverview() {
               </p>
               <div aria-hidden className="flex gap-4 text-xs text-muted-foreground">
                 <span className="flex items-center gap-1.5">
-                  <span className="size-2 rounded-full bg-blue-600 dark:bg-blue-500" />
+                  <span className="size-2 rounded-full bg-brand-600 dark:bg-brand-500" />
                   Money in <span className="font-medium text-foreground tabular-nums">{short(current.primary)}</span>
                 </span>
                 <span className="flex items-center gap-1.5">
@@ -370,7 +370,7 @@ export function FinanceOverview() {
                             toggle(t.name)
                             toast(`${t.name} is sorted`, { tone: "success", action: { label: "Undo", onClick: () => setAnswered(answered) } })
                           }}
-                          className="relative rounded font-medium text-amber-800 underline decoration-amber-600/40 underline-offset-3 outline-none after:absolute after:-inset-2 hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring dark:text-amber-400"
+                          className="relative rounded-sm font-medium text-amber-800 underline decoration-amber-600/40 underline-offset-3 outline-none after:absolute after:-inset-2 hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring dark:text-amber-400"
                         >
                           Review
                         </button>
@@ -526,7 +526,7 @@ function Assistant({ answered, onToggle, onClose }: { answered: string[]; onTogg
     <div className="flex h-full flex-col">
       {onClose && (
         <div className="flex h-13 shrink-0 items-center gap-2.5 border-b border-border/70 pr-2.5 pl-4">
-          <span aria-hidden className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white">
+          <span aria-hidden className="flex size-7 items-center justify-center rounded-lg bg-brand-600 text-white">
             <Sparkles className="size-3.5" />
           </span>
           <div className="mr-auto leading-4">

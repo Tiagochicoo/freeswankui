@@ -111,14 +111,14 @@ export function CheckoutFlow({
       {options.map((item) => (
         <label
           key={item.id}
-          className="flex cursor-pointer items-center gap-3.5 rounded-2xl p-4 ring-1 ring-border transition-shadow has-checked:ring-2 has-checked:ring-blue-600 has-focus-visible:ring-2 has-focus-visible:ring-ring dark:has-checked:ring-blue-500"
+          className="flex cursor-pointer items-center gap-3.5 rounded-2xl p-4 ring-1 ring-border transition-shadow has-checked:ring-2 has-checked:ring-brand-600 has-focus-visible:ring-2 has-focus-visible:ring-ring dark:has-checked:ring-brand-500"
         >
           <input
             type="radio"
             name={`${id}-delivery`}
             checked={option === item.id}
             onChange={() => setOption(item.id)}
-            className="size-4 accent-blue-600"
+            className="size-4 accent-brand-600"
           />
           <span className="flex-1">
             <span className="block font-medium">{item.label}</span>
@@ -153,7 +153,7 @@ export function CheckoutFlow({
               <span
                 className={cn(
                   "flex size-7 shrink-0 items-center justify-center rounded-full text-[13px] font-semibold tabular-nums",
-                  i < step ? "bg-emerald-600 text-white" : i === step ? "bg-foreground text-background" : "bg-muted text-muted-foreground"
+                  i < step ? "bg-emerald-600 text-white" : i === step ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"
                 )}
               >
                 {i < step ? <Check aria-label="Done" className="size-4" /> : i + 1}

@@ -139,7 +139,7 @@ export function MentionField({ label, value, onValueChange, sources, onSubmit, p
                 piece.id ? (
                   <mark
                     key={i}
-                    className="rounded-[4px] bg-blue-500/15 text-transparent shadow-[0_0_0_2px_rgb(59_130_246/0.15)] dark:bg-blue-400/25 dark:shadow-[0_0_0_2px_rgb(96_165_250/0.25)]"
+                    className="rounded-[min(4px,var(--radius,4px))] bg-brand-500/15 text-transparent shadow-[0_0_0_2px_--alpha(var(--brand-500)/15%)] dark:bg-brand-400/25 dark:shadow-[0_0_0_2px_--alpha(var(--brand-400)/25%)]"
                   >
                     {piece.text}
                   </mark>

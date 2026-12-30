@@ -286,7 +286,7 @@ export function MarketingAnalytics() {
                     </div>
                     <div aria-hidden className="h-7 overflow-hidden rounded-lg bg-foreground/5">
                       <div
-                        className="h-full rounded-lg bg-blue-600 transition-[width] duration-300 motion-reduce:transition-none dark:bg-blue-500"
+                        className="h-full rounded-lg bg-brand-600 transition-[width] duration-300 motion-reduce:transition-none dark:bg-brand-500"
                         style={{ width: `${Math.max(1.5, (step.value / funnel[0].value) * 100)}%` }}
                       />
                     </div>
@@ -323,7 +323,7 @@ export function MarketingAnalytics() {
                     </p>
                     <div aria-hidden className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-foreground/10">
                       <div
-                        className={campaign.on ? "h-full rounded-full bg-blue-600 dark:bg-blue-500" : "h-full rounded-full bg-foreground/30"}
+                        className={campaign.on ? "h-full rounded-full bg-brand-600 dark:bg-brand-500" : "h-full rounded-full bg-foreground/30"}
                         style={{ width: `${(campaign.spent / Math.max(1, campaign.budget)) * 100}%` }}
                       />
                     </div>

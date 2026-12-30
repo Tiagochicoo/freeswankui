@@ -98,9 +98,9 @@ export function ActivityHeatmap({ title, rows, columns, format = String, ends = 
                       key={c}
                       onPointerEnter={() => go(r, c)}
                       onPointerDown={() => go(r, c)}
-                      className={cn("relative h-6 rounded-[5px] bg-foreground/5 outline-offset-1 outline-foreground", on && "z-10 outline-[1.5px]")}
+                      className={cn("relative h-6 rounded-[min(5px,var(--radius,5px))] bg-foreground/5 outline-offset-1 outline-foreground", on && "z-10 outline-[1.5px]")}
                     >
-                      <span className="block size-full rounded-[5px] bg-blue-600 dark:bg-blue-500" style={{ opacity: level(value, max) }} />
+                      <span className="block size-full rounded-[min(5px,var(--radius,5px))] bg-brand-600 dark:bg-brand-500" style={{ opacity: level(value, max) }} />
                       {!at && peak?.r === r && peak.c === c && (
                         <span aria-hidden className="absolute top-1/2 left-1/2 size-1.5 -translate-1/2 rounded-full bg-white" />
                       )}
@@ -128,7 +128,7 @@ export function ActivityHeatmap({ title, rows, columns, format = String, ends = 
         <span className="mr-0.5">{ends[0]}</span>
         {[0, 0.25, 0.5, 0.75, 1].map((n) => (
           <span key={n} className="size-2.5 overflow-hidden rounded-[3px] bg-foreground/5">
-            <span className="block size-full bg-blue-600 dark:bg-blue-500" style={{ opacity: level(n, 1) }} />
+            <span className="block size-full bg-brand-600 dark:bg-brand-500" style={{ opacity: level(n, 1) }} />
           </span>
         ))}
         <span className="ml-0.5">{ends[1]}</span>

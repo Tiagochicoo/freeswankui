@@ -94,7 +94,7 @@ const rail = "absolute left-7 w-0 -translate-x-1/2 border-l-[1.5px]"
 const line = (link?: FlowListLink) =>
   cn(
     "transition-[border-color] duration-300 motion-reduce:transition-none",
-    link?.done ? "border-blue-500" : "border-foreground/20",
+    link?.done ? "border-brand-500" : "border-foreground/20",
     link?.dashed && "border-dashed"
   )
 
@@ -141,7 +141,7 @@ export function FlowList<Step extends { id: string }>({ label, steps, links, ren
                         {(!last || following) && <span aria-hidden className={cn(rail, "inset-y-0", line())} />}
                         <span
                           aria-hidden
-                          className={cn("absolute top-0 left-7 h-[23px] w-5 -translate-x-[0.75px] rounded-bl-[10px] border-b-[1.5px] border-l-[1.5px]", line(way.link))}
+                          className={cn("absolute top-0 left-7 h-[23px] w-5 -translate-x-[0.75px] rounded-bl-lg border-b-[1.5px] border-l-[1.5px]", line(way.link))}
                         />
                         <div className="flex h-11 items-center justify-between">
                           <span className="rounded-md bg-background px-2 py-0.5 text-xs font-medium shadow-[0_1px_2px_rgb(0_0_0/0.05)] ring-1 ring-border">

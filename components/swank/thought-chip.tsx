@@ -34,7 +34,7 @@ export function ThoughtChip({ phases, done = "Done", step: given, speed = 1800, 
       <svg
         viewBox="0 0 16 16"
         aria-hidden
-        className={cn("size-4 shrink-0 transition-colors", ready ? "text-emerald-600 dark:text-emerald-400" : "text-blue-600 dark:text-blue-400")}
+        className={cn("size-4 shrink-0 transition-colors", ready ? "text-emerald-600 dark:text-emerald-400" : "text-brand-600 dark:text-brand-400")}
         fill="none"
         stroke="currentColor"
         strokeWidth="1.8"
