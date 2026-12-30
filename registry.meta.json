@@ -147,5 +147,18 @@
   "star-web": { "title": "Star Web", "description": "Drifting points that link up with their neighbors and the pointer.", "category": "Backgrounds" },
   "twinkle-grid": { "title": "Twinkle Grid", "description": "Small squares that fade in and out, thicker toward one side.", "category": "Backgrounds" },
   "glyph-planet": { "title": "Glyph Planet", "description": "A shaded, turning planet typed out in characters.", "category": "Backgrounds" },
-  "night-road": { "title": "Night Road", "description": "Head and tail lights left on film as cars follow the bends.", "category": "Backgrounds" }
+  "night-road": { "title": "Night Road", "description": "Head and tail lights left on film as cars follow the bends.", "category": "Backgrounds" },
+  "sales-analytics": { "title": "Sales Analytics", "description": "A sales dashboard with key figures, a revenue trend, sales by channel, top products and recent orders.", "category": "Analytics" },
+  "marketing-analytics": { "title": "Marketing Analytics", "description": "A marketing dashboard with spend, channels, a funnel, campaigns and leads scored by fit.", "category": "Analytics" },
+  "stock-research": { "title": "Stock Research", "description": "A company record with a price chart, key numbers, results by quarter, news and notes.", "category": "Analytics" },
+  "social-overview": { "title": "Social Overview", "description": "Social accounts at a glance, with reach, followers, age groups and the best posts.", "category": "Analytics" },
+  "audience-dashboard": { "title": "Audience Dashboard", "description": "Audience health with a gauge, busy hours, growth and followers by country.", "category": "Analytics" },
+  "crypto-portfolio": { "title": "Crypto Portfolio", "description": "A coin portfolio with its balance over time, holdings, a quick swap and a markets table.", "category": "Analytics" },
+  "spreadsheet-history": { "title": "Spreadsheet History", "description": "A spreadsheet with saved versions, changed cells marked, and restore.", "category": "Tables" },
+  "knowledge-hub": { "title": "Knowledge Hub", "description": "The files, pages and answers your agents read, with status, readers and storage.", "category": "Tables" },
+  "agent-directory": { "title": "Agent Directory", "description": "Every agent and its helpers in a tree table, with status, runs, credits and a detail panel.", "category": "AI agents" },
+  "partner-crm": { "title": "Partner CRM", "description": "A dense partner table with priority, stage, value and bulk actions.", "category": "Tables" },
+  "records-table": { "title": "Records Table", "description": "Records in saved views, with inline edits, filters and CSV export.", "category": "Tables" },
+  "task-table": { "title": "Task Table", "description": "Tasks as grouped lists, a table or a board, all from the same data.", "category": "Tables" },
+  "sales-pipeline": { "title": "Sales Pipeline", "description": "Deals by stage in a table, with a side panel for the one you open.", "category": "Tables" }
 }

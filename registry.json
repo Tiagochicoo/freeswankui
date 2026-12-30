@@ -1903,6 +1903,65 @@
       ]
     },
     {
+      "name": "agent-directory",
+      "type": "registry:block",
+      "title": "Agent Directory",
+      "description": "Every agent and its helpers in a tree table, with status, runs, credits and a detail panel.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/tick-progress",
+        "Tiagochicoo/freeswankui/usage-meter"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/agent-directory.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/agent-directory.tsx"
+        }
+      ]
+    },
+    {
+      "name": "audience-dashboard",
+      "type": "registry:block",
+      "title": "Audience Dashboard",
+      "description": "Audience health with a gauge, busy hours, growth and followers by country.",
+      "categories": [
+        "Analytics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/activity-heatmap",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/change-summary",
+        "Tiagochicoo/freeswankui/gauge",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/pixel-chart",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/audience-dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/audience-dashboard.tsx"
+        }
+      ]
+    },
+    {
       "name": "audit-log",
       "type": "registry:block",
       "title": "Audit Log",
@@ -1928,6 +1987,38 @@
           "path": "components/swank/pages/audit-log.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/audit-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crypto-portfolio",
+      "type": "registry:block",
+      "title": "Crypto Portfolio",
+      "description": "A coin portfolio with its balance over time, holdings, a quick swap and a markets table.",
+      "categories": [
+        "Analytics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/kpi-chart",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/number-input",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/sparkline",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/crypto-portfolio.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/crypto-portfolio.tsx"
         }
       ]
     },
@@ -1963,6 +2054,302 @@
           "path": "components/swank/pages/finance-overview.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/finance-overview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "knowledge-hub",
+      "type": "registry:block",
+      "title": "Knowledge Hub",
+      "description": "The files, pages and answers your agents read, with status, readers and storage.",
+      "categories": [
+        "Tables"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/tick-progress"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/knowledge-hub.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/knowledge-hub.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marketing-analytics",
+      "type": "registry:block",
+      "title": "Marketing Analytics",
+      "description": "A marketing dashboard with spend, channels, a funnel, campaigns and leads scored by fit.",
+      "categories": [
+        "Analytics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/stacked-bars",
+        "Tiagochicoo/freeswankui/stat-card",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/marketing-analytics.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/marketing-analytics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "partner-crm",
+      "type": "registry:block",
+      "title": "Partner CRM",
+      "description": "A dense partner table with priority, stage, value and bulk actions.",
+      "categories": [
+        "Tables"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/filter-menu",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/partner-crm.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/partner-crm.tsx"
+        }
+      ]
+    },
+    {
+      "name": "records-table",
+      "type": "registry:block",
+      "title": "Records Table",
+      "description": "Records in saved views, with inline edits, filters and CSV export.",
+      "categories": [
+        "Tables"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/records-table.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/records-table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sales-analytics",
+      "type": "registry:block",
+      "title": "Sales Analytics",
+      "description": "A sales dashboard with key figures, a revenue trend, sales by channel, top products and recent orders.",
+      "categories": [
+        "Analytics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/line-chart",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/rounded-pie",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/stat-card",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/sales-analytics.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/sales-analytics.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sales-pipeline",
+      "type": "registry:block",
+      "title": "Sales Pipeline",
+      "description": "Deals by stage in a table, with a side panel for the one you open.",
+      "categories": [
+        "Tables"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/sales-pipeline.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/sales-pipeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "social-overview",
+      "type": "registry:block",
+      "title": "Social Overview",
+      "description": "Social accounts at a glance, with reach, followers, age groups and the best posts.",
+      "categories": [
+        "Analytics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/kpi-chart",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/social-overview.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/social-overview.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet-history",
+      "type": "registry:block",
+      "title": "Spreadsheet History",
+      "description": "A spreadsheet with saved versions, changed cells marked, and restore.",
+      "categories": [
+        "Tables"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/spreadsheet",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/spreadsheet-history.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/spreadsheet-history.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stock-research",
+      "type": "registry:block",
+      "title": "Stock Research",
+      "description": "A company record with a price chart, key numbers, results by quarter, news and notes.",
+      "categories": [
+        "Analytics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/line-chart",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/stock-research.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/stock-research.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task-table",
+      "type": "registry:block",
+      "title": "Task Table",
+      "description": "Tasks as grouped lists, a table or a board, all from the same data.",
+      "categories": [
+        "Tables"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/kanban-board",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/task-table.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/task-table.tsx"
         }
       ]
     },
