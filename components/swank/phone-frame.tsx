@@ -438,7 +438,7 @@ export function PhoneFrame({
       aria-label={interactive ? `${label}. Use the left and right arrow keys to turn it.` : label}
       tabIndex={interactive ? 0 : undefined}
       className={cn(
-        "relative isolate aspect-[719/1500] w-56 rounded-[18cqw] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background",
+        "relative isolate aspect-[719/1500] w-56 rounded-[18%/9%] outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-8 focus-visible:ring-offset-background",
         interactive && "cursor-grab touch-pan-y select-none data-turning:cursor-grabbing",
         className
       )}
