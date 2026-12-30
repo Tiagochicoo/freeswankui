@@ -36,6 +36,8 @@ export function FolderNav({
   const [query, setQuery] = React.useState("")
   const [shut, setShut] = React.useState<string[]>([])
   const [adding, setAdding] = React.useState<string>()
+  // Enter and leaving the field both save, so only the first one counts.
+  const saved = React.useRef(false)
   const here = workspaces.find((item) => item.name === workspace) ?? workspaces[0]
   const text = query.trim().toLowerCase()
   const keep = (nodes: FolderNode[]): FolderNode[] =>
@@ -48,6 +50,16 @@ export function FolderNav({
     nodes.map((item) =>
       item.id === into ? { ...item, items: [...(item.items ?? []), node] } : { ...item, items: item.items && insert(item.items, into, node) }
     )
+  const save = (into: string, name: string) => {
+    if (saved.current) return
+    saved.current = true
+    setAdding(undefined)
+    const label = name.trim()
+    if (!label) return
+    const id = `${into}-${Date.now().toString(36)}`
+    onTreeChange(insert(tree, into, { id, label }))
+    onSelect(id)
+  }
   const mark = (label: string) => {
     const at = text ? label.toLowerCase().indexOf(text) : -1
     return at < 0 ? (
@@ -67,7 +79,7 @@ export function FolderNav({
       <li key={node.id}>
         <div
           className={cn(
-            "group/row relative flex h-8 items-center rounded-lg transition-colors",
+            "group/row relative flex h-8 items-center rounded-lg pointer-coarse:h-10 transition-colors",
             active === node.id ? "bg-foreground/8 font-medium" : "hover:bg-foreground/5"
           )}
           style={{ paddingLeft: depth * 14 }}
@@ -77,7 +89,7 @@ export function FolderNav({
             aria-current={active === node.id ? "page" : undefined}
             aria-expanded={folder ? open : undefined}
             onClick={() => (folder ? setShut(open ? [...shut, node.id] : shut.filter((id) => id !== node.id)) : onSelect(node.id))}
-            className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-lg px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0"
+            className="flex h-full min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4 [&_svg]:shrink-0"
           >
             <span className="flex text-muted-foreground">{node.icon ?? (folder ? open ? <FolderOpen /> : <Folder /> : <FileText />)}</span>
             <span className="truncate">{mark(node.label)}</span>
@@ -86,7 +98,7 @@ export function FolderNav({
             <span
               className={cn(
                 "px-2 text-xs text-muted-foreground tabular-nums",
-                folder && "group-hover/row:invisible group-focus-within/row:invisible"
+                folder && "group-hover/row:invisible group-has-[button:focus-visible]/row:invisible pointer-coarse:mr-8 pointer-coarse:visible!"
               )}
             >
               {node.count}
@@ -97,10 +109,11 @@ export function FolderNav({
               small
               label={`Add to ${node.label}`}
               onClick={() => {
+                saved.current = false
                 setAdding(node.id)
                 setShut(shut.filter((id) => id !== node.id))
               }}
-              className="absolute right-1 opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100"
+              className="absolute inset-y-0 right-1 my-auto opacity-0 group-hover/row:opacity-100 focus-visible:opacity-100 group-has-[button:focus-visible]/row:opacity-100 pointer-coarse:opacity-100"
             >
               <Plus />
             </IconButton>
@@ -116,13 +129,7 @@ export function FolderNav({
                   <form
                     onSubmit={(event) => {
                       event.preventDefault()
-                      const label = String(new FormData(event.currentTarget).get("name")).trim()
-                      if (label) {
-                        const id = crypto.randomUUID()
-                        onTreeChange(insert(tree, node.id, { id, label }))
-                        onSelect(id)
-                      }
-                      setAdding(undefined)
+                      save(node.id, String(new FormData(event.currentTarget).get("name")))
                     }}
                     className="flex h-8 items-center gap-2 px-2"
                   >
@@ -133,12 +140,12 @@ export function FolderNav({
                       aria-label={`New item in ${node.label}`}
                       placeholder="Name it"
                       onKeyDown={(event) => {
-                        if (event.key === "Escape") setAdding(undefined)
+                        if (event.key !== "Escape") return
+                        saved.current = true
+                        setAdding(undefined)
                       }}
-                      onBlur={(event) => {
-                        if (!event.target.value.trim()) setAdding(undefined)
-                      }}
-                      className="h-6.5 min-w-0 flex-1 rounded-md bg-background px-1.5 ring-2 ring-blue-600 outline-none dark:ring-blue-500"
+                      onBlur={(event) => save(node.id, event.target.value)}
+                      className="h-6.5 min-w-0 flex-1 rounded-md bg-background px-1.5 ring-2 ring-blue-600 outline-none pointer-coarse:text-base dark:ring-blue-500"
                     />
                   </form>
                 </li>
@@ -166,11 +173,11 @@ export function FolderNav({
         className="w-full"
         trigger={
           <span className="flex w-full min-w-0 items-center gap-2.5 text-left">
-            <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] text-white [&_svg]:size-4.5", here.tint)}>
+            <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)] [&_svg]:size-4.5", here.tint)}>
               {here.mark}
             </span>
             <span className="min-w-0 flex-1 leading-tight">
-              <span className="block truncate font-semibold">{here.name}</span>
+              <span className="block truncate font-semibold text-foreground">{here.name}</span>
               <span className="block truncate text-xs font-normal text-muted-foreground">{here.note}</span>
             </span>
             <ChevronsUpDown className="size-4 text-muted-foreground" />
@@ -190,26 +197,26 @@ export function FolderNav({
           onKeyDown={(event) => {
             if (event.key === "Escape") setQuery("")
           }}
-          className="min-w-0 flex-1 bg-transparent outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground pointer-coarse:text-base [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
             type="button"
             aria-label="Clear filter"
             onClick={() => setQuery("")}
-            className="rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative cursor-pointer rounded text-muted-foreground outline-none after:absolute after:-inset-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <X aria-hidden className="size-3.5 text-muted-foreground" />
+            <X aria-hidden className="size-3.5" />
           </button>
         )}
       </label>
-      <nav aria-label="Pages" className="-mx-1 mt-3 min-h-0 flex-1 overflow-y-auto px-1">
+      <nav aria-label="Pages" className="-mx-1 mt-1 min-h-0 flex-1 overflow-y-auto px-1 py-2 [scrollbar-width:none] [mask-image:linear-gradient(transparent,#000_10px,#000_calc(100%-18px),transparent)]">
         <ul>{shownLinks.map((node) => row(node, 0))}</ul>
         {shownTree.length > 0 && <p className="mt-4 mb-1 px-2 text-xs text-muted-foreground">Folders</p>}
         <ul>{shownTree.map((node) => row(node, 0))}</ul>
         {!shownLinks.length && !shownTree.length && <p className="py-10 text-center text-muted-foreground">Nothing called "{query}"</p>}
       </nav>
-      {children && <div className="pt-2.5">{children}</div>}
+      {children && <div className="pt-1">{children}</div>}
     </aside>
   )
 }

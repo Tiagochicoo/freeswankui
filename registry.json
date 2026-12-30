@@ -3555,7 +3555,8 @@
         "utils",
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/kbd"
+        "Tiagochicoo/freeswankui/kbd",
+        "Tiagochicoo/freeswankui/tooltip"
       ],
       "files": [
         {
@@ -9855,6 +9856,7 @@
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/segmented-control",
         "Tiagochicoo/freeswankui/shimmer-text"
       ],
       "files": [
@@ -11865,7 +11867,8 @@
         "utils",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/icon-button"
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/tooltip"
       ],
       "files": [
         {

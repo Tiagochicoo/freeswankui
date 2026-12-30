@@ -2,6 +2,7 @@ import * as React from "react"
 import { ChartNoAxesColumn, House, Package, ShoppingBasket, Users } from "lucide-react"
 
 import { ShopNav } from "@/components/swank/shop-nav"
+import { cn } from "@/lib/utils"
 
 export default function Demo() {
   const [active, setActive] = React.useState("unsent")
@@ -44,6 +45,19 @@ export default function Demo() {
         { id: "people", label: "Customers", icon: <Users /> },
         { id: "numbers", label: "Numbers", icon: <ChartNoAxesColumn /> },
       ]}
-    />
+    >
+      <div className="rounded-2xl bg-background p-3.5 shadow-xs ring-1 ring-border/70">
+        <div className="flex items-baseline justify-between">
+          <p className="text-muted-foreground">Sold today</p>
+          <p className="text-xs font-medium text-emerald-700 tabular-nums dark:text-emerald-400">+12%</p>
+        </div>
+        <p className="mt-0.5 text-xl font-semibold tracking-tight tabular-nums">$312.40</p>
+        <div aria-hidden className="mt-3 flex h-12 items-end gap-1">
+          {[22, 38, 31, 64, 82, 58, 71, 100, 46].map((bar, i) => (
+            <span key={i} className={cn("flex-1 rounded-t-[3px]", i === 7 ? "bg-emerald-600 dark:bg-emerald-500" : "bg-foreground/12")} style={{ height: `${bar}%` }} />
+          ))}
+        </div>
+      </div>
+    </ShopNav>
   )
 }
