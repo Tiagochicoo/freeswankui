@@ -27,7 +27,7 @@
       "name": "agent-activity-log",
       "type": "registry:component",
       "title": "Agent Activity Log",
-      "description": "Everything an agent did, read like a story, with helpers on their own lane and questions waiting in the log.",
+      "description": "Chronological record of a run. Subagent entries are indented and open questions can be answered in place.",
       "categories": [
         "AI agents"
       ],
@@ -48,10 +48,36 @@
       ]
     },
     {
+      "name": "agent-board",
+      "type": "registry:component",
+      "title": "Agent Board",
+      "description": "Three-column diagram from agents to projects to deliverables. Hover to trace a path and approve results.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-board.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-branches",
       "type": "registry:component",
       "title": "Agent Branches",
-      "description": "One run that forks into helpers and joins again, drawn like a git graph with the time each step took.",
+      "description": "Commit-style graph of a parallel run, with durations beside each node.",
       "categories": [
         "AI agents"
       ],
@@ -77,7 +103,7 @@
       "name": "agent-checkpoints",
       "type": "registry:component",
       "title": "Agent Checkpoints",
-      "description": "A run as a line of checkpoints, where going back to one starts a new attempt and keeps the old one faded.",
+      "description": "Saved points of a run. Restore one to begin a fresh attempt while the abandoned steps stay visible in gray.",
       "categories": [
         "AI agents"
       ],
@@ -100,10 +126,34 @@
       ]
     },
     {
+      "name": "agent-consensus",
+      "type": "registry:component",
+      "title": "Agent Consensus",
+      "description": "Voting diagram for a panel of agents. Lines move as votes change, and minority opinions are listed.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-consensus.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-consensus.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-crew",
       "type": "registry:component",
       "title": "Agent Crew",
-      "description": "A lead agent and its helpers with what each is doing now, how full its memory is and work passing between them.",
+      "description": "Diagram of an orchestrator and its workers, including context usage and messages in transit.",
       "categories": [
         "AI agents"
       ],
@@ -124,10 +174,33 @@
       ]
     },
     {
+      "name": "agent-findings",
+      "type": "registry:component",
+      "title": "Agent Findings",
+      "description": "Audit progress by agent, with issues listed as they are discovered and labelled by severity.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-findings.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-findings.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-flame-graph",
       "type": "registry:component",
       "title": "Agent Flame Graph",
-      "description": "A run's call stack, with the lead on top and every block as wide as the time it took. Click to zoom.",
+      "description": "Zoomable flame graph of a run. Width equals duration.",
       "categories": [
         "AI agents"
       ],
@@ -150,7 +223,7 @@
       "name": "agent-fleet",
       "type": "registry:component",
       "title": "Agent Fleet",
-      "description": "Several agents side by side, each summing up its helpers, where a click opens one and folds the last.",
+      "description": "Columns of agents where one is expanded at a time to show its subagents.",
       "categories": [
         "AI agents"
       ],
@@ -172,10 +245,35 @@
       ]
     },
     {
+      "name": "agent-graph",
+      "type": "registry:component",
+      "title": "Agent Graph",
+      "description": "Node diagram of agents and integrations. Active connections animate and permission prompts appear below.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-graph.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-graph.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-group",
       "type": "registry:component",
       "title": "Agent Group",
-      "description": "A lead and its helpers as a small pill that unfolds to who has which job and their last message.",
+      "description": "Compact cluster of agent icons. Open it to list roles and latest updates.",
       "categories": [
         "AI agents"
       ],
@@ -197,10 +295,34 @@
       ]
     },
     {
+      "name": "agent-handoff",
+      "type": "registry:component",
+      "title": "Agent Handoff",
+      "description": "Vertical chain of agents. Badges between them list the facts that were kept and the facts that were dropped.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-handoff.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-handoff.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-health-card",
       "type": "registry:component",
       "title": "Agent Health Card",
-      "description": "How reliably your agents run, as one strip of bars that splits into a strip per agent.",
+      "description": "Uptime bars for a group of agents. Expand to compare them individually.",
       "categories": [
         "AI agents"
       ],
@@ -225,7 +347,7 @@
       "name": "agent-inbox",
       "type": "registry:component",
       "title": "Agent Inbox",
-      "description": "Every background task in one calm list, with filter tabs and rows that unfold to steps and actions.",
+      "description": "Filterable list of agent jobs by status, with inline details and buttons.",
       "categories": [
         "AI agents"
       ],
@@ -252,7 +374,7 @@
       "name": "agent-incident-card",
       "type": "registry:component",
       "title": "Agent Incident Card",
-      "description": "A failing agent on two lines, with an error line that grows into a chart, what changed and a rollback.",
+      "description": "Outage summary with an error rate graph, the suspected release and a revert button.",
       "categories": [
         "AI agents"
       ],
@@ -278,7 +400,7 @@
       "name": "agent-island",
       "type": "registry:component",
       "title": "Agent Island",
-      "description": "A small pill that changes shape with every step an agent takes and opens to the last steps, pause and stop.",
+      "description": "Floating status capsule that resizes to its content. Expand it for recent actions and controls.",
       "categories": [
         "AI agents"
       ],
@@ -303,7 +425,7 @@
       "name": "agent-lanes",
       "type": "registry:component",
       "title": "Agent Lanes",
-      "description": "Where every agent is right now, with a lane each, work that grows into the present and handoffs between them.",
+      "description": "Live schedule with one row per agent. Bars lengthen in real time and arrows mark handovers.",
       "categories": [
         "AI agents"
       ],
@@ -322,6 +444,55 @@
           "path": "components/swank/agent-lanes.tsx",
           "type": "registry:component",
           "target": "components/swank/agent-lanes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-ledger",
+      "type": "registry:component",
+      "title": "Agent Ledger",
+      "description": "Audit list of agent actions. Reverting one also reverts the actions that depend on it.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-ledger.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-ledger.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-loop",
+      "type": "registry:component",
+      "title": "Agent Loop",
+      "description": "Pipeline of stages with brackets showing how often work was sent back, and the reason.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-loop.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-loop.tsx"
         }
       ]
     },
@@ -349,7 +520,7 @@
       "name": "agent-monitor",
       "type": "registry:component",
       "title": "Agent Monitor",
-      "description": "One agent at work, with its current step, a clock, the bill so far and the exact command when it needs your OK.",
+      "description": "Status card for a running agent: elapsed time, cost, latest action and a prompt for command approval.",
       "categories": [
         "AI agents"
       ],
@@ -372,6 +543,30 @@
           "path": "components/swank/agent-monitor.tsx",
           "type": "registry:component",
           "target": "components/swank/agent-monitor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-org-chart",
+      "type": "registry:component",
+      "title": "Agent Org Chart",
+      "description": "Company tree that mixes staff and agents. Pending questions are highlighted up to the manager who can answer.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-org-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-org-chart.tsx"
         }
       ]
     },
@@ -406,7 +601,7 @@
       "name": "agent-queue",
       "type": "registry:component",
       "title": "Agent Queue",
-      "description": "Work waiting for your agents, with jobs in worker slots, results and a chart of the backlog.",
+      "description": "Worker pool overview: occupied slots, pending jobs and queue length over time.",
       "categories": [
         "AI agents"
       ],
@@ -429,7 +624,7 @@
       "name": "agent-recap",
       "type": "registry:component",
       "title": "Agent Recap",
-      "description": "What your agents did overnight, as a small chart of the night and a board you can act on.",
+      "description": "Morning report with an hourly activity chart and columns to sort the outcomes.",
       "categories": [
         "AI agents"
       ],
@@ -448,10 +643,56 @@
       ]
     },
     {
+      "name": "agent-roadmap",
+      "type": "registry:component",
+      "title": "Agent Roadmap",
+      "description": "Gantt-style plan by team. Bars fill with progress and extend past their end date when delayed.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-roadmap.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-roadmap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-router",
+      "type": "registry:component",
+      "title": "Agent Router",
+      "description": "Classifies a request, displays a confidence score per agent and falls back to a colleague below a threshold.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-router.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-router.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-sequence",
       "type": "registry:component",
       "title": "Agent Sequence",
-      "description": "A run as a sequence diagram, with a lifeline per agent and tool, solid calls and dashed replies.",
+      "description": "UML-style message chart between agents and services. Solid arrows are requests, dashed ones are responses.",
       "categories": [
         "AI agents"
       ],
@@ -468,6 +709,57 @@
           "path": "components/swank/agent-sequence.tsx",
           "type": "registry:component",
           "target": "components/swank/agent-sequence.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-state-machine",
+      "type": "registry:component",
+      "title": "Agent State Machine",
+      "description": "Finite state diagram with transition counts. The active state is highlighted.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-state-machine.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-state-machine.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-steering",
+      "type": "registry:component",
+      "title": "Agent Steering",
+      "description": "Step list with a message box. Send a note for later or interrupt immediately.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-steering.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-steering.tsx"
         }
       ]
     },
@@ -498,7 +790,7 @@
       "name": "agent-swimlane-card",
       "type": "registry:component",
       "title": "Agent Swimlane Card",
-      "description": "A task several agents pass around, on two lines that unfold into lanes with every handoff drawn.",
+      "description": "Shared task in a small card. Expand it to follow the task between agents over time.",
       "categories": [
         "AI agents"
       ],
@@ -525,7 +817,7 @@
       "name": "agent-task-card",
       "type": "registry:component",
       "title": "Agent Task Card",
-      "description": "A two-line task card that unfolds into live subtasks, showing what each agent does and every retry.",
+      "description": "Collapsible task with a progress count. Expanded, it lists subtasks, owners and repeated attempts.",
       "categories": [
         "AI agents"
       ],
@@ -553,7 +845,7 @@
       "name": "agent-task-log",
       "type": "registry:component",
       "title": "Agent Task Log",
-      "description": "A board column of agent tasks with the latest log line on each card, which folds to a row of marks.",
+      "description": "Kanban column whose cards print their newest output. Collapse it to save space.",
       "categories": [
         "AI agents"
       ],
@@ -577,7 +869,7 @@
       "name": "agent-task-queue",
       "type": "registry:component",
       "title": "Agent Task Queue",
-      "description": "The jobs lined up for one agent as a stack of cards that opens into a list you can reorder.",
+      "description": "Upcoming jobs shown as a pile. Expand it to drag them into a new order.",
       "categories": [
         "AI agents"
       ],
@@ -603,7 +895,7 @@
       "name": "agent-time-split",
       "type": "registry:component",
       "title": "Agent Time Split",
-      "description": "Where an agent's time went, as thin ticks with the time and share of each part.",
+      "description": "Proportional tick bar of a run's duration by activity, with a legend.",
       "categories": [
         "AI agents"
       ],
@@ -673,7 +965,7 @@
       "name": "agent-tree",
       "type": "registry:component",
       "title": "Agent Tree",
-      "description": "Who started whom, as a live tree of cards with status, time and cost that adds up each branch.",
+      "description": "Hierarchy of spawned agents. Parent nodes total the cost and duration of their children.",
       "categories": [
         "AI agents"
       ],
@@ -691,6 +983,33 @@
           "path": "components/swank/agent-tree.tsx",
           "type": "registry:component",
           "target": "components/swank/agent-tree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-workbench",
+      "type": "registry:component",
+      "title": "Agent Workbench",
+      "description": "Hub view of a single task with its inputs on the left and tools on the right. The active one is highlighted.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/flow-canvas",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-workbench.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-workbench.tsx"
         }
       ]
     },
@@ -770,7 +1089,7 @@
       "name": "approval-card",
       "type": "registry:component",
       "title": "Approval Card",
-      "description": "An agent asks before it acts, with the risk, a preview, a countdown that can wait and one-line results.",
+      "description": "Confirmation prompt for a risky agent action. It expires on a timer unless you pause it.",
       "categories": [
         "AI agents"
       ],
@@ -796,7 +1115,7 @@
       "name": "approval-gates",
       "type": "registry:component",
       "title": "Approval Gates",
-      "description": "A stack of approval requests with the one to decide on top, where the next rises when you answer.",
+      "description": "Deck of pending confirmations. Answering the first reveals the following one.",
       "categories": [
         "AI agents"
       ],
@@ -839,6 +1158,29 @@
       ]
     },
     {
+      "name": "autonomy-dial",
+      "type": "registry:component",
+      "title": "Autonomy Dial",
+      "description": "Rotary control with three permission levels. The list below sorts actions into automatic and confirm-first.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/autonomy-dial.tsx",
+          "type": "registry:component",
+          "target": "components/swank/autonomy-dial.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:component",
       "title": "Avatar",
@@ -862,7 +1204,7 @@
       "name": "away-summary",
       "type": "registry:component",
       "title": "Away Summary",
-      "description": "A card for when you come back, with what needs you, what failed and what got done.",
+      "description": "Digest of everything since your last visit, sorted by whether you have to act.",
       "categories": [
         "AI chat"
       ],
@@ -888,7 +1230,7 @@
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",
-      "description": "A small label in six soft tones, with an icon, a live dot or a count.",
+      "description": "Status tag in gray, blue, green, amber, red or violet, with an optional dot.",
       "categories": [
         "Data display"
       ],
@@ -949,7 +1291,7 @@
       "name": "billing-schedule",
       "type": "registry:component",
       "title": "Billing Schedule",
-      "description": "Build a billing phase with products, repeats, a discount, a minimum and a live total.",
+      "description": "Form for setting up subscription phases. The amount due updates as you edit.",
       "categories": [
         "Cards"
       ],
@@ -1069,7 +1411,7 @@
       "name": "breadcrumb",
       "type": "registry:component",
       "title": "Breadcrumb",
-      "description": "Where a page sits, with a long middle folded into a menu.",
+      "description": "Links back up the hierarchy. Deep paths collapse into a dropdown.",
       "categories": [
         "Navigation"
       ],
@@ -1160,7 +1502,7 @@
       "name": "cache-flow",
       "type": "registry:component",
       "title": "Cache Flow",
-      "description": "Where requests go, from each source through a cache, straight to an answer or on to a model.",
+      "description": "Diagram of request sources and cache hits. Only misses continue to a model.",
       "categories": [
         "AI agents"
       ],
@@ -1181,7 +1523,7 @@
       "name": "calendar",
       "type": "registry:component",
       "title": "Calendar",
-      "description": "Meetings by day, week or month, with a line for now and a way to add more.",
+      "description": "Event calendar with three zoom levels and a form for creating events.",
       "categories": [
         "Data display"
       ],
@@ -1464,6 +1806,31 @@
       ]
     },
     {
+      "name": "case-model",
+      "type": "registry:component",
+      "title": "Case Model",
+      "description": "Case management board in three phases, with locked, optional and active tasks and a goal per phase.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/case-model.tsx",
+          "type": "registry:component",
+          "target": "components/swank/case-model.tsx"
+        }
+      ]
+    },
+    {
       "name": "cell-wall",
       "type": "registry:component",
       "title": "Cell Wall",
@@ -1488,7 +1855,7 @@
       "name": "change-summary",
       "type": "registry:component",
       "title": "Change Summary",
-      "description": "What moved since last time, one number per row with a small trend.",
+      "description": "List of metrics with before and after values and a sparkline each.",
       "categories": [
         "Data display"
       ],
@@ -1561,7 +1928,7 @@
       "name": "checkbox",
       "type": "registry:component",
       "title": "Checkbox",
-      "description": "A checkbox with a label, a second line, a partly checked state and a card look.",
+      "description": "Accessible checkbox with an indeterminate state, an optional description and a boxed variant.",
       "categories": [
         "Inputs"
       ],
@@ -1603,7 +1970,7 @@
       "name": "cited-answer",
       "type": "registry:component",
       "title": "Cited Answer",
-      "description": "An answer wired to its sources, where pointing at a citation lights up the sentence and the quoted passage.",
+      "description": "Text with numbered references. Hover a number to highlight the claim and read the matching excerpt.",
       "categories": [
         "AI chat"
       ],
@@ -1621,10 +1988,34 @@
       ]
     },
     {
+      "name": "coauthor-document",
+      "type": "registry:component",
+      "title": "Coauthor Document",
+      "description": "Text editor view where agents propose rewrites live. Accept or decline each one, and read their margin notes.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/coauthor-document.tsx",
+          "type": "registry:component",
+          "target": "components/swank/coauthor-document.tsx"
+        }
+      ]
+    },
+    {
       "name": "code-block",
       "type": "registry:component",
       "title": "Code Block",
-      "description": "Code to read and copy, with a file name, line numbers and highlighted lines.",
+      "description": "Formatted snippet with a copy button, optional line numbers and marked lines.",
       "categories": [
         "Data display"
       ],
@@ -1715,7 +2106,7 @@
       "name": "color-picker",
       "type": "registry:component",
       "title": "Color Picker",
-      "description": "A swatch button that opens a color card with saturation, hue, a hex field and presets.",
+      "description": "Choose a color by dragging, typing a hex code or clicking a saved swatch.",
       "categories": [
         "Inputs"
       ],
@@ -1737,7 +2128,7 @@
       "name": "combobox",
       "type": "registry:component",
       "title": "Combobox",
-      "description": "Pick one or many from a searchable, grouped list, and create what is missing.",
+      "description": "Text field that filters a list. Supports single or multiple values, sections and adding new entries.",
       "categories": [
         "Inputs"
       ],
@@ -1761,7 +2152,7 @@
       "name": "command-menu",
       "type": "registry:component",
       "title": "Command Menu",
-      "description": "Search and run anything from one field, with groups and shortcuts.",
+      "description": "Quick launcher opened with a shortcut. Filters pages and actions as you type.",
       "categories": [
         "Navigation"
       ],
@@ -1810,7 +2201,7 @@
       "name": "comment-thread",
       "type": "registry:component",
       "title": "Comment Thread",
-      "description": "One comment with replies, mentions and details that fold open.",
+      "description": "Discussion with nested answers, @names and a reply box.",
       "categories": [
         "AI chat"
       ],
@@ -1861,7 +2252,7 @@
       "name": "commit-trail",
       "type": "registry:component",
       "title": "Commit Trail",
-      "description": "Commits on a quiet trail, with a tag for the kind of change and details that open in place.",
+      "description": "Commit list with type labels. Expand an entry to see its changed files.",
       "categories": [
         "AI agents"
       ],
@@ -1884,7 +2275,7 @@
       "name": "compact-breakdown",
       "type": "registry:component",
       "title": "Compact Breakdown",
-      "description": "A total split into its parts, with ranked rows that trade places.",
+      "description": "Ranked list with share bars. Rows animate when the order changes.",
       "categories": [
         "Data display"
       ],
@@ -1949,7 +2340,7 @@
       "name": "computer-use",
       "type": "registry:component",
       "title": "Computer Use",
-      "description": "An agent working in a browser while you watch its cursor, with a button to take over the screen.",
+      "description": "Browser mirror that shows where the agent clicks. Pause it to use the page yourself.",
       "categories": [
         "AI agents"
       ],
@@ -2021,7 +2412,7 @@
       "name": "context-map",
       "type": "registry:component",
       "title": "Context Map",
-      "description": "The model's memory as a living map of tiles that glide as it grows and shrink when old turns are packed.",
+      "description": "Treemap of the prompt's contents that updates with each turn.",
       "categories": [
         "AI agents"
       ],
@@ -2045,7 +2436,7 @@
       "name": "context-menu",
       "type": "registry:component",
       "title": "Context Menu",
-      "description": "The menu a right-click opens at the pointer, also by long press or Shift F10.",
+      "description": "Right-click menu for any area. Touch users press and hold to open it.",
       "categories": [
         "Navigation"
       ],
@@ -2066,7 +2457,7 @@
       "name": "context-relay",
       "type": "registry:component",
       "title": "Context Relay",
-      "description": "An agent works through a list until its memory runs full, then hands the rest to a fresh copy with a short note.",
+      "description": "Visualizes a long job split over several context windows, with the summary passed to each new one.",
       "categories": [
         "AI agents"
       ],
@@ -2091,7 +2482,7 @@
       "name": "context-window",
       "type": "registry:component",
       "title": "Context Window",
-      "description": "What fills the model's memory, as a field of cells you can point at, trim and compact.",
+      "description": "Token usage grid by category. Hover a category, remove it or compress the conversation.",
       "categories": [
         "AI chat"
       ],
@@ -2311,7 +2702,7 @@
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",
-      "description": "Pick one day from a small calendar, with limits and full keyboard control.",
+      "description": "Calendar in a popup for choosing a date. Disable days outside a range and move with the arrow keys.",
       "categories": [
         "Inputs"
       ],
@@ -2337,7 +2728,7 @@
       "name": "date-range-picker",
       "type": "registry:component",
       "title": "Date Range Picker",
-      "description": "Presets and two calendars with a hover preview and a comparison period.",
+      "description": "Choose a start and end date from two months side by side, or tap a preset range.",
       "categories": [
         "Inputs"
       ],
@@ -2363,7 +2754,7 @@
       "name": "decision-card",
       "type": "registry:component",
       "title": "Decision Card",
-      "description": "A question from an agent with numbered options, a preview for each and a row for your own words.",
+      "description": "Multiple-choice prompt from an agent. Press a number key to choose or type a different answer.",
       "categories": [
         "AI agents"
       ],
@@ -2389,7 +2780,7 @@
       "name": "decision-inbox",
       "type": "registry:component",
       "title": "Decision Inbox",
-      "description": "Open decisions with two quick answers each, which confirm and fold away.",
+      "description": "Queue of small questions you clear with one of two buttons.",
       "categories": [
         "Cards"
       ],
@@ -2434,7 +2825,7 @@
       "name": "deep-research-progress",
       "type": "registry:component",
       "title": "Deep Research Progress",
-      "description": "An agent researching a question, with sources on one side and the report taking shape on the other.",
+      "description": "Two panels for a long research job: pages being read, and the draft being written.",
       "categories": [
         "AI agents"
       ],
@@ -2461,7 +2852,7 @@
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",
-      "description": "A modal window with a fixed header and footer, and a confirm version.",
+      "description": "Centered modal that traps focus and scrolls long content. Comes with a ready confirmation dialog.",
       "categories": [
         "Feedback"
       ],
@@ -2608,7 +2999,7 @@
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "Dropdown Menu",
-      "description": "Actions and choices behind a trigger, with icons, shortcuts, checks and submenus.",
+      "description": "Button menu with nested levels, checkable items, shortcuts and full keyboard support.",
       "categories": [
         "Navigation"
       ],
@@ -2633,7 +3024,7 @@
       "name": "dropzone",
       "type": "registry:component",
       "title": "Dropzone",
-      "description": "Drop files in and watch them upload, with progress, errors and retry.",
+      "description": "File upload area with per-file progress bars. Failed files can be sent again.",
       "categories": [
         "Inputs"
       ],
@@ -2717,7 +3108,7 @@
       "name": "email-draft",
       "type": "registry:component",
       "title": "Email Draft",
-      "description": "An email an agent wrote, to edit, retone, send or discard with undo.",
+      "description": "Editable message with tone presets, then send or delete. Both can be reversed for a few seconds.",
       "categories": [
         "AI chat"
       ],
@@ -2763,7 +3154,7 @@
       "name": "empty-state",
       "type": "registry:component",
       "title": "Empty State",
-      "description": "What a list or panel shows while it has nothing yet.",
+      "description": "Placeholder with an icon, a message and a button, for screens without data.",
       "categories": [
         "Feedback"
       ],
@@ -2821,6 +3212,29 @@
       ]
     },
     {
+      "name": "evidence-line",
+      "type": "registry:component",
+      "title": "Evidence Line",
+      "description": "Charts confidence in a yes or no question after each piece of evidence.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/evidence-line.tsx",
+          "type": "registry:component",
+          "target": "components/swank/evidence-line.tsx"
+        }
+      ]
+    },
+    {
       "name": "expand-card",
       "type": "registry:component",
       "title": "Expand Card",
@@ -2846,7 +3260,7 @@
       "name": "experiment-card",
       "type": "registry:component",
       "title": "Experiment Card",
-      "description": "An A/B test with a metric switch, how sure the result is, and a winner to pick.",
+      "description": "Compares test variants on a chosen metric, with confidence and a button to end the test.",
       "categories": [
         "Cards"
       ],
@@ -2894,7 +3308,7 @@
       "name": "fallback-chain",
       "type": "registry:component",
       "title": "Fallback Chain",
-      "description": "One request looking for a model that answers, with failed branches in red and the winner running on.",
+      "description": "Shows a request moving through backup models after errors, until one responds.",
       "categories": [
         "AI agents"
       ],
@@ -3117,7 +3531,7 @@
       "name": "form-field",
       "type": "registry:component",
       "title": "Form Field",
-      "description": "The frame around any control, with its label, hint, error and count wired up.",
+      "description": "Wraps an input and links its label, help text and error message for screen readers.",
       "categories": [
         "Inputs"
       ],
@@ -3490,7 +3904,7 @@
       "name": "hover-card",
       "type": "registry:component",
       "title": "Hover Card",
-      "description": "A preview of what a link or name points to, on hover or keyboard focus.",
+      "description": "Shows a rich preview after pointing at a link, and does not close when the pointer moves onto it.",
       "categories": [
         "Feedback"
       ],
@@ -3531,7 +3945,7 @@
       "name": "icon-button",
       "type": "registry:component",
       "title": "Icon Button",
-      "description": "A square button that is only an icon, with its label as the tooltip.",
+      "description": "Compact button for toolbars. Its required label doubles as the hint and the accessible name.",
       "categories": [
         "Buttons"
       ],
@@ -3613,10 +4027,35 @@
       ]
     },
     {
+      "name": "inbox-dispatcher",
+      "type": "registry:component",
+      "title": "Inbox Dispatcher",
+      "description": "Animated triage of incoming messages to departments, with a separate box for unclear cases.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/flow-canvas",
+        "Tiagochicoo/freeswankui/reaction-bar"
+      ],
+      "files": [
+        {
+          "path": "components/swank/inbox-dispatcher.tsx",
+          "type": "registry:component",
+          "target": "components/swank/inbox-dispatcher.tsx"
+        }
+      ]
+    },
+    {
       "name": "inference-trace",
       "type": "registry:component",
       "title": "Inference Trace",
-      "description": "One request to a local model on a time axis, from loading to the last word, with speed figures.",
+      "description": "Phase timeline of a single generation: load, prompt, first token and output, with tokens per second.",
       "categories": [
         "AI agents"
       ],
@@ -3703,7 +4142,7 @@
       "name": "inline-diff",
       "type": "registry:component",
       "title": "Inline Diff",
-      "description": "Suggested edits shown inside the text, which you accept or reject one by one or all at once.",
+      "description": "Proposed text changes in place, marked as added or removed. Resolve each one or everything.",
       "categories": [
         "AI agents"
       ],
@@ -3750,7 +4189,7 @@
       "name": "integration-settings",
       "type": "registry:component",
       "title": "Integration Settings",
-      "description": "Settings for a connected service, with a key, an address check and a save bar.",
+      "description": "Connection form for a third-party app that validates the URL and warns about unsaved edits.",
       "categories": [
         "Cards"
       ],
@@ -3767,6 +4206,32 @@
           "path": "components/swank/integration-settings.tsx",
           "type": "registry:component",
           "target": "components/swank/integration-settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "issue-deck",
+      "type": "registry:component",
+      "title": "Issue Deck",
+      "description": "Browse reported problems with the previous and next buttons, then assign one to an agent.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/issue-deck.tsx",
+          "type": "registry:component",
+          "target": "components/swank/issue-deck.tsx"
         }
       ]
     },
@@ -3798,7 +4263,7 @@
       "name": "kbd",
       "type": "registry:component",
       "title": "Kbd",
-      "description": "A key chip for shortcuts, with the right modifier for Mac and everyone else.",
+      "description": "Shows a keyboard shortcut and swaps Command for Ctrl depending on the system.",
       "categories": [
         "Data display"
       ],
@@ -3839,7 +4304,7 @@
       "name": "kpi-chart",
       "type": "registry:component",
       "title": "KPI Chart",
-      "description": "A metric card with its change and a line chart that follows the pointer.",
+      "description": "Headline number with a percentage change and an interactive line below it.",
       "categories": [
         "Charts"
       ],
@@ -4082,6 +4547,30 @@
       ]
     },
     {
+      "name": "live-panels",
+      "type": "registry:component",
+      "title": "Live Panels",
+      "description": "Accordion of monitoring panels. Each header shows its key figure while closed.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/live-panels.tsx",
+          "type": "registry:component",
+          "target": "components/swank/live-panels.tsx"
+        }
+      ]
+    },
+    {
       "name": "living-star",
       "type": "registry:component",
       "title": "Living Star",
@@ -4221,7 +4710,7 @@
       "name": "memory-panel",
       "type": "registry:component",
       "title": "Memory Panel",
-      "description": "What the assistant remembers about you, grouped, with edit, pause, forget and undo.",
+      "description": "Manage saved facts about the user. Edit or delete entries, or turn memory off for a while.",
       "categories": [
         "AI chat"
       ],
@@ -4315,7 +4804,7 @@
       "name": "metering-chart",
       "type": "registry:component",
       "title": "Metering Chart",
-      "description": "Usage per day as soft bars, with today still growing.",
+      "description": "Daily consumption chart where the current day is marked as unfinished.",
       "categories": [
         "Charts"
       ],
@@ -4357,7 +4846,7 @@
       "name": "model-cascade",
       "type": "registry:component",
       "title": "Model Cascade",
-      "description": "A quick model answers first and passes on what it isn't sure of, with every request a square in the row where it stopped.",
+      "description": "Simulates escalation from a cheap model to stronger ones and counts how many requests each tier solved.",
       "categories": [
         "AI agents"
       ],
@@ -4404,7 +4893,7 @@
       "name": "model-picker",
       "type": "registry:component",
       "title": "Model Picker",
-      "description": "A model menu that shows speed, quality and cost for the model you point at, with an extended thinking switch.",
+      "description": "Dropdown for choosing an AI model, with ratings per model and a switch for longer reasoning.",
       "categories": [
         "AI chat"
       ],
@@ -4431,7 +4920,7 @@
       "name": "model-pull",
       "type": "registry:component",
       "title": "Model Pull",
-      "description": "A local model downloading layer by layer, with speed and time left, until it is ready.",
+      "description": "Download dialog for a local model with a progress bar per layer.",
       "categories": [
         "AI agents"
       ],
@@ -4456,7 +4945,7 @@
       "name": "model-router",
       "type": "registry:component",
       "title": "Model Router",
-      "description": "How traffic is split across models, and how the split and price change when you pick what matters.",
+      "description": "Traffic shares per model. Choose speed, quality or price and the shares and bill update.",
       "categories": [
         "AI agents"
       ],
@@ -4478,7 +4967,7 @@
       "name": "model-usage",
       "type": "registry:component",
       "title": "Model Usage",
-      "description": "How much each provider's models were used, as stacked bars you can read by tokens, cost or requests.",
+      "description": "Stacked usage chart by provider. Toggle the unit between tokens, dollars and calls.",
       "categories": [
         "AI agents"
       ],
@@ -4546,7 +5035,7 @@
       "name": "multi-agent-run",
       "type": "registry:component",
       "title": "Multi Agent Run",
-      "description": "Several lead agents on one goal, each with its helpers under it, in a list that follows the newest work.",
+      "description": "Grouped run view for larger setups. It scrolls to the most recent activity until you scroll away.",
       "categories": [
         "AI agents"
       ],
@@ -4750,7 +5239,7 @@
       "name": "notification-stack",
       "type": "registry:component",
       "title": "Notification Stack",
-      "description": "Notices stacked behind each other. Dismiss the front one to see the next.",
+      "description": "Pile of alert cards that you clear one by one.",
       "categories": [
         "Feedback"
       ],
@@ -4773,7 +5262,7 @@
       "name": "number-input",
       "type": "registry:component",
       "title": "Number Input",
-      "description": "A number field with buttons that repeat while held, limits, a step and a unit.",
+      "description": "Type a value or step it with plus and minus. Set min, max, step and unit.",
       "categories": [
         "Inputs"
       ],
@@ -5417,7 +5906,7 @@
       "name": "sales-pipeline",
       "type": "registry:block",
       "title": "Sales Pipeline",
-      "description": "Deals by stage in a table, with a side panel for the one you open.",
+      "description": "Page listing deals in stages. Selecting a row opens its details at the side.",
       "categories": [
         "Tables"
       ],
@@ -5610,7 +6099,7 @@
       "name": "task-table",
       "type": "registry:block",
       "title": "Task Table",
-      "description": "Tasks as grouped lists, a table or a board, all from the same data.",
+      "description": "Page for managing tasks. Switch between list, table and board without losing filters.",
       "categories": [
         "Tables"
       ],
@@ -5741,7 +6230,7 @@
       "name": "pagination",
       "type": "registry:component",
       "title": "Pagination",
-      "description": "Page numbers for a long list, with the range you see and rows per page.",
+      "description": "Previous, next and numbered page buttons, plus a page size picker.",
       "categories": [
         "Navigation"
       ],
@@ -5805,7 +6294,7 @@
       "name": "permission-request",
       "type": "registry:component",
       "title": "Permission Request",
-      "description": "An agent asks for one exact right, which you allow once, for an hour or always, and can take back.",
+      "description": "Access prompt with three durations to choose from. Granted access can be revoked.",
       "categories": [
         "AI agents"
       ],
@@ -6056,7 +6545,7 @@
       "name": "popover",
       "type": "registry:component",
       "title": "Popover",
-      "description": "A floating card attached to its trigger that flips to stay on screen.",
+      "description": "Opens small content next to a button. Escape or an outside click closes it, and it changes sides near the window edge.",
       "categories": [
         "Navigation"
       ],
@@ -6122,7 +6611,7 @@
       "name": "progress-tracker",
       "type": "registry:component",
       "title": "Progress Tracker",
-      "description": "An onboarding checklist with a progress bar and ticks that draw themselves.",
+      "description": "Getting-started list that shows how many steps are complete and links to the next one.",
       "categories": [
         "Feedback"
       ],
@@ -6142,7 +6631,7 @@
       "name": "project-card",
       "type": "registry:component",
       "title": "Project Card",
-      "description": "A two-line project summary that unfolds to its tasks, people and status.",
+      "description": "Collapsible overview of a project with progress, members and open tasks.",
       "categories": [
         "Cards"
       ],
@@ -6192,7 +6681,7 @@
       "name": "prompt-history",
       "type": "registry:component",
       "title": "Prompt History",
-      "description": "Your prompts on a rail like a git graph, where editing one starts a new branch and keeps the old one.",
+      "description": "Version tree for prompts. Edit an earlier one and switch between the resulting branches.",
       "categories": [
         "AI chat"
       ],
@@ -6262,7 +6751,7 @@
       "name": "rating",
       "type": "registry:component",
       "title": "Rating",
-      "description": "Stars to set or show, with halves, or a thumbs up and down.",
+      "description": "Star score input that also works read-only with half stars. Includes a yes or no thumbs version.",
       "categories": [
         "Inputs"
       ],
@@ -6284,7 +6773,7 @@
       "name": "reaction-bar",
       "type": "registry:component",
       "title": "Reaction Bar",
-      "description": "Like, comment, repost and share in one pill, with counts that roll.",
+      "description": "Social buttons with animated counters.",
       "categories": [
         "Buttons"
       ],
@@ -6391,7 +6880,7 @@
       "name": "rerank-list",
       "type": "registry:component",
       "title": "Rerank List",
-      "description": "What a search found and what a second look kept, with a line that cuts off what the model reads.",
+      "description": "Search results before and after scoring. Results under the cutoff are dimmed.",
       "categories": [
         "AI agents"
       ],
@@ -6417,7 +6906,7 @@
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",
-      "description": "Two panes with a line between them you can drag, with limits, folding and keys.",
+      "description": "Split view with a draggable divider. Set size limits and collapse a side.",
       "categories": [
         "Layout"
       ],
@@ -6437,7 +6926,7 @@
       "name": "response-stream",
       "type": "registry:component",
       "title": "Response Stream",
-      "description": "An answer that arrives word by word and can be stopped, continued from the exact word, or retried after an error.",
+      "description": "Displays model output as it is generated. Includes stop, resume and retry after a failed request.",
       "categories": [
         "AI chat"
       ],
@@ -6589,7 +7078,7 @@
       "name": "rounded-pie",
       "type": "registry:component",
       "title": "Rounded Pie",
-      "description": "A ring with rounded slices, a total in the middle and a legend.",
+      "description": "Donut chart with gaps between segments and the sum at its center.",
       "categories": [
         "Charts"
       ],
@@ -6656,10 +7145,54 @@
       ]
     },
     {
+      "name": "run-file-browser",
+      "type": "registry:component",
+      "title": "Run File Browser",
+      "description": "File manager layout for run output. Pick an agent, select a call and preview its contents.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "components/swank/run-file-browser.tsx",
+          "type": "registry:component",
+          "target": "components/swank/run-file-browser.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-subway",
+      "type": "registry:component",
+      "title": "Run Subway",
+      "description": "Subway-style diagram of parallel work. Trains show the current position of each agent.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/run-subway.tsx",
+          "type": "registry:component",
+          "target": "components/swank/run-subway.tsx"
+        }
+      ]
+    },
+    {
       "name": "run-transit",
       "type": "registry:component",
       "title": "Run Transit",
-      "description": "An agent carrying a job from one place to another like a flight, with the time left on the way.",
+      "description": "Journey-style progress card with a departure, a destination and an estimated finish.",
       "categories": [
         "AI agents"
       ],
@@ -6681,7 +7214,7 @@
       "name": "run-window",
       "type": "registry:component",
       "title": "Run Window",
-      "description": "When an agent may run, as a block on the day you drag or stretch, with a line for now.",
+      "description": "Set the allowed hours for an agent by dragging the edges of a time block.",
       "categories": [
         "AI agents"
       ],
@@ -6703,7 +7236,7 @@
       "name": "running-now",
       "type": "registry:component",
       "title": "Running Now",
-      "description": "A quiet pill for a header that opens to every background task, with pause, resume and the ones waiting for you.",
+      "description": "Header button with a count of active jobs. Its panel lets you pause or resume each one.",
       "categories": [
         "AI agents"
       ],
@@ -6794,7 +7327,7 @@
       "name": "scheduled-runs",
       "type": "registry:component",
       "title": "Scheduled Runs",
-      "description": "Agent tasks sorted into the sessions of a week, where small ones fill gaps and big ones are split.",
+      "description": "Week grid that packs agent jobs into free slots and divides jobs that are too long.",
       "categories": [
         "AI agents"
       ],
@@ -6835,7 +7368,7 @@
       "name": "scroll-area",
       "type": "registry:component",
       "title": "Scroll Area",
-      "description": "Native scrolling with a slim scrollbar and soft fades at the edges.",
+      "description": "Scroll container with a thin custom bar. The edges fade while there is more to see.",
       "categories": [
         "Layout"
       ],
@@ -6915,7 +7448,7 @@
       "name": "select",
       "type": "registry:component",
       "title": "Select",
-      "description": "A labelled select with icons, a second line per option and type-ahead.",
+      "description": "Dropdown for one value. Options can carry an icon and a description, and typing jumps to a match.",
       "categories": [
         "Inputs"
       ],
@@ -6984,7 +7517,7 @@
       "name": "separator",
       "type": "registry:component",
       "title": "Separator",
-      "description": "A thin line between groups, across or upright, with an optional word in the middle.",
+      "description": "Horizontal or vertical divider that can hold a caption such as \"or\".",
       "categories": [
         "Layout"
       ],
@@ -7004,7 +7537,7 @@
       "name": "setup-guide",
       "type": "registry:component",
       "title": "Setup Guide",
-      "description": "Setup tasks in groups that fold and strike through when done.",
+      "description": "Sectioned to-do list for new accounts. Finished sections collapse by themselves.",
       "categories": [
         "Feedback"
       ],
@@ -7177,7 +7710,7 @@
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
-      "description": "Gray shapes in the size of the content, shown late so fast loads never flash.",
+      "description": "Loading placeholder for text, avatars and cards. It waits briefly before showing.",
       "categories": [
         "Feedback"
       ],
@@ -7259,7 +7792,7 @@
       "name": "smart-recommendation",
       "type": "registry:component",
       "title": "Smart Recommendation",
-      "description": "A suggestion with how sure it is, other options, and accept with undo.",
+      "description": "Proposes one choice with a confidence score. Accept it, compare the alternatives or undo.",
       "categories": [
         "Cards"
       ],
@@ -7303,7 +7836,7 @@
       "name": "source-map",
       "type": "registry:component",
       "title": "Source Map",
-      "description": "What a model pulled out of a document, with a line from every field to the words it came from.",
+      "description": "Links extracted form values to the matching passage in the original text.",
       "categories": [
         "AI agents"
       ],
@@ -7385,7 +7918,7 @@
       "name": "spinner",
       "type": "registry:component",
       "title": "Spinner",
-      "description": "A small turning arc for work that runs right now.",
+      "description": "Loading indicator that takes the text color and size around it.",
       "categories": [
         "Feedback"
       ],
@@ -7487,7 +8020,7 @@
       "name": "stacked-bars",
       "type": "registry:component",
       "title": "Stacked Bars",
-      "description": "Totals split into parts per period, with a hover breakdown and a legend that filters.",
+      "description": "Bar chart with several series per column. Click a legend entry to hide a series.",
       "categories": [
         "Charts"
       ],
@@ -7809,7 +8342,7 @@
       "name": "switch",
       "type": "registry:component",
       "title": "Switch",
-      "description": "An on or off control for settings that apply right away.",
+      "description": "Toggle for a single setting, alone or as a full-width row with a label.",
       "categories": [
         "Inputs"
       ],
@@ -7829,7 +8362,7 @@
       "name": "tag-input",
       "type": "registry:component",
       "title": "Tag Input",
-      "description": "Several values in one field as chips, with pasting, checks and duplicate handling.",
+      "description": "Turns typed or pasted text into removable tags, with validation and no repeats.",
       "categories": [
         "Inputs"
       ],
@@ -7995,7 +8528,7 @@
       "name": "thinking-loader",
       "type": "registry:component",
       "title": "Thinking Loader",
-      "description": "A small working pill with an eight-ray spinner and a label that moves through phases and settles on a check.",
+      "description": "Inline status chip that cycles through your labels and ends with a checkmark.",
       "categories": [
         "AI chat"
       ],
@@ -8017,7 +8550,7 @@
       "name": "thinking-state",
       "type": "registry:component",
       "title": "Thinking State",
-      "description": "A working panel with a live timer, where steps and searched sources appear one by one and fold away when done.",
+      "description": "Progress panel for a reasoning model, listing steps and sites visited. Collapses at the end.",
       "categories": [
         "AI chat"
       ],
@@ -8145,7 +8678,7 @@
       "name": "time-lanes",
       "type": "registry:component",
       "title": "Time Lanes",
-      "description": "Bars on a shared time axis, one lane each, with a now line and handoffs.",
+      "description": "Base for schedules and traces. Pass rows, bars, links and ticks, and it draws them to scale.",
       "categories": [
         "Data display"
       ],
@@ -8166,7 +8699,7 @@
       "name": "time-picker",
       "type": "registry:component",
       "title": "Time Picker",
-      "description": "A time you type or pick, that understands 930, 9:30 pm and 21.30.",
+      "description": "Reads loosely typed times and offers a list of slots at a set interval.",
       "categories": [
         "Inputs"
       ],
@@ -8190,7 +8723,7 @@
       "name": "tips-panel",
       "type": "registry:component",
       "title": "Tips Panel",
-      "description": "Short tips with one action each, which turn into a done state.",
+      "description": "Suggestion cards with a button each. Completed ones switch to a checked look.",
       "categories": [
         "Cards"
       ],
@@ -8213,7 +8746,7 @@
       "name": "toaster",
       "type": "registry:component",
       "title": "Toaster",
-      "description": "Toasts from anywhere, with promises, undo and a stack that fans out on hover.",
+      "description": "Call toast() from any file to show a message. Handles loading, success, error and an undo button.",
       "categories": [
         "Feedback"
       ],
@@ -8237,7 +8770,7 @@
       "name": "toggle-group",
       "type": "registry:component",
       "title": "Toggle Group",
-      "description": "A row of toggle buttons, one or many at once, with arrow keys.",
+      "description": "Joined buttons that stay pressed. Allow one selection or several.",
       "categories": [
         "Buttons"
       ],
@@ -8280,7 +8813,7 @@
       "name": "token-flow",
       "type": "registry:component",
       "title": "Token Flow",
-      "description": "Where an agent's tokens and money go, from what was sent, through each model, to answers and waste.",
+      "description": "Sankey diagram of token spend, from input type to model to outcome.",
       "categories": [
         "AI agents"
       ],
@@ -8304,7 +8837,7 @@
       "name": "token-forecast",
       "type": "registry:component",
       "title": "Token Forecast",
-      "description": "Use week by week, with a fan of the likely and possible weeks ahead.",
+      "description": "Weekly usage history followed by a projection with two confidence bands.",
       "categories": [
         "Charts"
       ],
@@ -8325,7 +8858,7 @@
       "name": "tool-access-map",
       "type": "registry:component",
       "title": "Tool Access Map",
-      "description": "An agent in the middle of every tool it can reach, with calls you can open and replay.",
+      "description": "Hub diagram of the integrations available to an agent. Select one to read its recent calls.",
       "categories": [
         "AI agents"
       ],
@@ -8350,7 +8883,7 @@
       "name": "tool-activity",
       "type": "registry:component",
       "title": "Tool Activity",
-      "description": "Which tools an agent used day by day, as a field of dots that glow brighter when busier.",
+      "description": "Heatmap of tool usage, one row per tool and one column per day.",
       "categories": [
         "AI agents"
       ],
@@ -8372,7 +8905,7 @@
       "name": "tool-call-card",
       "type": "registry:component",
       "title": "Tool Call Card",
-      "description": "A tool call on one line with a timer, status and summary, which unfolds to what went in and what came back.",
+      "description": "Collapsible row for a function call. Expand it to inspect the input and the output.",
       "categories": [
         "AI agents"
       ],
@@ -8400,7 +8933,7 @@
       "name": "tool-call-lens",
       "type": "registry:component",
       "title": "Tool Call Lens",
-      "description": "Every tool call by time and speed. Mark a window to see its slowest calls and what happened.",
+      "description": "Scatter plot of call durations. Drag over a region to list the calls inside it.",
       "categories": [
         "AI agents"
       ],
@@ -8423,7 +8956,7 @@
       "name": "tool-calls-network",
       "type": "registry:component",
       "title": "Tool Calls Network",
-      "description": "Every model and tool call as a row, with filters, sorting, a waterfall and the request and response.",
+      "description": "Request inspector like the one in browser dev tools, for models and tools.",
       "categories": [
         "AI agents"
       ],
@@ -8448,7 +8981,7 @@
       "name": "tooltip",
       "type": "registry:component",
       "title": "Tooltip",
-      "description": "A small label for a control, on hover after a short wait and at once on keyboard focus.",
+      "description": "Short text hint that appears on hover and focus, linked to its trigger for screen readers.",
       "categories": [
         "Feedback"
       ],
@@ -8470,7 +9003,7 @@
       "name": "trace-waterfall",
       "type": "registry:component",
       "title": "Trace Waterfall",
-      "description": "Every model call, tool call and helper as a bar on one timeline, with cost per step and the slowest one marked.",
+      "description": "Span viewer for debugging a run. Shows nesting, duration and cost, and flags the longest span.",
       "categories": [
         "AI agents"
       ],
@@ -8494,7 +9027,7 @@
       "name": "tree-view",
       "type": "registry:component",
       "title": "Tree View",
-      "description": "Nested folders and files with indent guides, arrow keys and type-ahead.",
+      "description": "Expandable file explorer with single selection and complete keyboard navigation.",
       "categories": [
         "Navigation"
       ],
@@ -8537,7 +9070,7 @@
       "name": "trend-chart",
       "type": "registry:component",
       "title": "Trend Chart",
-      "description": "One set of numbers as a line, an area, bars or a sparkline, with the period before.",
+      "description": "Time series with four display styles and an optional comparison line.",
       "categories": [
         "Charts"
       ],
@@ -8662,7 +9195,7 @@
       "name": "usage-meter",
       "type": "registry:component",
       "title": "Usage Meter",
-      "description": "Plan usage by category, with a daily trend and a button that speaks up near the limit.",
+      "description": "Shows how much of a plan is used, split by type, and offers an upgrade when little is left.",
       "categories": [
         "Data display"
       ],
@@ -8705,7 +9238,7 @@
       "name": "voice-session",
       "type": "registry:component",
       "title": "Voice Session",
-      "description": "A live call with an agent, with both voices as waves, the words as they are spoken and the reply delay.",
+      "description": "Voice call screen with audio levels, a running transcript and latency.",
       "categories": [
         "AI chat"
       ],
@@ -8723,6 +9256,29 @@
           "path": "components/swank/voice-session.tsx",
           "type": "registry:component",
           "target": "components/swank/voice-session.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waiting-time",
+      "type": "registry:component",
+      "title": "Waiting Time",
+      "description": "Timeline that marks when agents were idle because of an open question, with a total and answer buttons.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/waiting-time.tsx",
+          "type": "registry:component",
+          "target": "components/swank/waiting-time.tsx"
         }
       ]
     },
@@ -8811,10 +9367,34 @@
       ]
     },
     {
+      "name": "work-conflicts",
+      "type": "registry:component",
+      "title": "Work Conflicts",
+      "description": "Lists clashes between agents by urgency and highlights the ones involved. Mark each as resolved.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/work-conflicts.tsx",
+          "type": "registry:component",
+          "target": "components/swank/work-conflicts.tsx"
+        }
+      ]
+    },
+    {
       "name": "workflow-run-timeline",
       "type": "registry:component",
       "title": "Workflow Run Timeline",
-      "description": "The runs of an automation on one time axis, with colored phases and approvals still waiting.",
+      "description": "Run history of a workflow, one row per run, including time spent waiting for approval.",
       "categories": [
         "AI agents"
       ],
@@ -8838,7 +9418,7 @@
       "name": "writing-assistant",
       "type": "registry:component",
       "title": "Writing Assistant",
-      "description": "A chat card with a soft glow, quick suggestions and replies that stream in.",
+      "description": "Small assistant window with starter prompts and generated replies.",
       "categories": [
         "AI chat"
       ],
