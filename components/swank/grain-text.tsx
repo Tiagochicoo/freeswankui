@@ -24,8 +24,8 @@ function sample(text: string, font: string, width: number, height: number, gap: 
 export function GrainText({ text, colors = ["#6366f1", "#ec4899"], grain = 3, className, ...props }: Omit<React.ComponentProps<"div">, "children"> & { text: string; colors?: [string, string]; grain?: number }) {
   const create = (): Draw => {
     let key = ""
-    let grains: { hx: number; hy: number; x: number; y: number; vx: number; vy: number; color: string; size: number; shade: number }[] = []
-    return ({ ctx, width, height, delta, pointer, still }) => {
+    let grains: { hx: number; hy: number; x: number; y: number; vx: number; vy: number; paint: [string, string]; size: number; shade: number }[] = []
+    return ({ ctx, width, height, delta, pointer, dark, still }) => {
       const now = [width, height].join()
       if (key !== now) {
         key = now
@@ -35,7 +35,8 @@ export function GrainText({ text, colors = ["#6366f1", "#ec4899"], grain = 3, cl
           const [hx, hy] = [left + (rand(i + 31) - 0.5) * grain * 0.9, top + (rand(i + 57) - 0.5) * grain * 0.9]
           const angle = rand(i) * 7
           const from = still ? 0 : 60 + rand(i + 9) * 160
-          return { hx, hy, x: hx + Math.cos(angle) * from, y: hy + Math.sin(angle) * from, vx: 0, vy: 0, color: `color-mix(in oklab, ${colors[1]} ${Math.round((hx / width) * 20) * 5}%, ${colors[0]})`, size: grain * (0.26 + rand(i + 3) ** 2 * 0.3), shade: 0.55 + rand(i + 71) * 0.45 }
+          const color = `color-mix(in oklab, ${colors[1]} ${Math.round((hx / width) * 20) * 5}%, ${colors[0]})`
+          return { hx, hy, x: hx + Math.cos(angle) * from, y: hy + Math.sin(angle) * from, vx: 0, vy: 0, paint: [color, `color-mix(in oklab, ${color}, white ${rand(i + 13) > 0.8 ? 60 : 24}%)`], size: grain * (0.3 + rand(i + 3) ** 2 * 0.3), shade: rand(i + 71) }
         })
       }
       const pace = delta * 60
@@ -53,8 +54,9 @@ export function GrainText({ text, colors = ["#6366f1", "#ec4899"], grain = 3, cl
         g.vy = (g.vy + (g.hy - g.y) * 0.045 * pace) * 0.86 ** pace
         g.x += g.vx * pace
         g.y += g.vy * pace
-        ctx.fillStyle = g.color
-        ctx.globalAlpha = g.shade
+        // Sand on a dark page is lit, with a brighter grain here and there.
+        ctx.fillStyle = g.paint[dark ? 1 : 0]
+        ctx.globalAlpha = dark ? 0.78 + g.shade * 0.22 : 0.6 + g.shade * 0.4
         ctx.beginPath()
         ctx.arc(g.x, g.y, g.size, 0, 7)
         ctx.fill()

@@ -11541,7 +11541,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
       ],
       "files": [
         {
@@ -11956,14 +11957,15 @@
       "name": "wire-shape",
       "type": "registry:component",
       "title": "Wire Shape",
-      "description": "A turning wireframe you can drag to spin.",
+      "description": "A polished wire frame around a piece of cut glass. Drag or flick it to spin it.",
       "categories": [
         "Motion"
       ],
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/canvas-stage"
+        "Tiagochicoo/freeswankui/shader-canvas",
+        "Tiagochicoo/freeswankui/letters"
       ],
       "files": [
         {

@@ -5,15 +5,15 @@ import { cn } from "@/lib/utils"
 export function HelixGallery({ className, imageClassName, ...props }: SpinStageProps) {
   return (
     <SpinStage
-      repeat={props.images.length < 14 ? 2 : 1}
+      repeat={Math.ceil(24 / Math.max(1, props.images.length))}
       vertical
-      dragWidth={90}
+      dragWidth={64}
       className={cn("h-96", className)}
       imageClassName={cn("h-34 w-44", imageClassName)}
       pose={(offset) => {
-        const angle = offset * 48
+        const angle = offset * 47
         const facing = Math.cos((angle * Math.PI) / 180)
-        return { transform: `translateY(${offset * 46}px) translateZ(-270px) rotateY(${angle}deg) translateZ(270px)`, opacity: Math.min(1, 5.5 - Math.abs(offset)), fade: (1 - facing) * 0.32, zIndex: Math.round(facing * 100) + 100 }
+        return { transform: `translateY(${offset * 27}px) translateZ(-258px) rotateY(${angle}deg) translateZ(258px)`, opacity: Math.min(1, 11.5 - Math.abs(offset)), fade: (1 - facing) * 0.36, zIndex: Math.round(facing * 100) + 100 }
       }}
       {...props}
     />

@@ -184,7 +184,7 @@ export function SpinStage({
       className={cn("relative h-80 w-full cursor-grab overflow-hidden rounded-2xl outline-none select-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing", vertical ? "touch-pan-x" : "touch-pan-y", className)}
       {...props}
     >
-      <div className={cn("absolute inset-0 [perspective:1000px]", !vertical && "[mask-image:linear-gradient(90deg,transparent,#000_9%,#000_91%,transparent)]")}>
+      <div className={cn("absolute inset-0 [perspective:1000px]", vertical ? "[mask-image:linear-gradient(transparent,#000_14%,#000_86%,transparent)]" : "[mask-image:linear-gradient(90deg,transparent,#000_9%,#000_91%,transparent)]")}>
         {all.map((image, i) => (
           <div
             key={i}

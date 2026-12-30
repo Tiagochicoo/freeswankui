@@ -13,6 +13,7 @@ export function ShatterText({ text, className, ...props }: Omit<React.ComponentP
     let word: HTMLCanvasElement | null = null
     let shards: Shard[] = []
     let since = 99
+    let reach = 0
     return ({ ctx, width, height, delta, color, still }) => {
       const scale = ctx.canvas.width / width
       const now = [width, height, color, scale].join()
@@ -24,12 +25,13 @@ export function ShatterText({ text, className, ...props }: Omit<React.ComponentP
         const size = parseFloat(style.fontSize)
         ink.scale(scale, scale)
         ink.font = `700 ${size}px ${style.fontFamily}`
-        ink.font = `700 ${size * Math.min(1, (width * 0.9) / ink.measureText(text).width)}px ${style.fontFamily}`
+        ink.font = `700 ${size * Math.min(1, (width * 0.82) / ink.measureText(text).width)}px ${style.fontFamily}`
         ink.textAlign = "center"
         ink.textBaseline = "middle"
         ink.fillStyle = color
         ink.fillText(text, width / 2, height / 2)
         const cell = Math.max(22, size / 4)
+        reach = cell * 1.1
         const [cols, rows] = [Math.ceil(width / cell), Math.ceil(height / cell)]
         const corner = (c: number, r: number): [number, number] => [(c + (rand(c * 31 + r) - 0.5) * 0.7) * cell, (r + (rand(c * 17 + r * 57) - 0.5) * 0.7) * cell]
         shards = []
@@ -71,8 +73,13 @@ export function ShatterText({ text, className, ...props }: Omit<React.ComponentP
           s.y *= back
           s.turn *= back
         }
+        // Shards slow down as they near an edge, so none is ever cut off by the box.
+        const near = (away: number, from: number, size: number) => {
+          const room = Math.max(1, (away < 0 ? from : size - from) - reach)
+          return Math.tanh(away / room) * room
+        }
         ctx.save()
-        ctx.translate(s.cx + s.x, s.cy + s.y)
+        ctx.translate(s.cx + near(s.x, s.cx, width), s.cy + near(s.y, s.cy, height))
         ctx.rotate(s.turn)
         ctx.translate(-s.cx, -s.cy)
         ctx.beginPath()
@@ -97,8 +104,7 @@ export function ShatterText({ text, className, ...props }: Omit<React.ComponentP
       }}
       {...props}
     >
-      {/* Shards that fly off fade out at the edge instead of being cut. */}
-      <CanvasStage key={text} create={create} className="[mask-image:linear-gradient(transparent,#000_12%,#000_86%,transparent)]" />
+      <CanvasStage key={text} create={create} />
     </button>
   )
 }

@@ -241,7 +241,7 @@
   "live-feed": { "title": "Live Feed", "description": "Keeps the latest few events on view. Each new one pushes in at the top and the oldest leaves.", "category": "Motion" },
   "voice-orb": { "title": "Voice Orb", "description": "A glowing orb for a voice assistant that shows if it is idle, listening, thinking or speaking.", "category": "AI agents" },
   "gyro-rings": { "title": "Gyro Rings", "description": "Nested metal rings that turn like a gyroscope.", "category": "Motion" },
-  "wire-shape": { "title": "Wire Shape", "description": "A turning wireframe you can drag to spin.", "category": "Motion" },
+  "wire-shape": { "title": "Wire Shape", "description": "A polished wire frame around a piece of cut glass. Drag or flick it to spin it.", "category": "Motion", "wide": true },
   "wave-player": { "title": "Wave Player", "description": "An audio player with a waveform you can click, drag or move with the arrow keys.", "category": "Motion" },
   "branch-graph": { "title": "Branch Graph", "description": "A list with a git-style graph beside it, where lines fork, run side by side and join again.", "category": "Data display" },
   "parallel-run": { "title": "Parallel Run", "description": "Commit-style graph of a parallel run, with durations beside each node.", "category": "AI agents" },

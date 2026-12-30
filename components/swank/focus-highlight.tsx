@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 const escape = (text: string) => text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
 
 /** Starts a paragraph blurred, sharpens it, then runs a marker pen over the phrases you choose. */
-export function FocusHighlight({ text, mark, color = "#6366f1", className, style, ...props }: Omit<React.ComponentProps<"p">, "children"> & { text: string; mark: string[]; color?: string }) {
+export function FocusHighlight({ text, mark, color = "#4f46e5", className, style, ...props }: Omit<React.ComponentProps<"p">, "children"> & { text: string; mark: string[]; color?: string }) {
   const [ref, seen] = useSeen<HTMLParagraphElement>()
   const parts = mark.length ? text.split(new RegExp(`(${mark.map(escape).join("|")})`)) : [text]
   return (

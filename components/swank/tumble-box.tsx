@@ -1,24 +1,22 @@
 import * as React from "react"
 
+import { useStill } from "@/components/swank/letters"
 import { cn } from "@/lib/utils"
 
 type Body = { node: HTMLElement; x: number; y: number; px: number; py: number; turn: number; spin: number; w: number; h: number; radius: number; balls: number[] }
 
 /**
  * Drops your tags or pictures into a box with gravity, where people can pick them up and toss them.
- * Each one is a row of balls joined together, so no physics package is needed.
+ * With the keyboard, the arrow keys shove the pile and Space tosses it. Each one is a row of balls joined together, so no physics package is needed.
  */
-export function TumbleBox({ gravity = 1, className, children, ...props }: React.ComponentProps<"div"> & { gravity?: number }) {
+export function TumbleBox({ gravity = 1, label = "Things in a box", className, children, ...props }: React.ComponentProps<"div"> & { gravity?: number; label?: string }) {
   const box = React.useRef<HTMLDivElement>(null)
+  const still = useStill()
   const things = React.Children.toArray(children)
   React.useEffect(() => {
     const root = box.current!
     const nodes = [...root.children] as HTMLElement[]
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      root.classList.add("flex", "flex-wrap", "content-center", "justify-center", "gap-3")
-      nodes.forEach((node) => Object.assign(node.style, { position: "static", opacity: "1" }))
-      return () => root.classList.remove("flex", "flex-wrap", "content-center", "justify-center", "gap-3")
-    }
+    if (still) return
     const seed = (i: number) => Math.abs(Math.sin(i * 12.9 + 4.7) * 43758.5) % 1
     let bodies: Body[] = []
     const place = () => {
@@ -124,6 +122,20 @@ export function TumbleBox({ gravity = 1, className, children, ...props }: React.
     const up = () => {
       held.body = null
     }
+    // The nearer something is to the top of the pile, the further it flies.
+    const key = (event: KeyboardEvent) => {
+      if (event.target !== root) return
+      const shove = { ArrowLeft: [-9, -5], ArrowRight: [9, -5], ArrowUp: [0, -12], ArrowDown: [0, 9], " ": [0, -15] }[event.key]
+      if (!shove) return
+      event.preventDefault()
+      if (event.repeat) return
+      bodies.forEach((b, i) => {
+        const force = 0.55 + 0.45 * (1 - b.y / root.clientHeight) + seed(i + 3) * 0.25
+        b.px = b.x - shove[0] * force - (seed(i + event.timeStamp) - 0.5) * 4
+        b.py = b.y - shove[1] * force
+        b.spin += (seed(i + event.timeStamp + 7) - 0.5) * 0.12
+      })
+    }
     let width = 0
     const sizes = new ResizeObserver(() => {
       if (Math.abs(width - root.clientWidth) < 2) return
@@ -137,6 +149,7 @@ export function TumbleBox({ gravity = 1, className, children, ...props }: React.
     })
     sizes.observe(root)
     views.observe(root)
+    root.addEventListener("keydown", key)
     root.addEventListener("pointerdown", down)
     addEventListener("pointermove", move)
     addEventListener("pointerup", up)
@@ -145,15 +158,23 @@ export function TumbleBox({ gravity = 1, className, children, ...props }: React.
       cancelAnimationFrame(frame)
       sizes.disconnect()
       views.disconnect()
+      root.removeEventListener("keydown", key)
       root.removeEventListener("pointerdown", down)
       removeEventListener("pointermove", move)
       removeEventListener("pointerup", up)
       removeEventListener("pointercancel", up)
     }
-  }, [gravity, things.length])
+  }, [gravity, things.length, still])
   return (
-    <div ref={box} className={cn("relative h-72 w-full overflow-hidden", className)} {...props}>
-      {things.map((thing, i) => <div key={i} className="absolute top-0 left-0 w-max cursor-grab touch-none opacity-0 select-none active:cursor-grabbing">{thing}</div>)}
+    <div
+      ref={box}
+      role="group"
+      aria-label={still ? label : `${label}. The arrow keys shove them and Space tosses them.`}
+      tabIndex={still ? undefined : 0}
+      className={cn("relative h-72 w-full overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-ring", still && "flex flex-wrap content-center justify-center gap-3", className)}
+      {...props}
+    >
+      {things.map((thing, i) => <div key={`${i}${still}`} className={still ? "w-max" : "absolute top-0 left-0 w-max cursor-grab touch-none opacity-0 select-none active:cursor-grabbing"}>{thing}</div>)}
     </div>
   )
 }

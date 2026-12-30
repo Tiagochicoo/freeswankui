@@ -10,7 +10,7 @@ export default {
       props: [
         { name: "text", type: "string", description: "The words to show. Screen readers get them as plain text." },
         { name: "mark", type: "string[]", description: "Phrases to highlight, exactly as they appear in the text." },
-        { name: "color", type: "string", default: "\"#6366f1\"", description: "The highlight color." },
+        { name: "color", type: "string", default: "\"#4f46e5\"", description: "The highlight color." },
         { name: "...props", type: "Omit<React.ComponentProps<\"p\">, \"children\">", description: "Everything else a paragraph takes." },
       ],
     },

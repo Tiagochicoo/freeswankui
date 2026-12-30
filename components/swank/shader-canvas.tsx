@@ -177,7 +177,8 @@ export function paintShader(ctx: CanvasRenderingContext2D, fragment: string, uni
 
 /**
  * Runs a fragment shader as a background. `fragment` defines `vec4 draw(vec2 uv, vec2 p)` and returns a
- * premultiplied color: `uv` runs from 0 to 1, and `p` is centered with the shorter side from -1 to 1.
+ * premultiplied color: `uv` runs from 0 to 1, and `p` is centered with the shorter side from -1 to 1. Declare
+ * `uniform vec3 uInk` to read the text color.
  */
 export function ShaderCanvas({
   fragment,
@@ -189,7 +190,8 @@ export function ShaderCanvas({
   className,
 }: BackdropProps & {
   fragment: string
-  uniforms?: Record<string, number>
+  /** Read again on every frame, so you can change the values in place. */
+  uniforms?: Uniforms
   /** Up to two pictures for photo(uImageA, uRatioA, uv) and photo(uImageB, uRatioB, uv). Nothing is drawn until they load. */
   images?: string[]
   maxPixels?: number
@@ -215,8 +217,9 @@ export function ShaderCanvas({
     let clock: number | undefined
     let key = ""
     let rgb: number[][] = []
+    let [text, ink] = ["", [0, 0, 0]]
     const ratios = [1, 1]
-    return ({ ctx, width, height, time, delta, pointer, dark, still }) => {
+    return ({ ctx, width, height, time, delta, pointer, dark, color, still }) => {
       const { colors, uniforms, images } = live.current
       const speed = still ? 1 : live.current.speed
       clock = still ? time : (clock ?? 6) + delta * speed
@@ -224,6 +227,7 @@ export function ShaderCanvas({
         key = colors.join()
         rgb = colors.map(toRgb)
       }
+      if (text !== color) ink = toRgb((text = color))
       const follow = 1 - Math.exp(-delta * 5)
       if (pointer.over) {
         eased.x += (pointer.x / width - eased.x) * follow
@@ -264,6 +268,7 @@ export function ShaderCanvas({
         uA: rgb[0],
         uB: rgb[1] ?? rgb[0],
         uC: rgb[2] ?? rgb[0],
+        uInk: ink,
       })
     }
   }

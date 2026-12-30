@@ -43,7 +43,7 @@ export function RushText({ value, className, ...props }: Omit<React.ComponentPro
       <svg aria-hidden className="absolute size-0">
         <filter id={id} x="-50%" width="200%" y="-10%" height="120%"><feGaussianBlur ref={blur} stdDeviation="0 0" /></filter>
       </svg>
-      <span ref={line} className="inline-block italic">{shown}</span>
+      <span ref={line} className="inline-block">{shown}</span>
     </span>
   )
 }
