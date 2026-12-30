@@ -189,7 +189,7 @@ export function AuditLog() {
               ref={search}
               type="search"
               aria-label="Search activity"
-              placeholder="Find a parcel, product or person"
+              placeholder="Find an item or person"
               value={query}
               onChange={(event) => filter(setQuery)(event.target.value)}
               className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
