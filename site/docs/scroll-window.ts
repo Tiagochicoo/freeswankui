@@ -14,6 +14,7 @@ export default {
         { name: "alt", type: "string", description: "Describes the picture." },
         { name: "children", type: "React.ReactNode", description: "Shows on top once it is open." },
         { name: "shape", type: "\"rounded\" | \"circle\"", default: "\"rounded\"", description: "The shape of the window." },
+        { name: "intro", type: "React.ReactNode", description: "Shown over the small window at the start. It fades as the picture opens." },
         { name: "...props", type: "React.ComponentProps<\"section\">", description: "Everything else a section takes. Its height sets how long the opening lasts." },
       ],
     },

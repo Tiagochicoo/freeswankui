@@ -7,8 +7,8 @@ export function ArcGallery({ className, imageClassName, ...props }: SpinStagePro
     <SpinStage
       repeat={props.images.length < 12 ? 2 : 1}
       className={cn("h-88", className)}
-      imageClassName={cn("h-48 w-36 [transform-origin:50%_1000px]", imageClassName)}
-      pose={(offset) => ({ transform: `translateY(-24px) rotate(${offset * 9.5}deg)`, opacity: 5.6 - Math.abs(offset) })}
+      imageClassName={cn("h-52 w-40 [transform-origin:50%_1000px]", imageClassName)}
+      pose={(offset) => ({ transform: `translateY(-34px) rotate(${offset * 9.8}deg)`, opacity: 5.6 - Math.abs(offset), fade: Math.min(0.5, Math.max(0, Math.abs(offset) - 1) * 0.18) })}
       {...props}
     />
   )

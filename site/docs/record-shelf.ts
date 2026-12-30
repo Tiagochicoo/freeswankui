@@ -8,7 +8,7 @@ export default {
     {
       component: "RecordShelf",
       props: [
-        { name: "albums", type: "{ src: string; title: string; by: string; onSelect?: () => void }[]", description: "The covers, with their names." },
+        { name: "albums", type: "{ src: string; title: string; by: string; onSelect?: () => void; playing?: boolean }[]", description: "The covers. A playing one keeps its record out and turning." },
         { name: "...props", type: "Omit<React.ComponentProps<\"ul\">, \"children\">", description: "Everything else a ul takes." },
       ],
     },

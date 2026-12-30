@@ -1,14 +1,44 @@
 import * as React from "react"
+import { Eraser, Undo2 } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
 type Point = { x: number; y: number; width: number }
 
+/** Turns [x, y] pairs into points whose width follows the speed, as if a pen drew them. */
+function ink(pairs: [number, number][]) {
+  let width = 2.4
+  return pairs.map(([x, y], i): Point => {
+    const speed = i ? Math.hypot(x - pairs[i - 1][0], y - pairs[i - 1][1]) : 0
+    width = width * 0.75 + Math.max(1, 4 - speed * 0.16) * 0.25
+    return { x, y, width }
+  })
+}
+
 /** A place to sign. The ink follows the text color, and gets thinner the faster you go. */
-export function SignaturePad({ onChange, label = "Signature", className, ...props }: Omit<React.ComponentProps<"div">, "onChange"> & { onChange?: (image: string | null) => void; label?: string }) {
+export function SignaturePad({
+  onChange,
+  label = "Signature",
+  hint = "Sign above the line",
+  defaultStrokes,
+  disabled = false,
+  className,
+  ...props
+}: Omit<React.ComponentProps<"div">, "onChange"> & {
+  /** A PNG as a data URL, or null once it is empty. */
+  onChange?: (image: string | null) => void
+  label?: string
+  hint?: string
+  /** Lines to begin with, each a list of [x, y] in pixels. */
+  defaultStrokes?: [number, number][][]
+  disabled?: boolean
+}) {
   const pad = React.useRef<HTMLCanvasElement>(null)
-  const strokes = React.useRef<Point[][]>([])
-  const [signed, setSigned] = React.useState(false)
+  const strokes = React.useRef<Point[][] | null>(null)
+  strokes.current ??= (defaultStrokes ?? []).map(ink)
+  const lines = strokes.current
+  const [count, setCount] = React.useState(lines.length)
+  const signed = count > 0
   const paint = React.useCallback(() => {
     const canvas = pad.current!
     const scale = devicePixelRatio || 1
@@ -18,7 +48,7 @@ export function SignaturePad({ onChange, label = "Signature", className, ...prop
     ctx.scale(scale, scale)
     ctx.strokeStyle = ctx.fillStyle = getComputedStyle(canvas).color
     ctx.lineCap = "round"
-    for (const stroke of strokes.current) {
+    for (const stroke of strokes.current!) {
       if (stroke.length === 1) {
         ctx.beginPath()
         ctx.arc(stroke[0].x, stroke[0].y, 1.8, 0, 7)
@@ -44,50 +74,55 @@ export function SignaturePad({ onChange, label = "Signature", className, ...prop
       themes.disconnect()
     }
   }, [paint])
-  const at = (event: React.PointerEvent): Point => {
+  const at = (event: { clientX: number; clientY: number }): Point => {
     const box = pad.current!.getBoundingClientRect()
     const [x, y] = [event.clientX - box.left, event.clientY - box.top]
-    const last = strokes.current.at(-1)?.at(-1)
+    const last = lines.at(-1)?.at(-1)
     const speed = last ? Math.hypot(x - last.x, y - last.y) : 0
     return { x, y, width: (last?.width ?? 2.6) * 0.75 + Math.max(1, 4 - speed * 0.16) * 0.25 }
   }
+  const changed = () => {
+    setCount(lines.length)
+    onChange?.(lines.length ? pad.current!.toDataURL("image/png") : null)
+  }
+  const cut = (from: number) => {
+    lines.splice(from)
+    paint()
+    changed()
+  }
+  const tool = "pointer-events-auto flex size-8 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:invisible"
   return (
-    <div className={cn("relative h-44 w-full max-w-md rounded-xl bg-card text-foreground ring-1 ring-border", className)} {...props}>
+    <div className={cn("relative h-48 w-full max-w-md rounded-2xl bg-card text-foreground shadow-[inset_0_1px_3px_rgb(0_0_0/0.06)] ring-1 ring-border transition-shadow has-[canvas:active]:ring-2 has-[canvas:active]:ring-ring", disabled && "opacity-60", className)} {...props}>
       <canvas
         ref={pad}
         role="img"
         aria-label={signed ? `${label}, signed` : `${label}, empty`}
-        className="absolute inset-0 size-full cursor-crosshair touch-none rounded-[inherit]"
+        className={cn("absolute inset-0 size-full touch-none rounded-[inherit]", disabled ? "pointer-events-none" : "cursor-crosshair")}
         onPointerDown={(event) => {
+          if (event.button) return
           event.currentTarget.setPointerCapture(event.pointerId)
-          strokes.current.push([])
-          strokes.current.at(-1)!.push({ ...at(event), width: 2.6 })
-          setSigned(true)
+          lines.push([])
+          lines.at(-1)!.push({ ...at(event), width: 2.6 })
+          setCount(lines.length)
           paint()
         }}
         onPointerMove={(event) => {
           if (!event.currentTarget.hasPointerCapture(event.pointerId)) return
-          strokes.current.at(-1)!.push(at(event))
+          const steps = event.nativeEvent.getCoalescedEvents?.() ?? []
+          for (const step of steps.length ? steps : [event]) lines.at(-1)!.push(at(step))
           paint()
         }}
-        onPointerUp={() => onChange?.(pad.current!.toDataURL("image/png"))}
+        onPointerUp={changed}
+        onPointerCancel={changed}
       />
-      <div aria-hidden className="pointer-events-none absolute inset-x-5 bottom-10 border-t border-dashed border-border" />
-      <div className="pointer-events-none absolute inset-x-5 bottom-2.5 flex items-center justify-between text-xs text-muted-foreground">
-        <span>{signed ? "Signed" : "Sign above the line"}</span>
-        <button
-          type="button"
-          disabled={!signed}
-          className="pointer-events-auto rounded px-1.5 py-0.5 font-medium text-foreground outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:invisible"
-          onClick={() => {
-            strokes.current = []
-            setSigned(false)
-            paint()
-            onChange?.(null)
-          }}
-        >
-          Clear
-        </button>
+      <div aria-hidden className="pointer-events-none absolute inset-x-5 bottom-13 flex items-end gap-2.5">
+        <svg viewBox="0 0 10 10" className="mb-1.5 size-2.5 text-muted-foreground" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"><path d="m1 1 8 8M9 1 1 9" /></svg>
+        <span className="h-px flex-1 bg-foreground/25" />
+      </div>
+      <div className="pointer-events-none absolute inset-x-5 bottom-2.5 flex h-8 items-center gap-1 text-xs text-muted-foreground">
+        <span className="mr-auto">{signed ? label : hint}</span>
+        <button type="button" aria-label="Undo the last stroke" disabled={!signed || disabled} onClick={() => cut(lines.length - 1)} className={tool}><Undo2 aria-hidden className="size-4" /></button>
+        <button type="button" aria-label="Clear" disabled={!signed || disabled} onClick={() => cut(0)} className={cn(tool, "-mr-2")}><Eraser aria-hidden className="size-4" /></button>
       </div>
     </div>
   )

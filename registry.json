@@ -5006,7 +5006,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
       ],
       "files": [
         {
@@ -9725,7 +9726,9 @@
       "categories": [
         "Inputs"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils"
       ],

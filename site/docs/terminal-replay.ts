@@ -8,9 +8,10 @@ export default {
     {
       component: "TerminalReplay",
       props: [
-        { name: "lines", type: "{ text: string; kind?: \"command\" | \"output\" | \"success\" | \"error\" }[]", description: "The session. Commands are typed and the rest is printed." },
+        { name: "lines", type: "{ text: string; kind?: \"command\" | \"output\" | \"success\" | \"error\"; aside?: string; wait?: number }[]", description: "What is typed and printed. aside is set at the end of the line, and wait shows a spinner for that many milliseconds." },
         { name: "title", type: "string", default: "\"Terminal\"", description: "The title of the window." },
         { name: "loop", type: "boolean", default: "false", description: "Starts over at the end." },
+        { name: "prompt", type: "string", default: "\"$\"", description: "What stands before each command." },
         { name: "...props", type: "React.ComponentProps<\"div\">", description: "Everything else a div takes." },
       ],
     },

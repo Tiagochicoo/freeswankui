@@ -8,11 +8,12 @@ export function CoverFlow({ className, imageClassName, ...props }: SpinStageProp
       snap
       drift={0}
       dragWidth={120}
-      className={className}
-      imageClassName={cn("size-52", imageClassName)}
+      reflect
+      className={cn("h-88", className)}
+      imageClassName={cn("size-56", imageClassName)}
       pose={(offset) => {
         const side = Math.max(-1, Math.min(1, offset))
-        return { transform: `translateX(${side * 130 + (offset - side) * 62}px) translateZ(${-Math.abs(side) * 170}px) rotateY(${-side * 58}deg)`, opacity: 4.4 - Math.abs(offset) }
+        return { transform: `translateY(-36px) translateX(${side * 140 + (offset - side) * 62}px) translateZ(${-Math.abs(side) * 170}px) rotateY(${-side * 58}deg)`, opacity: 4.6 - Math.abs(offset), fade: Math.min(0.55, Math.abs(offset) * 0.12) }
       }}
       {...props}
     />

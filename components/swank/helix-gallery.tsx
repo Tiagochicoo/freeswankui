@@ -9,11 +9,11 @@ export function HelixGallery({ className, imageClassName, ...props }: SpinStageP
       vertical
       dragWidth={90}
       className={cn("h-96", className)}
-      imageClassName={cn("h-28 w-36", imageClassName)}
+      imageClassName={cn("h-34 w-44", imageClassName)}
       pose={(offset) => {
         const angle = offset * 48
         const facing = Math.cos((angle * Math.PI) / 180)
-        return { transform: `translateY(${offset * 44}px) translateZ(-190px) rotateY(${angle}deg) translateZ(190px)`, opacity: (0.3 + ((facing + 1) / 2) * 0.7) * Math.min(1, 5.5 - Math.abs(offset)), zIndex: Math.round(facing * 100) + 100 }
+        return { transform: `translateY(${offset * 46}px) translateZ(-270px) rotateY(${angle}deg) translateZ(270px)`, opacity: Math.min(1, 5.5 - Math.abs(offset)), fade: (1 - facing) * 0.32, zIndex: Math.round(facing * 100) + 100 }
       }}
       {...props}
     />

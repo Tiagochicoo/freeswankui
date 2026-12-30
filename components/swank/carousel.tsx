@@ -30,7 +30,7 @@ export function Carousel({ label, slideClassName = "basis-full", auto, className
     node.scrollTo({ left: slide.offsetLeft - (node.firstElementChild as HTMLElement).offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" })
   }
   useEvery(auto ?? 4000, Boolean(auto) && !busy, () => go(at + 1))
-  const arrow = "flex size-8 items-center justify-center rounded-full ring-1 ring-border outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-35"
+  const arrow = "flex size-9 items-center justify-center rounded-full ring-1 ring-border outline-none shadow-xs transition-[background-color,scale] hover:bg-muted active:scale-95 focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-35"
   return (
     <div
       role="group"
@@ -48,10 +48,10 @@ export function Carousel({ label, slideClassName = "basis-full", auto, className
           <div key={i} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`} className={cn("min-w-0 shrink-0 grow-0 snap-start scroll-ml-1", slideClassName)}>{slide}</div>
         ))}
       </div>
-      <div className="mt-4 flex items-center justify-between">
+      <div className="mt-3 flex items-center justify-between">
         <div className="flex">
           {Array.from({ length: stops }, (_, i) => (
-            <button key={i} type="button" aria-label={`Go to slide ${i + 1}`} aria-current={i === at || undefined} onClick={() => go(i)} className="group/dot rounded p-1 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+            <button key={i} type="button" aria-label={`Go to slide ${i + 1}`} aria-current={i === at || undefined} onClick={() => go(i)} className="group/dot rounded px-1 py-3 outline-none focus-visible:ring-2 focus-visible:ring-ring">
               <span className={cn("block h-1.5 rounded-full transition-all duration-300", i === at ? "w-5 bg-foreground" : "w-1.5 bg-muted-foreground/35 group-hover/dot:bg-muted-foreground")} />
             </button>
           ))}

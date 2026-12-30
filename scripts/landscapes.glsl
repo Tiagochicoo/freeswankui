@@ -18,7 +18,7 @@ float land(vec2 p){
   float amp=.35+.9*noise(p*.028+4.);return big*7.5*amp+2.2*noise(p*.05)+crest(q.y*1.7-q.x*1.1+noise(q*2.)*1.2)*.75*amp;}
  if(uScene==1){float m=mountains(p*.030+vec2(1.3,7.),lod);float rise=smoothstep(26.,95.,p.y+18.*noise(p*.03));float side=smoothstep(12.,46.,abs(p.x+4.)-p.y*.05);return -3.+m*27.*rise+(side*smoothstep(-5.,40.,p.y))*11.*mountains(p*.07,lod);}
  if(uScene==2){float v=abs(p.x-7.*sin(p.y*.03));return 1.*v*.34*smoothstep(0.,26.,v)+16.*mountains(p*.032+vec2(4.,2.),min(lod,6))*smoothstep(3.,45.,v+p.y*.10)-2.;}
- if(uScene==3){float along=p.y*.048;return (5.+.15*max(p.y,0.))*(1.-.55*abs(sin(along*PI+1.2*noise(p*.02))))*(.55+.75*noise(p*vec2(.03,.02)+4.))*1.25*mountains(p*vec2(.036,.03)+vec2(9.,3.),lod)+.02*p.y;}
+ if(uScene==3){float along=p.y*.048;return (5.+.15*clamp(p.y,0.,120.))*(1.-.55*abs(sin(along*PI+1.2*noise(p*.02))))*(.55+.75*noise(p*vec2(.03,.02)+4.))*1.25*mountains(p*vec2(.036,.03)+vec2(9.,3.),lod)+.02*p.y;}
  if(uScene==4){float h=26.*fbm(p*.022+vec2(3.,1.))+3.*fbm(p*.13);float step_=4.2;float k=h/step_,f=fract(k);h=mix(h,(floor(k)+smoothstep(.25,.6,f))*step_,.82);float river=abs(p.x+9.*sin(p.y*.045+.6)+5.*noise(p*.07));return h*smoothstep(3.,17.,river+3.*noise(p*.2))-1.+.5*fbm(p*.5);}
  if(uScene==5){return 30.*mountains(p*.029+vec2(2.,14.),lod)*smoothstep(-8.,70.,p.y+12.*noise(p*.05))-1.;}
  if(uScene==6){return 9.*noise(p*.025+2.)+3.5*noise(p*.06)+.05*p.y;}
@@ -50,7 +50,7 @@ vec3 sky(vec3 d){float y=max(d.y,0.);vec3 s=sunDir();float m=max(dot(d,s),0.);
  return c;}
 vec3 fogIn(vec3 c,float t,vec3 d,vec3 o){float den=uScene==3?.0088:uScene==2?.0052:uScene==0?.0065:uScene==7?.008:uScene==6?.0062:uScene==5?.0026:.0045;
  float y=o.y+d.y*t*.5;float a=1.-exp(-pow(t*den*(1.+1.2*exp(-max(y,0.)*.12)),1.35));vec3 s=sunDir();float m=max(dot(d,s),0.);vec3 f=mix(skyLow(),skyTop(),uScene==5||uScene==1?.35:uScene==4?.3:uScene==3?.42:.12)*(uScene==7?.8:.92)+sunCol()*.12*pow(m,5.);return mix(c,f,a);}
-float march(vec3 o,vec3 d,float far,int n,bool fine){float t=.3;for(int i=0;i<n;i++){vec3 p=o+d*t;float h=p.y-map(p.xz,fine&&t<110.);if(h<.0009*t)return t;if(t>far||(p.y>48.&&d.y>0.))break;t+=max(h*(uScene==4?.22:.32),.0012*t);}return -1.;}
+float march(vec3 o,vec3 d,float far,int n,bool fine){float t=.3;for(int i=0;i<n;i++){vec3 p=o+d*t;float h=p.y-map(p.xz,fine&&t<110.);if(h<.0009*t)return t;if(t>far||(p.y>75.&&d.y>0.))break;t+=max(h*(uScene==4?.22:uScene==3?.14:.32),.0012*t);}return -1.;}
 float shade(vec3 p,vec3 s){float r=1.,t=.25;for(int i=0;i<70;i++){vec3 q=p+s*t;float h=q.y-map(q.xz,t<9.);if(h<0.)return 0.;r=min(r,(uScene==0?22.:14.)*h/t);t+=clamp(h*.5,.12,3.);if(t>75.||q.y>45.)break;}return smoothstep(0.,1.,r);}
 vec3 surface(vec3 p,vec3 d,float t){lod=9;vec2 e=vec2(max(.0012*t,.012),0);bool fine=t<110.;
  vec3 n=normalize(vec3(map(p.xz-e.xy,fine)-map(p.xz+e.xy,fine),2.*e.x,map(p.xz-e.yx,fine)-map(p.xz+e.yx,fine)));
@@ -71,7 +71,7 @@ vec3 surface(vec3 p,vec3 d,float t){lod=9;vec2 e=vec2(max(.0012*t,.012),0);bool 
  if(uScene==7){vec2 k=p.xz*2.2;vec2 i=floor(k);float l=step(.93,hash(i))*smoothstep(3.2,.2,p.y)*step(-.3,p.y);r+=vec3(1.6,.85,.32)*l*smoothstep(.4,.1,length(fract(k)-.5))*2.2;}
  return r;}
 vec3 scene(vec3 o,vec3 d){float far=uScene==4?210.:240.;lod=7;
- float tw=wet()&&d.y<0.?-o.y/d.y:-1.;float t=march(o,d,tw>0.?min(tw,far):far,uScene==4?520:420,true);
+ float tw=wet()&&d.y<0.?-o.y/d.y:-1.;float t=march(o,d,tw>0.?min(tw,far):far,uScene==4?520:uScene==3?900:420,true);
  if(t>0.&&(tw<0.||t<tw))return fogIn(surface(o+d*t,d,t),t,d,o);
  if(tw>0.&&tw<far){vec3 p=o+d*tw;vec2 q=p.xz;float k=uScene==7?1.:.55;float a=min(1.,14./tw);vec2 w=k*a*vec2(noise(q*vec2(1.4,3.2))-.5+.5*(noise(q*vec2(4.,9.))-.5),(noise(q*vec2(1.1,3.7)+7.)-.5)+.6*(noise(q*vec2(3.6,11.)+3.)-.5));
   vec3 n=normalize(vec3(w.x*.045,1.,w.y*.11));vec3 r=reflect(d,n);r.y=abs(r.y);float f=.03+.97*pow(1.-max(dot(n,-d),0.),5.);

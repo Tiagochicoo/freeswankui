@@ -13,6 +13,7 @@ export default {
       props: [
         { name: "children", type: "React.ReactNode", description: "One element per card, all the same size." },
         { name: "label", type: "string", description: "Names the stack for screen readers." },
+        { name: "onChange", type: "(index: number) => void", description: "Runs with the index of the card that is now on top." },
         { name: "...props", type: "React.ComponentProps<\"div\">", description: "Everything else a div takes." },
       ],
     },
