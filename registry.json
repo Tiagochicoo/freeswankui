@@ -151,6 +151,27 @@
       ]
     },
     {
+      "name": "beam-core",
+      "type": "registry:component",
+      "title": "Beam Core",
+      "description": "Thin beams shooting out of a bright point.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/beam-core.tsx",
+          "type": "registry:component",
+          "target": "components/swank/beam-core.tsx"
+        }
+      ]
+    },
+    {
       "name": "billing-schedule",
       "type": "registry:component",
       "title": "Billing Schedule",
@@ -273,6 +294,26 @@
       ]
     },
     {
+      "name": "canvas-stage",
+      "type": "registry:component",
+      "title": "Canvas Stage",
+      "description": "The shared canvas behind the drawn effects, with one loop for the whole page.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-stage.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-stage.tsx"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:component",
       "title": "Card",
@@ -289,6 +330,27 @@
           "path": "components/swank/card.tsx",
           "type": "registry:component",
           "target": "components/swank/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cell-wall",
+      "type": "registry:component",
+      "title": "Cell Wall",
+      "description": "Irregular panels with bright seams and a light passing behind.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cell-wall.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cell-wall.tsx"
         }
       ]
     },
@@ -398,6 +460,27 @@
           "path": "components/swank/code-block.tsx",
           "type": "registry:component",
           "target": "components/swank/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-hoops",
+      "type": "registry:component",
+      "title": "Color Hoops",
+      "description": "Thick, soft hoops of color rolling out from the floor.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/color-hoops.tsx",
+          "type": "registry:component",
+          "target": "components/swank/color-hoops.tsx"
         }
       ]
     },
@@ -585,6 +668,27 @@
       ]
     },
     {
+      "name": "corona",
+      "type": "registry:component",
+      "title": "Corona",
+      "description": "A dark disc in front of a slow, breathing ring of light.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/corona.tsx",
+          "type": "registry:component",
+          "target": "components/swank/corona.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:component",
       "title": "Data Table",
@@ -708,6 +812,27 @@
       ]
     },
     {
+      "name": "dither-dunes",
+      "type": "registry:component",
+      "title": "Dither Dunes",
+      "description": "Rolling shapes drawn with an old school ordered dither.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/dither-dunes.tsx",
+          "type": "registry:component",
+          "target": "components/swank/dither-dunes.tsx"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "Dropdown Menu",
@@ -801,6 +926,27 @@
       ]
     },
     {
+      "name": "evening-lines",
+      "type": "registry:component",
+      "title": "Evening Lines",
+      "description": "Stacked waves of light with a warm glow passing through.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/evening-lines.tsx",
+          "type": "registry:component",
+          "target": "components/swank/evening-lines.tsx"
+        }
+      ]
+    },
+    {
       "name": "experiment-card",
       "type": "registry:component",
       "title": "Experiment Card",
@@ -850,6 +996,27 @@
       ]
     },
     {
+      "name": "first-light",
+      "type": "registry:component",
+      "title": "First Light",
+      "description": "The sun coming up behind the curve of a planet.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/first-light.tsx",
+          "type": "registry:component",
+          "target": "components/swank/first-light.tsx"
+        }
+      ]
+    },
+    {
       "name": "flow-canvas",
       "type": "registry:component",
       "title": "Flow Canvas",
@@ -870,6 +1037,27 @@
           "path": "components/swank/flow-canvas.tsx",
           "type": "registry:component",
           "target": "components/swank/flow-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fluted-light",
+      "type": "registry:component",
+      "title": "Fluted Light",
+      "description": "Color moving behind panes of ribbed glass.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/fluted-light.tsx",
+          "type": "registry:component",
+          "target": "components/swank/fluted-light.tsx"
         }
       ]
     },
@@ -910,6 +1098,90 @@
           "path": "components/swank/gauge.tsx",
           "type": "registry:component",
           "target": "components/swank/gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grid-floor",
+      "type": "registry:component",
+      "title": "Grid Floor",
+      "description": "A lit grid that runs away to the horizon.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/grid-floor.tsx",
+          "type": "registry:component",
+          "target": "components/swank/grid-floor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone-drift",
+      "type": "registry:component",
+      "title": "Halftone Drift",
+      "description": "A print screen whose dots grow and shrink as clouds pass.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/halftone-drift.tsx",
+          "type": "registry:component",
+          "target": "components/swank/halftone-drift.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone-spin",
+      "type": "registry:component",
+      "title": "Halftone Spin",
+      "description": "Spiral arms drawn with a turning screen of dots.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/halftone-spin.tsx",
+          "type": "registry:component",
+          "target": "components/swank/halftone-spin.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hex-lamp",
+      "type": "registry:component",
+      "title": "Hex Lamp",
+      "description": "A honeycomb that lights up around the pointer.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/hex-lamp.tsx",
+          "type": "registry:component",
+          "target": "components/swank/hex-lamp.tsx"
         }
       ]
     },
@@ -1089,6 +1361,48 @@
       ]
     },
     {
+      "name": "led-wall",
+      "type": "registry:component",
+      "title": "LED Wall",
+      "description": "A wall of square lamps showing slow rings of light.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/led-wall.tsx",
+          "type": "registry:component",
+          "target": "components/swank/led-wall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "light-shafts",
+      "type": "registry:component",
+      "title": "Light Shafts",
+      "description": "Wide, soft rays that fan out from an edge.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/light-shafts.tsx",
+          "type": "registry:component",
+          "target": "components/swank/light-shafts.tsx"
+        }
+      ]
+    },
+    {
       "name": "line-chart",
       "type": "registry:component",
       "title": "Line Chart",
@@ -1125,6 +1439,48 @@
           "path": "components/swank/link-graph.tsx",
           "type": "registry:component",
           "target": "components/swank/link-graph.tsx"
+        }
+      ]
+    },
+    {
+      "name": "liquid-chrome",
+      "type": "registry:component",
+      "title": "Liquid Chrome",
+      "description": "Polished metal that swirls and bends the light.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/liquid-chrome.tsx",
+          "type": "registry:component",
+          "target": "components/swank/liquid-chrome.tsx"
+        }
+      ]
+    },
+    {
+      "name": "living-star",
+      "type": "registry:component",
+      "title": "Living Star",
+      "description": "A ball of plasma that churns inside its own halo.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/living-star.tsx",
+          "type": "registry:component",
+          "target": "components/swank/living-star.tsx"
         }
       ]
     },
@@ -1192,6 +1548,27 @@
           "path": "components/swank/month-grid.tsx",
           "type": "registry:component",
           "target": "components/swank/month-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "northern-veil",
+      "type": "registry:component",
+      "title": "Northern Veil",
+      "description": "Curtains of light that hang and sway above a horizon.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/northern-veil.tsx",
+          "type": "registry:component",
+          "target": "components/swank/northern-veil.tsx"
         }
       ]
     },
@@ -1399,6 +1776,27 @@
           "path": "components/swank/panel.tsx",
           "type": "registry:component",
           "target": "components/swank/panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pinwheel",
+      "type": "registry:component",
+      "title": "Pinwheel",
+      "description": "A small galaxy of soft arms. Move across it to turn it faster.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pinwheel.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pinwheel.tsx"
         }
       ]
     },
@@ -1623,6 +2021,27 @@
       ]
     },
     {
+      "name": "ripple-rings",
+      "type": "registry:component",
+      "title": "Ripple Rings",
+      "description": "Thin rings that spread from the middle and fade.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ripple-rings.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ripple-rings.tsx"
+        }
+      ]
+    },
+    {
       "name": "rounded-pie",
       "type": "registry:component",
       "title": "Rounded Pie",
@@ -1752,6 +2171,27 @@
       ]
     },
     {
+      "name": "shader-canvas",
+      "type": "registry:component",
+      "title": "Shader Canvas",
+      "description": "Runs a fragment shader as a background, sharing one WebGL context across the page.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/shader-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/swank/shader-canvas.tsx"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",
@@ -1768,6 +2208,27 @@
           "path": "components/swank/shimmer-text.tsx",
           "type": "registry:component",
           "target": "components/swank/shimmer-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "silk-folds",
+      "type": "registry:component",
+      "title": "Silk Folds",
+      "description": "Broad folds of color that slide over each other like cloth.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/silk-folds.tsx",
+          "type": "registry:component",
+          "target": "components/swank/silk-folds.tsx"
         }
       ]
     },
@@ -1792,6 +2253,27 @@
       ]
     },
     {
+      "name": "slant-rays",
+      "type": "registry:component",
+      "title": "Slant Rays",
+      "description": "Diagonal strips of light that slide past at their own pace.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/slant-rays.tsx",
+          "type": "registry:component",
+          "target": "components/swank/slant-rays.tsx"
+        }
+      ]
+    },
+    {
       "name": "smart-recommendation",
       "type": "registry:component",
       "title": "Smart Recommendation",
@@ -1811,6 +2293,27 @@
           "path": "components/swank/smart-recommendation.tsx",
           "type": "registry:component",
           "target": "components/swank/smart-recommendation.tsx"
+        }
+      ]
+    },
+    {
+      "name": "soft-spectrum",
+      "type": "registry:component",
+      "title": "Soft Spectrum",
+      "description": "Out of focus pools of color that wander and mix.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/soft-spectrum.tsx",
+          "type": "registry:component",
+          "target": "components/swank/soft-spectrum.tsx"
         }
       ]
     },
@@ -1962,6 +2465,27 @@
       ]
     },
     {
+      "name": "swell",
+      "type": "registry:component",
+      "title": "Swell",
+      "description": "One glowing wave that rolls across the frame.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/swell.tsx",
+          "type": "registry:component",
+          "target": "components/swank/swell.tsx"
+        }
+      ]
+    },
+    {
       "name": "switch",
       "type": "registry:component",
       "title": "Switch",
@@ -2072,6 +2596,27 @@
           "path": "components/swank/theme-toggle.tsx",
           "type": "registry:component",
           "target": "components/swank/theme-toggle.tsx"
+        }
+      ]
+    },
+    {
+      "name": "thread-ribbons",
+      "type": "registry:component",
+      "title": "Thread Ribbons",
+      "description": "Two ribbons of fine threads that cross and twist.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/thread-ribbons.tsx",
+          "type": "registry:component",
+          "target": "components/swank/thread-ribbons.tsx"
         }
       ]
     },
