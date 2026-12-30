@@ -22,6 +22,8 @@ import { AppShell, AppSidebar, type NavSection } from "@/components/swank/app-sh
 import { SwankAvatar } from "@/components/swank/avatar"
 import { Badge, type Tone, tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
+import { CoverArt, type CoverScene, type coverPalettes } from "@/components/swank/cover-art"
+import { EmptyState } from "@/components/swank/empty-state"
 import { MenuSelect } from "@/components/swank/menu-select"
 import { PhoneFrame } from "@/components/swank/phone-frame"
 import { SegmentedControl } from "@/components/swank/segmented-control"
@@ -48,11 +50,11 @@ const channels: Record<Channel, { label: string; icon: React.ReactNode; max: num
   tall: { label: "Story", icon: <Smartphone />, max: 90 },
   letter: { label: "Newsletter", icon: <Newspaper />, max: 600 },
 }
-const looks = [
-  { name: "Dusk", back: "from-indigo-900 via-fuchsia-800 to-orange-400", ink: "text-white" },
-  { name: "Lemon", back: "from-yellow-200 via-amber-300 to-orange-300", ink: "text-stone-900" },
-  { name: "Pool", back: "from-cyan-200 via-sky-400 to-blue-700", ink: "text-white" },
-  { name: "Garden", back: "from-lime-200 via-emerald-400 to-teal-800", ink: "text-white" },
+const looks: { name: string; scene: CoverScene; palette: keyof typeof coverPalettes }[] = [
+  { name: "Dusk", scene: "sea", palette: "dawn" },
+  { name: "Lemon", scene: "dunes", palette: "clay" },
+  { name: "Pool", scene: "tiles", palette: "tide" },
+  { name: "Garden", scene: "arches", palette: "moss" },
 ]
 const days = ["Mon 28", "Tue 29", "Wed 30", "Thu 31", "Fri 1", "Sat 2", "Sun 3"]
 const firstPosts: Post[] = [
@@ -137,15 +139,9 @@ const states: Record<Post["state"], { label: string; tone: Tone }> = {
 function Preview({ post, channel }: { post: Post; channel: Channel }) {
   const text = post.own[channel] ?? post.text
   const look = looks[post.look]
-  const art = (
-    <span aria-hidden className="absolute inset-0">
-      <span className="absolute -right-8 -bottom-10 size-44 rounded-full bg-white/15" />
-      <span className="absolute right-12 bottom-8 size-20 rounded-full bg-white/20" />
-      <svg viewBox="0 0 300 60" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-1/5 w-full text-white/20">
-        <path fill="currentColor" d="M0 30Q37 5 75 30T150 30T225 30T300 30V60H0Z" />
-      </svg>
-    </span>
-  )
+  const art = <CoverArt scene={look.scene} palette={look.palette} className="absolute inset-0" />
+  // Keeps white text readable on every picture.
+  const shade = <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-linear-to-t from-black/75 to-transparent" />
   if (channel === "letter")
     return (
       <div className="w-full max-w-sm overflow-hidden rounded-2xl bg-card text-[13px] shadow-lg ring-1 ring-border">
@@ -153,7 +149,7 @@ function Preview({ post, channel }: { post: Post; channel: Channel }) {
           <p className="font-medium">{post.title}</p>
           <p className="text-xs text-muted-foreground">Northside Baths, to 2,140 swimmers</p>
         </div>
-        <div className={cn("relative h-32 overflow-hidden bg-linear-to-br", look.back)}>{art}</div>
+        <div className="relative h-32 overflow-hidden">{art}</div>
         <div className="space-y-3 p-5 leading-6">
           <h3 className="text-lg leading-6 font-semibold">{post.title}</h3>
           <p className="whitespace-pre-wrap">{text}</p>
@@ -164,14 +160,9 @@ function Preview({ post, channel }: { post: Post; channel: Channel }) {
   if (channel === "tall")
     return (
       <PhoneFrame className="w-56">
-        <div
-          className={cn(
-            "relative flex h-full min-h-96 w-full flex-col justify-end overflow-hidden bg-linear-to-b p-4 pb-12 wrap-anywhere",
-            look.back,
-            look.ink
-          )}
-        >
+        <div className="relative flex h-full min-h-96 w-full flex-col justify-end overflow-hidden p-4 pb-12 wrap-anywhere text-white">
           {art}
+          {shade}
           <p className="relative text-xl leading-6 font-semibold text-balance">{text}</p>
           <p className="relative mt-2 text-xs opacity-75">Northside Baths</p>
         </div>
@@ -188,8 +179,9 @@ function Preview({ post, channel }: { post: Post; channel: Channel }) {
           <p className="text-xs text-muted-foreground">Now</p>
         </div>
       </div>
-      <div className={cn("relative flex aspect-square items-end overflow-hidden bg-linear-to-br p-5", look.back, look.ink)}>
+      <div className="relative flex aspect-square items-end overflow-hidden p-5 text-white">
         {art}
+        {shade}
         <p className="relative text-2xl leading-7 font-semibold text-balance">{post.title}</p>
       </div>
       <div className="p-3">
@@ -246,7 +238,7 @@ export function PostStudio() {
       onDragStart={(event) => event.dataTransfer.setData("text/plain", entry.id)}
       className="block w-full rounded-xl bg-card p-1.5 text-left shadow-xs ring-1 ring-border/70 outline-none hover:ring-foreground/25 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground"
     >
-      <span aria-hidden className={cn("block h-9 rounded-lg bg-linear-to-br", looks[entry.look].back)} />
+      <CoverArt scene={looks[entry.look].scene} palette={looks[entry.look].palette} className="h-9 rounded-lg" />
       <span className="mt-1.5 block truncate px-1 text-xs font-medium">{entry.title}</span>
       <span className="flex items-center gap-1 px-1 pb-0.5 text-[11px] text-muted-foreground">
         <span className={cn("size-1.5 rounded-full", tones[states[entry.state].tone].solid)} />
@@ -280,7 +272,7 @@ export function PostStudio() {
           user={{ name: "Ana Beck", detail: "Front of the pool" }}
         />
       }
-      title={<h1 className="text-sm font-medium">This week</h1>}
+      title={<h1 className="text-sm font-medium">{active}</h1>}
       actions={
         <>
           <SwankButton size="sm" onClick={add}>
@@ -291,229 +283,245 @@ export function PostStudio() {
         </>
       }
     >
-      <div className="flex h-full min-h-0 flex-col">
-        <section aria-label="Week" className="shrink-0 overflow-x-auto border-b border-border/70 bg-muted/25">
-          <div className="grid min-w-[62rem] grid-cols-8">
-            {[undefined, ...days.keys()].map((day) => (
-              <div
-                key={day ?? "ideas"}
-                role="group"
-                aria-label={day === undefined ? "Ideas" : days[day]}
-                onDragOver={(event) => {
-                  event.preventDefault()
-                  setOver(day ?? -1)
-                }}
-                onDragLeave={() => setOver(undefined)}
-                onDrop={(event) => {
-                  event.preventDefault()
-                  setOver(undefined)
-                  const id = event.dataTransfer.getData("text/plain")
-                  if (posts.some((entry) => entry.id === id)) {
-                    move(id, day)
-                    setPicked(id)
-                  }
-                }}
-                className={cn(
-                  "min-h-44 space-y-2 border-r border-border/60 p-2 transition-colors last:border-r-0",
-                  over === (day ?? -1) && "bg-blue-500/10",
-                  day === undefined && "bg-background"
-                )}
-              >
-                <p className={cn("flex h-5 items-center px-1 text-xs text-muted-foreground", day === 2 && "font-medium text-foreground")}>
-                  {day === undefined ? `Ideas ${ideas.length}` : days[day]}
-                  {day === 2 && <span className="ml-1.5 size-1.5 rounded-full bg-blue-600" />}
-                </p>
-                {posts.filter((entry) => entry.day === day).map(card)}
-              </div>
-            ))}
-          </div>
-        </section>
-        <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[minmax(20rem,26rem)_1fr] lg:overflow-hidden">
-          <section aria-label="Write" className="space-y-5 border-border/70 p-5 lg:overflow-y-auto lg:border-r">
-            <div className="flex items-center gap-3">
-              <input
-                aria-label="Title"
-                value={post.title}
-                disabled={post.state === "out"}
-                onChange={(event) => patch(post.id, { title: event.target.value })}
-                className="min-w-0 flex-1 rounded-md bg-transparent text-lg font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              />
-              <Badge tone={states[post.state].tone}>{states[post.state].label}</Badge>
-            </div>
-            <div role="group" aria-label="Goes to" className="flex flex-wrap gap-1.5">
-              {(Object.keys(channels) as Channel[]).map((place) => {
-                const on = post.places.includes(place)
-                return (
-                  <button
-                    key={place}
-                    type="button"
-                    aria-pressed={on}
-                    disabled={post.state === "out" || (on && post.places.length === 1)}
-                    onClick={() => {
-                      patch(post.id, { places: on ? post.places.filter((entry) => entry !== place) : [...post.places, place] })
-                      if (!on) setChannel(place)
-                    }}
-                    className="flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] text-muted-foreground ring-1 ring-border outline-none ring-inset hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground/8 aria-pressed:font-medium aria-pressed:text-foreground [&_svg]:size-3.5"
-                  >
-                    {on ? <Check /> : channels[place].icon}
-                    {channels[place].label}
-                  </button>
-                )
-              })}
-            </div>
-            <div>
-              <div className="rounded-2xl bg-card shadow-xs ring-1 ring-border focus-within:ring-2 focus-within:ring-ring">
-                <textarea
-                  aria-label={`Text for ${channels[shown].label}`}
-                  rows={5}
-                  value={text}
-                  disabled={post.state === "out"}
-                  placeholder="What do you want to say?"
-                  onChange={(event) =>
-                    patch(
-                      post.id,
-                      post.own[shown] === undefined ? { text: event.target.value } : { own: { ...post.own, [shown]: event.target.value } }
-                    )
-                  }
-                  className="block w-full resize-none rounded-2xl bg-transparent px-4 py-3 text-sm leading-6 outline-none placeholder:text-muted-foreground"
-                />
-                <div className="flex items-center gap-2 px-4 pb-3 text-xs text-muted-foreground">
-                  <span>{post.own[shown] === undefined ? "Same text everywhere" : `Only in ${channels[shown].label.toLowerCase()}`}</span>
-                  <span className={cn("ml-auto tabular-nums", long && `font-medium ${tones.red.text}`)}>
-                    {text.length}/{channels[shown].max}
-                  </span>
-                </div>
-              </div>
-              {post.places.length > 1 &&
-                post.state !== "out" &&
-                (post.own[shown] === undefined ? (
-                  <SwankButton
-                    size="sm"
-                    variant="ghost"
-                    className="mt-2"
-                    onClick={() => patch(post.id, { own: { ...post.own, [shown]: post.text } })}
-                  >
-                    <PencilLine />
-                    Write another version for {channels[shown].label.toLowerCase()}
-                  </SwankButton>
-                ) : (
-                  <SwankButton
-                    size="sm"
-                    variant="ghost"
-                    className="mt-2"
-                    onClick={() => {
-                      const { [shown]: _, ...own } = post.own
-                      patch(post.id, { own })
-                    }}
-                  >
-                    <Undo2 />
-                    Use the shared text again
-                  </SwankButton>
-                ))}
-            </div>
-            <fieldset disabled={post.state === "out"}>
-              <legend className="mb-2 text-[13px] font-medium">Picture</legend>
-              <div className="flex gap-2">
-                {looks.map((look, i) => (
-                  <button
-                    key={look.name}
-                    type="button"
-                    aria-label={look.name}
-                    aria-pressed={post.look === i}
-                    onClick={() => patch(post.id, { look: i })}
-                    className={cn(
-                      "h-11 flex-1 rounded-xl bg-linear-to-br ring-offset-2 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground",
-                      look.back
-                    )}
-                  />
-                ))}
-              </div>
-            </fieldset>
-            <div>
-              <h2 className="mb-2 text-[13px] font-medium">Notes</h2>
-              <ul className="space-y-2.5 text-[13px]">
-                {post.notes.map((entry, i) => (
-                  <li key={i} className="flex gap-2.5">
-                    <SwankAvatar name={entry.who} className="size-6" />
-                    <p className="leading-5">
-                      <span className="font-medium">{entry.who}</span> {entry.text}
-                    </p>
-                  </li>
-                ))}
-              </ul>
-              <form
-                className="mt-2.5"
-                onSubmit={(event) => {
-                  event.preventDefault()
-                  if (!note.trim()) return
-                  patch(post.id, { notes: [...post.notes, { who: "Ana Beck", text: note.trim() }] })
-                  setNote("")
-                }}
-              >
-                <input
-                  aria-label="Add a note"
-                  placeholder="Add a note for the team"
-                  value={note}
-                  onChange={(event) => setNote(event.target.value)}
-                  className="h-9 w-full rounded-xl bg-muted/50 px-3 text-[13px] outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
-                />
-              </form>
-            </div>
-            <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-4">
-              {post.state !== "out" && (
-                <>
-                  <MenuSelect
-                    label="Day"
-                    value={post.day === undefined ? "none" : String(post.day)}
-                    onValueChange={(day) => move(post.id, day === "none" ? undefined : Number(day))}
-                    options={[{ value: "none", label: "No day yet" }, ...days.map((label, i) => ({ value: String(i), label }))]}
-                  />
-                  <MenuSelect
-                    label="Time"
-                    value={post.time}
-                    onValueChange={(time) => patch(post.id, { time })}
-                    options={["9:00", "10:00", "12:30", "17:00", "20:00"]}
-                  />
-                  <SwankButton
-                    variant="primary"
-                    className="ml-auto"
-                    disabled={post.day === undefined || !text.trim() || tooLong.length > 0}
-                    onClick={() => {
-                      patch(post.id, { state: post.state === "ready" ? "draft" : "ready" })
-                      toast(post.state === "ready" ? "Back to draft" : `Goes out ${days[post.day!]} at ${post.time}`, { tone: "success" })
-                    }}
-                  >
-                    {post.state === "ready" ? "Back to draft" : "Schedule"}
-                  </SwankButton>
-                </>
-              )}
-              {post.state === "out" && (
-                <p className="text-[13px] text-muted-foreground">
-                  Went out on {days[post.day!]} at {post.time}. 412 people liked it, and the flipper is home.
-                </p>
-              )}
-              {tooLong.length > 0 && (
-                <p role="alert" className={cn("w-full text-[13px]", tones.red.text)}>
-                  Too long for {tooLong.map((place) => channels[place].label.toLowerCase()).join(" and ")}. Shorten it, or write another version.
-                </p>
-              )}
-            </div>
-          </section>
-          <section aria-label="Preview" className="relative flex min-h-[34rem] flex-col bg-muted/35 lg:overflow-y-auto">
-            <div className="flex justify-center p-4">
-              <SegmentedControl
-                label="Preview"
-                options={post.places.map((place) => channels[place].label)}
-                value={channels[shown].label}
-                onValueChange={(label) => setChannel(post.places.find((place) => channels[place].label === label)!)}
-              />
-            </div>
-            <div className="flex flex-1 items-center justify-center px-5 pb-8">
-              <Preview post={post} channel={shown} />
-            </div>
-          </section>
+      {active !== "This week" ? (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<CalendarDays />}
+            title={`${active} goes here`}
+            description="This screen shows this week. Put your own page behind this link."
+            action={
+              <SwankButton size="sm" onClick={() => setActive("This week")}>
+                Back to this week
+              </SwankButton>
+            }
+          />
         </div>
-      </div>
+      ) : (
+        <>
+          <div className="flex h-full min-h-0 flex-col">
+            <section aria-label="Week" className="shrink-0 overflow-x-auto border-b border-border/70 bg-muted/25">
+              <div className="grid min-w-[62rem] grid-cols-8">
+                {[undefined, ...days.keys()].map((day) => (
+                  <div
+                    key={day ?? "ideas"}
+                    role="group"
+                    aria-label={day === undefined ? "Ideas" : days[day]}
+                    onDragOver={(event) => {
+                      event.preventDefault()
+                      setOver(day ?? -1)
+                    }}
+                    onDragLeave={() => setOver(undefined)}
+                    onDrop={(event) => {
+                      event.preventDefault()
+                      setOver(undefined)
+                      const id = event.dataTransfer.getData("text/plain")
+                      if (posts.some((entry) => entry.id === id)) {
+                        move(id, day)
+                        setPicked(id)
+                      }
+                    }}
+                    className={cn(
+                      "min-h-44 space-y-2 border-r border-border/60 p-2 transition-colors last:border-r-0",
+                      over === (day ?? -1) && "bg-blue-500/10",
+                      day === undefined && "bg-background"
+                    )}
+                  >
+                    <p className={cn("flex h-5 items-center px-1 text-xs text-muted-foreground", day === 2 && "font-medium text-foreground")}>
+                      {day === undefined ? `Ideas ${ideas.length}` : days[day]}
+                      {day === 2 && <span className="ml-1.5 size-1.5 rounded-full bg-blue-600" />}
+                    </p>
+                    {posts.filter((entry) => entry.day === day).map(card)}
+                  </div>
+                ))}
+              </div>
+            </section>
+            <div className="grid min-h-0 flex-1 overflow-y-auto lg:grid-cols-[minmax(20rem,26rem)_1fr] lg:overflow-hidden">
+              <section aria-label="Write" className="space-y-5 border-border/70 p-5 lg:overflow-y-auto lg:border-r">
+                <div className="flex items-center gap-3">
+                  <input
+                    aria-label="Title"
+                    value={post.title}
+                    disabled={post.state === "out"}
+                    onChange={(event) => patch(post.id, { title: event.target.value })}
+                    className="min-w-0 flex-1 rounded-md bg-transparent text-lg font-semibold tracking-tight outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  />
+                  <Badge tone={states[post.state].tone}>{states[post.state].label}</Badge>
+                </div>
+                <div role="group" aria-label="Goes to" className="flex flex-wrap gap-1.5">
+                  {(Object.keys(channels) as Channel[]).map((place) => {
+                    const on = post.places.includes(place)
+                    return (
+                      <button
+                        key={place}
+                        type="button"
+                        aria-pressed={on}
+                        disabled={post.state === "out" || (on && post.places.length === 1)}
+                        onClick={() => {
+                          patch(post.id, { places: on ? post.places.filter((entry) => entry !== place) : [...post.places, place] })
+                          if (!on) setChannel(place)
+                        }}
+                        className="flex h-8 items-center gap-1.5 rounded-full px-3 text-[13px] text-muted-foreground ring-1 ring-border outline-none ring-inset hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground/8 aria-pressed:font-medium aria-pressed:text-foreground [&_svg]:size-3.5"
+                      >
+                        {on ? <Check /> : channels[place].icon}
+                        {channels[place].label}
+                      </button>
+                    )
+                  })}
+                </div>
+                <div>
+                  <div className="rounded-2xl bg-card shadow-xs ring-1 ring-border focus-within:ring-2 focus-within:ring-ring">
+                    <textarea
+                      aria-label={`Text for ${channels[shown].label}`}
+                      rows={5}
+                      value={text}
+                      disabled={post.state === "out"}
+                      placeholder="What do you want to say?"
+                      onChange={(event) =>
+                        patch(
+                          post.id,
+                          post.own[shown] === undefined ? { text: event.target.value } : { own: { ...post.own, [shown]: event.target.value } }
+                        )
+                      }
+                      className="block w-full resize-none rounded-2xl bg-transparent px-4 py-3 text-sm leading-6 outline-none placeholder:text-muted-foreground"
+                    />
+                    <div className="flex items-center gap-2 px-4 pb-3 text-xs text-muted-foreground">
+                      <span>{post.own[shown] === undefined ? "Same text everywhere" : `Only in ${channels[shown].label.toLowerCase()}`}</span>
+                      <span className={cn("ml-auto tabular-nums", long && `font-medium ${tones.red.text}`)}>
+                        {text.length}/{channels[shown].max}
+                      </span>
+                    </div>
+                  </div>
+                  {post.places.length > 1 &&
+                    post.state !== "out" &&
+                    (post.own[shown] === undefined ? (
+                      <SwankButton
+                        size="sm"
+                        variant="ghost"
+                        className="mt-2"
+                        onClick={() => patch(post.id, { own: { ...post.own, [shown]: post.text } })}
+                      >
+                        <PencilLine />
+                        Write another version for {channels[shown].label.toLowerCase()}
+                      </SwankButton>
+                    ) : (
+                      <SwankButton
+                        size="sm"
+                        variant="ghost"
+                        className="mt-2"
+                        onClick={() => {
+                          const { [shown]: _, ...own } = post.own
+                          patch(post.id, { own })
+                        }}
+                      >
+                        <Undo2 />
+                        Use the shared text again
+                      </SwankButton>
+                    ))}
+                </div>
+                <fieldset disabled={post.state === "out"}>
+                  <legend className="mb-2 text-[13px] font-medium">Picture</legend>
+                  <div className="flex gap-2">
+                    {looks.map((look, i) => (
+                      <button
+                        key={look.name}
+                        type="button"
+                        aria-label={look.name}
+                        aria-pressed={post.look === i}
+                        onClick={() => patch(post.id, { look: i })}
+                        className="h-10 flex-1 overflow-hidden rounded-xl ring-offset-2 ring-offset-background outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground"
+                      >
+                        <CoverArt scene={look.scene} palette={look.palette} />
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <div>
+                  <h2 className="mb-2 text-[13px] font-medium">Notes</h2>
+                  <ul className="space-y-2.5 text-[13px]">
+                    {post.notes.map((entry, i) => (
+                      <li key={i} className="flex gap-2.5">
+                        <SwankAvatar name={entry.who} className="size-6" />
+                        <p className="leading-5">
+                          <span className="font-medium">{entry.who}</span> {entry.text}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                  <form
+                    className="mt-2.5"
+                    onSubmit={(event) => {
+                      event.preventDefault()
+                      if (!note.trim()) return
+                      patch(post.id, { notes: [...post.notes, { who: "Ana Beck", text: note.trim() }] })
+                      setNote("")
+                    }}
+                  >
+                    <input
+                      aria-label="Add a note"
+                      placeholder="Add a note for the team"
+                      value={note}
+                      onChange={(event) => setNote(event.target.value)}
+                      className="h-9 w-full rounded-xl bg-muted/50 px-3 text-[13px] outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    />
+                  </form>
+                </div>
+                <div className="flex flex-wrap items-center gap-2 border-t border-border/70 pt-4">
+                  {post.state !== "out" && (
+                    <>
+                      <MenuSelect
+                        label="Day"
+                        value={post.day === undefined ? "none" : String(post.day)}
+                        onValueChange={(day) => move(post.id, day === "none" ? undefined : Number(day))}
+                        options={[{ value: "none", label: "No day yet" }, ...days.map((label, i) => ({ value: String(i), label }))]}
+                      />
+                      <MenuSelect
+                        label="Time"
+                        value={post.time}
+                        onValueChange={(time) => patch(post.id, { time })}
+                        options={["9:00", "10:00", "12:30", "17:00", "20:00"]}
+                      />
+                      <SwankButton
+                        variant="primary"
+                        className="ml-auto"
+                        disabled={post.day === undefined || !text.trim() || tooLong.length > 0}
+                        onClick={() => {
+                          patch(post.id, { state: post.state === "ready" ? "draft" : "ready" })
+                          toast(post.state === "ready" ? "Back to draft" : `Goes out ${days[post.day!]} at ${post.time}`, { tone: "success" })
+                        }}
+                      >
+                        {post.state === "ready" ? "Back to draft" : "Schedule"}
+                      </SwankButton>
+                    </>
+                  )}
+                  {post.state === "out" && (
+                    <p className="text-[13px] text-muted-foreground">
+                      Went out on {days[post.day!]} at {post.time}. 412 people liked it, and the flipper is home.
+                    </p>
+                  )}
+                  {tooLong.length > 0 && (
+                    <p role="alert" className={cn("w-full text-[13px]", tones.red.text)}>
+                      Too long for {tooLong.map((place) => channels[place].label.toLowerCase()).join(" and ")}. Shorten it, or write another version.
+                    </p>
+                  )}
+                </div>
+              </section>
+              <section aria-label="Preview" className="relative flex min-h-[34rem] flex-col bg-muted/35 lg:overflow-y-auto">
+                <div className="flex justify-center p-4">
+                  <SegmentedControl
+                    label="Preview"
+                    options={post.places.map((place) => channels[place].label)}
+                    value={channels[shown].label}
+                    onValueChange={(label) => setChannel(post.places.find((place) => channels[place].label === label)!)}
+                  />
+                </div>
+                <div className="flex flex-1 items-center justify-center px-5 pb-8">
+                  <Preview post={post} channel={shown} />
+                </div>
+              </section>
+            </div>
+          </div>
+        </>
+      )}
       <Toaster />
     </AppShell>
   )

@@ -265,7 +265,7 @@ export function TeamChat() {
                 </p>
               </div>
             )}
-            <Separator className="mx-5 mb-2">Today</Separator>
+            <Separator className="mx-5 mb-2 w-auto">Today</Separator>
             {shown.map((message) => (
               <Bubble
                 key={message.id}
@@ -330,7 +330,7 @@ export function TeamChat() {
           </header>
           <div className="min-h-0 flex-1 overflow-y-auto py-3">
             <Bubble message={{ ...open, replies: undefined }} onReact={(emoji) => react(open.id, emoji)} />
-            <Separator className="mx-5 my-2">
+            <Separator className="mx-5 my-2 w-auto">
               {open.replies?.length ? `${open.replies.length} ${open.replies.length === 1 ? "reply" : "replies"}` : "No replies yet"}
             </Separator>
             {open.replies?.map((reply) => (

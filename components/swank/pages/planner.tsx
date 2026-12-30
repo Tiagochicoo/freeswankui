@@ -43,6 +43,12 @@ const firstEvents = [
   planned("7", "Photo edits", 3, 13, 120, "Deep"),
   planned("8", "Team wrap-up", 4, 15, 60, "Meetings"),
   planned("9", "Yoga", 4, 8.5, 60, "Health"),
+  planned("10", "Answer mail", 0, 13.5, 90, "Admin"),
+  planned("11", "Prices with Mina", 2, 13, 60, "Meetings"),
+  planned("12", "Choir", 1, 19, 90, "Health"),
+  planned("13", "Winter market", 5, 10, 240, "Meetings"),
+  planned("14", "Invoices", 3, 9.5, 90, "Admin"),
+  planned("15", "Dinner at Ana's", 4, 19, 120, "Meetings"),
 ]
 const hours = (minutes: number) =>
   [minutes >= 60 && `${Math.floor(minutes / 60)}h`, minutes % 60 > 0 && `${minutes % 60}m`].filter(Boolean).join(" ") || "0h"
@@ -80,7 +86,7 @@ export function Planner() {
     <div className="flex min-h-dvh flex-col bg-background text-[13px] text-foreground lg:h-dvh lg:flex-row">
       <aside
         aria-label="Tasks to plan"
-        className="flex shrink-0 flex-col gap-5 border-border/70 bg-sidebar p-4 max-lg:border-b lg:w-72 lg:overflow-y-auto lg:border-r"
+        className="flex shrink-0 flex-col gap-3 lg:gap-5 border-border/70 bg-sidebar p-4 max-lg:border-b lg:w-72 lg:overflow-y-auto lg:border-r"
       >
         <header className="flex items-center gap-2">
           <span aria-hidden className="flex size-6 items-center justify-center rounded-[7px] bg-fuchsia-600 text-white">
@@ -96,12 +102,12 @@ export function Planner() {
               {hours(todos.filter((entry) => !entry.done).reduce((sum, entry) => sum + entry.minutes, 0))}
             </span>
           </h2>
-          <ul className="space-y-1.5">
+          <ul className="gap-1.5 max-lg:-mx-4 max-lg:flex max-lg:overflow-x-auto max-lg:p-0.5 max-lg:px-4 max-lg:[scrollbar-width:none] lg:space-y-1.5">
             {todos.map((entry) => (
               <li
                 key={entry.id}
                 className={cn(
-                  "flex items-start gap-1 rounded-xl bg-card p-2.5 shadow-xs ring-1 ring-border/70",
+                  "flex items-start gap-1 max-lg:w-56 max-lg:shrink-0 rounded-xl bg-card p-2.5 shadow-xs ring-1 ring-border/70",
                   entry.id === picked && !entry.done && "ring-2 ring-fuchsia-500"
                 )}
               >
@@ -145,7 +151,7 @@ export function Planner() {
               placeholder="Add a task"
               value={draft}
               onChange={(change) => setDraft(change.target.value)}
-              className="h-8 min-w-0 flex-1 rounded-lg bg-background px-2.5 ring-1 ring-border outline-none focus:ring-2 focus:ring-ring dark:bg-input/30"
+              className="h-8 min-w-0 flex-1 rounded-lg bg-background px-2.5 pointer-coarse:h-10 pointer-coarse:text-base ring-1 ring-border outline-none focus:ring-2 focus:ring-ring dark:bg-input/30"
             />
             <SwankButton type="submit" size="icon" aria-label="Add task">
               <Plus />
@@ -153,7 +159,7 @@ export function Planner() {
           </form>
           {todo && (
             <p role="status" className="mt-3 rounded-xl bg-fuchsia-500/10 p-3 leading-5 text-fuchsia-800 dark:text-fuchsia-300">
-              Click a free time to plan “{todo.title}”.
+              {phone ? "Tap" : "Click"} a free time to plan “{todo.title}”.
             </p>
           )}
         </section>
@@ -186,7 +192,8 @@ export function Planner() {
           className="min-h-0 flex-1"
           defaultView={phone ? "Day" : "Week"}
           events={events}
-          hours={[8, 18]}
+          hours={[7, 22]}
+          onChange={(entry, start, end) => setEvents(events.map((item) => (item.id === entry.id ? { ...item, start, end } : item)))}
           selected={selected}
           onSelect={(entry) => setSelected(entry.id === selected ? undefined : entry.id)}
           onCreate={place}

@@ -156,6 +156,7 @@ const queues = ["Mine", "Unassigned", "All"] as const
 export function TeamInbox() {
   const [tickets, setTickets] = React.useState(first)
   const [queue, setQueue] = React.useState<(typeof queues)[number]>("All")
+  const [part, setPart] = React.useState("Inbox")
   const [closed, setClosed] = React.useState(false)
   const [query, setQuery] = React.useState("")
   const [open, setOpen] = React.useState("1")
@@ -194,247 +195,264 @@ export function TeamInbox() {
         <span aria-hidden className="mb-3 flex size-8 items-center justify-center rounded-[10px] bg-teal-600 text-white">
           <Headset className="size-4" />
         </span>
-        <IconButton label="Inbox" pressed>
+        <IconButton label="Inbox" pressed={part === "Inbox"} onClick={() => setPart("Inbox")}>
           <InboxIcon />
         </IconButton>
-        <IconButton label="Customers">
+        <IconButton label="Customers" pressed={part === "Customers"} onClick={() => setPart("Customers")}>
           <Users />
         </IconButton>
-        <IconButton label="Reports">
+        <IconButton label="Reports" pressed={part === "Reports"} onClick={() => setPart("Reports")}>
           <ChartLine />
         </IconButton>
-        <IconButton label="Settings">
+        <IconButton label="Settings" pressed={part === "Settings"} onClick={() => setPart("Settings")}>
           <Settings />
         </IconButton>
         <ThemeToggle className="mt-auto" />
         <SwankAvatar name={me} status="online" className="mt-1" />
       </nav>
-      <section
-        aria-label="Conversations"
-        className={cn("flex w-80 shrink-0 flex-col border-r border-border/70 max-md:w-full max-md:flex-1", reading && "max-md:hidden")}
-      >
-        <header className="space-y-3 p-3">
-          <div className="flex h-7 items-center justify-between px-1">
-            <h1 className="text-base font-semibold tracking-[-0.02em]">Inbox</h1>
-            <SwankButton size="sm" variant="ghost" aria-pressed={closed} onClick={() => setClosed(!closed)}>
-              <Archive />
-              {closed ? "Show open" : "Show closed"}
-            </SwankButton>
-          </div>
-          <label className={cn(fieldClass, "min-h-8")}>
-            <Search aria-hidden className="size-3.5 text-muted-foreground" />
-            <input
-              aria-label="Search conversations"
-              placeholder="Search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              className="min-w-0 flex-1 bg-transparent outline-none"
-            />
-          </label>
-          <SegmentedControl
-            label="Queue"
-            className="flex w-full *:flex-1"
-            value={queue}
-            onValueChange={setQueue}
-            options={queues.map((name) => ({
-              value: name,
-              label: (
-                <>
-                  {name} <span className="text-muted-foreground tabular-nums">{tickets.filter((ticket) => inQueue(ticket, name)).length}</span>
-                </>
-              ),
-            }))}
+      {part !== "Inbox" ? (
+        <main className="flex flex-1 items-center justify-center">
+          <EmptyState
+            icon={<InboxIcon />}
+            title={`${part} goes here`}
+            description="This screen shows the inbox. Put your own page behind this link."
+            action={
+              <SwankButton size="sm" onClick={() => setPart("Inbox")}>
+                Back to the inbox
+              </SwankButton>
+            }
           />
-        </header>
-        <ul className="min-h-0 flex-1 overflow-y-auto border-t border-border/70">
-          {list.map((ticket) => (
-            <li key={ticket.id} className="border-b border-border/50">
-              <button
-                type="button"
-                aria-current={ticket.id === open || undefined}
-                onClick={() => show(ticket.id)}
-                className="flex w-full gap-3 px-4 py-3 text-left outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current]:bg-foreground/5"
-              >
-                <SwankAvatar name={ticket.who} className="size-8" />
-                <span className="min-w-0 flex-1">
-                  <span className="flex items-baseline gap-2">
-                    <span className={cn("truncate", ticket.unread ? "font-semibold" : "font-medium")}>{ticket.who}</span>
-                    <span className="ml-auto text-xs text-muted-foreground tabular-nums">{ticket.when}</span>
-                  </span>
-                  <span className={cn("block truncate", ticket.unread ? "font-medium" : "text-foreground/80")}>{ticket.subject}</span>
-                  <span className="block truncate text-muted-foreground">{ticket.mails.findLast((entry) => entry.kind !== "note")?.text}</span>
-                  <span className="mt-1.5 flex items-center gap-1.5">
-                    {ticket.state === "Waiting" && <Badge tone="amber">Waiting</Badge>}
-                    {ticket.tags.map((tag) => (
-                      <Badge key={tag}>{tag}</Badge>
-                    ))}
-                    {ticket.unread && <span role="img" aria-label="Unread" className="ml-auto size-2 rounded-full bg-blue-500" />}
-                  </span>
-                </span>
-              </button>
-            </li>
-          ))}
-          {list.length === 0 && (
-            <li>
-              <EmptyState
-                className="py-16"
-                icon={<InboxIcon />}
-                title="Nothing here"
-                description={query ? "Try a different search." : "You are all caught up."}
-              />
-            </li>
-          )}
-        </ul>
-      </section>
-
-      <main className={cn("flex min-w-0 flex-1 flex-col", !reading && "max-md:hidden")}>
-        <header className="flex min-h-13 shrink-0 flex-wrap items-center gap-2 border-b border-border/70 px-3 py-2 sm:px-5">
-          <IconButton small label="Back to inbox" className="md:hidden" onClick={() => setReading(false)}>
-            <ArrowLeft />
-          </IconButton>
-          <h2 className="min-w-0 flex-1 truncate text-sm font-medium">{current.subject}</h2>
-          <MenuSelect
-            label="Owner"
-            align="end"
-            icon={<UserRound />}
-            options={["Nobody", ...team]}
-            value={current.owner ?? "Nobody"}
-            onValueChange={(owner) => patch({ owner: owner === "Nobody" ? undefined : owner })}
-          />
-          <SwankButton
-            onClick={() => {
-              patch({ state: current.state === "Closed" ? "Open" : "Closed" })
-              toast(current.state === "Closed" ? "Conversation reopened" : "Conversation closed", { tone: "success" })
-            }}
+        </main>
+      ) : (
+        <>
+          <section
+            aria-label="Conversations"
+            className={cn("flex w-80 shrink-0 flex-col border-r border-border/70 max-md:w-full max-md:flex-1", reading && "max-md:hidden")}
           >
-            {current.state === "Closed" ? <RotateCcw /> : <Check />}
-            <span className="max-sm:sr-only">{current.state === "Closed" ? "Reopen" : "Close"}</span>
-          </SwankButton>
-        </header>
-        <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
-          <div className="mx-auto max-w-2xl space-y-5">
-            {current.mails.map((entry) =>
-              entry.kind === "note" ? (
-                <div key={entry.id} className="rounded-2xl bg-amber-500/10 p-4 ring-1 ring-amber-500/25">
-                  <p className="mb-1 flex items-center gap-2 text-xs text-amber-800 dark:text-amber-300">
-                    <StickyNote aria-hidden className="size-3.5" />
-                    {entry.from} left a note, {entry.at}. Only your team sees this.
-                  </p>
-                  <p className="leading-5 whitespace-pre-wrap">{entry.text}</p>
-                </div>
-              ) : (
-                <article key={entry.id} className={cn("flex gap-3", entry.kind === "team" && "flex-row-reverse")}>
-                  <SwankAvatar name={entry.from} className="size-8" />
-                  <div className={cn("max-w-[85%] rounded-2xl p-4", entry.kind === "team" ? "bg-blue-600 text-white" : "bg-muted/70")}>
-                    <p className={cn("mb-1 text-xs", entry.kind === "team" ? "text-white/80" : "text-muted-foreground")}>
-                      {entry.from}, {entry.at}
-                    </p>
-                    <p className="leading-5 whitespace-pre-wrap">{entry.text}</p>
-                  </div>
-                </article>
-              )
-            )}
-            <div ref={end} />
-          </div>
-        </div>
-        <div className="shrink-0 px-3 pb-3 sm:px-6 sm:pb-5">
-          <div
-            className={cn(
-              "mx-auto max-w-2xl rounded-2xl bg-card shadow-sm ring-1 ring-border transition-colors focus-within:ring-foreground/25",
-              mode === "Note" && "bg-amber-500/10 ring-amber-500/30"
-            )}
-          >
-            <div className="flex items-center gap-2 p-2">
-              <SegmentedControl label="Kind of message" options={["Reply", "Note"]} value={mode} onValueChange={setMode} />
-              <span className="truncate text-xs text-muted-foreground">
-                {mode === "Reply" ? `To ${current.who} by ${current.channel.toLowerCase()}` : "Only your team sees notes"}
-              </span>
-            </div>
-            <textarea
-              aria-label={mode}
-              rows={3}
-              placeholder={mode === "Reply" ? "Write a reply" : "Leave a note for the team"}
-              value={draft}
-              onChange={(event) => setDraft(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) send()
-              }}
-              className="block max-h-56 w-full resize-none [field-sizing:content] bg-transparent px-4 py-1 leading-5 outline-none placeholder:text-muted-foreground"
-            />
-            <div className="flex items-center gap-1.5 p-2">
-              <DropdownMenu
-                label="Saved replies"
-                placement="top-start"
-                trigger={
-                  <>
-                    <Zap />
-                    Saved replies
-                  </>
-                }
-                triggerProps={{ variant: "ghost" }}
-                items={saved.map((entry) => ({
-                  label: entry.name,
-                  onSelect: () =>
-                    setDraft((old) => (old.trim() ? `${old.trim()}\n\n${entry.text}` : `Hi ${current.who.split(" ")[0]},\n\n${entry.text}`)),
+            <header className="space-y-3 p-3">
+              <div className="flex h-7 items-center justify-between px-1">
+                <h1 className="text-base font-semibold tracking-[-0.02em]">Inbox</h1>
+                <SwankButton size="sm" variant="ghost" aria-pressed={closed} onClick={() => setClosed(!closed)}>
+                  <Archive />
+                  {closed ? "Show open" : "Show closed"}
+                </SwankButton>
+              </div>
+              <label className={cn(fieldClass, "min-h-8")}>
+                <Search aria-hidden className="size-3.5 text-muted-foreground" />
+                <input
+                  aria-label="Search conversations"
+                  placeholder="Search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  className="min-w-0 flex-1 bg-transparent outline-none"
+                />
+              </label>
+              <SegmentedControl
+                label="Queue"
+                className="flex w-full *:flex-1"
+                value={queue}
+                onValueChange={setQueue}
+                options={queues.map((name) => ({
+                  value: name,
+                  label: (
+                    <>
+                      {name} <span className="text-muted-foreground tabular-nums">{tickets.filter((ticket) => inQueue(ticket, name)).length}</span>
+                    </>
+                  ),
                 }))}
               />
-              <span className="ml-auto" />
-              {mode === "Reply" && (
-                <SwankButton className="max-sm:hidden" disabled={!draft.trim()} onClick={() => send(true)}>
-                  Send and close
-                </SwankButton>
+            </header>
+            <ul className="min-h-0 flex-1 overflow-y-auto border-t border-border/70">
+              {list.map((ticket) => (
+                <li key={ticket.id} className="border-b border-border/50">
+                  <button
+                    type="button"
+                    aria-current={ticket.id === open || undefined}
+                    onClick={() => show(ticket.id)}
+                    className="flex w-full gap-3 px-4 py-3 text-left outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current]:bg-foreground/5"
+                  >
+                    <SwankAvatar name={ticket.who} className="size-8" />
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-baseline gap-2">
+                        <span className={cn("truncate", ticket.unread ? "font-semibold" : "font-medium")}>{ticket.who}</span>
+                        <span className="ml-auto text-xs text-muted-foreground tabular-nums">{ticket.when}</span>
+                      </span>
+                      <span className={cn("block truncate", ticket.unread ? "font-medium" : "text-foreground/80")}>{ticket.subject}</span>
+                      <span className="block truncate text-muted-foreground">{ticket.mails.findLast((entry) => entry.kind !== "note")?.text}</span>
+                      <span className="mt-1.5 flex items-center gap-1.5">
+                        {ticket.state === "Waiting" && <Badge tone="amber">Waiting</Badge>}
+                        {ticket.tags.map((tag) => (
+                          <Badge key={tag}>{tag}</Badge>
+                        ))}
+                        {ticket.unread && <span role="img" aria-label="Unread" className="ml-auto size-2 rounded-full bg-blue-500" />}
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              ))}
+              {list.length === 0 && (
+                <li>
+                  <EmptyState
+                    className="py-16"
+                    icon={<InboxIcon />}
+                    title="Nothing here"
+                    description={query ? "Try a different search." : "You are all caught up."}
+                  />
+                </li>
               )}
-              <SwankButton variant="primary" disabled={!draft.trim()} onClick={() => send()}>
-                {mode === "Reply" ? "Send" : "Add note"}
-              </SwankButton>
-            </div>
-          </div>
-        </div>
-      </main>
+            </ul>
+          </section>
 
-      <aside aria-label="Customer" className="hidden w-68 shrink-0 overflow-y-auto border-l border-border/70 xl:block">
-        <div className="flex flex-col items-center px-5 pt-7 pb-5 text-center">
-          <SwankAvatar name={current.who} className="size-14 text-lg" />
-          <h2 className="mt-3 text-sm font-medium">{current.who}</h2>
-          <p className="text-muted-foreground">{current.company}</p>
-        </div>
-        <dl className="space-y-2.5 border-t border-border/70 p-5">
-          {[
-            ["Plan", current.plan],
-            ["Customer since", current.since],
-            ["Spent", `$${current.spent.toLocaleString("en-US")}`],
-            ["Status", current.state],
-          ].map(([term, value]) => (
-            <div key={term} className="flex justify-between">
-              <dt className="text-muted-foreground">{term}</dt>
-              <dd className="font-medium tabular-nums">{value}</dd>
+          <main className={cn("flex min-w-0 flex-1 flex-col", !reading && "max-md:hidden")}>
+            <header className="flex min-h-13 shrink-0 flex-wrap items-center gap-2 border-b border-border/70 px-3 py-2 sm:px-5">
+              <IconButton small label="Back to inbox" className="md:hidden" onClick={() => setReading(false)}>
+                <ArrowLeft />
+              </IconButton>
+              <h2 className="min-w-0 flex-1 truncate text-sm font-medium">{current.subject}</h2>
+              <MenuSelect
+                label="Owner"
+                align="end"
+                icon={<UserRound />}
+                options={["Nobody", ...team]}
+                value={current.owner ?? "Nobody"}
+                onValueChange={(owner) => patch({ owner: owner === "Nobody" ? undefined : owner })}
+              />
+              <SwankButton
+                onClick={() => {
+                  patch({ state: current.state === "Closed" ? "Open" : "Closed" })
+                  toast(current.state === "Closed" ? "Conversation reopened" : "Conversation closed", { tone: "success" })
+                }}
+              >
+                {current.state === "Closed" ? <RotateCcw /> : <Check />}
+                <span className="max-sm:sr-only">{current.state === "Closed" ? "Reopen" : "Close"}</span>
+              </SwankButton>
+            </header>
+            <div className="min-h-0 flex-1 overflow-y-auto p-4 sm:p-6">
+              <div className="mx-auto max-w-2xl space-y-5">
+                {current.mails.map((entry) =>
+                  entry.kind === "note" ? (
+                    <div key={entry.id} className="rounded-2xl bg-amber-500/10 p-4 ring-1 ring-amber-500/25">
+                      <p className="mb-1 flex items-center gap-2 text-xs text-amber-800 dark:text-amber-300">
+                        <StickyNote aria-hidden className="size-3.5" />
+                        {entry.from} left a note, {entry.at}. Only your team sees this.
+                      </p>
+                      <p className="leading-5 whitespace-pre-wrap">{entry.text}</p>
+                    </div>
+                  ) : (
+                    <article key={entry.id} className={cn("flex gap-3", entry.kind === "team" && "flex-row-reverse")}>
+                      <SwankAvatar name={entry.from} className="size-8" />
+                      <div className={cn("max-w-[85%] rounded-2xl p-4", entry.kind === "team" ? "bg-blue-600 text-white" : "bg-muted/70")}>
+                        <p className={cn("mb-1 text-xs", entry.kind === "team" ? "text-white/80" : "text-muted-foreground")}>
+                          {entry.from}, {entry.at}
+                        </p>
+                        <p className="leading-5 whitespace-pre-wrap">{entry.text}</p>
+                      </div>
+                    </article>
+                  )
+                )}
+                <div ref={end} />
+              </div>
             </div>
-          ))}
-        </dl>
-        <section className="border-t border-border/70 p-5">
-          <h3 className="mb-3 font-medium">Recent orders</h3>
-          <ul className="space-y-3">
-            {[
-              ["12 stone mugs", "Delivered today"],
-              ["Linen aprons", "December 2"],
-              ["Oak boards", "October 19"],
-            ].map(([name, when]) => (
-              <li key={name} className="flex items-center gap-3">
-                <span aria-hidden className="flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground">
-                  <Package className="size-3.5" />
-                </span>
-                <span>
-                  <span className="block font-medium">{name}</span>
-                  <span className="text-xs text-muted-foreground">{when}</span>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="border-t border-border/70 p-5">
-          <TagInput label="Tags" value={current.tags} onValueChange={(tags) => patch({ tags })} placeholder="Add a tag" />
-        </section>
-      </aside>
+            <div className="shrink-0 px-3 pb-3 sm:px-6 sm:pb-5">
+              <div
+                className={cn(
+                  "mx-auto max-w-2xl rounded-2xl bg-card shadow-sm ring-1 ring-border transition-colors focus-within:ring-foreground/25",
+                  mode === "Note" && "bg-amber-500/10 ring-amber-500/30"
+                )}
+              >
+                <div className="flex items-center gap-2 p-2">
+                  <SegmentedControl label="Kind of message" options={["Reply", "Note"]} value={mode} onValueChange={setMode} />
+                  <span className="truncate text-xs text-muted-foreground">
+                    {mode === "Reply" ? `To ${current.who} by ${current.channel.toLowerCase()}` : "Only your team sees notes"}
+                  </span>
+                </div>
+                <textarea
+                  aria-label={mode}
+                  rows={3}
+                  placeholder={mode === "Reply" ? "Write a reply" : "Leave a note for the team"}
+                  value={draft}
+                  onChange={(event) => setDraft(event.target.value)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) send()
+                  }}
+                  className="block max-h-56 w-full resize-none [field-sizing:content] bg-transparent px-4 py-1 leading-5 outline-none placeholder:text-muted-foreground"
+                />
+                <div className="flex items-center gap-1.5 p-2">
+                  <DropdownMenu
+                    label="Saved replies"
+                    placement="top-start"
+                    trigger={
+                      <>
+                        <Zap />
+                        Saved replies
+                      </>
+                    }
+                    triggerProps={{ variant: "ghost" }}
+                    items={saved.map((entry) => ({
+                      label: entry.name,
+                      onSelect: () =>
+                        setDraft((old) => (old.trim() ? `${old.trim()}\n\n${entry.text}` : `Hi ${current.who.split(" ")[0]},\n\n${entry.text}`)),
+                    }))}
+                  />
+                  <span className="ml-auto" />
+                  {mode === "Reply" && (
+                    <SwankButton className="max-sm:hidden" disabled={!draft.trim()} onClick={() => send(true)}>
+                      Send and close
+                    </SwankButton>
+                  )}
+                  <SwankButton variant="primary" disabled={!draft.trim()} onClick={() => send()}>
+                    {mode === "Reply" ? "Send" : "Add note"}
+                  </SwankButton>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <aside aria-label="Customer" className="hidden w-68 shrink-0 overflow-y-auto border-l border-border/70 xl:block">
+            <div className="flex flex-col items-center px-5 pt-7 pb-5 text-center">
+              <SwankAvatar name={current.who} className="size-14 text-lg" />
+              <h2 className="mt-3 text-sm font-medium">{current.who}</h2>
+              <p className="text-muted-foreground">{current.company}</p>
+            </div>
+            <dl className="space-y-2.5 border-t border-border/70 p-5">
+              {[
+                ["Plan", current.plan],
+                ["Customer since", current.since],
+                ["Spent", `$${current.spent.toLocaleString("en-US")}`],
+                ["Status", current.state],
+              ].map(([term, value]) => (
+                <div key={term} className="flex justify-between">
+                  <dt className="text-muted-foreground">{term}</dt>
+                  <dd className="font-medium tabular-nums">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <section className="border-t border-border/70 p-5">
+              <h3 className="mb-3 font-medium">Recent orders</h3>
+              <ul className="space-y-3">
+                {[
+                  ["12 stone mugs", "Delivered today"],
+                  ["Linen aprons", "December 2"],
+                  ["Oak boards", "October 19"],
+                ].map(([name, when]) => (
+                  <li key={name} className="flex items-center gap-3">
+                    <span aria-hidden className="flex size-8 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                      <Package className="size-3.5" />
+                    </span>
+                    <span>
+                      <span className="block font-medium">{name}</span>
+                      <span className="text-xs text-muted-foreground">{when}</span>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+            <section className="border-t border-border/70 p-5">
+              <TagInput label="Tags" value={current.tags} onValueChange={(tags) => patch({ tags })} placeholder="Add a tag" />
+            </section>
+          </aside>
+        </>
+      )}
       <Toaster />
     </div>
   )

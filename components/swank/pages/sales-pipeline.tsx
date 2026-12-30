@@ -22,6 +22,7 @@ import { AppShell, AppSidebar, Breadcrumb } from "@/components/swank/app-shell"
 import { SwankAvatar } from "@/components/swank/avatar"
 import { Badge, tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
+import { EmptyState } from "@/components/swank/empty-state"
 import { DataTable } from "@/components/swank/data-table"
 import { EventTimeline, type TimelineEvent } from "@/components/swank/event-timeline"
 import { KanbanBoard } from "@/components/swank/kanban-board"
@@ -93,6 +94,7 @@ const short = (date: Date) => date.toLocaleDateString("en-US", { month: "short",
 const sum = (list: Deal[]) => list.reduce((total, deal) => total + deal.value, 0)
 
 export function SalesPipeline() {
+  const [active, setActive] = React.useState("Deals")
   const [deals, setDeals] = React.useState(first)
   const [view, setView] = React.useState<"Table" | "Board">("Table")
   const [stage, setStage] = React.useState<Stage>()
@@ -160,7 +162,8 @@ export function SalesPipeline() {
       sidebar={
         <AppSidebar
           workspace={{ name: "Pondskipper", mark: <Droplets />, tint: "bg-sky-600" }}
-          active="Deals"
+          active={active}
+          onSelect={setActive}
           sections={[
             {
               items: [
@@ -175,7 +178,7 @@ export function SalesPipeline() {
           user={{ name: "Ana Beck", detail: "Sales" }}
         />
       }
-      title={<Breadcrumb items={["Pondskipper", "Deals"]} />}
+      title={<Breadcrumb items={["Pondskipper", active]} />}
       actions={
         <>
           <SwankButton size="sm" variant="primary" onClick={() => setAdding(true)}>
@@ -189,6 +192,7 @@ export function SalesPipeline() {
       asideOpen={sheet}
       onAsideOpenChange={setSheet}
       aside={
+        active === "Deals" &&
         deal && (
           <div className="flex h-full flex-col text-[13px]">
             <div className="flex h-13 shrink-0 items-center justify-between border-b border-border/70 pr-2 pl-5">
@@ -295,227 +299,247 @@ export function SalesPipeline() {
         )
       }
     >
-      <div className="space-y-5 p-4 sm:p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-semibold tracking-[-0.02em]">Deals</h1>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">
-              <span className="font-medium text-foreground tabular-nums">{money(sum(openDeals))}</span> open, likely worth{" "}
-              <span className="font-medium text-foreground tabular-nums">{money(likely)}</span>
-            </p>
-          </div>
-          <SegmentedControl
-            label="View"
-            value={view}
-            onValueChange={setView}
-            options={[
-              {
-                value: "Table",
-                label: (
-                  <>
-                    <Table2 />
-                    Table
-                  </>
-                ),
-              },
-              {
-                value: "Board",
-                label: (
-                  <>
-                    <Columns3 />
-                    Board
-                  </>
-                ),
-              },
-            ]}
-          />
-        </div>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-          {stages.map((name) => {
-            const list = deals.filter((item) => item.column === name)
-            return (
-              <button
-                key={name}
-                type="button"
-                aria-pressed={stage === name}
-                onClick={() => setStage(stage === name ? undefined : name)}
-                className="cursor-pointer rounded-2xl bg-card p-4 text-left text-[13px] shadow-xs ring-1 ring-border/70 transition-shadow outline-none hover:ring-foreground/20 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground/70"
-              >
-                <span className="flex items-center gap-2 text-muted-foreground">
-                  <span aria-hidden className={cn("size-2 rounded-full", tones[tone[name]].solid)} />
-                  {name}
-                  <span className="ml-auto tabular-nums">{list.length}</span>
-                </span>
-                <span className="mt-1.5 block text-lg font-semibold tracking-[-0.02em] tabular-nums">{money(sum(list))}</span>
-                <span aria-hidden className="mt-2.5 block h-1 overflow-hidden rounded-full bg-foreground/8">
-                  <span
-                    className={cn("block h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none", tones[tone[name]].solid)}
-                    style={{ width: `${(sum(list) / Math.max(1, sum(deals))) * 100}%` }}
-                  />
-                </span>
-              </button>
-            )
-          })}
-        </div>
-        {view === "Board" ? (
-          <KanbanBoard
-            className="min-h-96 sm:[&>*]:min-w-48 max-sm:-mx-4 max-sm:w-auto max-sm:px-4 max-sm:[&>*]:min-w-[74vw]"
-            label="Deals"
-            columns={stages.filter((name) => !stage || name === stage).map((name) => ({ id: name, title: name, tone: tone[name] }))}
-            cards={deals.filter((item) => !stage || item.column === stage)}
-            onCardsChange={(next) =>
-              setDeals([
-                ...next.map((item) => {
-                  const before = deals.find((old) => old.id === item.id)!
-                  return moved(before, item.column)
-                }),
-                ...deals.filter((item) => stage && item.column !== stage),
-              ])
-            }
-            cardLabel={(item) => item.name}
-            renderCard={(item) => (
-              <>
-                <button
-                  type="button"
-                  onClick={() => show(item.id)}
-                  className="cursor-pointer rounded text-left font-medium underline-offset-3 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  {item.name}
-                </button>
-                <p className="text-xs text-muted-foreground">{item.company}</p>
-                <div className="mt-3 flex items-center justify-between">
-                  <span className="font-semibold tabular-nums">{money(item.value)}</span>
-                  <SwankAvatar name={item.owner} className="size-6" />
-                </div>
-              </>
-            )}
-          />
-        ) : (
-          <DataTable
-            label="Deals"
-            noun="deals"
-            rows={deals.filter((item) => !stage || item.column === stage)}
-            getRowId={(row) => row.id}
-            getRowLabel={(row) => row.name}
-            selected={selected}
-            onSelectedChange={setSelected}
-            empty="No deals in this stage."
-            actions={
-              <SwankButton size="sm" onClick={() => remove([...selected])}>
-                <Trash2 />
-                Delete
+      {active !== "Deals" ? (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<CircleDollarSign />}
+            title={`${active} goes here`}
+            description="This screen shows the deals. Put your own page behind this link."
+            action={
+              <SwankButton size="sm" onClick={() => setActive("Deals")}>
+                Back to the deals
               </SwankButton>
             }
-            columns={[
-              {
-                id: "name",
-                header: "Deal",
-                sortValue: (row) => row.name,
-                className: "max-sm:w-full max-sm:max-w-0 max-sm:py-2.5",
-                cell: (row) => (
+          />
+        </div>
+      ) : (
+        <>
+          <div className="space-y-5 p-4 sm:p-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h1 className="text-xl font-semibold tracking-[-0.02em]">Deals</h1>
+                <p className="mt-0.5 text-[13px] text-muted-foreground">
+                  <span className="font-medium text-foreground tabular-nums">{money(sum(openDeals))}</span> open, likely worth{" "}
+                  <span className="font-medium text-foreground tabular-nums">{money(likely)}</span>
+                </p>
+              </div>
+              <SegmentedControl
+                label="View"
+                value={view}
+                onValueChange={setView}
+                options={[
+                  {
+                    value: "Table",
+                    label: (
+                      <>
+                        <Table2 />
+                        Table
+                      </>
+                    ),
+                  },
+                  {
+                    value: "Board",
+                    label: (
+                      <>
+                        <Columns3 />
+                        Board
+                      </>
+                    ),
+                  },
+                ]}
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {stages.map((name) => {
+                const list = deals.filter((item) => item.column === name)
+                return (
                   <button
+                    key={name}
                     type="button"
-                    aria-current={row.id === picked || undefined}
-                    onClick={() => show(row.id)}
-                    className="block max-w-full cursor-pointer rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-pressed={stage === name}
+                    onClick={() => setStage(stage === name ? undefined : name)}
+                    className="cursor-pointer rounded-2xl bg-card p-4 text-left text-[13px] shadow-xs ring-1 ring-border/70 transition-shadow outline-none hover:ring-foreground/20 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-foreground/70"
                   >
-                    <span className="block truncate font-medium underline-offset-3 hover:underline">{row.name}</span>
-                    <span className="block truncate text-xs text-muted-foreground sm:hidden">{row.company}</span>
-                  </button>
-                ),
-              },
-              { id: "company", header: "Company", className: "max-sm:hidden", sortValue: (row) => row.company, cell: (row) => row.company },
-              {
-                id: "stage",
-                header: "Stage",
-                className: "max-sm:hidden",
-                sortValue: (row) => stages.indexOf(row.column),
-                cell: (row) => (
-                  <Badge appearance="outline" tone={tone[row.column]}>
-                    {row.column}
-                  </Badge>
-                ),
-              },
-              {
-                id: "value",
-                header: "Value",
-                align: "end",
-                className: "max-sm:pr-4",
-                sortValue: (row) => row.value,
-                cell: (row) => (
-                  <>
-                    <span className="font-medium">{money(row.value)}</span>
-                    <Badge appearance="outline" tone={tone[row.column]} className="mt-1 ml-auto flex w-fit sm:hidden">
-                      {row.column}
-                    </Badge>
-                  </>
-                ),
-              },
-              {
-                id: "chance",
-                header: "Chance",
-                className: "max-md:hidden",
-                sortValue: (row) => row.chance,
-                cell: (row) => (
-                  <span className="flex items-center gap-2 tabular-nums">
-                    <span aria-hidden className="h-1.5 w-12 overflow-hidden rounded-full bg-foreground/10">
-                      <span className={cn("block h-full rounded-full", tones[tone[row.column]].solid)} style={{ width: `${row.chance}%` }} />
+                    <span className="flex items-center gap-2 text-muted-foreground">
+                      <span aria-hidden className={cn("size-2 rounded-full", tones[tone[name]].solid)} />
+                      {name}
+                      <span className="ml-auto tabular-nums">{list.length}</span>
                     </span>
-                    {row.chance}%
-                  </span>
-                ),
-              },
-              {
-                id: "close",
-                header: "Close",
-                align: "end",
-                className: "pr-4 max-md:hidden",
-                sortValue: (row) => row.close.getTime(),
-                cell: (row) => <span className="text-muted-foreground">{short(row.close)}</span>,
-              },
-            ]}
-          />
-        )}
-      </div>
-      <SideSheet
-        open={adding}
-        onOpenChange={setAdding}
-        title="New deal"
-        description="It starts in Qualified."
-        footer={
-          <>
-            <SwankButton onClick={() => setAdding(false)}>Cancel</SwankButton>
-            <SwankButton variant="primary" disabled={!draft.name.trim() || !draft.company.trim()} onClick={add}>
-              Add deal
-            </SwankButton>
-          </>
-        }
-      >
-        <form
-          className="space-y-4"
-          onSubmit={(event) => {
-            event.preventDefault()
-            add()
-          }}
-        >
-          <TextField label="Deal" value={draft.name} onValueChange={(name) => setDraft({ ...draft, name })} placeholder="What are they buying?" />
-          <TextField label="Company" value={draft.company} onValueChange={(company) => setDraft({ ...draft, company })} />
-          <NumberInput
-            label="Value in dollars"
-            value={draft.value}
-            min={0}
-            step={500}
-            onValueChange={(value) => setDraft({ ...draft, value: value ?? 0 })}
-          />
-          <Select
-            label="Owner"
-            value={draft.owner}
-            options={people.map((value) => ({ value, label: value }))}
-            onValueChange={(owner) => setDraft({ ...draft, owner })}
-          />
-          <button type="submit" className="hidden" tabIndex={-1} aria-hidden />
-        </form>
-      </SideSheet>
+                    <span className="mt-1.5 block text-lg font-semibold tracking-[-0.02em] tabular-nums">{money(sum(list))}</span>
+                    <span aria-hidden className="mt-2.5 block h-1 overflow-hidden rounded-full bg-foreground/8">
+                      <span
+                        className={cn(
+                          "block h-full rounded-full transition-[width] duration-500 motion-reduce:transition-none",
+                          tones[tone[name]].solid
+                        )}
+                        style={{ width: `${(sum(list) / Math.max(1, sum(deals))) * 100}%` }}
+                      />
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+            {view === "Board" ? (
+              <KanbanBoard
+                className="min-h-96 sm:[&>*]:min-w-48 max-sm:-mx-4 max-sm:w-auto max-sm:px-4 max-sm:[&>*]:min-w-[74vw]"
+                label="Deals"
+                columns={stages.filter((name) => !stage || name === stage).map((name) => ({ id: name, title: name, tone: tone[name] }))}
+                cards={deals.filter((item) => !stage || item.column === stage)}
+                onCardsChange={(next) =>
+                  setDeals([
+                    ...next.map((item) => {
+                      const before = deals.find((old) => old.id === item.id)!
+                      return moved(before, item.column)
+                    }),
+                    ...deals.filter((item) => stage && item.column !== stage),
+                  ])
+                }
+                cardLabel={(item) => item.name}
+                renderCard={(item) => (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => show(item.id)}
+                      className="cursor-pointer rounded text-left font-medium underline-offset-3 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {item.name}
+                    </button>
+                    <p className="text-xs text-muted-foreground">{item.company}</p>
+                    <div className="mt-3 flex items-center justify-between">
+                      <span className="font-semibold tabular-nums">{money(item.value)}</span>
+                      <SwankAvatar name={item.owner} className="size-6" />
+                    </div>
+                  </>
+                )}
+              />
+            ) : (
+              <DataTable
+                label="Deals"
+                noun="deals"
+                rows={deals.filter((item) => !stage || item.column === stage)}
+                getRowId={(row) => row.id}
+                getRowLabel={(row) => row.name}
+                selected={selected}
+                onSelectedChange={setSelected}
+                empty="No deals in this stage."
+                actions={
+                  <SwankButton size="sm" onClick={() => remove([...selected])}>
+                    <Trash2 />
+                    Delete
+                  </SwankButton>
+                }
+                columns={[
+                  {
+                    id: "name",
+                    header: "Deal",
+                    sortValue: (row) => row.name,
+                    className: "max-sm:w-full max-sm:max-w-0 max-sm:py-2.5",
+                    cell: (row) => (
+                      <button
+                        type="button"
+                        aria-current={row.id === picked || undefined}
+                        onClick={() => show(row.id)}
+                        className="block max-w-full cursor-pointer rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      >
+                        <span className="block truncate font-medium underline-offset-3 hover:underline">{row.name}</span>
+                        <span className="block truncate text-xs text-muted-foreground sm:hidden">{row.company}</span>
+                      </button>
+                    ),
+                  },
+                  { id: "company", header: "Company", className: "max-sm:hidden", sortValue: (row) => row.company, cell: (row) => row.company },
+                  {
+                    id: "stage",
+                    header: "Stage",
+                    className: "max-sm:hidden",
+                    sortValue: (row) => stages.indexOf(row.column),
+                    cell: (row) => (
+                      <Badge appearance="outline" tone={tone[row.column]}>
+                        {row.column}
+                      </Badge>
+                    ),
+                  },
+                  {
+                    id: "value",
+                    header: "Value",
+                    align: "end",
+                    className: "max-sm:pr-4",
+                    sortValue: (row) => row.value,
+                    cell: (row) => (
+                      <>
+                        <span className="font-medium">{money(row.value)}</span>
+                        <Badge appearance="outline" tone={tone[row.column]} className="mt-1 ml-auto flex w-fit sm:hidden">
+                          {row.column}
+                        </Badge>
+                      </>
+                    ),
+                  },
+                  {
+                    id: "chance",
+                    header: "Chance",
+                    className: "max-md:hidden",
+                    sortValue: (row) => row.chance,
+                    cell: (row) => (
+                      <span className="flex items-center gap-2 tabular-nums">
+                        <span aria-hidden className="h-1.5 w-12 overflow-hidden rounded-full bg-foreground/10">
+                          <span className={cn("block h-full rounded-full", tones[tone[row.column]].solid)} style={{ width: `${row.chance}%` }} />
+                        </span>
+                        {row.chance}%
+                      </span>
+                    ),
+                  },
+                  {
+                    id: "close",
+                    header: "Close",
+                    align: "end",
+                    className: "pr-4 max-md:hidden",
+                    sortValue: (row) => row.close.getTime(),
+                    cell: (row) => <span className="text-muted-foreground">{short(row.close)}</span>,
+                  },
+                ]}
+              />
+            )}
+          </div>
+          <SideSheet
+            open={adding}
+            onOpenChange={setAdding}
+            title="New deal"
+            description="It starts in Qualified."
+            footer={
+              <>
+                <SwankButton onClick={() => setAdding(false)}>Cancel</SwankButton>
+                <SwankButton variant="primary" disabled={!draft.name.trim() || !draft.company.trim()} onClick={add}>
+                  Add deal
+                </SwankButton>
+              </>
+            }
+          >
+            <form
+              className="space-y-4"
+              onSubmit={(event) => {
+                event.preventDefault()
+                add()
+              }}
+            >
+              <TextField label="Deal" value={draft.name} onValueChange={(name) => setDraft({ ...draft, name })} placeholder="What are they buying?" />
+              <TextField label="Company" value={draft.company} onValueChange={(company) => setDraft({ ...draft, company })} />
+              <NumberInput
+                label="Value in dollars"
+                value={draft.value}
+                min={0}
+                step={500}
+                onValueChange={(value) => setDraft({ ...draft, value: value ?? 0 })}
+              />
+              <Select
+                label="Owner"
+                value={draft.owner}
+                options={people.map((value) => ({ value, label: value }))}
+                onValueChange={(owner) => setDraft({ ...draft, owner })}
+              />
+              <button type="submit" className="hidden" tabIndex={-1} aria-hidden />
+            </form>
+          </SideSheet>
+        </>
+      )}
       <Toaster className="xl:right-84" />
     </AppShell>
   )

@@ -87,6 +87,9 @@ export function ProjectDocument() {
   const [comments, setComments] = React.useState(firstComments)
   const [panel, setPanel] = React.useState(true)
   const [slash, setSlash] = React.useState<{ id: string; at: number }>()
+  // The heading you are reading, for the outline.
+  const jumping = React.useRef(0)
+  const [section, setSection] = React.useState<string | undefined>("b0")
   const [star, setStar] = React.useState(false)
   const fields = React.useRef(new Map<string, HTMLTextAreaElement>())
   const [focus, setFocus] = React.useState<string>()
@@ -146,14 +149,16 @@ export function ProjectDocument() {
   return (
     <div className="flex h-dvh flex-col bg-background text-sm text-foreground">
       <header className="flex h-13 shrink-0 items-center gap-2 border-b border-border/70 px-3 sm:px-4">
-        <span aria-hidden className="flex size-6 items-center justify-center rounded-[7px] bg-sky-600 text-white">
+        <span aria-hidden className="flex size-6 shrink-0 items-center justify-center rounded-[7px] bg-sky-600 text-white">
           <FileText className="size-3.5" />
         </span>
-        <Breadcrumb items={["Parcelwise", "Plans", title || "Untitled"]} />
+        <div className="min-w-0 truncate text-[13px]">
+          <Breadcrumb items={["Parcelwise", "Plans", title || "Untitled"]} />
+        </div>
         <IconButton small label={star ? "Remove star" : "Add star"} pressed={star} onClick={() => setStar(!star)}>
           <Star className={cn(star && "fill-amber-400 text-amber-400")} />
         </IconButton>
-        <div className="ml-auto flex items-center gap-1.5">
+        <div className="ml-auto flex shrink-0 items-center gap-1.5">
           <span className="mr-1 text-xs text-muted-foreground max-md:hidden">Saved just now</span>
           <AvatarStack names={["Ryo Tanabe", "Mina Okoye", "Leela Varma"]} className="max-sm:hidden" />
           <SwankButton size="sm" onClick={() => toast("Link copied", { tone: "success" })}>
@@ -176,9 +181,15 @@ export function ProjectDocument() {
                   <button
                     type="button"
                     onClick={() => {
-                      fields.current.get(block.id)?.scrollIntoView({ block: "center", behavior: "smooth" })
+                      setSection(block.id)
+                      jumping.current = Date.now()
+                      fields.current.get(block.id)?.scrollIntoView({
+                        block: "start",
+                        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+                      })
                     }}
-                    className="w-full truncate rounded-lg px-2 py-1.5 text-left text-[13px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    aria-current={section === block.id ? "location" : undefined}
+                    className="w-full truncate rounded-lg px-2 py-1.5 text-left text-[13px] text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current]:bg-muted aria-[current]:font-medium aria-[current]:text-foreground"
                   >
                     {block.text || "Untitled section"}
                   </button>
@@ -186,7 +197,18 @@ export function ProjectDocument() {
               ))}
           </ul>
         </nav>
-        <main className="min-w-0 flex-1 overflow-y-auto">
+        <main
+          className="min-w-0 flex-1 overflow-y-auto"
+          onScroll={(event) => {
+            // A click on the outline already says where you are going.
+            if (Date.now() - jumping.current < 900) return
+            const main = event.currentTarget
+            const line = main.getBoundingClientRect().top + 160
+            const ids = blocks.filter((block) => block.type === "heading").map((block) => block.id)
+            const end = main.scrollTop + main.clientHeight >= main.scrollHeight - 4
+            setSection(end ? ids.at(-1) : (ids.findLast((id) => (fields.current.get(id)?.getBoundingClientRect().top ?? Infinity) < line) ?? ids[0]))
+          }}
+        >
           <div className="mx-auto max-w-2xl px-6 py-10 sm:py-14">
             <div className="mb-3 flex flex-wrap items-center gap-2">
               <Badge appearance="outline" tone="amber">

@@ -10,7 +10,6 @@ import {
   CircleUser,
   Columns3,
   Copy,
-  Drama,
   Flag,
   ListTodo,
   Plus,
@@ -128,7 +127,6 @@ const sections: NavSection[] = [
   {
     label: "Company",
     items: [
-      { label: "The Lighthouse", icon: Drama },
       { label: "Calendar", icon: CalendarDays },
       { label: "People", icon: Users },
       { label: "Budget", icon: Wallet },
@@ -242,7 +240,21 @@ export function TaskBoard() {
         </>
       }
     >
-      <div className="flex min-h-full flex-col p-4 sm:p-6">
+      {active !== "The Lighthouse" && active !== "On my list" && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<ListTodo />}
+            title={`${active} goes here`}
+            description="This screen shows one production. Put your own page behind this link."
+            action={
+              <SwankButton size="sm" onClick={() => setActive("The Lighthouse")}>
+                Back to The Lighthouse
+              </SwankButton>
+            }
+          />
+        </div>
+      )}
+      <div hidden={active !== "The Lighthouse" && active !== "On my list"} className="flex min-h-full flex-col p-4 sm:p-6 [&[hidden]]:hidden">
         <h1 className="text-xl font-semibold tracking-[-0.02em]">{active}</h1>
         <p className="text-[13px] text-muted-foreground">
           Opening night is January 30. {tasks.filter((entry) => entry.state !== "Done").length} jobs to go before the curtain.
@@ -354,8 +366,8 @@ export function TaskBoard() {
                 events={shown.map((entry) => ({
                   id: entry.id,
                   title: entry.title,
-                  start: new Date(2027, 0, entry.day, 9),
-                  end: new Date(2027, 0, entry.day, 10),
+                  start: new Date(2027, 0, entry.day),
+                  end: new Date(2027, 0, entry.day, 23, 59),
                   tone: columns.find((column) => column.id === entry.column)?.tone,
                 }))}
                 onSelect={(event) => setOpen(event.id)}

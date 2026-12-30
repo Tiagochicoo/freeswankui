@@ -18,26 +18,30 @@ const hills = [
   { d: "M0 300 C120 230 210 290 330 255 S560 215 640 265 S760 250 800 262 V420 H0Z", fill: "#1c264b" },
   { d: "M0 372 C140 330 260 352 400 340 S660 330 800 350 V420 H0Z", fill: "#111833" },
 ]
-const stars = Array.from({ length: 54 }, (_, i) => ({ x: (i * 137.5) % 800, y: ((i * 61.8) % 440) - 300, r: 0.5 + ((i * 7) % 10) / 9 }))
+const stars = Array.from({ length: 54 }, (_, i) => ({ x: (i * 137.5) % 800, y: ((i * 61.8) % 440) - 300, r: 0.5 + ((i * 7) % 10) / 9 })).filter(
+  // Leaves the sky behind the quote empty.
+  (star) => star.x > 440 || star.y > -80
+)
 
 /** The picture beside the form. The train slows to a stop for people who prefer less motion. */
 function NightTrain() {
+  const id = React.useId()
   return (
     <svg aria-hidden viewBox="100 -440 600 860" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 size-full">
       <defs>
-        <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`${id}sky`} x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#0c1230" />
           <stop offset=".55" stopColor="#3b3f7d" />
           <stop offset=".8" stopColor="#b56a86" />
           <stop offset="1" stopColor="#f0a779" />
         </linearGradient>
-        <linearGradient id="night-beam" x1="0" y1="0" x2="1" y2="0">
+        <linearGradient id={`${id}beam`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0" stopColor="#ffe9b0" stopOpacity=".7" />
           <stop offset="1" stopColor="#ffe9b0" stopOpacity="0" />
         </linearGradient>
       </defs>
       <style>{`@keyframes night-ride{from{transform:translateX(-420px)}to{transform:translateX(880px)}}@keyframes night-twinkle{50%{opacity:.25}}.night-train{animation:night-ride 26s linear infinite}.night-star{animation:night-twinkle 4s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.night-train{animation:none;transform:translateX(230px)}.night-star{animation:none}}`}</style>
-      <rect y="-440" width="800" height="860" fill="url(#night-sky)" />
+      <rect y="-440" width="800" height="860" fill={`url(#${id}sky)`} />
       {stars.map((star, i) => (
         <circle
           key={i}
@@ -65,7 +69,7 @@ function NightTrain() {
       </g>
       <rect y="321" width="800" height="12" fill="#0d1430" />
       <g className="night-train">
-        <path d="M352 306 L560 292 V324 L352 314Z" fill="url(#night-beam)" />
+        <path d="M352 306 L560 292 V324 L352 314Z" fill={`url(#${id}beam)`} />
         {[0, 1, 2].map((car) => (
           <g key={car} transform={`translate(${car * 88} 0)`}>
             <rect y="292" width="84" height="26" rx="5" fill="#d5533d" />
@@ -152,7 +156,10 @@ export function NightSignIn() {
           Slumber Rail
           <ThemeToggle className="ml-auto" />
         </div>
-        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-12">
+        <div className="relative mt-5 h-40 overflow-hidden rounded-2xl sm:h-52 lg:hidden">
+          <NightTrain />
+        </div>
+        <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-8 lg:py-12">
           {mode === "done" && (
             <span aria-hidden className={cn("mb-5 flex size-11 items-center justify-center rounded-2xl", tones.green.soft)}>
               <Check className="size-5" />

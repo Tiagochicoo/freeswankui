@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight, Layers } from "lucide-react"
 import { SwankAvatar } from "@/components/swank/avatar"
 import { type Tone, tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
+import { EmptyState } from "@/components/swank/empty-state"
 import { MenuSelect } from "@/components/swank/menu-select"
 import { Panel, PanelHeader } from "@/components/swank/panel"
 import { SegmentedControl } from "@/components/swank/segmented-control"
@@ -129,6 +130,7 @@ const areas = ["All", "Product", "Design", "Operations", "Support"] as const
 
 export function ProjectPortfolio() {
   const [projects, setProjects] = React.useState(first)
+  const [page, setPage] = React.useState("Portfolio")
   const [area, setArea] = React.useState<(typeof areas)[number]>("All")
   const [open, setOpen] = React.useState<string | undefined>("4")
   const shown = projects.filter((project) => area === "All" || project.area === area)
@@ -148,16 +150,16 @@ export function ProjectPortfolio() {
           Tidewater
         </span>
         <nav aria-label="Main" className="flex gap-1 text-[13px] max-md:hidden">
-          {["Portfolio", "Goals", "People", "Reports"].map((name, i) => (
-            <a
+          {["Portfolio", "Goals", "People", "Reports"].map((name) => (
+            <button
               key={name}
-              href="#"
-              onClick={(event) => event.preventDefault()}
-              aria-current={i === 0 ? "page" : undefined}
+              type="button"
+              onClick={() => setPage(name)}
+              aria-current={page === name ? "page" : undefined}
               className="rounded-lg px-2.5 py-1.5 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-[current]:bg-muted aria-[current]:font-medium aria-[current]:text-foreground"
             >
               {name}
-            </a>
+            </button>
           ))}
         </nav>
         <div className="ml-auto flex items-center gap-2">
@@ -165,7 +167,20 @@ export function ProjectPortfolio() {
           <SwankAvatar name="Idris Kaplan" />
         </div>
       </header>
-      <main className="mx-auto max-w-7xl space-y-4 p-4 sm:p-6">
+      {page !== "Portfolio" && (
+        <EmptyState
+          className="py-24"
+          icon={<Layers />}
+          title={`${page} goes here`}
+          description="This screen shows the portfolio. Put your own page behind this link."
+          action={
+            <SwankButton size="sm" onClick={() => setPage("Portfolio")}>
+              Back to the portfolio
+            </SwankButton>
+          }
+        />
+      )}
+      <main hidden={page !== "Portfolio"} className="mx-auto max-w-7xl space-y-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-2xl font-semibold tracking-[-0.03em]">Portfolio</h1>
@@ -211,7 +226,7 @@ export function ProjectPortfolio() {
         <Panel>
           <PanelHeader title="Timeline" description="Pick a bar to see the project and move its dates." />
           <div className="overflow-x-auto px-4 pb-4">
-            <div className="min-w-[760px]">
+            <div className="sm:min-w-[760px]">
               <TimeLanes
                 label="Projects by week"
                 start={0}
@@ -248,7 +263,7 @@ export function ProjectPortfolio() {
             <PanelHeader
               title={current.name}
               description={`${current.area}, led by ${current.lead}`}
-              icon={<SwankAvatar name={current.lead} />}
+              icon={<SwankAvatar name={current.lead} shape="square" className="size-9" />}
               action={
                 <MenuSelect
                   label="Health"

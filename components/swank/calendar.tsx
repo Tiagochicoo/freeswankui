@@ -382,7 +382,10 @@ export function CalendarMonth({
                     )}
                   >
                     <span className="truncate">{event.title}</span>
-                    <span className="ml-auto font-normal whitespace-nowrap tabular-nums opacity-85 @max-3xl:hidden">{clock(event.start)}</span>
+                    {/* Something that takes the whole day has no time to show. */}
+                    {event.end.getTime() - event.start.getTime() < 23 * 36e5 && (
+                      <span className="ml-auto font-normal whitespace-nowrap tabular-nums opacity-85 @max-3xl:hidden">{clock(event.start)}</span>
+                    )}
                   </button>
                 ))}
                 {list.length > 3 && (

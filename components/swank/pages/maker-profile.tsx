@@ -262,7 +262,7 @@ export function MakerProfile() {
                 </button>
               ))}
             </div>
-            <ul className="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-x-5 sm:gap-y-8 lg:grid-cols-3">
               {shown.map((piece) => (
                 <li key={piece.id} className="group relative">
                   <button
@@ -270,7 +270,7 @@ export function MakerProfile() {
                     onClick={() => setOpen(piece)}
                     className="block w-full rounded-3xl text-left outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background"
                   >
-                    <span aria-hidden className="block aspect-4/5 overflow-hidden rounded-3xl">
+                    <span aria-hidden className="block aspect-4/5 overflow-hidden rounded-2xl sm:rounded-3xl">
                       <span
                         className={cn(
                           "block size-full transition-[scale] duration-500 group-hover:scale-104 motion-reduce:transition-none",
@@ -279,7 +279,7 @@ export function MakerProfile() {
                         style={cloth(piece)}
                       />
                     </span>
-                    <span className="mt-3 flex items-baseline justify-between gap-3">
+                    <span className="mt-3 flex items-baseline justify-between gap-2 max-sm:text-[13px]">
                       <span className="truncate font-medium">{piece.name}</span>
                       <span className="tabular-nums">${piece.price}</span>
                     </span>
@@ -292,7 +292,7 @@ export function MakerProfile() {
                     aria-pressed={liked.includes(piece.id)}
                     aria-label={`Save ${piece.name}`}
                     onClick={() => like(piece.id)}
-                    className="absolute top-3 right-3 flex size-9 items-center justify-center rounded-full bg-background/90 shadow-sm transition-[scale] outline-none hover:scale-108 focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none"
+                    className="absolute top-2 right-2 sm:top-3 sm:right-3 flex size-9 items-center justify-center rounded-full bg-background/90 shadow-sm transition-[scale] outline-none hover:scale-108 focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none"
                   >
                     <Heart className={cn("size-4", liked.includes(piece.id) && "fill-red-500 text-red-500")} />
                   </button>

@@ -129,7 +129,12 @@ export function TimeLanes({
           {marks.map((mark) => (
             <span key={mark} className="absolute inset-y-0 w-px bg-border/60" style={{ left: `${at(mark)}%` }} />
           ))}
-          {showNow && <span className="absolute -top-1.5 bottom-0 z-20 -ml-px w-0.5 rounded-full bg-red-600/80 dark:bg-red-500/80" style={{ left: `${at(now)}%` }} />}
+          {showNow && (
+            <span
+              className="absolute -top-1.5 bottom-0 z-20 -ml-px w-0.5 rounded-full bg-red-600/80 dark:bg-red-500/80"
+              style={{ left: `${at(now)}%` }}
+            />
+          )}
           {width > 0 && (
             <svg fill="none" className="absolute inset-0 z-10 size-full overflow-visible text-foreground/45">
               {links.map(([from, to]) => {
@@ -150,8 +155,11 @@ export function TimeLanes({
         <ul>
           {lanes.map((lane) => (
             <li key={lane.id} className={cn("border-t border-border/60", !stacked && "flex items-center")} style={{ height: laneHeight }}>
-              <div className={stacked ? "flex items-center justify-between gap-3" : "min-w-0 shrink-0 pr-3"} style={stacked ? { height: labelRow } : { width: labelWidth }}>
-                <div className={cn("flex items-center gap-1.5 truncate font-medium", stacked && "relative z-10 bg-card pr-1.5")}>{lane.label}</div>
+              <div
+                className={stacked ? "flex items-center justify-between gap-3" : "min-w-0 shrink-0 pr-3"}
+                style={stacked ? { height: labelRow } : { width: labelWidth }}
+              >
+                <div className={cn("flex items-center gap-1.5 truncate font-medium", stacked && "relative z-20 bg-card pr-1.5")}>{lane.label}</div>
                 {lane.detail && <div className="truncate text-[11px] text-muted-foreground">{lane.detail}</div>}
               </div>
               <div className={cn("relative min-w-0", !stacked && "h-full flex-1")} style={stacked ? { height: 26 } : undefined}>
@@ -185,7 +193,11 @@ export function TimeLanes({
                           )}
                         >
                           {bar.progress !== undefined && (
-                            <span aria-hidden className={cn("absolute inset-y-0 left-0 opacity-25", tone.solid)} style={{ width: `${bar.progress * 100}%` }} />
+                            <span
+                              aria-hidden
+                              className={cn("absolute inset-y-0 left-0 opacity-25", tone.solid)}
+                              style={{ width: `${bar.progress * 100}%` }}
+                            />
                           )}
                           {spot === "in" && <span className="relative truncate">{bar.label}</span>}
                         </span>

@@ -32,6 +32,7 @@ import { IconButton } from "@/components/swank/icon-button"
 import { IconRail } from "@/components/swank/icon-rail"
 import { type MailFile, MailMessage } from "@/components/swank/mail-message"
 import { Panel } from "@/components/swank/panel"
+import { EmptyState } from "@/components/swank/empty-state"
 import { SegmentedControl } from "@/components/swank/segmented-control"
 import { SummaryCard } from "@/components/swank/summary-card"
 import { type SuggestedTask, TaskSuggestions } from "@/components/swank/task-suggestions"
@@ -255,207 +256,230 @@ export function SmartInbox() {
         <ThemeToggle />
         <SwankAvatar name={me.name} />
       </IconRail>
-      <section
-        aria-label="Threads"
-        className={cn(
-          "flex w-80 shrink-0 flex-col border-r border-border/70 max-md:w-auto max-md:flex-1",
-          reading && "max-md:hidden",
-          wide && "md:hidden"
-        )}
-      >
-        <header className="space-y-3 p-4 pb-2">
-          <div className="flex h-7 items-center justify-between">
-            <h1 className="text-base font-semibold tracking-[-0.02em]">{part}</h1>
-            <ThemeToggle className="sm:hidden" />
-          </div>
-          <label className={cn(fieldClass, "min-h-8")}>
-            <Search aria-hidden className="size-3.5 text-muted-foreground" />
-            <input
-              aria-label="Search threads"
-              placeholder="Search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              className="min-w-0 flex-1 bg-transparent outline-none"
-            />
-          </label>
-          <SegmentedControl
-            label="Show"
-            className="flex w-full *:flex-1 *:justify-center"
-            options={["All", "New", "To answer", "Settled"]}
-            value={tab}
-            onValueChange={setTab}
-          />
-        </header>
-        <ConversationList
-          className="min-h-0 flex-1 overflow-y-auto"
-          selected={open}
-          onSelect={show}
-          items={list.map((thread) => ({
-            ...thread,
-            tone: statusTone[thread.status],
-            source: { label: thread.source, icon: sources[thread.source] },
-          }))}
-          empty="Nothing here right now"
-        />
-      </section>
-
-      <main className={cn("flex min-w-0 flex-1 flex-col bg-muted/40", !reading && "max-md:hidden")}>
-        <header className="flex h-13 shrink-0 items-center gap-1 border-b border-border/70 bg-background px-3">
-          <IconButton small label="Back to threads" className="md:hidden" onClick={() => setReading(false)}>
-            <ArrowLeft />
-          </IconButton>
-          <IconButton small label={wide ? "Show threads" : "Fill the window"} pressed={wide} className="max-md:hidden" onClick={() => setWide(!wide)}>
-            {wide ? <Minimize2 /> : <Maximize2 />}
-          </IconButton>
-          <span className="ml-auto" />
-          <IconButton small label={current.pinned ? "Unpin" : "Pin"} pressed={current.pinned} onClick={() => patch({ pinned: !current.pinned })}>
-            <Pin />
-          </IconButton>
-          <SwankButton size="sm" onClick={() => patch({ status: current.status === "Settled" ? "To answer" : "Settled" })}>
-            {current.status === "Settled" ? <RotateCcw /> : <Check />}
-            {current.status === "Settled" ? "Open again" : "Settle"}
-          </SwankButton>
-        </header>
-        <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4">
-          <div className="mx-auto max-w-3xl space-y-3">
-            <Panel>
-              <header className="p-4 sm:p-5">
-                <h2 className="text-base font-semibold tracking-[-0.02em]">{current.subject}</h2>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  {current.tags.map((tag) => (
-                    <Badge key={tag}>#{tag}</Badge>
-                  ))}
-                  <AvatarStack names={[...new Set(current.mails.map((mail) => mail.from))]} size="size-5 text-[8px]" />
-                  <span className="text-xs text-muted-foreground">
-                    {current.mails.length} {current.mails.length === 1 ? "message" : "messages"}
-                  </span>
-                </div>
-              </header>
-              <div className="divide-y divide-border/70 border-t border-border/70">
-                {current.mails.map((mail) => (
-                  <MailMessage
-                    key={mail.id}
-                    {...mail}
-                    onStar={() =>
-                      patch({ mails: current.mails.map((other) => (other.id === mail.id ? { ...other, starred: !other.starred } : other)) })
-                    }
-                    onReply={() => box.current?.focus()}
-                  />
-                ))}
-              </div>
-            </Panel>
-            <Panel className="focus-within:ring-foreground/25">
-              <p className="px-4 pt-3 text-xs text-muted-foreground">
-                Reply to {current.name} as {me.name}
-              </p>
-              <textarea
-                ref={box}
-                aria-label="Reply"
-                rows={3}
-                placeholder="Write a reply"
-                value={reply}
-                onChange={(event) => setReply(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) send()
-                }}
-                className="block w-full resize-none [field-sizing:content] bg-transparent px-4 py-2 leading-6 outline-none placeholder:text-muted-foreground"
-              />
-              <div className="flex items-center gap-1.5 p-2">
-                <SwankButton
-                  variant="ghost"
-                  onClick={() =>
-                    setReply(
-                      `Hi ${current.name.split(" ")[0]},\n\nthanks for writing. ${
-                        mine.length
-                          ? `Already on my list: ${current.tasks
-                              .filter((task) => mine.includes(task.id))
-                              .map((task) => task.title.toLowerCase())
-                              .join(", ")}.`
-                          : "You get a proper answer before this evening."
-                      }\n\nRosa`
-                    )
-                  }
-                >
-                  <Sparkles />
-                  Draft for me
-                </SwankButton>
-                <IconButton label="Attach a file">
-                  <Paperclip />
-                </IconButton>
-                <SwankButton variant="primary" className="ml-auto" disabled={!reply.trim()} onClick={send}>
-                  Send
-                </SwankButton>
-              </div>
-            </Panel>
-            <div className="space-y-3 xl:hidden">
-              <SummaryCard from={`${current.mails.length} messages`}>{current.summary[version % 2]}</SummaryCard>
-              <Panel className="p-4">
-                <TaskSuggestions
-                  tasks={current.tasks}
-                  added={added}
-                  onAdd={(ids) => setAdded([...added, ...ids])}
-                  onUndo={(id) => setAdded(added.filter((other) => other !== id))}
-                />
-              </Panel>
-            </div>
-          </div>
-        </div>
-      </main>
-
-      <aside aria-label="About this thread" className="hidden w-80 shrink-0 overflow-y-auto border-l border-border/70 xl:block">
-        <div className="flex items-center gap-3 border-b border-border/70 p-4">
-          <SwankAvatar name={current.name} className="size-10 text-sm" />
-          <div className="min-w-0 leading-[1.125rem]">
-            <h2 className="text-sm font-medium">{current.name}</h2>
-            <p className="truncate text-muted-foreground">
-              {current.role}, {current.address}
-            </p>
-          </div>
-        </div>
-        <Disclosure title="At a glance" defaultOpen className="border-b border-border/70 px-4 py-2">
-          <dl className="space-y-2.5 pt-1 pb-2">
-            {(
-              [
-                [
-                  "Status",
-                  <Badge key="s" tone={statusTone[current.status]}>
-                    {current.status}
-                  </Badge>,
-                ],
-                ["Came in by", current.source],
-                ["Latest", current.when],
-                ["To-dos taken", mine.length],
-              ] as [string, React.ReactNode][]
-            ).map(([term, value]) => (
-              <div key={term} className="flex items-center justify-between">
-                <dt className="text-muted-foreground">{term}</dt>
-                <dd className="font-medium tabular-nums">{value}</dd>
-              </div>
-            ))}
-          </dl>
-        </Disclosure>
-        <div className="space-y-5 p-4">
-          <SummaryCard
-            from={`${current.mails.length} ${current.mails.length === 1 ? "message" : "messages"}`}
-            onRefresh={() =>
-              new Promise((done) =>
-                setTimeout(() => {
-                  setVersion((old) => old + 1)
-                  done()
-                }, 1200)
-              )
+      {part !== "Inbox" ? (
+        <main className="flex flex-1 items-center justify-center">
+          <EmptyState
+            icon={<InboxIcon />}
+            title={`${part} goes here`}
+            description="This screen shows the inbox. Put your own page behind this link."
+            action={
+              <SwankButton size="sm" onClick={() => setPart("Inbox")}>
+                Back to the inbox
+              </SwankButton>
             }
-          >
-            {current.summary[version % 2]}
-          </SummaryCard>
-          <TaskSuggestions
-            tasks={current.tasks}
-            added={added}
-            onAdd={(ids) => setAdded([...added, ...ids])}
-            onUndo={(id) => setAdded(added.filter((other) => other !== id))}
           />
-        </div>
-      </aside>
+        </main>
+      ) : (
+        <>
+          <section
+            aria-label="Threads"
+            className={cn(
+              "flex w-80 shrink-0 flex-col border-r border-border/70 max-md:w-auto max-md:flex-1",
+              reading && "max-md:hidden",
+              wide && "md:hidden"
+            )}
+          >
+            <header className="space-y-3 p-4 pb-2">
+              <div className="flex h-7 items-center justify-between">
+                <h1 className="text-base font-semibold tracking-[-0.02em]">{part}</h1>
+                <ThemeToggle className="sm:hidden" />
+              </div>
+              <label className={cn(fieldClass, "min-h-8")}>
+                <Search aria-hidden className="size-3.5 text-muted-foreground" />
+                <input
+                  aria-label="Search threads"
+                  placeholder="Search"
+                  value={query}
+                  onChange={(event) => setQuery(event.target.value)}
+                  className="min-w-0 flex-1 bg-transparent outline-none"
+                />
+              </label>
+              <SegmentedControl
+                label="Show"
+                className="flex w-full *:flex-1 *:justify-center"
+                options={["All", "New", "To answer", "Settled"]}
+                value={tab}
+                onValueChange={setTab}
+              />
+            </header>
+            <ConversationList
+              className="min-h-0 flex-1 overflow-y-auto"
+              selected={open}
+              onSelect={show}
+              items={list.map((thread) => ({
+                ...thread,
+                tone: statusTone[thread.status],
+                source: { label: thread.source, icon: sources[thread.source] },
+              }))}
+              empty="Nothing here right now"
+            />
+          </section>
+
+          <main className={cn("flex min-w-0 flex-1 flex-col bg-muted/40", !reading && "max-md:hidden")}>
+            <header className="flex h-13 shrink-0 items-center gap-1 border-b border-border/70 bg-background px-3">
+              <IconButton small label="Back to threads" className="md:hidden" onClick={() => setReading(false)}>
+                <ArrowLeft />
+              </IconButton>
+              <IconButton
+                small
+                label={wide ? "Show threads" : "Fill the window"}
+                pressed={wide}
+                className="max-md:hidden"
+                onClick={() => setWide(!wide)}
+              >
+                {wide ? <Minimize2 /> : <Maximize2 />}
+              </IconButton>
+              <span className="ml-auto" />
+              <IconButton small label={current.pinned ? "Unpin" : "Pin"} pressed={current.pinned} onClick={() => patch({ pinned: !current.pinned })}>
+                <Pin />
+              </IconButton>
+              <SwankButton size="sm" onClick={() => patch({ status: current.status === "Settled" ? "To answer" : "Settled" })}>
+                {current.status === "Settled" ? <RotateCcw /> : <Check />}
+                {current.status === "Settled" ? "Open again" : "Settle"}
+              </SwankButton>
+            </header>
+            <div className="min-h-0 flex-1 overflow-y-auto p-3 sm:p-4">
+              <div className="mx-auto max-w-3xl space-y-3">
+                <Panel>
+                  <header className="p-4 sm:p-5">
+                    <h2 className="text-base font-semibold tracking-[-0.02em]">{current.subject}</h2>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      {current.tags.map((tag) => (
+                        <Badge key={tag}>#{tag}</Badge>
+                      ))}
+                      <AvatarStack names={[...new Set(current.mails.map((mail) => mail.from))]} size="size-5 text-[8px]" />
+                      <span className="text-xs text-muted-foreground">
+                        {current.mails.length} {current.mails.length === 1 ? "message" : "messages"}
+                      </span>
+                    </div>
+                  </header>
+                  <div className="divide-y divide-border/70 border-t border-border/70">
+                    {current.mails.map((mail) => (
+                      <MailMessage
+                        key={mail.id}
+                        {...mail}
+                        onStar={() =>
+                          patch({ mails: current.mails.map((other) => (other.id === mail.id ? { ...other, starred: !other.starred } : other)) })
+                        }
+                        onReply={() => box.current?.focus()}
+                      />
+                    ))}
+                  </div>
+                </Panel>
+                <Panel className="focus-within:ring-foreground/25">
+                  <p className="px-4 pt-3 text-xs text-muted-foreground">
+                    Reply to {current.name} as {me.name}
+                  </p>
+                  <textarea
+                    ref={box}
+                    aria-label="Reply"
+                    rows={3}
+                    placeholder="Write a reply"
+                    value={reply}
+                    onChange={(event) => setReply(event.target.value)}
+                    onKeyDown={(event) => {
+                      if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) send()
+                    }}
+                    className="block w-full resize-none [field-sizing:content] bg-transparent px-4 py-2 leading-6 outline-none placeholder:text-muted-foreground"
+                  />
+                  <div className="flex items-center gap-1.5 p-2">
+                    <SwankButton
+                      variant="ghost"
+                      onClick={() =>
+                        setReply(
+                          `Hi ${current.name.split(" ")[0]},\n\nthanks for writing. ${
+                            mine.length
+                              ? `Already on my list: ${current.tasks
+                                  .filter((task) => mine.includes(task.id))
+                                  .map((task) => task.title.toLowerCase())
+                                  .join(", ")}.`
+                              : "You get a proper answer before this evening."
+                          }\n\nRosa`
+                        )
+                      }
+                    >
+                      <Sparkles />
+                      Draft for me
+                    </SwankButton>
+                    <IconButton label="Attach a file">
+                      <Paperclip />
+                    </IconButton>
+                    <SwankButton variant="primary" className="ml-auto" disabled={!reply.trim()} onClick={send}>
+                      Send
+                    </SwankButton>
+                  </div>
+                </Panel>
+                <div className="space-y-3 xl:hidden">
+                  <SummaryCard from={`${current.mails.length} messages`}>{current.summary[version % 2]}</SummaryCard>
+                  <Panel className="p-4">
+                    <TaskSuggestions
+                      tasks={current.tasks}
+                      added={added}
+                      onAdd={(ids) => setAdded([...added, ...ids])}
+                      onUndo={(id) => setAdded(added.filter((other) => other !== id))}
+                    />
+                  </Panel>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <aside aria-label="About this thread" className="hidden w-80 shrink-0 overflow-y-auto border-l border-border/70 xl:block">
+            <div className="flex items-center gap-3 border-b border-border/70 p-4">
+              <SwankAvatar name={current.name} className="size-10 text-sm" />
+              <div className="min-w-0 leading-[1.125rem]">
+                <h2 className="text-sm font-medium">{current.name}</h2>
+                <p className="truncate text-muted-foreground">
+                  {current.role}, {current.address}
+                </p>
+              </div>
+            </div>
+            <Disclosure title="At a glance" defaultOpen className="border-b border-border/70 px-4 py-2">
+              <dl className="space-y-2.5 pt-1 pb-2">
+                {(
+                  [
+                    [
+                      "Status",
+                      <Badge key="s" tone={statusTone[current.status]}>
+                        {current.status}
+                      </Badge>,
+                    ],
+                    ["Came in by", current.source],
+                    ["Latest", current.when],
+                    ["To-dos taken", mine.length],
+                  ] as [string, React.ReactNode][]
+                ).map(([term, value]) => (
+                  <div key={term} className="flex items-center justify-between">
+                    <dt className="text-muted-foreground">{term}</dt>
+                    <dd className="font-medium tabular-nums">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Disclosure>
+            <div className="space-y-5 p-4">
+              <SummaryCard
+                from={`${current.mails.length} ${current.mails.length === 1 ? "message" : "messages"}`}
+                onRefresh={() =>
+                  new Promise((done) =>
+                    setTimeout(() => {
+                      setVersion((old) => old + 1)
+                      done()
+                    }, 1200)
+                  )
+                }
+              >
+                {current.summary[version % 2]}
+              </SummaryCard>
+              <TaskSuggestions
+                tasks={current.tasks}
+                added={added}
+                onAdd={(ids) => setAdded([...added, ...ids])}
+                onUndo={(id) => setAdded(added.filter((other) => other !== id))}
+              />
+            </div>
+          </aside>
+        </>
+      )}
       <Toaster />
     </div>
   )

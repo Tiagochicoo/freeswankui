@@ -143,7 +143,7 @@
   "night-road": { "title": "Night Road", "description": "Head and tail lights left on film as cars follow the bends.", "category": "Backgrounds", "wide": true },
   "sales-analytics": { "title": "Sales Analytics", "description": "A sales dashboard with key figures, a revenue trend, sales by channel, top products and recent orders.", "category": "Analytics" },
   "marketing-analytics": { "title": "Marketing Analytics", "description": "A marketing dashboard with spend, channels, a funnel, campaigns and leads scored by fit.", "category": "Analytics" },
-  "stock-research": { "title": "Stock Research", "description": "A company record with a price chart, key numbers, results by quarter, news and notes.", "category": "Analytics" },
+  "stock-research": { "title": "Stock Research", "description": "Companies you follow, each with a price chart, key numbers, results by quarter, news and notes.", "category": "Analytics" },
   "social-overview": { "title": "Social Overview", "description": "Social accounts side by side, with reach, followers, the best posts and a schedule for new ones.", "category": "Analytics" },
   "audience-dashboard": { "title": "Audience Dashboard", "description": "Followers, reach, top posts, busy hours and countries, for every channel or just one.", "category": "Analytics" },
   "crypto-portfolio": { "title": "Crypto Portfolio", "description": "A coin portfolio with its value over time, a price chart per coin, a quick swap and recent activity.", "category": "Analytics" },

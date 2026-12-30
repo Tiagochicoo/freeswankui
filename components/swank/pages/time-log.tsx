@@ -132,7 +132,7 @@ export function TimeLog() {
           user={{ name: "Leela Varma", detail: "Designer" }}
         />
       }
-      title={<h1 className="text-sm font-medium">Time</h1>}
+      title={<h1 className="text-sm font-medium">{active}</h1>}
       actions={
         <>
           <span className="text-[13px] text-muted-foreground max-sm:hidden">December 28 to January 3</span>
@@ -140,195 +140,216 @@ export function TimeLog() {
         </>
       }
     >
-      <div className="h-full overflow-y-auto">
-        <div className="mx-auto max-w-5xl px-4 py-6 md:px-8">
-          <section aria-label="Timer" className="flex flex-wrap items-center gap-2 rounded-3xl bg-card p-2.5 shadow-sm ring-1 ring-border/80">
-            <input
-              aria-label="What are you working on?"
-              placeholder="What are you working on?"
-              value={what}
-              onChange={(event) => setWhat(event.target.value)}
-              onKeyDown={(event) => event.key === "Enter" && toggle()}
-              className="h-10 min-w-48 flex-1 rounded-xl bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
-            />
-            <MenuSelect
-              label="Client"
-              variant="ghost"
-              align="end"
-              value={client}
-              onValueChange={setClient}
-              options={clients.map((one) => ({ value: one.name, icon: <span className={cn("block size-2.5 rounded-full", one.bar)} /> }))}
-              icon={<span className={cn("block size-2.5 rounded-full", colorOf(client))} />}
-            />
-            <span
-              role="timer"
-              className={cn("w-22 text-center text-lg max-sm:ml-auto max-sm:pr-2 font-medium tabular-nums", !running && "text-muted-foreground")}
-            >
-              {digits}
-            </span>
-            <SwankButton variant="primary" onClick={toggle} className={cn("w-22 max-sm:w-full", running && "bg-red-600 text-white hover:bg-red-700")}>
-              {running ? <Square className="fill-current" /> : <Play className="fill-current" />}
-              {running ? "Stop" : "Start"}
-            </SwankButton>
-          </section>
-          <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_19rem]">
-            <div className="space-y-6 max-lg:order-last">
-              {week
-                .map((_, i) => today - i)
-                .filter((day) => day >= 0)
-                .map((day) => {
-                  const list = shown.filter((item) => item.day === day).toSorted((a, b) => b.start - a.start)
-                  return (
-                    list.length > 0 && (
-                      <section key={day} aria-label={week[day]}>
-                        <div className="mb-2 flex items-baseline justify-between px-1 text-[13px]">
-                          <h2 className="font-medium">{day === today ? "Today" : day === today - 1 ? "Yesterday" : week[day]}</h2>
-                          <span className="text-muted-foreground tabular-nums">{spell(sum(list))}</span>
-                        </div>
-                        <ul className="divide-y divide-border/60 rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70">
-                          {list.map((item) => (
-                            <li key={item.id} className="group flex min-h-13 items-center gap-3 px-3.5 py-2">
-                              <span aria-hidden className={cn("h-7 w-1 shrink-0 rounded-full", colorOf(item.client))} />
-                              <button
-                                type="button"
-                                onClick={() => setEditing(item)}
-                                className="min-w-0 flex-1 rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                              >
-                                <span className="block truncate font-medium">{item.what}</span>
-                                <span className="block truncate text-xs text-muted-foreground">{item.client}</span>
-                              </button>
-                              <span className="text-xs text-muted-foreground tabular-nums max-sm:hidden">
-                                {at(item.start)} to {at(item.start + item.minutes)}
-                              </span>
-                              <span className="w-14 text-right font-medium tabular-nums">{spell(item.minutes)}</span>
-                              <IconButton small label={`Go on with ${item.what}`} onClick={() => again(item)}>
-                                <Play />
-                              </IconButton>
-                            </li>
-                          ))}
-                        </ul>
-                      </section>
-                    )
-                  )
-                })}
-              {!shown.length && (
-                <EmptyState
-                  icon={<Timer />}
-                  title="No time for this client yet"
-                  action={<SwankButton onClick={() => setOnly(undefined)}>Show everyone</SwankButton>}
-                />
-              )}
-            </div>
-            <div className="space-y-4">
-              <section aria-label="This week" className="rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border/70">
-                <h2 className="text-[13px] text-muted-foreground">This week</h2>
-                <p className="mt-0.5 text-2xl font-semibold tracking-tight tabular-nums">{spell(total)}</p>
-                <p className="text-[13px] text-muted-foreground">
-                  {total < goal ? `${spell(goal - total)} until your ${goal / 60} hours` : "You reached your hours"}
-                </p>
-                <div aria-hidden className="mt-5 flex h-32 items-end gap-2">
-                  {week.map((name, day) => (
-                    <div key={name} className="flex h-full flex-1 flex-col justify-end gap-1.5">
-                      <div className="flex flex-col-reverse gap-px overflow-hidden rounded-md">
-                        {clients.map((one) => {
-                          const minutes =
-                            sum(entries.filter((item) => item.day === day && item.client === one.name)) +
-                            (day === today && one.name === client ? live : 0)
-                          return (
-                            minutes > 0 && (
-                              <span
-                                key={one.name}
-                                className={cn("w-full transition-opacity", one.bar, only && only !== one.name && "opacity-20")}
-                                style={{ height: (minutes / tallest) * 100 }}
-                              />
-                            )
-                          )
-                        })}
-                        {day > today && <span className="h-1 rounded-full bg-muted" />}
-                      </div>
-                      <span className={cn("text-center text-[11px] text-muted-foreground", day === today && "font-medium text-foreground")}>
-                        {name.slice(0, 1)}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-              <section aria-label="By client" className="rounded-2xl bg-card p-2 text-[13px] shadow-xs ring-1 ring-border/70">
-                {clients.map((one) => {
-                  const minutes = sum(entries.filter((item) => item.client === one.name)) + (one.name === client ? live : 0)
-                  return (
-                    <button
-                      key={one.name}
-                      type="button"
-                      aria-pressed={only === one.name}
-                      onClick={() => setOnly(only === one.name ? undefined : one.name)}
-                      className="block w-full rounded-xl px-2.5 py-2 text-left outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-muted"
-                    >
-                      <span className="flex justify-between">
-                        <span className="font-medium">{one.name}</span>
-                        <span className="text-muted-foreground tabular-nums">{spell(minutes)}</span>
-                      </span>
-                      <span className="mt-1.5 block h-1.5 rounded-full bg-foreground/6">
-                        <span className={cn("block h-full rounded-full", one.bar)} style={{ width: `${(minutes / total) * 100}%` }} />
-                      </span>
-                    </button>
-                  )
-                })}
-                <p className="flex justify-between border-t border-border/60 px-2.5 pt-3 pb-1.5">
-                  <span className="text-muted-foreground">To bill so far</span>
-                  <span className="font-medium tabular-nums">${Math.round(earned).toLocaleString("en-US")}</span>
-                </p>
-              </section>
-            </div>
-          </div>
+      {active !== "Time" ? (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<Timer />}
+            title={`${active} goes here`}
+            description="This screen shows your time. Put your own page behind this link."
+            action={
+              <SwankButton size="sm" onClick={() => setActive("Time")}>
+                Back to your time
+              </SwankButton>
+            }
+          />
         </div>
-      </div>
-      <Dialog
-        open={!!editing}
-        onOpenChange={(open) => !open && setEditing(undefined)}
-        title="Edit this entry"
-        footer={
-          editing && (
-            <>
-              <SwankButton variant="ghost" className="mr-auto" onClick={() => remove(editing)}>
-                Remove
-              </SwankButton>
-              <SwankButton onClick={() => setEditing(undefined)}>Cancel</SwankButton>
-              <SwankButton
-                variant="primary"
-                disabled={!editing.what.trim()}
-                onClick={() => {
-                  setEntries(entries.map((item) => (item.id === editing.id ? editing : item)))
-                  setEditing(undefined)
-                }}
-              >
-                Save
-              </SwankButton>
-            </>
-          )
-        }
-      >
-        {editing && (
-          <div className="space-y-4">
-            <TextField label="What it was" value={editing.what} onValueChange={(next) => setEditing({ ...editing, what: next })} />
-            <NumberInput
-              label="Minutes"
-              min={1}
-              max={720}
-              step={5}
-              value={editing.minutes}
-              onValueChange={(minutes) => setEditing({ ...editing, minutes })}
-            />
-            <MenuSelect
-              label="Client"
-              value={editing.client}
-              onValueChange={(next) => setEditing({ ...editing, client: next })}
-              options={clients.map((one) => one.name)}
-            />
-            <Switch row label="Goes on the bill" checked={editing.paid} onCheckedChange={(paid) => setEditing({ ...editing, paid })} />
+      ) : (
+        <>
+          <div className="h-full overflow-y-auto">
+            <div className="mx-auto max-w-5xl px-4 py-6 md:px-8">
+              <section aria-label="Timer" className="flex flex-wrap items-center gap-2 rounded-3xl bg-card p-2.5 shadow-sm ring-1 ring-border/80">
+                <input
+                  aria-label="What are you working on?"
+                  placeholder="What are you working on?"
+                  value={what}
+                  onChange={(event) => setWhat(event.target.value)}
+                  onKeyDown={(event) => event.key === "Enter" && toggle()}
+                  className="h-10 min-w-48 flex-1 rounded-xl bg-transparent px-3 text-sm outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                />
+                <MenuSelect
+                  label="Client"
+                  variant="ghost"
+                  align="end"
+                  value={client}
+                  onValueChange={setClient}
+                  options={clients.map((one) => ({ value: one.name, icon: <span className={cn("block size-2.5 rounded-full", one.bar)} /> }))}
+                  icon={<span className={cn("block size-2.5 rounded-full", colorOf(client))} />}
+                />
+                <span
+                  role="timer"
+                  className={cn("w-22 text-center text-lg max-sm:ml-auto max-sm:pr-2 font-medium tabular-nums", !running && "text-muted-foreground")}
+                >
+                  {digits}
+                </span>
+                <SwankButton
+                  variant="primary"
+                  onClick={toggle}
+                  className={cn("w-22 max-sm:w-full", running && "bg-red-600 text-white hover:bg-red-700")}
+                >
+                  {running ? <Square className="fill-current" /> : <Play className="fill-current" />}
+                  {running ? "Stop" : "Start"}
+                </SwankButton>
+              </section>
+              <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr_19rem]">
+                <div className="space-y-6 max-lg:order-last">
+                  {week
+                    .map((_, i) => today - i)
+                    .filter((day) => day >= 0)
+                    .map((day) => {
+                      const list = shown.filter((item) => item.day === day).toSorted((a, b) => b.start - a.start)
+                      return (
+                        list.length > 0 && (
+                          <section key={day} aria-label={week[day]}>
+                            <div className="mb-2 flex items-baseline justify-between px-1 text-[13px]">
+                              <h2 className="font-medium">{day === today ? "Today" : day === today - 1 ? "Yesterday" : week[day]}</h2>
+                              <span className="text-muted-foreground tabular-nums">{spell(sum(list))}</span>
+                            </div>
+                            <ul className="divide-y divide-border/60 rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70">
+                              {list.map((item) => (
+                                <li key={item.id} className="group flex min-h-13 items-center gap-3 px-3.5 py-2">
+                                  <span aria-hidden className={cn("h-7 w-1 shrink-0 rounded-full", colorOf(item.client))} />
+                                  <button
+                                    type="button"
+                                    onClick={() => setEditing(item)}
+                                    className="min-w-0 flex-1 rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                                  >
+                                    <span className="block truncate font-medium">{item.what}</span>
+                                    <span className="block truncate text-xs text-muted-foreground">{item.client}</span>
+                                  </button>
+                                  <span className="text-xs text-muted-foreground tabular-nums max-sm:hidden">
+                                    {at(item.start)} to {at(item.start + item.minutes)}
+                                  </span>
+                                  <span className="w-14 text-right font-medium tabular-nums">{spell(item.minutes)}</span>
+                                  <IconButton small label={`Go on with ${item.what}`} onClick={() => again(item)}>
+                                    <Play />
+                                  </IconButton>
+                                </li>
+                              ))}
+                            </ul>
+                          </section>
+                        )
+                      )
+                    })}
+                  {!shown.length && (
+                    <EmptyState
+                      icon={<Timer />}
+                      title="No time for this client yet"
+                      action={<SwankButton onClick={() => setOnly(undefined)}>Show everyone</SwankButton>}
+                    />
+                  )}
+                </div>
+                <div className="space-y-4">
+                  <section aria-label="This week" className="rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border/70">
+                    <h2 className="text-[13px] text-muted-foreground">This week</h2>
+                    <p className="mt-0.5 text-2xl font-semibold tracking-tight tabular-nums">{spell(total)}</p>
+                    <p className="text-[13px] text-muted-foreground">
+                      {total < goal ? `${spell(goal - total)} until your ${goal / 60} hours` : "You reached your hours"}
+                    </p>
+                    <div aria-hidden className="mt-5 flex h-32 items-end gap-2">
+                      {week.map((name, day) => (
+                        <div key={name} className="flex h-full flex-1 flex-col justify-end gap-1.5">
+                          <div className="flex flex-col-reverse gap-px overflow-hidden rounded-md">
+                            {clients.map((one) => {
+                              const minutes =
+                                sum(entries.filter((item) => item.day === day && item.client === one.name)) +
+                                (day === today && one.name === client ? live : 0)
+                              return (
+                                minutes > 0 && (
+                                  <span
+                                    key={one.name}
+                                    className={cn("w-full transition-opacity", one.bar, only && only !== one.name && "opacity-20")}
+                                    style={{ height: (minutes / tallest) * 100 }}
+                                  />
+                                )
+                              )
+                            })}
+                            {day > today && <span className="h-1 rounded-full bg-muted" />}
+                          </div>
+                          <span className={cn("text-center text-[11px] text-muted-foreground", day === today && "font-medium text-foreground")}>
+                            {name.slice(0, 1)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </section>
+                  <section aria-label="By client" className="rounded-2xl bg-card p-2 text-[13px] shadow-xs ring-1 ring-border/70">
+                    {clients.map((one) => {
+                      const minutes = sum(entries.filter((item) => item.client === one.name)) + (one.name === client ? live : 0)
+                      return (
+                        <button
+                          key={one.name}
+                          type="button"
+                          aria-pressed={only === one.name}
+                          onClick={() => setOnly(only === one.name ? undefined : one.name)}
+                          className="block w-full rounded-xl px-2.5 py-2 text-left outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-muted"
+                        >
+                          <span className="flex justify-between">
+                            <span className="font-medium">{one.name}</span>
+                            <span className="text-muted-foreground tabular-nums">{spell(minutes)}</span>
+                          </span>
+                          <span className="mt-1.5 block h-1.5 rounded-full bg-foreground/6">
+                            <span className={cn("block h-full rounded-full", one.bar)} style={{ width: `${(minutes / total) * 100}%` }} />
+                          </span>
+                        </button>
+                      )
+                    })}
+                    <p className="mt-2 flex justify-between border-t border-border/60 px-2.5 pt-3 pb-1.5">
+                      <span className="text-muted-foreground">To bill so far</span>
+                      <span className="font-medium tabular-nums">${Math.round(earned).toLocaleString("en-US")}</span>
+                    </p>
+                  </section>
+                </div>
+              </div>
+            </div>
           </div>
-        )}
-      </Dialog>
+          <Dialog
+            open={!!editing}
+            onOpenChange={(open) => !open && setEditing(undefined)}
+            title="Edit this entry"
+            footer={
+              editing && (
+                <>
+                  <SwankButton variant="ghost" className="mr-auto" onClick={() => remove(editing)}>
+                    Remove
+                  </SwankButton>
+                  <SwankButton onClick={() => setEditing(undefined)}>Cancel</SwankButton>
+                  <SwankButton
+                    variant="primary"
+                    disabled={!editing.what.trim()}
+                    onClick={() => {
+                      setEntries(entries.map((item) => (item.id === editing.id ? editing : item)))
+                      setEditing(undefined)
+                    }}
+                  >
+                    Save
+                  </SwankButton>
+                </>
+              )
+            }
+          >
+            {editing && (
+              <div className="space-y-4">
+                <TextField label="What it was" value={editing.what} onValueChange={(next) => setEditing({ ...editing, what: next })} />
+                <NumberInput
+                  label="Minutes"
+                  min={1}
+                  max={720}
+                  step={5}
+                  value={editing.minutes}
+                  onValueChange={(minutes) => setEditing({ ...editing, minutes })}
+                />
+                <MenuSelect
+                  label="Client"
+                  value={editing.client}
+                  onValueChange={(next) => setEditing({ ...editing, client: next })}
+                  options={clients.map((one) => one.name)}
+                />
+                <Switch row label="Goes on the bill" checked={editing.paid} onCheckedChange={(paid) => setEditing({ ...editing, paid })} />
+              </div>
+            )}
+          </Dialog>
+        </>
+      )}
       <Toaster />
     </AppShell>
   )

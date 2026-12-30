@@ -34,6 +34,7 @@ import {
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
 import { Badge, tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
+import { EmptyState } from "@/components/swank/empty-state"
 import { FlowCanvas, type FlowEdge, type FlowNode } from "@/components/swank/flow-canvas"
 import { IconButton } from "@/components/swank/icon-button"
 import { Popover } from "@/components/swank/popover"
@@ -129,15 +130,15 @@ const firstSteps = [
     "agent",
     "Read a file",
     "Read the order form",
-    "Company, items and delivery date",
+    "Items and delivery date",
     232,
     148,
     "Pull out the company name, each item with its amount, and the delivery date they ask for."
   ),
   step("c", "logic", "Condition", "Is it over $2,000?", "order.total > 2000", 232, 272),
-  step("d", "logic", "Approval", "Ask the sales lead", "Mina Okoye, within 4 hours", 56, 396),
+  step("d", "logic", "Approval", "Ask the sales lead", "Mina Okoye, in 4 hours", 56, 396),
   step("e", "action", "Add a row", "Add to the order book", "Orders, January", 408, 396),
-  step("f", "action", "Send email", "Confirm with the customer", "Uses the order template", 232, 520),
+  step("f", "action", "Send email", "Confirm the order", "Uses the order template", 232, 520),
 ]
 const firstEdges: FlowEdge[] = [
   { from: "a", to: "b", axis: "y" },
@@ -185,7 +186,9 @@ export function WorkflowBuilder() {
     if (level === undefined) return undefined
     const entry = steps.find((item) => item.id === id)!
     const at = levels.findIndex((list) => list.some((item) => item.id === id))
-    if (!entry.on) return "skipped"
+    // The order in the test run is over $2,000, so it never takes the other way.
+    const ways = edges.filter((edge) => edge.to === id)
+    if (!entry.on || (ways.length > 0 && at <= level && ways.every((edge) => edge.label === "No"))) return "skipped"
     return at < level ? "done" : at === level ? "running" : "waiting"
   }
   const patch = (id: string, change: Partial<Step>) => setSteps((old) => old.map((entry) => (entry.id === id ? { ...entry, ...change } : entry)))
@@ -262,7 +265,7 @@ export function WorkflowBuilder() {
           user={{ name: "Mina Okoye", detail: "Operations" }}
         />
       }
-      title={<Breadcrumb items={["Workflows", "New wholesale order"]} />}
+      title={<Breadcrumb items={active === "New wholesale order" ? ["Workflows", active] : [active]} />}
       actions={
         <>
           <Badge appearance="outline" tone={live ? "green" : "gray"} dot={live ? "live" : true} className="max-md:hidden">
@@ -289,191 +292,210 @@ export function WorkflowBuilder() {
         </>
       }
     >
-      <div className="flex h-full">
-        <aside aria-label="Steps to add" className="hidden w-52 shrink-0 flex-col border-r border-border/70 md:flex">
-          <div className="p-2">
-            <label className="flex h-8 items-center gap-2 rounded-lg bg-muted/60 px-2.5 focus-within:ring-2 focus-within:ring-ring">
-              <Search aria-hidden className="size-3.5 text-muted-foreground" />
-              <input
-                aria-label="Find a step"
-                placeholder="Find a step"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                className="min-w-0 flex-1 bg-transparent text-[13px] outline-none"
-              />
-            </label>
-          </div>
-          <div className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-4">{pick}</div>
-        </aside>
-        <div className="flex min-w-0 flex-1 flex-col">
-          <div className="relative min-h-0 flex-1">
-            <FlowCanvas
-              interactive
-              className="h-full"
-              label="Workflow"
-              width={680}
-              height={Math.max(620, ...steps.map((entry) => entry.y + 120))}
-              nodes={steps}
-              edges={edges.map((edge) => {
-                const [from, to] = [stateOf(edge.from), stateOf(edge.to)]
-                return {
-                  ...edge,
-                  live: from === "done" && to === "running",
-                  tone: from === "done" && (to === "done" || to === "running") ? "blue" : undefined,
-                  dashed: !steps.find((entry) => entry.id === edge.to)?.on,
-                }
-              })}
-              onMove={(id, x, y) => patch(id, { x, y })}
-              renderNode={(node) => (
-                <StepBox node={node} state={stateOf(node.id)} active={node.id === selected} onSelect={() => setSelected(node.id)} />
-              )}
-            />
-            <Popover
-              label="Add a step"
-              trigger={
-                <>
-                  <Plus />
-                  Add step
-                </>
-              }
-              triggerProps={{ className: "absolute top-3 left-3 md:hidden" }}
-              className="max-h-96 w-60 overflow-y-auto p-2"
-            >
-              {pick}
-            </Popover>
-          </div>
-          {log && (
-            <section aria-label="Test run" className="max-h-52 shrink-0 overflow-y-auto border-t border-border/70 bg-background text-[13px]">
-              <header className="sticky top-0 flex h-10 items-center gap-2 bg-background px-4">
-                <h2 className="font-medium">Test run</h2>
-                <span className="text-muted-foreground" role="status">
-                  {running
-                    ? `Step ${Math.min((level ?? 0) + 1, levels.length)} of ${levels.length}`
-                    : `Finished in ${(levels.length * 0.9).toFixed(1)}s`}
-                </span>
-                <IconButton
-                  small
-                  label="Close test run"
-                  className="ml-auto"
-                  onClick={() => {
-                    setLog(false)
-                    setLevel(undefined)
-                  }}
-                >
-                  <X />
-                </IconButton>
-              </header>
-              <ul className="px-2 pb-2">
-                {levels.flat().map((entry) => {
-                  const state = stateOf(entry.id)
-                  return (
-                    <li key={entry.id}>
-                      <button
-                        type="button"
-                        onClick={() => setSelected(entry.id)}
-                        className="flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring"
-                      >
-                        <StateMark state={state} />
-                        <span className={cn("font-medium", state === "waiting" && "text-muted-foreground")}>{entry.title}</span>
-                        <span className="truncate text-muted-foreground max-sm:hidden">
-                          {state === "done"
-                            ? (results[entry.type] ?? "Finished")
-                            : state === "skipped"
-                              ? "Turned off"
-                              : state === "running"
-                                ? "Working on it"
-                                : ""}
-                        </span>
-                        {state === "done" && (
-                          <span className="ml-auto text-xs text-muted-foreground tabular-nums">
-                            {(0.2 + (entry.title.length % 7) / 10).toFixed(1)}s
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  )
-                })}
-              </ul>
-            </section>
-          )}
-        </div>
-        {current && (
-          <aside
-            aria-label="Step settings"
-            className="absolute inset-y-0 right-0 z-30 flex w-72 flex-col border-l border-border/70 bg-background max-lg:top-13 max-lg:shadow-xl lg:static"
-          >
-            <header className="flex items-center gap-2.5 border-b border-border/70 p-4">
-              <span
-                aria-hidden
-                className={cn("flex size-8 items-center justify-center rounded-lg [&_svg]:size-4", tones[kinds[current.kind].tone].soft)}
-              >
-                {Icon && <Icon />}
-              </span>
-              <div className="min-w-0 flex-1">
-                <h2 className="truncate text-[13px] font-medium">{current.type}</h2>
-                <p className="text-xs text-muted-foreground">{kinds[current.kind].label}</p>
-              </div>
-              <IconButton small label="Close settings" onClick={() => setSelected(undefined)}>
-                <X />
-              </IconButton>
-            </header>
-            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
-              <TextField label="Name" value={current.title} onValueChange={(title) => patch(current.id, { title })} />
-              <TextField
-                label={current.type === "Condition" ? "Rule" : "Details"}
-                value={current.detail}
-                onValueChange={(detail) => patch(current.id, { detail })}
-                className={cn(current.type === "Condition" && "[&_input]:font-mono [&_input]:text-xs")}
-              />
-              {current.kind === "agent" && (
-                <TextArea
-                  label="Instructions"
-                  rows={5}
-                  value={current.note ?? ""}
-                  onValueChange={(note) => patch(current.id, { note })}
-                  hint="Plain words work best."
-                />
-              )}
-              <div className="space-y-4 border-t border-border/70 pt-4">
-                <Switch
-                  row
-                  label="Turned on"
-                  description="Runs skip this step when it is off."
-                  checked={current.on}
-                  onCheckedChange={(on) => patch(current.id, { on })}
-                />
-                {current.kind !== "trigger" && (
-                  <Switch
-                    row
-                    label="Try again on errors"
-                    description="Up to 3 times, a minute apart."
-                    checked={current.retry}
-                    onCheckedChange={(retry) => patch(current.id, { retry })}
-                  />
-                )}
-              </div>
-              <div className="border-t border-border/70 pt-4">
-                <h3 className="mb-2 text-[13px] font-medium">Gets</h3>
-                <div className="flex flex-wrap gap-1.5">
-                  {edges.some((edge) => edge.to === current.id) ? (
-                    edges
-                      .filter((edge) => edge.to === current.id)
-                      .map((edge) => <Badge key={edge.from}>{steps.find((entry) => entry.id === edge.from)?.title}</Badge>)
-                  ) : (
-                    <span className="text-[13px] text-muted-foreground">Nothing. This step starts the workflow.</span>
-                  )}
-                </div>
-              </div>
-            </div>
-            <footer className="border-t border-border/70 p-3">
-              <SwankButton variant="danger" className="w-full" onClick={() => remove(current.id)}>
-                <Trash2 />
-                Delete step
+      {active !== "New wholesale order" ? (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<Workflow />}
+            title={`${active} goes here`}
+            description="This screen shows the workflow. Put your own page behind this link."
+            action={
+              <SwankButton size="sm" onClick={() => setActive("New wholesale order")}>
+                Back to the workflow
               </SwankButton>
-            </footer>
-          </aside>
-        )}
-      </div>
+            }
+          />
+        </div>
+      ) : (
+        <>
+          <div className="flex h-full">
+            <aside aria-label="Steps to add" className="hidden w-52 shrink-0 flex-col border-r border-border/70 md:flex">
+              <div className="p-2">
+                <label className="flex h-8 items-center gap-2 rounded-lg bg-muted/60 px-2.5 focus-within:ring-2 focus-within:ring-ring">
+                  <Search aria-hidden className="size-3.5 text-muted-foreground" />
+                  <input
+                    aria-label="Find a step"
+                    placeholder="Find a step"
+                    value={query}
+                    onChange={(event) => setQuery(event.target.value)}
+                    className="min-w-0 flex-1 bg-transparent text-[13px] outline-none"
+                  />
+                </label>
+              </div>
+              <div className="min-h-0 flex-1 overflow-y-auto px-1.5 pb-4">{pick}</div>
+            </aside>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <div className="relative min-h-0 flex-1">
+                <FlowCanvas
+                  interactive
+                  className="h-full"
+                  label="Workflow"
+                  width={680}
+                  height={Math.max(620, ...steps.map((entry) => entry.y + 120))}
+                  nodes={steps}
+                  edges={edges.map((edge) => {
+                    const [from, to] = [stateOf(edge.from), stateOf(edge.to)]
+                    return {
+                      ...edge,
+                      live: from === "done" && to === "running",
+                      tone: from === "done" && (to === "done" || to === "running") ? "blue" : undefined,
+                      dashed: !steps.find((entry) => entry.id === edge.to)?.on,
+                    }
+                  })}
+                  onMove={(id, x, y) => patch(id, { x, y })}
+                  renderNode={(node) => (
+                    <StepBox node={node} state={stateOf(node.id)} active={node.id === selected} onSelect={() => setSelected(node.id)} />
+                  )}
+                />
+                <Popover
+                  label="Add a step"
+                  trigger={
+                    <>
+                      <Plus />
+                      Add step
+                    </>
+                  }
+                  triggerProps={{ className: "absolute top-3 left-3 md:hidden" }}
+                  className="max-h-96 w-60 overflow-y-auto p-2"
+                >
+                  {pick}
+                </Popover>
+              </div>
+              {log && (
+                <section aria-label="Test run" className="max-h-52 shrink-0 overflow-y-auto border-t border-border/70 bg-background text-[13px]">
+                  <header className="sticky top-0 flex h-10 items-center gap-2 bg-background px-4">
+                    <h2 className="font-medium">Test run</h2>
+                    <span className="text-muted-foreground" role="status">
+                      {running
+                        ? `Step ${Math.min((level ?? 0) + 1, levels.length)} of ${levels.length}`
+                        : `Finished in ${(levels.length * 0.9).toFixed(1)}s`}
+                    </span>
+                    <IconButton
+                      small
+                      label="Close test run"
+                      className="ml-auto"
+                      onClick={() => {
+                        setLog(false)
+                        setLevel(undefined)
+                      }}
+                    >
+                      <X />
+                    </IconButton>
+                  </header>
+                  <ul className="px-2 pb-2">
+                    {levels.flat().map((entry) => {
+                      const state = stateOf(entry.id)
+                      return (
+                        <li key={entry.id}>
+                          <button
+                            type="button"
+                            onClick={() => setSelected(entry.id)}
+                            className="flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <StateMark state={state} />
+                            <span className={cn("font-medium", state === "waiting" && "text-muted-foreground")}>{entry.title}</span>
+                            <span className="truncate text-muted-foreground max-sm:hidden">
+                              {state === "done"
+                                ? (results[entry.type] ?? "Finished")
+                                : state === "skipped"
+                                  ? entry.on
+                                    ? "Not needed for this order"
+                                    : "Turned off"
+                                  : state === "running"
+                                    ? "Working on it"
+                                    : ""}
+                            </span>
+                            {state === "done" && (
+                              <span className="ml-auto text-xs text-muted-foreground tabular-nums">
+                                {(0.2 + (entry.title.length % 7) / 10).toFixed(1)}s
+                              </span>
+                            )}
+                          </button>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </section>
+              )}
+            </div>
+            {current && (
+              <aside
+                aria-label="Step settings"
+                className="absolute inset-y-0 right-0 z-30 flex w-72 flex-col border-l border-border/70 bg-background max-lg:top-13 max-lg:shadow-xl lg:static"
+              >
+                <header className="flex items-center gap-2.5 border-b border-border/70 p-4">
+                  <span
+                    aria-hidden
+                    className={cn("flex size-8 items-center justify-center rounded-lg [&_svg]:size-4", tones[kinds[current.kind].tone].soft)}
+                  >
+                    {Icon && <Icon />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="truncate text-[13px] font-medium">{current.type}</h2>
+                    <p className="text-xs text-muted-foreground">{kinds[current.kind].label}</p>
+                  </div>
+                  <IconButton small label="Close settings" onClick={() => setSelected(undefined)}>
+                    <X />
+                  </IconButton>
+                </header>
+                <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
+                  <TextField label="Name" value={current.title} onValueChange={(title) => patch(current.id, { title })} />
+                  <TextField
+                    label={current.type === "Condition" ? "Rule" : "Details"}
+                    value={current.detail}
+                    onValueChange={(detail) => patch(current.id, { detail })}
+                    className={cn(current.type === "Condition" && "[&_input]:font-mono [&_input]:text-xs")}
+                  />
+                  {current.kind === "agent" && (
+                    <TextArea
+                      label="Instructions"
+                      rows={5}
+                      value={current.note ?? ""}
+                      onValueChange={(note) => patch(current.id, { note })}
+                      hint="Plain words work best."
+                    />
+                  )}
+                  <div className="space-y-4 border-t border-border/70 pt-4">
+                    <Switch
+                      row
+                      label="Turned on"
+                      description="Runs skip this step when it is off."
+                      checked={current.on}
+                      onCheckedChange={(on) => patch(current.id, { on })}
+                    />
+                    {current.kind !== "trigger" && (
+                      <Switch
+                        row
+                        label="Try again on errors"
+                        description="Up to 3 times, a minute apart."
+                        checked={current.retry}
+                        onCheckedChange={(retry) => patch(current.id, { retry })}
+                      />
+                    )}
+                  </div>
+                  <div className="border-t border-border/70 pt-4">
+                    <h3 className="mb-2 text-[13px] font-medium">Gets</h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {edges.some((edge) => edge.to === current.id) ? (
+                        edges
+                          .filter((edge) => edge.to === current.id)
+                          .map((edge) => <Badge key={edge.from}>{steps.find((entry) => entry.id === edge.from)?.title}</Badge>)
+                      ) : (
+                        <span className="text-[13px] text-muted-foreground">Nothing. This step starts the workflow.</span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+                <footer className="border-t border-border/70 p-3">
+                  <SwankButton variant="danger" className="w-full" onClick={() => remove(current.id)}>
+                    <Trash2 />
+                    Delete step
+                  </SwankButton>
+                </footer>
+              </aside>
+            )}
+          </div>
+        </>
+      )}
       <Toaster />
     </AppShell>
   )

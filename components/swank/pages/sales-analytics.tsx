@@ -18,6 +18,7 @@ import {
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
 import { SwankAvatar } from "@/components/swank/avatar"
 import { SwankButton } from "@/components/swank/button"
+import { EmptyState } from "@/components/swank/empty-state"
 import { LineChart } from "@/components/swank/line-chart"
 import { Panel, PanelHeader } from "@/components/swank/panel"
 import { RoundedPie } from "@/components/swank/rounded-pie"
@@ -125,107 +126,131 @@ export function SalesAnalytics() {
         </>
       }
     >
-      <div className="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
-        <div className="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h1 className="text-xl font-semibold tracking-[-0.02em]">Sales</h1>
-            <p className="text-[13px] text-muted-foreground">December was your best month so far.</p>
+      {active !== "Overview" ? (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<LayoutDashboard />}
+            title={`${active} goes here`}
+            description="This screen shows the overview. Put your own page behind this link."
+            action={
+              <SwankButton size="sm" onClick={() => setActive("Overview")}>
+                Back to the overview
+              </SwankButton>
+            }
+          />
+        </div>
+      ) : (
+        <>
+          <div className="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <div>
+                <h1 className="text-xl font-semibold tracking-[-0.02em]">Sales</h1>
+                <p className="text-[13px] text-muted-foreground">December was your best month so far.</p>
+              </div>
+              <SegmentedControl label="Range" options={["3M", "6M", "1Y"]} value={range} onValueChange={setRange} />
+            </div>
+            <StatGroup>
+              <StatCard
+                label="Revenue"
+                value={`$${(total * 1000).toLocaleString("en-US")}`}
+                change={growth}
+                comparison={compared}
+                trend={cut(revenue)}
+              />
+              <StatCard label="Orders" value={(total * 14).toLocaleString("en-US")} change={11.4} comparison={compared} trend={[4, 5, 5, 6, 8, 9]} />
+              <StatCard label="Average order" value="$71.43" change={3.2} comparison={compared} trend={[5, 5, 6, 6, 6, 7]} />
+              <StatCard label="Returns" value="2.1%" change={-0.6} comparison={compared} trend={[7, 6, 6, 5, 5, 4]} invert />
+            </StatGroup>
+            <div className="grid gap-4 lg:grid-cols-3">
+              <Panel className="lg:col-span-2">
+                <PanelHeader
+                  title="Revenue"
+                  description={range === "1Y" ? "This year against last year" : `The last ${count} months against the year before`}
+                />
+                <div className="px-4 pb-4">
+                  <LineChart
+                    legend
+                    height={294}
+                    title="Revenue by month"
+                    labels={cut(months)}
+                    format={(value) => `$${value}k`}
+                    series={[
+                      { label: "This year", values: cut(revenue) },
+                      { label: "Last year", values: cut(before), dashed: true, color: "var(--muted-foreground)" },
+                    ]}
+                  />
+                </div>
+              </Panel>
+              <Panel>
+                <PanelHeader title="By channel" description="Share of revenue" />
+                <div className="px-4 pb-5">
+                  <RoundedPie
+                    title="Total"
+                    format={(value) => `$${value}k`}
+                    slices={channels.map(([label], i) => ({ label, value: until(i + 1) - until(i) }))}
+                    className="gap-4"
+                  />
+                </div>
+              </Panel>
+            </div>
+            <div className="grid gap-4 lg:grid-cols-2">
+              <Panel>
+                <PanelHeader
+                  title="Top products"
+                  action={
+                    <SwankButton size="sm" variant="ghost" className="-my-1 -mr-2" onClick={() => setOpen({ ...open, products: !open.products })}>
+                      {open.products ? "Show less" : "View all"}
+                    </SwankButton>
+                  }
+                />
+                <ol className="space-y-3.5 px-4 pb-5 text-[13px]">
+                  {products.slice(0, open.products ? undefined : 5).map((p) => (
+                    <li key={p.name}>
+                      <div className="mb-1.5 flex justify-between">
+                        <span className="font-medium">{p.name}</span>
+                        <span className="tabular-nums">
+                          <span className="mr-3 text-muted-foreground">{p.sold.toLocaleString("en-US")} sold</span>$
+                          {p.revenue.toLocaleString("en-US")}
+                        </span>
+                      </div>
+                      <div aria-hidden className="h-1.5 rounded-full bg-foreground/8">
+                        <div className="h-full rounded-full bg-blue-600 dark:bg-blue-500" style={{ width: `${p.share}%` }} />
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </Panel>
+              <Panel>
+                <PanelHeader
+                  title="Recent orders"
+                  action={
+                    <SwankButton size="sm" variant="ghost" className="-my-1 -mr-2" onClick={() => setOpen({ ...open, orders: !open.orders })}>
+                      {open.orders ? "Show less" : "View all"}
+                    </SwankButton>
+                  }
+                />
+                <ul className="divide-y divide-border/70 border-t border-border/70 text-[13px]">
+                  {orders.slice(0, open.orders ? undefined : 5).map((o) => (
+                    <li key={o.id} className="flex items-center gap-3 px-4 py-2.5">
+                      <SwankAvatar name={o.who} />
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-medium">{o.who}</p>
+                        <p className="text-xs text-muted-foreground">
+                          Order {o.id}, {o.when}
+                        </p>
+                      </div>
+                      <Badge appearance="outline" tone={o.tone}>
+                        {o.state}
+                      </Badge>
+                      <span className="w-16 text-right font-medium tabular-nums">{money(o.total)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </Panel>
+            </div>
           </div>
-          <SegmentedControl label="Range" options={["3M", "6M", "1Y"]} value={range} onValueChange={setRange} />
-        </div>
-        <StatGroup>
-          <StatCard label="Revenue" value={`$${(total * 1000).toLocaleString("en-US")}`} change={growth} comparison={compared} trend={cut(revenue)} />
-          <StatCard label="Orders" value={(total * 14).toLocaleString("en-US")} change={11.4} comparison={compared} trend={[4, 5, 5, 6, 8, 9]} />
-          <StatCard label="Average order" value="$71.43" change={3.2} comparison={compared} trend={[5, 5, 6, 6, 6, 7]} />
-          <StatCard label="Returns" value="2.1%" change={-0.6} comparison={compared} trend={[7, 6, 6, 5, 5, 4]} invert />
-        </StatGroup>
-        <div className="grid gap-4 lg:grid-cols-3">
-          <Panel className="lg:col-span-2">
-            <PanelHeader
-              title="Revenue"
-              description={range === "1Y" ? "This year against last year" : `The last ${count} months against the year before`}
-            />
-            <div className="px-4 pb-4">
-              <LineChart
-                legend
-                height={294}
-                title="Revenue by month"
-                labels={cut(months)}
-                format={(value) => `$${value}k`}
-                series={[
-                  { label: "This year", values: cut(revenue) },
-                  { label: "Last year", values: cut(before), dashed: true, color: "var(--muted-foreground)" },
-                ]}
-              />
-            </div>
-          </Panel>
-          <Panel>
-            <PanelHeader title="By channel" description="Share of revenue" />
-            <div className="px-4 pb-5">
-              <RoundedPie
-                title="Total"
-                format={(value) => `$${value}k`}
-                slices={channels.map(([label], i) => ({ label, value: until(i + 1) - until(i) }))}
-                className="gap-4"
-              />
-            </div>
-          </Panel>
-        </div>
-        <div className="grid gap-4 lg:grid-cols-2">
-          <Panel>
-            <PanelHeader
-              title="Top products"
-              action={
-                <SwankButton size="sm" variant="ghost" className="-my-1 -mr-2" onClick={() => setOpen({ ...open, products: !open.products })}>
-                  {open.products ? "Show less" : "View all"}
-                </SwankButton>
-              }
-            />
-            <ol className="space-y-3.5 px-4 pb-5 text-[13px]">
-              {products.slice(0, open.products ? undefined : 5).map((p) => (
-                <li key={p.name}>
-                  <div className="mb-1.5 flex justify-between">
-                    <span className="font-medium">{p.name}</span>
-                    <span className="tabular-nums">
-                      <span className="mr-3 text-muted-foreground">{p.sold.toLocaleString("en-US")} sold</span>${p.revenue.toLocaleString("en-US")}
-                    </span>
-                  </div>
-                  <div aria-hidden className="h-1.5 rounded-full bg-foreground/8">
-                    <div className="h-full rounded-full bg-blue-600 dark:bg-blue-500" style={{ width: `${p.share}%` }} />
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </Panel>
-          <Panel>
-            <PanelHeader
-              title="Recent orders"
-              action={
-                <SwankButton size="sm" variant="ghost" className="-my-1 -mr-2" onClick={() => setOpen({ ...open, orders: !open.orders })}>
-                  {open.orders ? "Show less" : "View all"}
-                </SwankButton>
-              }
-            />
-            <ul className="divide-y divide-border/70 border-t border-border/70 text-[13px]">
-              {orders.slice(0, open.orders ? undefined : 5).map((o) => (
-                <li key={o.id} className="flex items-center gap-3 px-4 py-2.5">
-                  <SwankAvatar name={o.who} />
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{o.who}</p>
-                    <p className="text-xs text-muted-foreground">
-                      Order {o.id}, {o.when}
-                    </p>
-                  </div>
-                  <Badge appearance="outline" tone={o.tone}>
-                    {o.state}
-                  </Badge>
-                  <span className="w-16 text-right font-medium tabular-nums">{money(o.total)}</span>
-                </li>
-              ))}
-            </ul>
-          </Panel>
-        </div>
-      </div>
+        </>
+      )}
       <Toaster />
     </AppShell>
   )
