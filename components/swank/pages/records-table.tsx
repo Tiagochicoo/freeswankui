@@ -24,37 +24,37 @@ type Item = {
 const status = { Lead: "amber", Proposal: "blue", Won: "green", Lost: "gray" } as const
 const first: Item[] = [
   "Northfield Mill",
-  "Lumen Supply",
-  "Kestrel Air",
-  "Halcyon Spa",
-  "Brightwater",
-  "Orbit Cycles",
-  "Fernhill Farm",
-  "Quarry Stone",
-  "Juniper Inn",
-  "Bluefin Fish",
-  "Cobalt Paint",
-  "Atlas Maps",
+  "Gable and Finn",
+  "Sprocket Row",
+  "Mudlark Pottery",
+  "Tin Roof Radio",
+  "Velvet Pedal",
+  "Nine Acre Farm",
+  "Osk Masonry",
+  "Snowdrop Inn",
+  "Salt and Line",
+  "Otter Paints",
+  "Tram Maps",
 ].map((company, i) => ({
   id: String(i),
   company,
-  stage: ["Pilot", "Room to grow", "Evaluating"][i % 3],
+  stage: ["First order", "Regular", "Comparing"][i % 3],
   meeting: ["In 30 minutes", "Tomorrow", "In 3 days", "Next month", "None"][i % 5],
   days: [0, 1, 3, 30, 99][i % 5],
-  owner: ["Ana Beck", "Omar Haddad", "Mina Okoye"][i % 3],
+  owner: ["Ana Beck", "Idris Kaplan", "Mina Okoye"][i % 3],
   status: (["Lead", "Proposal", "Won", "Lost"] as const)[(i * 3) % 4],
   value: 18000 + ((i * 6421) % 120) * 1000,
 }))
 const views = {
-  "All records": () => true,
-  "High value": (item: Item) => item.value > 80000,
-  "Meeting soon": (item: Item) => item.days <= 3,
+  "Every shop": () => true,
+  "Over $80k": (item: Item) => item.value > 80000,
+  "Talking this week": (item: Item) => item.days <= 3,
   Won: (item: Item) => item.status === "Won",
 }
 
 export function RecordsTable() {
   const [items, setItems] = React.useState(first)
-  const [view, setView] = React.useState<keyof typeof views>("All records")
+  const [view, setView] = React.useState<keyof typeof views>("Every shop")
   const [selected, setSelected] = React.useState<Set<string>>(new Set())
   const [query, setQuery] = React.useState("")
   const rows = items.filter(views[view]).filter((item) => item.company.toLowerCase().includes(query.toLowerCase()))
@@ -73,9 +73,9 @@ export function RecordsTable() {
   return (
     <div className="min-h-dvh bg-background text-sm text-foreground">
       <header className="flex h-13 items-center gap-2 border-b border-border/70 px-4 sm:px-8">
-        <span className="text-[13px] text-muted-foreground">Partnerships</span>
+        <span className="text-[13px] text-muted-foreground">Wholesale</span>
         <span className="ml-auto">
-          <AvatarStack names={["Ana Beck", "Omar Haddad", "Mina Okoye"]} />
+          <AvatarStack names={["Ana Beck", "Idris Kaplan", "Mina Okoye"]} />
         </span>
         <SwankButton size="sm" onClick={download}>
           <Download />
@@ -86,7 +86,7 @@ export function RecordsTable() {
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-8">
         <h1 className="flex items-center gap-3 text-2xl font-semibold tracking-[-0.02em]">
           <Handshake aria-hidden className="size-6 text-muted-foreground" />
-          Growth partners
+          Shops we supply
         </h1>
         <div className="mt-6 mb-3 flex flex-wrap items-center gap-3">
           <SegmentedControl label="View" options={Object.keys(views) as (keyof typeof views)[]} value={view} onValueChange={setView} />

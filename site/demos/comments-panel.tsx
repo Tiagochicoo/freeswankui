@@ -13,12 +13,12 @@ export default function Demo() {
     },
     {
       id: "2",
-      author: "Quill",
+      author: "Nib",
       agent: true,
       time: "1h",
       body: "I suggested three shorter versions in the doc. @Ana the second one is closest to your brief.",
     },
-    { id: "3", author: "Omar Haddad", time: "Mon", resolved: true, body: "Link in the footer was broken." },
+    { id: "3", author: "Idris Kaplan", time: "Mon", resolved: true, body: "Link in the footer was broken." },
   ])
   return (
     <CommentsPanel

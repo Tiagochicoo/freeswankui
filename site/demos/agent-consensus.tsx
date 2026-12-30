@@ -10,10 +10,10 @@ export default function Demo() {
       question="Which mill should we pick?"
       answers={["Cedar Mill", "River Mill", "Hill Farm"]}
       voters={[
-        { agent: "Scout", votes: ["Cedar Mill"], why: "Cedar Mill delivers every Monday." },
+        { agent: "Finch", votes: ["Cedar Mill"], why: "Cedar Mill delivers every Monday." },
         { agent: "Tally", votes: ["Hill Farm", "Hill Farm", "Cedar Mill"], why: "Hill Farm is the closest one." },
-        { agent: "Quill", votes: ["River Mill", "Cedar Mill"], why: "River Mill has the best reviews." },
-        { agent: "Ledger", votes: ["River Mill"], why: "River Mill is 8% cheaper if you order early." },
+        { agent: "Nib", votes: ["River Mill", "Cedar Mill"], why: "River Mill has the best reviews." },
+        { agent: "Penny", votes: ["River Mill"], why: "River Mill is 8% cheaper if you order early." },
       ]}
     />
   )

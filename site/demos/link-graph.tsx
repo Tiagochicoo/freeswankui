@@ -1,7 +1,7 @@
 import { type GraphNode, LinkGraph } from "@/components/swank/link-graph"
 
 const nodes: GraphNode[] = [
-  { id: "home", label: "harbor.example", weight: 2 },
+  { id: "home", label: "fernway.example", weight: 2 },
   { id: "blog", label: "/blog", weight: 1.3, color: "var(--color-violet-500)" },
   { id: "docs", label: "/docs", weight: 1.3, color: "var(--color-violet-500)" },
   { id: "pricing", label: "/pricing", color: "var(--color-violet-500)" },

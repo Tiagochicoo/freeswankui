@@ -11,10 +11,10 @@ const start = [
     y: 30,
     tilt: 1.5,
     color: "pink",
-    author: "Kenji",
+    author: "Ryo",
     text: "Six of nine never opened the second step, so put the first task on the home screen",
   },
-  { id: "c", x: 414, y: 56, tilt: -1, color: "blue", author: "Priya", text: "Try a sample project instead of an empty one" },
+  { id: "c", x: 414, y: 56, tilt: -1, color: "blue", author: "Leela", text: "Try a sample project instead of an empty one" },
 ] satisfies { id: string; x: number; y: number; tilt: number; color: NoteColor; author: string; text: string }[]
 export default function Demo() {
   const [notes, setNotes] = React.useState(start)

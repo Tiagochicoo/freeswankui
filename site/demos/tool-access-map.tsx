@@ -6,7 +6,7 @@ export default function Demo() {
   return (
     <ToolAccessMap
       className="max-w-xs"
-      agent="Scout"
+      agent="Finch"
       tools={[
         {
           id: "1",

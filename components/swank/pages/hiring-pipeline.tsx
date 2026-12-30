@@ -56,21 +56,21 @@ const first: Person[] = [
   row(1, "applied", "Sofia Marino", 0, "Lisbon", 0, 1, "Website", ["Figma", "Research"]),
   row(2, "applied", "Noah Clarke", 1, "Leeds", 0, 2, "Job board", ["React", "Accessibility"]),
   row(3, "applied", "Aiko Sato", 2, "Remote", 0, 3, "Referral", ["Writing", "Coaching"]),
-  row(4, "screen", "Elias Berg", 1, "Oslo", 4, 4, "Referral", ["TypeScript", "Animation"], {
-    interviews: [{ title: "First call", with: "Kenji Mori", when: "Today, 14:00" }],
+  row(4, "screen", "Anton Berg", 1, "Oslo", 4, 4, "Referral", ["TypeScript", "Animation"], {
+    interviews: [{ title: "First call", with: "Ryo Tanabe", when: "Today, 14:00" }],
   }),
   row(5, "screen", "Maya Cohen", 0, "Berlin", 3, 5, "Website", ["Prototyping"], {
-    interviews: [{ title: "First call", with: "Priya Nair", when: "Tomorrow, 10:00" }],
+    interviews: [{ title: "First call", with: "Leela Varma", when: "Tomorrow, 10:00" }],
   }),
   row(6, "task", "Diego Ramos", 0, "Madrid", 5, 9, "Referral", ["Systems", "Figma", "Motion"], {
-    notes: [{ who: "Priya Nair", text: "Best portfolio so far. Asked sharp questions about how we ship." }],
+    notes: [{ who: "Leela Varma", text: "Best portfolio so far. Asked sharp questions about how we ship." }],
     interviews: [
-      { title: "First call", with: "Priya Nair", when: "December 21", result: "Yes" },
+      { title: "First call", with: "Leela Varma", when: "December 21", result: "Yes" },
       { title: "Work sample review", with: "Ana Beck", when: "January 4, 11:00" },
     ],
   }),
-  row(7, "task", "Hana Kim", 1, "Seoul", 4, 8, "Job board", ["React", "Testing"], {
-    interviews: [{ title: "First call", with: "Kenji Mori", when: "December 20", result: "Yes" }],
+  row(7, "task", "Yuna Kim", 1, "Seoul", 4, 8, "Job board", ["React", "Testing"], {
+    interviews: [{ title: "First call", with: "Ryo Tanabe", when: "December 20", result: "Yes" }],
   }),
   row(8, "team", "Leo Dubois", 2, "Lyon", 4, 14, "Website", ["Support", "Spanish"], {
     interviews: [
@@ -80,7 +80,7 @@ const first: Person[] = [
   }),
   row(9, "offer", "Amara Diallo", 1, "Paris", 5, 21, "Referral", ["React", "Leadership"], {
     interviews: [{ title: "Team day", with: "Everyone", when: "December 22", result: "Yes" }],
-    notes: [{ who: "Kenji Mori", text: "Everyone said yes. Can start on February 1." }],
+    notes: [{ who: "Ryo Tanabe", text: "Everyone said yes. Can start on February 1." }],
   }),
 ]
 const sections: NavSection[] = [
@@ -121,7 +121,7 @@ export function HiringPipeline() {
           sections={sections}
           active={active}
           onSelect={setActive}
-          user={{ name: "Priya Nair", detail: "Hiring lead" }}
+          user={{ name: "Leela Varma", detail: "Hiring lead" }}
         />
       }
       title={<Breadcrumb items={["Hiring", active]} />}
@@ -282,7 +282,7 @@ export function HiringPipeline() {
                       className="w-full"
                       onClick={() =>
                         patch(current.id, {
-                          interviews: [...current.interviews, { title: stages[at].title, with: "Priya Nair", when: "Tomorrow, 15:00" }],
+                          interviews: [...current.interviews, { title: stages[at].title, with: "Leela Varma", when: "Tomorrow, 15:00" }],
                         })
                       }
                     >
@@ -302,7 +302,7 @@ export function HiringPipeline() {
                       </div>
                     </div>
                   ))}
-                  <NoteBox key={current.id} onAdd={(text) => patch(current.id, { notes: [...current.notes, { who: "Priya Nair", text }] })} />
+                  <NoteBox key={current.id} onAdd={(text) => patch(current.id, { notes: [...current.notes, { who: "Leela Varma", text }] })} />
                 </div>
               )}
             </div>

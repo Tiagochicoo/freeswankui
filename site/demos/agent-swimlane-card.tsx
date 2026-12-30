@@ -14,14 +14,14 @@ export default function Demo() {
       ]}
       lanes={[
         {
-          agent: "Beacon",
+          agent: "Wick",
           bars: [
             { id: "a", start: 0, end: 14, label: "Plan" },
             { id: "d", start: 60, end: 70, live: true },
           ],
         },
-        { agent: "Scout", bars: [{ id: "b", start: 17, end: 38, label: "Compare", tone: "violet" }] },
-        { agent: "Ledger", bars: [{ id: "c", start: 41, end: 57, label: "Budget", tone: "green" }] },
+        { agent: "Finch", bars: [{ id: "b", start: 17, end: 38, label: "Compare", tone: "violet" }] },
+        { agent: "Penny", bars: [{ id: "c", start: 41, end: 57, label: "Budget", tone: "green" }] },
       ]}
     />
   )

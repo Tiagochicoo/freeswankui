@@ -6,7 +6,7 @@ export default function Demo() {
       {[
         ["What does it cost?", "Nothing. Every piece is free and open source."],
         ["Can I change the code?", "Yes. The files land in your project and are yours to edit."],
-        ["Does it work in dark mode?", "Yes, every piece follows your theme."],
+        ["Does it work in dark mode?", "It does. The colors come from your own theme, so both modes match your app."],
       ].map(([title, text], i) => (
         <Disclosure key={title} title={<span className="font-medium">{title}</span>} defaultOpen={i === 0}>
           <p className="pb-3 pl-5.5 leading-5 text-muted-foreground">{text}</p>

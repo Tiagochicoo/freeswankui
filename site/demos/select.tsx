@@ -14,7 +14,7 @@ export default function Demo() {
       onValueChange={setValue}
       options={[
         { value: "me", label: "Only you", description: "Private draft", icon: <Lock /> },
-        { value: "team", label: "Your team", description: "Everyone in Harbor Studio", icon: <Users /> },
+        { value: "team", label: "Your team", description: "Everyone in Studio Mosswood", icon: <Users /> },
         { value: "web", label: "Anyone with the link", description: "No sign-in needed", icon: <Globe /> },
       ]}
     />

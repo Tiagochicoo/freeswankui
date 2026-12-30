@@ -16,8 +16,8 @@ export default function Demo() {
           reached: true,
           milestone: "Facts are clear",
           tasks: [
-            { id: "a", label: "Read the message", who: "Relay", state: "done" },
-            { id: "b", label: "Look at the photos", who: "Scout", state: "done" },
+            { id: "a", label: "Read the message", who: "Baton", state: "done" },
+            { id: "b", label: "Look at the photos", who: "Finch", state: "done" },
           ],
         },
         {
@@ -25,7 +25,7 @@ export default function Demo() {
           title: "Decide",
           milestone: "Offer is approved",
           tasks: [
-            { id: "c", label: "Suggest an offer", who: "Ledger", state: "active" },
+            { id: "c", label: "Suggest an offer", who: "Penny", state: "active" },
             { id: "d", label: "Call the customer", who: "Mina Okoye", person: true, state: added ? "active" : "optional" },
             { id: "e", label: "Approve the offer", who: "Mina Okoye", person: true, state: "locked", after: "an offer is ready" },
           ],
@@ -35,8 +35,8 @@ export default function Demo() {
           title: "Fix it",
           milestone: "Tom is happy",
           tasks: [
-            { id: "f", label: "Send a new apron", who: "Relay", state: "locked", after: "the offer is approved" },
-            { id: "g", label: "Write to the carrier", who: "Quill", state: "locked", after: "photos are attached" },
+            { id: "f", label: "Send a new apron", who: "Baton", state: "locked", after: "the offer is approved" },
+            { id: "g", label: "Write to the carrier", who: "Nib", state: "locked", after: "photos are attached" },
           ],
         },
       ]}

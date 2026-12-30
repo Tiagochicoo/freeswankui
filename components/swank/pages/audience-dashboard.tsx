@@ -56,7 +56,7 @@ export function AudienceDashboard() {
           sections={sections}
           active={active}
           onSelect={setActive}
-          user={{ name: "Kenji Mori", detail: "Editor" }}
+          user={{ name: "Ryo Tanabe", detail: "Editor" }}
         />
       }
       title={<Breadcrumb items={["Signalhouse", active]} />}

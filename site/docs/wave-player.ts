@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { WavePlayer } from "@/components/swank/wave-player"
 
-<WavePlayer src="/interview.mp3" title="Interview" by="Ines" />`,
+<WavePlayer src="/interview.mp3" title="Interview" by="Carla" />`,
   api: [
     {
       component: "WavePlayer",

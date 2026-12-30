@@ -6,7 +6,7 @@ export default function Demo() {
       className="max-w-3xl"
       folders={[
         {
-          agent: "Scout",
+          agent: "Finch",
           files: [
             { id: "1", name: "search.web", sent: "flour mills near Porto", got: "9 mills found" },
             { id: "2", name: "open.page", sent: "cedarmill.example/prices", got: "25 kg for $31\n50 kg for $58" },
@@ -21,7 +21,7 @@ export default function Demo() {
             { id: "6", name: "run.sum", sent: "price * bags", got: "$2,418" },
           ],
         },
-        { agent: "Quill", files: [{ id: "7", name: "write.doc", sent: "Supplier summary", got: "1 page" }] },
+        { agent: "Nib", files: [{ id: "7", name: "write.doc", sent: "Supplier summary", got: "1 page" }] },
       ]}
     />
   )

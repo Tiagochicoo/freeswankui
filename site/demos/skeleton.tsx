@@ -24,7 +24,7 @@ export default function Demo() {
         {row(
           <SwankAvatar name="Mina Okoye" className="size-9 text-xs" />,
           <p className="h-4 leading-4 font-medium">Mina Okoye</p>,
-          <p className="h-4 leading-4 text-muted-foreground">Owner, Harbor Studio</p>
+          <p className="h-4 leading-4 text-muted-foreground">Owner, Paperkite</p>
         )}
       </Loading>
       <SwankButton size="sm" onClick={() => setLoading(!loading)}>

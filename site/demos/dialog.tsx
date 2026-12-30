@@ -18,7 +18,7 @@ export default function Demo() {
         open={invite}
         onOpenChange={setInvite}
         title="Invite people"
-        description="They get an email with a link to join."
+        description="We will email each person an invitation."
         footer={
           <SwankButton variant="primary" onClick={() => setInvite(false)}>
             Send invite

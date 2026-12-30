@@ -13,8 +13,8 @@ export default function Demo() {
       className="max-w-xs"
       title="In progress"
       tasks={[
-        ["Scout", "Compare suppliers"],
-        ["Quill", "Spring newsletter"],
+        ["Finch", "Compare suppliers"],
+        ["Nib", "Spring newsletter"],
         ["Tally", "Match payments"],
       ].map(([agent, title], i) => ({ id: agent, agent, title, working: true, log: logs[i][(step + i) % 4] }))}
     />

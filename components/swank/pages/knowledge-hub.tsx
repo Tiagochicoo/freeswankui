@@ -37,14 +37,14 @@ type Source = {
   agents: string[]
 }
 const first: Source[] = [
-  { name: "Autumn catalogue.pdf", kind: "Files", size: "2.4 MB", pages: 64, state: "Ready", when: "3 days ago", agents: ["Scout", "Relay"] },
-  { name: "Price list.xlsx", kind: "Files", size: "862 KB", pages: 12, state: "Ready", when: "5 days ago", agents: ["Scout"] },
-  { name: "Returns policy.docx", kind: "Files", size: "94 KB", pages: 4, state: "Reading", when: "Just now", agents: ["Relay", "Quill", "Tally"] },
+  { name: "Autumn catalogue.pdf", kind: "Files", size: "2.4 MB", pages: 64, state: "Ready", when: "3 days ago", agents: ["Finch", "Baton"] },
+  { name: "Price list.xlsx", kind: "Files", size: "862 KB", pages: 12, state: "Ready", when: "5 days ago", agents: ["Finch"] },
+  { name: "Returns policy.docx", kind: "Files", size: "94 KB", pages: 4, state: "Reading", when: "Just now", agents: ["Baton", "Nib", "Tally"] },
   { name: "Old warranty scan.pdf", kind: "Files", size: "11 MB", pages: 0, state: "Failed", when: "Yesterday", agents: [] },
-  { name: "tidewater.example/help", kind: "Web pages", size: "38 pages", pages: 38, state: "Ready", when: "Today", agents: ["Relay"] },
-  { name: "tidewater.example/care", kind: "Web pages", size: "9 pages", pages: 9, state: "Ready", when: "Today", agents: ["Relay", "Scout"] },
-  { name: "Do you ship to Norway?", kind: "Answers", size: "1 answer", pages: 1, state: "Ready", when: "Dec 20", agents: ["Relay"] },
-  { name: "How do I wash linen?", kind: "Answers", size: "1 answer", pages: 1, state: "Ready", when: "Dec 18", agents: ["Relay", "Quill"] },
+  { name: "tidewater.example/help", kind: "Web pages", size: "38 pages", pages: 38, state: "Ready", when: "Today", agents: ["Baton"] },
+  { name: "tidewater.example/care", kind: "Web pages", size: "9 pages", pages: 9, state: "Ready", when: "Today", agents: ["Baton", "Finch"] },
+  { name: "Do you ship to Norway?", kind: "Answers", size: "1 answer", pages: 1, state: "Ready", when: "Dec 20", agents: ["Baton"] },
+  { name: "How do I wash linen?", kind: "Answers", size: "1 answer", pages: 1, state: "Ready", when: "Dec 18", agents: ["Baton", "Nib"] },
 ]
 const tone = { Ready: "success", Reading: "info", Failed: "danger" } as const
 

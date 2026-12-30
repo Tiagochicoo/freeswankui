@@ -153,7 +153,7 @@ const first: Thread[] = [
   },
   single(
     "3",
-    "Hollis Wade",
+    "Dexter Wade",
     "School visits",
     "Class of 28, two in wheelchairs",
     "7:15",

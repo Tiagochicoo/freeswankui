@@ -28,16 +28,16 @@ const names = [
   "Julia Stone",
   "Tom Reed",
   "Ana Beck",
-  "Kenji Mori",
-  "Priya Nair",
-  "Omar Haddad",
-  "Ines Duarte",
+  "Ryo Tanabe",
+  "Leela Varma",
+  "Idris Kaplan",
+  "Carla Pinto",
   "Marco Silva",
   "Lena Fox",
   "Noah Berg",
   "Aisha Bello",
   "Leo Marsh",
-  "Sara Lind",
+  "Britt Nyholm",
   "Hugo Vega",
   "Maya Cole",
   "Ivan Petrov",
@@ -48,16 +48,16 @@ const companies = [
   "Northfield Mill",
   "Reed and Sons",
   "Studio Beck",
-  "Mori Ceramics",
+  "Tanabe Ceramics",
   "Lantern Labs",
   "Cedar Works",
-  "Harbor Bakery",
+  "Plum Lane Bakery",
   "Silva Olive",
   "Fox Freight",
   "Bergline",
   "Bello Textiles",
   "Marsh Dairy",
-  "Lind Glass",
+  "Nyholm Glass",
   "Vega Foods",
   "Cole Paper",
   "Petrov Steel",
@@ -117,7 +117,7 @@ export function PartnerCrm() {
       title={<Breadcrumb items={["Data", "Partners"]} />}
       actions={
         <>
-          <AvatarStack names={["Lena Fox", "Tom Reed", "Ana Beck", "Omar Haddad"]} className="mr-1 max-sm:hidden" />
+          <AvatarStack names={["Lena Fox", "Tom Reed", "Ana Beck", "Idris Kaplan"]} className="mr-1 max-sm:hidden" />
           <SwankButton size="sm" variant="primary">
             <Plus />
             Add partner

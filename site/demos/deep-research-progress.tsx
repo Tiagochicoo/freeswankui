@@ -11,7 +11,7 @@ export default function Demo() {
         { title: "Foot traffic near the station", site: "Tram Maps", section: 0 },
         { title: "What bread costs in Porto", site: "Price Watch", section: 1 },
         { title: "Baker wages in the north", site: "Labor Desk", section: 2 },
-        { title: "Loans for small shops", site: "Harbor Bank", section: 2 },
+        { title: "Loans for small shops", site: "Elm Credit Union", section: 2 },
       ]}
       sections={[
         { title: "Location", text: "Streets near the station see 9,000 people a day. Rent there is 20% lower than in Lisbon." },

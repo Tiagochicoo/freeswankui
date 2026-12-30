@@ -16,7 +16,7 @@ export default function Demo() {
   return (
     <AgentWorkbench
       className="max-w-3xl"
-      agent="Scout"
+      agent="Finch"
       person="Mina Okoye"
       task="Find cheaper flour"
       doing={doing}

@@ -6,7 +6,7 @@ export default function Demo() {
   return (
     <ContextRelay
       className="max-w-4xl"
-      agent="Scout"
+      agent="Finch"
       at={(tick % 12) + 0}
       legs={[
         { id: "1", tasks: ["Read 40 reviews", "Group them by topic", "Find the common ones"], note: "3 topics found, 60 reviews left" },

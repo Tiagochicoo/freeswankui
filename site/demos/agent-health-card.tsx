@@ -6,8 +6,8 @@ export default function Demo() {
     <AgentHealthCard
       className="w-full max-w-sm"
       agents={[
-        { name: "Scout", response: "1.2s", slots: slots({ 6: 94 }) },
-        { name: "Relay", response: "0.8s", slots: slots({ 14: 40, 15: 62, 16: 91 }) },
+        { name: "Finch", response: "1.2s", slots: slots({ 6: 94 }) },
+        { name: "Baton", response: "0.8s", slots: slots({ 14: 40, 15: 62, 16: 91 }) },
         { name: "Tally", response: "2.4s", slots: slots({ 20: 96 }) },
       ]}
     />

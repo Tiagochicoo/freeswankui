@@ -67,7 +67,7 @@ export function CryptoPortfolio() {
           sections={sections}
           active={active}
           onSelect={setActive}
-          user={{ name: "Omar Haddad", detail: "Sample data" }}
+          user={{ name: "Idris Kaplan", detail: "Sample data" }}
         />
       }
       title={<Breadcrumb items={["Coinkeep", active]} />}

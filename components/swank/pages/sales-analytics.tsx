@@ -63,9 +63,9 @@ const products = [
 ]
 const orders = [
   { id: "4821", who: "Julia Stone", total: 64, state: "Paid", tone: "success", when: "4 min ago" },
-  { id: "4820", who: "Omar Haddad", total: 212.5, state: "Packed", tone: "info", when: "18 min ago" },
-  { id: "4819", who: "Kenji Mori", total: 38, state: "Refunded", tone: "neutral", when: "1 h ago" },
-  { id: "4818", who: "Priya Nair", total: 149, state: "Paid", tone: "success", when: "2 h ago" },
+  { id: "4820", who: "Idris Kaplan", total: 212.5, state: "Packed", tone: "info", when: "18 min ago" },
+  { id: "4819", who: "Ryo Tanabe", total: 38, state: "Refunded", tone: "neutral", when: "1 h ago" },
+  { id: "4818", who: "Leela Varma", total: 149, state: "Paid", tone: "success", when: "2 h ago" },
   { id: "4817", who: "Tom Reed", total: 86.4, state: "Late", tone: "warning", when: "Yesterday" },
 ] as const
 const money = (value: number) => value.toLocaleString("en-US", { style: "currency", currency: "USD" })

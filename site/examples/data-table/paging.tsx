@@ -2,7 +2,7 @@ import * as React from "react"
 
 import { DataTable } from "@/components/swank/data-table"
 
-const rows = Array.from({ length: 34 }, (_, i) => ({ id: `INV-${1034 - i}`, customer: ["Ana Beck", "Omar Haddad", "Julia Stone"][i % 3], total: 40 + ((i * 37) % 160) }))
+const rows = Array.from({ length: 34 }, (_, i) => ({ id: `INV-${1034 - i}`, customer: ["Ana Beck", "Idris Kaplan", "Julia Stone"][i % 3], total: 40 + ((i * 37) % 160) }))
 
 export default function Example() {
   const [selected, setSelected] = React.useState<Set<string>>(new Set())

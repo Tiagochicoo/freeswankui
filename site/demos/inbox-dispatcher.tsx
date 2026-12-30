@@ -16,7 +16,7 @@ export default function Demo() {
   return (
     <InboxDispatcher
       className="max-w-3xl"
-      dispatcher="Relay"
+      dispatcher="Baton"
       waiting={12 - (at % 5)}
       item={{ id: String(at), from, text, kind }}
       team={tick % 2 ? `t${team}` : undefined}

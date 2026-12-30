@@ -6,14 +6,14 @@ export default function Demo() {
       className="max-w-3xl"
       end={50}
       handoffs={[
-        ["Beacon", "Scout", 8],
-        ["Beacon", "Quill", 8],
-        ["Scout", "Quill", 26],
-        ["Quill", "Beacon", 40],
+        ["Wick", "Finch", 8],
+        ["Wick", "Nib", 8],
+        ["Finch", "Nib", 26],
+        ["Nib", "Wick", 40],
       ]}
       rows={[
         {
-          agent: "Beacon",
+          agent: "Wick",
           signal: [
             { at: 0, level: "think", label: "Plan" },
             { at: 8, level: "idle" },
@@ -21,7 +21,7 @@ export default function Demo() {
           ],
         },
         {
-          agent: "Scout",
+          agent: "Finch",
           signal: [
             { at: 0, level: "idle" },
             { at: 8, level: "think" },
@@ -31,7 +31,7 @@ export default function Demo() {
           ],
         },
         {
-          agent: "Quill",
+          agent: "Nib",
           signal: [
             { at: 0, level: "idle" },
             { at: 8, level: "think", label: "Outline" },

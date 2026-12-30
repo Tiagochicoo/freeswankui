@@ -1,6 +1,6 @@
 import { AvatarStack } from "@/components/swank/avatar"
 
-const names = ["Ana Beck", "Omar Haddad", "Julia Stone", "Kenji Mori", "Lea Roth", "Sam Diaz", "Tess Lund"]
+const names = ["Ana Beck", "Idris Kaplan", "Julia Stone", "Ryo Tanabe", "Lea Roth", "Sam Diaz", "Tess Lund"]
 
 export default function Example() {
   return (

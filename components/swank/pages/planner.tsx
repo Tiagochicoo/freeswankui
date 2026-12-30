@@ -37,7 +37,7 @@ const firstEvents = [
   planned("1", "Plan the week", 0, 9, 60, "Admin"),
   planned("2", "Team hello", 0, 11, 30, "Meetings"),
   planned("3", "Catalogue draft", 1, 9, 150, "Deep"),
-  planned("4", "Lunch with Omar", 1, 12.5, 60, "Meetings"),
+  planned("4", "Lunch with Idris", 1, 12.5, 60, "Meetings"),
   planned("5", "Run", 2, 8, 60, "Health"),
   planned("6", "Supplier call", 2, 10.5, 60, "Meetings"),
   planned("7", "Photo edits", 3, 13, 120, "Deep"),

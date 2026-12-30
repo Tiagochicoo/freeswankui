@@ -36,7 +36,7 @@ const first: Shop[] = [
   { id: "silo", name: "Silo Nine", city: "Cologne", lead: "Noor Aziz", prep: 5, crew: 8, finish: 3, promised: 20 },
   { id: "annex", name: "The Annex", city: "Ghent", lead: "Felix Brandt", prep: 9, crew: 6, finish: 4, promised: 28 },
   { id: "foundry", name: "Foundry", city: "Utrecht", lead: "Lotte Smit", prep: 14, crew: 7, finish: 6, promised: 38 },
-  { id: "quay", name: "Quayside", city: "Cologne", lead: "Yusuf Kaya", prep: 20, crew: 6, finish: 9, promised: 60 },
+  { id: "quay", name: "Quayside", city: "Cologne", lead: "Emre Tunc", prep: 20, crew: 6, finish: 9, promised: 60 },
 ]
 const fitted: Shop[] = [
   { id: "pool", name: "Old Pool", city: "Ghent", lead: "Bram Peeters", prep: 0, crew: 0, finish: 5, promised: 9 },
@@ -159,7 +159,7 @@ export function RolloutPlan() {
           sections={sections}
           active={active}
           onSelect={setActive}
-          user={{ name: "Yusuf Kaya", detail: "Construction" }}
+          user={{ name: "Emre Tunc", detail: "Construction" }}
           footer={
             <ThresholdBars
               title="Hours on the tools"
@@ -415,7 +415,7 @@ export function RolloutPlan() {
                     id: crypto.randomUUID(),
                     name: draft.name.trim(),
                     city: "Ghent",
-                    lead: "Yusuf Kaya",
+                    lead: "Emre Tunc",
                     prep: draft.prep,
                     crew: draft.crew,
                     finish: 5,

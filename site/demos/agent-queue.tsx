@@ -21,7 +21,7 @@ export default function Demo() {
     <AgentQueue
       className="max-w-3xl"
       waiting={Array.from({ length: wait }, (_, i) => jobs[(i + 4) % 10])}
-      workers={["Scout", "Relay", "Quill", "Tally"].map((name, i) => ({
+      workers={["Finch", "Baton", "Nib", "Tally"].map((name, i) => ({
         name,
         job: i === 3 && wait < 3 ? undefined : jobs[(Math.floor((tick + i * 3) / 8) + i) % 10],
         progress: progress(i),

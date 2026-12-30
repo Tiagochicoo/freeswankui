@@ -5,16 +5,16 @@ export default function Demo() {
     <div className="flex min-h-56 w-full flex-col items-center gap-3">
       <AgentGroup
         defaultOpen
-        lead="Beacon"
+        lead="Wick"
         members={[
-          { name: "Scout", job: "Find late parcels", working: true },
-          { name: "Quill", job: "Write to customers", working: true },
+          { name: "Finch", job: "Find late parcels", working: true },
+          { name: "Nib", job: "Write to customers", working: true },
           { name: "Tally", job: "Add up the refunds" },
         ]}
-        message={{ from: "Scout", text: "Four parcels are stuck in Porto." }}
+        message={{ from: "Finch", text: "Four parcels are stuck in Porto." }}
       />
       <AgentGroup
-        lead="Ledger"
+        lead="Penny"
         members={[
           { name: "Fern", job: "Match payments" },
           { name: "Moss", job: "File the report" },

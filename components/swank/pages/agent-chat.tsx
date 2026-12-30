@@ -44,7 +44,7 @@ const agents = [
   { value: "Writer", icon: <PenLine />, description: "Drafts and edits text" },
   { value: "Researcher", icon: <Telescope />, description: "Reads widely, cites sources" },
 ] as const
-const suggestions = ["Draft a launch email", "Summarize this week's feedback", "Find gaps in the roadmap"]
+const suggestions = ["Write the opening-day email", "Summarize this week's feedback", "Find gaps in the roadmap"]
 
 export function AgentChat() {
   const [active, setActive] = React.useState(launch)

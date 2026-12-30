@@ -5,7 +5,7 @@ import { BreadcrumbNav } from "@/components/swank/breadcrumb"
 export default function Demo() {
   return (
     <div className="space-y-6">
-      <BreadcrumbNav items={[{ label: "Harbor", icon: <House /> }, { label: "Projects" }, { label: "Website" }]} onNavigate={() => {}} />
+      <BreadcrumbNav items={[{ label: "Fernway", icon: <House /> }, { label: "Projects" }, { label: "Website" }]} onNavigate={() => {}} />
       <BreadcrumbNav
         items={[
           { label: "Files", icon: <Folder /> },

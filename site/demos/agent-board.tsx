@@ -4,7 +4,7 @@ export default function Demo() {
   return (
     <AgentBoard
       className="max-w-4xl"
-      agents={[{ name: "Scout", working: true }, { name: "Quill", working: true }, { name: "Tally" }, { name: "Relay", working: true }]}
+      agents={[{ name: "Finch", working: true }, { name: "Nib", working: true }, { name: "Tally" }, { name: "Baton", working: true }]}
       projects={[
         {
           id: "a",
@@ -18,12 +18,12 @@ export default function Demo() {
         { id: "c", name: "December books", results: [{ id: "r4", label: "File the report", asks: true }] },
       ]}
       links={[
-        { agent: "Scout", project: "b" },
-        { agent: "Scout", project: "a" },
-        { agent: "Quill", project: "a" },
+        { agent: "Finch", project: "b" },
+        { agent: "Finch", project: "a" },
+        { agent: "Nib", project: "a" },
         { agent: "Tally", project: "b" },
         { agent: "Tally", project: "c" },
-        { agent: "Relay", project: "c" },
+        { agent: "Baton", project: "c" },
       ]}
     />
   )

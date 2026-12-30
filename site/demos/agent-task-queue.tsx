@@ -11,7 +11,7 @@ export default function Demo() {
   ])
   return (
     <div className="min-h-32 w-full max-w-sm">
-      <AgentTaskQueue agent="Relay" tasks={tasks} onTasksChange={setTasks} />
+      <AgentTaskQueue agent="Baton" tasks={tasks} onTasksChange={setTasks} />
     </div>
   )
 }

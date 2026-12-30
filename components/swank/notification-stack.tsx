@@ -60,7 +60,7 @@ export function NotificationStack({
       ))}
       {notices.length === 0 && (
         <p role="status" className="py-8 text-center text-muted-foreground">
-          You're all caught up.
+          Nothing new right now.
         </p>
       )}
     </div>

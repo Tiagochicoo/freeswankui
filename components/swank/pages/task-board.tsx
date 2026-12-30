@@ -67,7 +67,7 @@ const columns: KanbanColumn[] = [
   { id: "house", title: "Front of house", tone: "green" },
 ]
 const subs = (list: string[], done: number): Subtask[] => list.map((label, i) => ({ id: String(i), label, done: i < done }))
-const names = { r: "Ruth Calder", i: "Idris Bello", s: "Saskia Moon", j: "Jonah Pike", w: "Wren Abara" }
+const names = { r: "Ruth Calder", i: "Idris Bello", s: "Saskia Moon", j: "Jonah Pike", w: "Wren Ekwueme" }
 const task = (id: number, column: string, title: string, state: TaskState, day: number, people: string, rest: Partial<Task> = {}): Task => ({
   id: String(id),
   column,
@@ -120,7 +120,7 @@ const dateOf = (day: number) => new Date(2027, 0, day).toLocaleDateString("en-US
 const sections: NavSection[] = [
   {
     items: [
-      { label: "Ask Pennant", icon: Sparkles },
+      { label: "Ask Bunting", icon: Sparkles },
       { label: "Messages", icon: Bell, badge: 4 },
       { label: "On my list", icon: CircleUser },
     ],
@@ -214,7 +214,7 @@ export function TaskBoard() {
     />
   )
   const select = (label: string) => {
-    if (label === "Ask Pennant") return setAsking(true)
+    if (label === "Ask Bunting") return setAsking(true)
     setActive(label)
     if (label === "Calendar") setView("calendar")
   }
@@ -223,7 +223,7 @@ export function TaskBoard() {
       variant="inset"
       sidebar={
         <AppSidebar
-          workspace={{ name: "Pennant", mark: <Flag />, tint: "bg-rose-600" }}
+          workspace={{ name: "Bunting", mark: <Flag />, tint: "bg-rose-600" }}
           sections={sections}
           active={active}
           onSelect={select}
@@ -263,7 +263,7 @@ export function TaskBoard() {
               </SwankButton>
             }
           >
-            <strong>Pennant can look things up.</strong> Ask what has to happen first, what is urgent, or what one person is building.
+            <strong>Bunting can look things up.</strong> Ask what has to happen first, what is urgent, or what one person is building.
           </NoticeBar>
         )}
         <UnderlineTabs
@@ -469,7 +469,7 @@ export function TaskBoard() {
           </div>
         )}
       </Dialog>
-      <Dialog open={asking} onOpenChange={setAsking} title="Ask Pennant" description="It reads this board and nothing else.">
+      <Dialog open={asking} onOpenChange={setAsking} title="Ask Bunting" description="It reads this board and nothing else.">
         <div className="space-y-4 text-[13px]">
           <PromptComposer placeholder="What has to happen first?" onSend={ask} />
           {answer ? (

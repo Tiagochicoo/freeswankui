@@ -3,7 +3,7 @@ import * as React from "react"
 import { TagInput } from "@/components/swank/tag-input"
 
 export default function Demo() {
-  const [value, setValue] = React.useState(["ana@harbor.example", "omar@harbor.example"])
+  const [value, setValue] = React.useState(["ana@mosswood.example", "idris@mosswood.example"])
   return (
     <TagInput
       className="max-w-sm"

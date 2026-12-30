@@ -4,13 +4,13 @@ import { Combobox } from "@/components/swank/combobox"
 
 const people = [
   { value: "ana", label: "Ana Beck", detail: "Product designer", group: "Design" },
-  { value: "kenji", label: "Kenji Mori", detail: "Brand designer", group: "Design" },
-  { value: "omar", label: "Omar Haddad", detail: "Frontend", group: "Engineering" },
+  { value: "ryo", label: "Ryo Tanabe", detail: "Brand designer", group: "Design" },
+  { value: "idris", label: "Idris Kaplan", detail: "Frontend", group: "Engineering" },
   { value: "julia", label: "Julia Stone", detail: "Backend", group: "Engineering" },
-  { value: "priya", label: "Priya Nair", detail: "Mobile", group: "Engineering" },
+  { value: "leela", label: "Leela Varma", detail: "Mobile", group: "Engineering" },
 ]
 export default function Demo() {
-  const [value, setValue] = React.useState(["ana", "omar"])
+  const [value, setValue] = React.useState(["ana", "idris"])
   const [city, setCity] = React.useState(["Lisbon"])
   return (
     <div className="w-full max-w-xs space-y-5">

@@ -7,7 +7,7 @@ export default function Demo() {
   return (
     <RunTransit
       className="max-w-md"
-      agent="Relay"
+      agent="Baton"
       from={{ name: "Shop", detail: "128 orders" }}
       to={{ name: "Warehouse", detail: "Porto" }}
       progress={at / 24}

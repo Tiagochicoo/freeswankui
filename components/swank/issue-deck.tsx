@@ -60,8 +60,8 @@ export function IssueDeck({ issues, onAssign, className }: { issues: DeckIssue[]
                 <span className="ml-auto">
                   {issue.agent || taken.includes(issue.id) ? (
                     <span className="flex items-center gap-1.5 text-foreground">
-                      <AgentMark name={issue.agent ?? "Scout"} working />
-                      {issue.agent ?? "Scout"} is on it
+                      <AgentMark name={issue.agent ?? "Finch"} working />
+                      {issue.agent ?? "Finch"} is on it
                     </span>
                   ) : (
                     <SwankButton

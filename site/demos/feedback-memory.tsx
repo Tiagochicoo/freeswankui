@@ -10,7 +10,7 @@ export default function Demo() {
       rule: "Always give the delivery day, not the number of days.",
       from: [
         { who: "Mina Okoye", text: "Say Friday, not in three days." },
-        { who: "Omar Haddad", text: "Which day is that?" },
+        { who: "Idris Kaplan", text: "Which day is that?" },
       ],
     },
     {

@@ -15,9 +15,9 @@ export default function Demo() {
       className="max-w-3xl"
       request={text}
       targets={[
-        { id: "1", name: "Scout", job: "Orders and parcels", sure: sure[0] },
-        { id: "2", name: "Ledger", job: "Payments", sure: sure[1] },
-        { id: "3", name: "Quill", job: "Posts and menus", sure: sure[2] },
+        { id: "1", name: "Finch", job: "Orders and parcels", sure: sure[0] },
+        { id: "2", name: "Penny", job: "Payments", sure: sure[1] },
+        { id: "3", name: "Nib", job: "Posts and menus", sure: sure[2] },
         { id: "4", name: "Mina Okoye", job: "Anything unclear", sure: 0, person: true },
       ]}
     />

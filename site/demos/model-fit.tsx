@@ -8,7 +8,7 @@ export default function Demo() {
       models={[
         { name: "Pebble", size: 3 },
         { name: "Brook", size: 8 },
-        { name: "Harbor", size: 24 },
+        { name: "Drift", size: 24 },
         { name: "Summit", size: 49 },
         { name: "Atlas", size: 70 },
       ]}

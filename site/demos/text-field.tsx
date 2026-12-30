@@ -4,7 +4,7 @@ import { Search } from "lucide-react"
 import { TextField } from "@/components/swank/text-field"
 
 export default function Demo() {
-  const [site, setSite] = React.useState("harbor.example")
+  const [site, setSite] = React.useState("tallpine.example")
   const [password, setPassword] = React.useState("tidewater")
   const [search, setSearch] = React.useState("Invoices")
   return (

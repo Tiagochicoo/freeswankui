@@ -37,9 +37,9 @@ const v3 = edit(v2, [
   [7, 4, "-640"],
 ])
 const saved: Version[] = [
-  { id: "c", note: "Add December actuals", who: "Ines Duarte", when: "Today, 9:40", rows: v3 },
+  { id: "c", note: "Add December actuals", who: "Carla Pinto", when: "Today, 9:40", rows: v3 },
   { id: "b", note: "Correct event income", who: "Marco Silva", when: "Yesterday", rows: v2 },
-  { id: "a", note: "First plan", who: "Ines Duarte", when: "Dec 12", rows: base },
+  { id: "a", note: "First plan", who: "Carla Pinto", when: "Dec 12", rows: base },
 ]
 
 export function SpreadsheetHistory() {
@@ -52,13 +52,13 @@ export function SpreadsheetHistory() {
   const changed = (r: number, c: number) => older !== undefined && older[r]?.[c] !== shown[r][c]
   const count = shown.flatMap((row, r) => row.filter((_, c) => changed(r, c))).length
   const save = () => {
-    setVersions([{ id: crypto.randomUUID(), note: `Edit ${count} cells`, who: "Ines Duarte", when: "Just now", rows }, ...versions])
+    setVersions([{ id: crypto.randomUUID(), note: `Edit ${count} cells`, who: "Carla Pinto", when: "Just now", rows }, ...versions])
   }
   return (
     <AppShell
       sidebar={
         <AppSidebar
-          workspace={{ name: "Harbor Bakery", mark: <Croissant /> }}
+          workspace={{ name: "Copper Whisk", mark: <Croissant /> }}
           active="Budget 2026"
           sections={[
             {
@@ -76,13 +76,13 @@ export function SpreadsheetHistory() {
               ],
             },
           ]}
-          user={{ name: "Ines Duarte" }}
+          user={{ name: "Carla Pinto" }}
         />
       }
       title={<Breadcrumb items={["Sheets", "Budget 2026"]} />}
       actions={
         <>
-          <AvatarStack names={["Ines Duarte", "Marco Silva"]} className="mr-1 max-sm:hidden" />
+          <AvatarStack names={["Carla Pinto", "Marco Silva"]} className="mr-1 max-sm:hidden" />
           <SwankButton size="sm" variant="primary" disabled={at >= 0 || count === 0} onClick={save}>
             Save version
           </SwankButton>

@@ -6,8 +6,8 @@ export default function Demo() {
       <AgentIncidentCard
         defaultOpen
         className="max-w-sm"
-        agent="Relay"
-        title="Relay stopped sending refunds"
+        agent="Baton"
+        title="Baton stopped sending refunds"
         errors={[1, 2, 1, 1, 2, 3, 18, 34, 46, 52, 58]}
         changedAt={5}
         change="New payment key"

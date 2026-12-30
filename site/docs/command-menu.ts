@@ -10,7 +10,7 @@ export default {
       props: [
         { name: "commands", type: "Command[]", description: "Required." },
         { name: "onRun", type: "(command: Command) => void", description: "" },
-        { name: "placeholder", type: "string", default: '"Type a command or search"', description: "Shown while the field is empty." },
+        { name: "placeholder", type: "string", default: '"Where do you want to go?"', description: "Shown while the field is empty." },
         { name: "autoFocus", type: "boolean", description: "" },
       ],
     },

@@ -45,11 +45,11 @@ export function SocialOverview() {
       variant="inset"
       sidebar={
         <AppSidebar
-          workspace={{ name: "Harbor Bakery", mark: <Croissant />, tint: "bg-pink-600" }}
+          workspace={{ name: "Little Proof", mark: <Croissant />, tint: "bg-pink-600" }}
           sections={sections}
           active={active}
           onSelect={setActive}
-          user={{ name: "Ines Duarte", detail: "3 accounts" }}
+          user={{ name: "Carla Pinto", detail: "3 accounts" }}
         />
       }
       title={<Breadcrumb items={["Social", active]} />}
@@ -66,9 +66,9 @@ export function SocialOverview() {
       <div className="mx-auto max-w-6xl space-y-4 p-4 sm:p-6">
         <div className="grid gap-4 sm:grid-cols-3">
           {[
-            ["Photos", "@harborbakery", "56.2k", 8.1, Camera, "bg-pink-600"],
-            ["Video", "Harbor Bakery", "18.9k", 14.6, Play, "bg-red-600"],
-            ["Community", "Harbor Bakery", "7.4k", 2.2, Users, "bg-blue-600"],
+            ["Photos", "@littleproof", "56.2k", 8.1, Camera, "bg-pink-600"],
+            ["Video", "Little Proof", "18.9k", 14.6, Play, "bg-red-600"],
+            ["Community", "Little Proof", "7.4k", 2.2, Users, "bg-blue-600"],
           ].map(([name, handle, followers, change, Icon, tint]) => {
             const Glyph = Icon as LucideIcon
             return (

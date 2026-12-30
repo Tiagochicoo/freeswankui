@@ -105,7 +105,7 @@ export function AgentDirectory() {
               <TickProgress label="Credits" value={68} className="h-3" />
             </div>
           }
-          user={{ name: "Omar Haddad" }}
+          user={{ name: "Idris Kaplan" }}
         />
       }
       title={<Breadcrumb items={["Cedar Works", "Agents"]} />}

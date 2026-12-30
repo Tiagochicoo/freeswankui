@@ -5,11 +5,11 @@ export default function Demo() {
     <AgentLoop
       className="max-w-4xl"
       steps={[
-        { agent: "Beacon", label: "Plan", state: "done" },
-        { agent: "Scout", label: "Build", state: "done", note: "3 tries" },
+        { agent: "Wick", label: "Plan", state: "done" },
+        { agent: "Finch", label: "Build", state: "done", note: "3 tries" },
         { agent: "Tally", label: "Test", state: "done" },
-        { agent: "Quill", label: "Review", state: "working", note: "Reading round 3" },
-        { agent: "Relay", label: "Publish", state: "waiting" },
+        { agent: "Nib", label: "Review", state: "working", note: "Reading round 3" },
+        { agent: "Baton", label: "Publish", state: "waiting" },
       ]}
       returns={[
         { from: 2, to: 1, count: 2, why: "failed" },

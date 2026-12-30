@@ -7,7 +7,7 @@ import { StepperForm } from "@/components/swank/stepper-form"
 import { TextField } from "@/components/swank/text-field"
 
 export default function Demo() {
-  const [name, setName] = React.useState("Harbor Studio")
+  const [name, setName] = React.useState("Tall Pine Studio")
   const [size, setSize] = React.useState("2 to 10")
   const [mail, setMail] = React.useState(true)
   return (

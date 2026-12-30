@@ -67,12 +67,12 @@ const firstComments: PanelComment[] = [
   { id: "1", author: "Mina Okoye", time: "1 hour ago", body: "Half feels right. We had 412 of these in November.", on: "Goal: cut messages by half" },
   {
     id: "2",
-    author: "Kenji Mori",
+    author: "Ryo Tanabe",
     time: "40 min ago",
     body: "The delivery company sends updates every 15 minutes, so “live” is a stretch. @Ana maybe “latest”?",
     on: "Live parcel status",
   },
-  { id: "3", author: "Priya Nair", time: "Yesterday", body: "Added the sketches to the design file.", resolved: true },
+  { id: "3", author: "Leela Varma", time: "Yesterday", body: "Added the sketches to the design file.", resolved: true },
 ]
 const styles: Record<BlockType, string> = {
   heading: "pt-5 text-xl font-semibold tracking-[-0.02em]",
@@ -150,13 +150,13 @@ export function ProjectDocument() {
         <span aria-hidden className="flex size-6 items-center justify-center rounded-[7px] bg-sky-600 text-white">
           <FileText className="size-3.5" />
         </span>
-        <Breadcrumb items={["Harbor", "Plans", title || "Untitled"]} />
+        <Breadcrumb items={["Parcelwise", "Plans", title || "Untitled"]} />
         <IconButton small label={star ? "Remove star" : "Add star"} pressed={star} onClick={() => setStar(!star)}>
           <Star className={cn(star && "fill-amber-400 text-amber-400")} />
         </IconButton>
         <div className="ml-auto flex items-center gap-1.5">
           <span className="mr-1 text-xs text-muted-foreground max-md:hidden">Saved just now</span>
-          <AvatarStack names={["Kenji Mori", "Mina Okoye", "Priya Nair"]} className="max-sm:hidden" />
+          <AvatarStack names={["Ryo Tanabe", "Mina Okoye", "Leela Varma"]} className="max-sm:hidden" />
           <SwankButton size="sm" onClick={() => toast("Link copied", { tone: "success" })}>
             Share
           </SwankButton>

@@ -12,7 +12,7 @@ export default function Demo() {
             <SwankAvatar name="Mina Okoye" className="size-9 text-xs" />
             <span>
               <span className="block font-semibold">Mina Okoye</span>
-              <span className="block text-muted-foreground">Leads design at Harbor Studio. Usually replies within an hour.</span>
+              <span className="block text-muted-foreground">Leads design at Paperkite. Usually replies within an hour.</span>
             </span>
           </span>
         }

@@ -9,7 +9,7 @@ export default function Demo() {
       className="max-w-4xl"
       lines={[
         {
-          agent: "Beacon",
+          agent: "Wick",
           tone: "blue",
           train: go(7, 0),
           stations: [
@@ -21,7 +21,7 @@ export default function Demo() {
           ],
         },
         {
-          agent: "Scout",
+          agent: "Finch",
           tone: "violet",
           train: go(4, 1),
           stations: [
@@ -32,7 +32,7 @@ export default function Demo() {
           ],
         },
         {
-          agent: "Quill",
+          agent: "Nib",
           tone: "green",
           train: go(6, 2),
           stations: [

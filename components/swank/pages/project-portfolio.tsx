@@ -60,7 +60,7 @@ const first: Project[] = [
     id: "3",
     name: "Spring range",
     area: "Design",
-    lead: "Priya Nair",
+    lead: "Leela Varma",
     start: 1,
     end: 7,
     progress: 0.8,
@@ -73,7 +73,7 @@ const first: Project[] = [
     id: "4",
     name: "Move to new payments",
     area: "Product",
-    lead: "Kenji Mori",
+    lead: "Ryo Tanabe",
     start: 0,
     end: 4,
     progress: 0.55,
@@ -99,7 +99,7 @@ const first: Project[] = [
     id: "6",
     name: "Shop floor redesign",
     area: "Design",
-    lead: "Priya Nair",
+    lead: "Leela Varma",
     start: 9,
     end: 16,
     progress: 0,
@@ -162,7 +162,7 @@ export function ProjectPortfolio() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <ThemeToggle />
-          <SwankAvatar name="Omar Haddad" />
+          <SwankAvatar name="Idris Kaplan" />
         </div>
       </header>
       <main className="mx-auto max-w-7xl space-y-4 p-4 sm:p-6">

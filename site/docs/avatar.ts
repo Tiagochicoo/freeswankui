@@ -4,7 +4,7 @@ export default {
   usage: `import { AvatarStack, SwankAvatar } from "@/components/swank/avatar"
 
 <SwankAvatar name="Ana Beck" status="online" className="size-8" />
-<AvatarStack names={["Ana Beck", "Omar Haddad", "Julia Stone", "Kenji Mori"]} />`,
+<AvatarStack names={["Ana Beck", "Idris Kaplan", "Julia Stone", "Ryo Tanabe"]} />`,
   examples: [
     { file: "stack", title: "Stack", description: "Shows the first few people and counts the rest." },
     { file: "sizes", title: "Sizes and shapes", description: "A size class sets everything, including the initials. Squares suit workspaces." },

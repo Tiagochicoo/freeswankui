@@ -6,7 +6,7 @@ export default function Demo() {
   return (
     <PermissionRequest
       className="w-full max-w-md"
-      agent="Scout"
+      agent="Finch"
       right="Read your calendar"
       icon={<CalendarDays />}
       why="It needs a free slot for the call with Julia Stone."

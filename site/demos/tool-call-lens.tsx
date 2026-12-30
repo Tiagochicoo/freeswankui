@@ -19,7 +19,7 @@ export default function Demo() {
         return list.length === 0
           ? "There were no calls in this window."
           : slow.length > 3
-            ? `${slow.length} calls were slow here, nearly all to ${slow[0].tool}. It started timing out and Scout kept trying again.`
+            ? `${slow.length} calls were slow here, nearly all to ${slow[0].tool}. It started timing out and Finch kept trying again.`
             : "Nothing unusual happened here."
       }}
     />

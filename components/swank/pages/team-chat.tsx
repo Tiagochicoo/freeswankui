@@ -25,9 +25,9 @@ type Message = {
 }
 const me = "Ana Beck"
 const people = [
-  { name: "Priya Nair", role: "Design lead", status: "online" },
-  { name: "Kenji Mori", role: "Engineer", status: "online" },
-  { name: "Omar Haddad", role: "Product", status: "busy" },
+  { name: "Leela Varma", role: "Design lead", status: "online" },
+  { name: "Ryo Tanabe", role: "Engineer", status: "online" },
+  { name: "Idris Kaplan", role: "Product", status: "busy" },
   { name: "Mina Okoye", role: "Support lead", status: "away" },
   { name: "Tom Reed", role: "Sales", status: "offline" },
 ] as const
@@ -41,33 +41,33 @@ const firstMessages: Record<string, Message[]> = {
   launch: [
     {
       id: "1",
-      who: "Omar Haddad",
+      who: "Idris Kaplan",
       at: "9:02",
       text: "Morning! Two weeks to go. I moved the date for the help pages to Friday so support has time to read them.",
     },
     {
       id: "2",
-      who: "Priya Nair",
+      who: "Leela Varma",
       at: "9:14",
       text: "New hero is ready. I kept the short headline, it reads better on phones.",
       file: { name: "hero-round-3.png", size: "1.2 MB" },
-      reactions: { "🎉": ["Omar Haddad", "Kenji Mori"], "👀": [me] },
+      reactions: { "🎉": ["Idris Kaplan", "Ryo Tanabe"], "👀": [me] },
       replies: [
-        { id: "2a", who: "Kenji Mori", at: "9:20", text: "Looks great. Can I get it at double size?" },
-        { id: "2b", who: "Priya Nair", at: "9:22", text: "Uploading now." },
+        { id: "2a", who: "Ryo Tanabe", at: "9:20", text: "Looks great. Can I get it at double size?" },
+        { id: "2b", who: "Leela Varma", at: "9:22", text: "Uploading now." },
       ],
     },
     {
       id: "3",
-      who: "Kenji Mori",
+      who: "Ryo Tanabe",
       at: "9:41",
       text: "Import is down from 40 seconds to 6 on big files. I want one more day of testing before we turn it on for everyone.",
-      reactions: { "🚀": ["Priya Nair", "Omar Haddad", "Mina Okoye"] },
+      reactions: { "🚀": ["Leela Varma", "Idris Kaplan", "Mina Okoye"] },
     },
     { id: "4", who: "Mina Okoye", at: "10:05", text: "I have 12 customers who asked for this. @Ana can I tell them it is coming in January?" },
   ],
   design: [
-    { id: "5", who: "Priya Nair", at: "8:50", text: "Trying a warmer gray for the empty states. Thoughts?", reactions: { "❤️": ["Ana Beck"] } },
+    { id: "5", who: "Leela Varma", at: "8:50", text: "Trying a warmer gray for the empty states. Thoughts?", reactions: { "❤️": ["Ana Beck"] } },
     { id: "6", who: "Tom Reed", at: "9:33", text: "Much friendlier than before." },
   ],
   support: [
@@ -79,11 +79,11 @@ const firstMessages: Record<string, Message[]> = {
       who: "Tom Reed",
       at: "Yesterday",
       text: "The bakery next door has cardamom buns again. This is not a drill.",
-      reactions: { "🔥": ["Priya Nair", "Kenji Mori", "Mina Okoye", "Omar Haddad"] },
+      reactions: { "🔥": ["Leela Varma", "Ryo Tanabe", "Mina Okoye", "Idris Kaplan"] },
     },
   ],
-  "Priya Nair": [{ id: "9", who: "Priya Nair", at: "9:30", text: "Do you have ten minutes for the settings page today?" }],
-  "Kenji Mori": [{ id: "10", who: "Kenji Mori", at: "Yesterday", text: "Thanks for the review!" }],
+  "Leela Varma": [{ id: "9", who: "Leela Varma", at: "9:30", text: "Do you have ten minutes for the settings page today?" }],
+  "Ryo Tanabe": [{ id: "10", who: "Ryo Tanabe", at: "Yesterday", text: "Thanks for the review!" }],
 }
 const answers = [
   "On it.",
@@ -95,7 +95,7 @@ const answers = [
 export function TeamChat() {
   const [messages, setMessages] = React.useState(firstMessages)
   const [room, setRoom] = React.useState("launch")
-  const [unread, setUnread] = React.useState<Record<string, number>>({ support: 2, "Priya Nair": 1 })
+  const [unread, setUnread] = React.useState<Record<string, number>>({ support: 2, "Leela Varma": 1 })
   const [thread, setThread] = React.useState<string | undefined>("2")
   const [typing, setTyping] = React.useState<{ who: string; room: string }>()
   const [query, setQuery] = React.useState("")
@@ -143,8 +143,8 @@ export function TeamChat() {
       who: direct
         ? room
         : text.includes("@")
-          ? (people.find((entry) => text.includes(`@${entry.name.split(" ")[0]}`))?.name ?? "Omar Haddad")
-          : "Omar Haddad",
+          ? (people.find((entry) => text.includes(`@${entry.name.split(" ")[0]}`))?.name ?? "Idris Kaplan")
+          : "Idris Kaplan",
       room,
     })
   }
@@ -189,7 +189,7 @@ export function TeamChat() {
           <span aria-hidden className="flex size-6 items-center justify-center rounded-[7px] bg-rose-600 text-white">
             <MessagesSquare className="size-3.5" />
           </span>
-          <h1 className="font-medium">Harbor Team</h1>
+          <h1 className="font-medium">Paperkite Team</h1>
           <IconButton small label="Close menu" className="ml-auto md:hidden" onClick={() => setMenu(false)}>
             <X />
           </IconButton>

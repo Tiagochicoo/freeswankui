@@ -96,11 +96,11 @@ export function FinanceOverview() {
     <AppShell
       sidebar={
         <AppSidebar
-          workspace={{ name: "Harbor Bakery", mark: <Croissant />, plan: "Free", tint: "bg-orange-600" }}
+          workspace={{ name: "Rye Street Bakery", mark: <Croissant />, plan: "Free", tint: "bg-orange-600" }}
           sections={sections}
           active={active}
           onSelect={setActive}
-          user={{ name: "Ines Duarte", detail: "Owner" }}
+          user={{ name: "Carla Pinto", detail: "Owner" }}
           footer={
             <Panel className="p-3">
               <div className="flex items-baseline justify-between text-[13px]">
@@ -113,10 +113,10 @@ export function FinanceOverview() {
           }
         />
       }
-      title={<Breadcrumb items={["Harbor Bakery", "Overview"]} />}
+      title={<Breadcrumb items={["Rye Street Bakery", "Overview"]} />}
       actions={
         <>
-          <AvatarStack names={["Ines Duarte", "Marco Silva", "Priya Nair", "Tom Reed"]} max={2} className="mr-1 max-sm:hidden" />
+          <AvatarStack names={["Carla Pinto", "Marco Silva", "Leela Varma", "Tom Reed"]} max={2} className="mr-1 max-sm:hidden" />
           <SwankButton><Plus />New entry</SwankButton>
           {!assistant && <SwankButton variant="ghost" size="icon" aria-label="Open the assistant" className="max-xl:hidden" onClick={() => setAssistant(true)}><Sparkles /></SwankButton>}
           <ThemeToggle />
@@ -127,7 +127,7 @@ export function FinanceOverview() {
       <div className="mx-auto max-w-5xl space-y-4 p-4 sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h1 className="text-[22px] leading-7 font-medium tracking-[-0.03em]">Good morning, Ines</h1>
+            <h1 className="text-[22px] leading-7 font-medium tracking-[-0.03em]">Good morning, Carla</h1>
             <p className="mt-0.5 text-[13px] text-muted-foreground">{open.length ? `${open.length} ${open.length > 1 ? "transactions need" : "transaction needs"} a look before you close the month.` : "Every transaction is sorted. You can close the month soon."}</p>
           </div>
           <MenuSelect label="Period" icon={<Calendar className="text-muted-foreground" />} options={periods} value={period} onValueChange={setPeriod} align="end" />

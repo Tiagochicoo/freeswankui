@@ -4,7 +4,7 @@ export default function Demo() {
   return (
     <DecisionCard
       className="w-full max-w-md"
-      agent="Quill"
+      agent="Nib"
       question="How should the reply to Tom start?"
       options={[
         {

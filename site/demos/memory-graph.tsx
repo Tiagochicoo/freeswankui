@@ -14,7 +14,7 @@ export default function Demo() {
   return (
     <MemoryGraph
       className="max-w-3xl"
-      agent="Relay"
+      agent="Baton"
       using={plans[tick % 4]}
       memories={[
         { id: "m1", text: "Tom Reed's last order came late", source: "Order 4817" },

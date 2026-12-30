@@ -6,8 +6,8 @@ export default function Demo() {
   const [status, setStatus] = React.useState<ProjectState>("On track")
   const [tasks, setTasks] = React.useState<ProjectTask[]>([
     { id: "1", label: "Write the announcement", who: "Ana Beck", done: true },
-    { id: "2", label: "Record a short demo", who: "Kenji Mori", done: true },
-    { id: "3", label: "Update the help pages", who: "Priya Nair" },
+    { id: "2", label: "Record a short demo", who: "Ryo Tanabe", done: true },
+    { id: "3", label: "Update the help pages", who: "Leela Varma" },
     { id: "4", label: "Email existing customers", who: "Ana Beck" },
   ])
   return (

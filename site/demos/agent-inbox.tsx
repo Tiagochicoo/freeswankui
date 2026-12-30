@@ -6,7 +6,7 @@ export default function Demo() {
   const [tasks, setTasks] = React.useState<InboxTask[]>([
     {
       id: "1",
-      agent: "Relay",
+      agent: "Baton",
       title: "Refund order 4817",
       state: "Needs you",
       when: "2 min",
@@ -15,7 +15,7 @@ export default function Demo() {
     },
     {
       id: "2",
-      agent: "Scout",
+      agent: "Finch",
       title: "Compare flour suppliers",
       state: "Working",
       when: "9 min",
@@ -24,7 +24,7 @@ export default function Demo() {
     },
     {
       id: "3",
-      agent: "Ledger",
+      agent: "Penny",
       title: "Import December invoices",
       state: "Failed",
       when: "1 h",
@@ -33,7 +33,7 @@ export default function Demo() {
     },
     {
       id: "4",
-      agent: "Quill",
+      agent: "Nib",
       title: "Write the opening hours post",
       state: "Done",
       when: "3 h",

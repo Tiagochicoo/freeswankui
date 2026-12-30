@@ -2,17 +2,17 @@ import { useSteps } from "@/components/swank/elapsed-time"
 import { MultiAgentRun } from "@/components/swank/multi-agent-run"
 
 const script = [
-  ["Beacon", "Leads the research", ""],
-  ["Scout", "Reads the city report", "Beacon"],
-  ["Sage", "Compares rents", "Beacon"],
-  ["Quill", "Leads the writing", ""],
-  ["Echo", "Drafts the intro", "Quill"],
+  ["Wick", "Leads the research", ""],
+  ["Finch", "Reads the city report", "Wick"],
+  ["Sage", "Compares rents", "Wick"],
+  ["Nib", "Leads the writing", ""],
+  ["Echo", "Drafts the intro", "Nib"],
   ["Tally", "Leads the numbers", ""],
-  ["Ledger", "Adds up the wages", "Tally"],
-  ["Relay", "Asks the bank", "Tally"],
-  ["Fern", "Checks the spelling", "Quill"],
+  ["Penny", "Adds up the wages", "Tally"],
+  ["Baton", "Asks the bank", "Tally"],
+  ["Fern", "Checks the spelling", "Nib"],
   ["Moss", "Draws the chart", "Tally"],
-  ["Wren", "Reads three reviews", "Beacon"],
+  ["Wren", "Reads three reviews", "Wick"],
 ]
 export default function Demo() {
   const [step] = useSteps(script.length + 3, 900)

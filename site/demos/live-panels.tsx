@@ -43,11 +43,11 @@ export default function Demo() {
           tone: "blue",
           view: (
             <p className="flex items-center gap-2">
-              <AgentMark name="Scout" />
-              Scout
+              <AgentMark name="Finch" />
+              Finch
               <ArrowRight className="size-3.5 text-muted-foreground" />
-              <AgentMark name="Quill" />
-              Quill
+              <AgentMark name="Nib" />
+              Nib
             </p>
           ),
         },

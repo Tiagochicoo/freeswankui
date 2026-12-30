@@ -17,7 +17,7 @@ export default function Demo() {
       action={<StatusPill tone="info">In review</StatusPill>}
       footer={
         <>
-          <AvatarStack names={["Ana Beck", "Omar Haddad"]} />
+          <AvatarStack names={["Ana Beck", "Idris Kaplan"]} />
           <span className="ml-auto">Due Friday</span>
         </>
       }

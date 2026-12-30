@@ -4,7 +4,7 @@ export default function Demo() {
   return (
     <AgentTimeSplit
       className="w-full max-w-xs"
-      title="Scout today"
+      title="Finch today"
       parts={[
         { label: "Working", seconds: 5040 },
         { label: "Using tools", seconds: 2820 },

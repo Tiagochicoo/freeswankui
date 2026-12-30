@@ -6,7 +6,7 @@ export default function Demo() {
       className="max-w-4xl"
       agents={[
         {
-          name: "Scout",
+          name: "Finch",
           task: "Compare flour suppliers",
           state: "Working",
           helpers: [
@@ -16,7 +16,7 @@ export default function Demo() {
           ],
         },
         {
-          name: "Quill",
+          name: "Nib",
           task: "Write the spring menu",
           state: "Needs you",
           helpers: [
@@ -29,7 +29,7 @@ export default function Demo() {
           task: "Close the books",
           state: "Done",
           helpers: [
-            { name: "Ledger", text: "Matched 88 payments", done: true },
+            { name: "Penny", text: "Matched 88 payments", done: true },
             { name: "Cole", text: "Filed the report", done: true },
           ],
         },

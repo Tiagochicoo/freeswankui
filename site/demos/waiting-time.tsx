@@ -17,7 +17,7 @@ export default function Demo() {
       onAnswer={(id) => setDone([...done, id])}
       lanes={[
         {
-          agent: "Scout",
+          agent: "Finch",
           work: [
             [545, 620],
             [668, 790],
@@ -28,14 +28,14 @@ export default function Demo() {
           ],
         },
         {
-          agent: "Quill",
+          agent: "Nib",
           work: [
             [560, 700],
             [715, 850],
           ],
           waits: [{ id: "3", start: 700, end: 715, ask: "Which photo?" }],
         },
-        { agent: "Relay", work: [[580, 740]], waits: [{ id: "4", start: 740, end: end("4"), ask: "Refund order 4817?" }] },
+        { agent: "Baton", work: [[580, 740]], waits: [{ id: "4", start: 740, end: end("4"), ask: "Refund order 4817?" }] },
       ]}
     />
   )

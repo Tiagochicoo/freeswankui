@@ -21,19 +21,19 @@ const sections: NavSection[] = [
 type Entry = { id: string; type: string; subject: string; verb: string; status: string; tone: StatusTone; author: string; at: Date }
 
 const events: [type: string, subject: string, verb: string, status: string, tone: StatusTone][] = [
-  ["Orders", "Order #2047", "marked as", "Fulfilled", "success"],
-  ["Products", "Product “Linen Apron”", "marked as", "Active", "success"],
-  ["Staff", "Staff “Noah Lind”", "updated with", "New role", "info"],
-  ["Orders", "Order #2041", "marked as", "Refunded", "danger"],
-  ["Products", "Product “Stoneware Mug”", "updated with", "New price", "info"],
-  ["Customers", "Customer “Sara Costa”", "marked as", "Added", "success"],
-  ["Apps", "App “Mail Sync”", "marked as", "Installed", "success"],
-  ["Orders", "Order #2033", "moved to", "Archived", "neutral"],
-  ["Products", "Product “Oak Board”", "marked as", "Low stock", "warning"],
-  ["Apps", "App “Old Importer”", "marked as", "Removed", "danger"],
-  ["Customers", "Customer “Leo Park”", "updated with", "New email", "info"],
+  ["Orders", "Parcel 6612", "left the shop", "On its way", "success"],
+  ["Products", "Walnut stool", "is back on the site", "In stock", "success"],
+  ["Staff", "Noah Vester", "can now approve refunds", "More access", "info"],
+  ["Orders", "Parcel 6598", "came back damaged", "Money returned", "danger"],
+  ["Products", "Speckled bowl", "went from $24 to $28", "Repriced", "info"],
+  ["Customers", "Greenhouse Cafe", "opened a trade account", "Welcome", "success"],
+  ["Apps", "Label printer", "was paired with the packing desk", "Paired", "success"],
+  ["Orders", "Parcel 6571", "was signed for at the door", "Finished", "neutral"],
+  ["Products", "Beeswax candle", "is down to the last 6", "Running out", "warning"],
+  ["Apps", "Old stock counter", "lost its connection", "Unplugged", "danger"],
+  ["Customers", "Dora Finley", "moved to a new address", "Details changed", "info"],
 ]
-const people = ["Ana Beck", "Omar Haddad", "Julia Stone", "Kenji Mori"]
+const people = ["Ana Beck", "Idris Kaplan", "Julia Stone", "Ryo Tanabe"]
 const latest = Date.UTC(2026, 11, 29, 16, 42, 10)
 
 const entries: Entry[] = Array.from({ length: 128 }, (_, i) => {
@@ -44,15 +44,15 @@ const entries: Entry[] = Array.from({ length: 128 }, (_, i) => {
 const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" })
 const time = new Intl.DateTimeFormat("en-GB", { timeStyle: "medium", timeZone: "UTC" })
 const icons: Record<string, LucideIcon> = { Orders: ShoppingBag, Products: Package, Customers: Users, Staff: UserRound, Apps: Plug }
-const types = ["Any activity", "Orders", "Products", "Customers", "Staff", "Apps"] as const
-const authors = ["Any author", ...people]
+const types = ["Everything", "Orders", "Products", "Customers", "Staff", "Apps"] as const
+const authors = ["Everyone", ...people]
 const spans = { "Last 7 days": 7, "Last 3 days": 3, "Last 24 hours": 1 }
 type Span = keyof typeof spans
 
 const columns = (open: (subject: string) => void): Column<Entry>[] => [
   {
     id: "activity",
-    header: "Activity",
+    header: "What happened",
     sortValue: (e) => e.subject,
     cell: (e) => (
       <span className="flex items-center gap-1.5">
@@ -66,7 +66,7 @@ const columns = (open: (subject: string) => void): Column<Entry>[] => [
   },
   {
     id: "author",
-    header: "Author",
+    header: "Who",
     sortValue: (e) => e.author,
     cell: (e) => <span className="flex items-center gap-2"><SwankAvatar name={e.author} className="size-5" />{e.author}</span>,
   },
@@ -76,7 +76,7 @@ const columns = (open: (subject: string) => void): Column<Entry>[] => [
 function downloadCsv(rows: Entry[]) {
   const quote = (value: string) => `"${value.replaceAll('"', '""')}"`
   const lines = rows.map((e) => [`${e.subject} ${e.verb} ${e.status}`, e.author, e.at.toISOString()].map(quote).join(","))
-  const url = URL.createObjectURL(new Blob([["Activity,Author,Time", ...lines].join("\n")], { type: "text/csv" }))
+  const url = URL.createObjectURL(new Blob([["What happened,Who,Time", ...lines].join("\n")], { type: "text/csv" }))
   Object.assign(document.createElement("a"), { href: url, download: "audit-log.csv" }).click()
   setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
@@ -84,7 +84,7 @@ function downloadCsv(rows: Entry[]) {
 const log = "Audit log"
 
 export function AuditLog() {
-  const [tabs, setTabs] = React.useState(["Order #2047", "Product “Linen Apron”"])
+  const [tabs, setTabs] = React.useState(["Parcel 6612", "Walnut stool"])
   const [tab, setTab] = React.useState(log)
   const search = React.useRef<HTMLInputElement>(null)
   const [active, setActive] = React.useState("Audit log")
@@ -102,7 +102,7 @@ export function AuditLog() {
         (type === types[0] || e.type === type) &&
         (author === authors[0] || e.author === author) &&
         e.at.getTime() > latest - spans[span] * 86_400_000 &&
-        `${e.subject} ${e.status} ${e.author}`.toLowerCase().includes(words)
+        `${e.subject} ${e.verb} ${e.status} ${e.author}`.toLowerCase().includes(words)
     )
   }, [query, type, author, span, tab])
   const select = (next: string) => {
@@ -172,16 +172,16 @@ export function AuditLog() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-[22px] leading-7 font-medium tracking-[-0.03em]">{tab}</h1>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">{tab === log ? "Every change made in your store, newest first." : "Everything that happened to this record."}</p>
+            <p className="mt-0.5 text-[13px] text-muted-foreground">{tab === log ? "Who changed what in the shop. The latest change is on top." : "The full story of this one."}</p>
           </div>
           <SwankButton onClick={() => downloadCsv(picked.length ? picked : rows)}>
             <Download />
-            {picked.length ? `Export ${picked.length} as CSV` : "Export as CSV"}
+            {picked.length ? `Download ${picked.length}` : "Download CSV"}
           </SwankButton>
         </div>
         <div className="my-4 flex flex-wrap items-center gap-2">
-          <MenuSelect label="Activity" icon={<Activity className="text-muted-foreground" />} options={types} value={type} onValueChange={filter(setType)} />
-          <MenuSelect label="Author" icon={<UserRound className="text-muted-foreground" />} options={authors} value={author} onValueChange={filter(setAuthor)} />
+          <MenuSelect label="Kind" icon={<Activity className="text-muted-foreground" />} options={types} value={type} onValueChange={filter(setType)} />
+          <MenuSelect label="Person" icon={<UserRound className="text-muted-foreground" />} options={authors} value={author} onValueChange={filter(setAuthor)} />
           <MenuSelect label="Time" icon={<History className="text-muted-foreground" />} options={Object.keys(spans) as Span[]} value={span} onValueChange={filter(setSpan)} />
           <label className="flex h-8 w-full items-center gap-2 rounded-lg bg-background px-2.5 shadow-xs ring-1 ring-border ring-inset focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset sm:ml-auto sm:w-64 dark:bg-input/30">
             <Search aria-hidden className="size-3.5 text-muted-foreground" />
@@ -189,7 +189,7 @@ export function AuditLog() {
               ref={search}
               type="search"
               aria-label="Search activity"
-              placeholder="Search activity or author"
+              placeholder="Find a parcel, product or person"
               value={query}
               onChange={(event) => filter(setQuery)(event.target.value)}
               className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
@@ -197,7 +197,7 @@ export function AuditLog() {
             <kbd aria-hidden className="flex size-5 items-center justify-center rounded-[5px] bg-muted font-sans text-[11px] text-muted-foreground max-sm:hidden">/</kbd>
           </label>
         </div>
-        <DataTable key={tab} label={tab} noun="activities" rows={rows} columns={columns(open)} getRowId={(e) => e.id} getRowLabel={(e) => e.subject} selected={selected} onSelectedChange={setSelected} />
+        <DataTable key={tab} label={tab} noun="changes" rows={rows} columns={columns(open)} getRowId={(e) => e.id} getRowLabel={(e) => e.subject} selected={selected} onSelectedChange={setSelected} />
       </div>
     </AppShell>
   )

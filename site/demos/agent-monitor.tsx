@@ -7,7 +7,7 @@ export default function Demo() {
   return (
     <AgentMonitor
       className="w-full max-w-sm"
-      agent="Beacon"
+      agent="Wick"
       task="Clean up old order files"
       cost={0.18}
       done={[

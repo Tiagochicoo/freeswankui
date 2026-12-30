@@ -68,20 +68,20 @@ const statuses: { name: Status; icon: LucideIcon; className: string }[] = [
 ]
 const priorities: Priority[] = ["Urgent", "High", "Medium", "Low"]
 const labels: Record<string, Tone> = { Bug: "red", Feature: "violet", Design: "blue", Speed: "amber", Docs: "green" }
-const team = ["Ana Beck", "Kenji Mori", "Priya Nair", "Omar Haddad"]
+const team = ["Ana Beck", "Ryo Tanabe", "Leela Varma", "Idris Kaplan"]
 const seed: [number, string, Status, Priority, string, string, string][] = [
-  [214, "Import stops at 10,000 rows", "In progress", "Urgent", "Bug", "Kenji Mori", "2h"],
+  [214, "Import stops at 10,000 rows", "In progress", "Urgent", "Bug", "Ryo Tanabe", "2h"],
   [221, "Show who is editing a cell", "In progress", "High", "Feature", "Ana Beck", "5h"],
-  [209, "Make the first load faster on phones", "In progress", "Medium", "Speed", "Omar Haddad", "1d"],
-  [218, "New empty state for shared folders", "In review", "Medium", "Design", "Priya Nair", "3h"],
+  [209, "Make the first load faster on phones", "In progress", "Medium", "Speed", "Idris Kaplan", "1d"],
+  [218, "New empty state for shared folders", "In review", "Medium", "Design", "Leela Varma", "3h"],
   [203, "Explain roles on the invite screen", "In review", "Low", "Docs", "Ana Beck", "2d"],
-  [225, "Dates change when the time zone does", "To do", "High", "Bug", "Kenji Mori", "20m"],
+  [225, "Dates change when the time zone does", "To do", "High", "Bug", "Ryo Tanabe", "20m"],
   [224, "Keyboard shortcuts for the board", "To do", "Medium", "Feature", "Ana Beck", "1h"],
-  [219, "Dark mode for exported charts", "To do", "Low", "Design", "Priya Nair", "1d"],
-  [212, "Let people sort by last reply", "Backlog", "Low", "Feature", "Omar Haddad", "4d"],
-  [198, "Smaller download for the desktop app", "Backlog", "Medium", "Speed", "Kenji Mori", "1w"],
-  [190, "Write a guide for first imports", "Backlog", "Low", "Docs", "Priya Nair", "2w"],
-  [207, "Search misses words with accents", "Done", "High", "Bug", "Kenji Mori", "2d"],
+  [219, "Dark mode for exported charts", "To do", "Low", "Design", "Leela Varma", "1d"],
+  [212, "Let people sort by last reply", "Backlog", "Low", "Feature", "Idris Kaplan", "4d"],
+  [198, "Smaller download for the desktop app", "Backlog", "Medium", "Speed", "Ryo Tanabe", "1w"],
+  [190, "Write a guide for first imports", "Backlog", "Low", "Docs", "Leela Varma", "2w"],
+  [207, "Search misses words with accents", "Done", "High", "Bug", "Ryo Tanabe", "2d"],
   [201, "Resize the sidebar", "Done", "Low", "Feature", "Ana Beck", "3d"],
 ]
 const firstIssues: Issue[] = seed.map(([id, title, status, priority, label, who, when]) => ({
@@ -104,10 +104,10 @@ const firstIssues: Issue[] = seed.map(([id, title, status, priority, label, who,
   comments:
     id === 214
       ? [
-          { id: "1", author: "Omar Haddad", time: "Yesterday", body: "This blocks two renewals, so I moved it to the top." },
+          { id: "1", author: "Idris Kaplan", time: "Yesterday", body: "This blocks two renewals, so I moved it to the top." },
           {
             id: "2",
-            author: "Kenji Mori",
+            author: "Ryo Tanabe",
             time: "2 hours ago",
             body: "Found it. We read the whole file at once and run out of memory. @Ana I will switch to reading in parts.",
           },
@@ -180,7 +180,7 @@ export function IssueTracker() {
       ...issues,
     ])
     setDraft(undefined)
-    toast(`Created HAR-${id}`, { tone: "success", action: { label: "Open", onClick: () => setOpen(id) } })
+    toast(`Created TUG-${id}`, { tone: "success", action: { label: "Open", onClick: () => setOpen(id) } })
   }
   const move = (event: React.KeyboardEvent) => {
     if (!["ArrowDown", "ArrowUp", "j", "k"].includes(event.key) || (event.target as HTMLElement).closest("[role=listbox], [role=menu]")) return
@@ -195,7 +195,7 @@ export function IssueTracker() {
       variant="inset"
       sidebar={
         <AppSidebar
-          workspace={{ name: "Harbor", mark: <Anchor />, tint: "bg-violet-600" }}
+          workspace={{ name: "Tugboat", mark: <Anchor />, tint: "bg-violet-600" }}
           sections={sections}
           active={active}
           onSelect={(label) => {
@@ -205,7 +205,7 @@ export function IssueTracker() {
           user={{ name: "Ana Beck", detail: "Product team" }}
         />
       }
-      title={<Breadcrumb items={current ? [active, `HAR-${current.id}`] : ["Harbor", active]} />}
+      title={<Breadcrumb items={current ? [active, `TUG-${current.id}`] : ["Tugboat", active]} />}
       actions={
         <>
           {current && (
@@ -367,7 +367,7 @@ export function IssueTracker() {
                   className="block w-full rounded text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   onClick={() => setOpen(Number(card.id))}
                 >
-                  <span className="text-xs text-muted-foreground">HAR-{card.id}</span>
+                  <span className="text-xs text-muted-foreground">TUG-{card.id}</span>
                   <span className="mt-0.5 block font-medium">{card.title}</span>
                   <span className="mt-3 flex items-center gap-2">
                     <Bars level={bars[card.priority]} label={card.priority} />
@@ -405,7 +405,7 @@ export function IssueTracker() {
                               className="relative flex h-11 items-center gap-2 border-b border-border/50 px-3 text-[13px] hover:bg-muted/40 has-[[data-row]:focus-visible]:bg-blue-500/6"
                             >
                               <PriorityMenu value={issue.priority} onChange={(priority) => patch(issue.id, { priority })} />
-                              <span className="w-14 shrink-0 text-xs text-muted-foreground tabular-nums max-sm:hidden">HAR-{issue.id}</span>
+                              <span className="w-14 shrink-0 text-xs text-muted-foreground tabular-nums max-sm:hidden">TUG-{issue.id}</span>
                               <StatusMenu value={issue.status} onChange={(status) => patch(issue.id, { status })} />
                               <button
                                 data-row

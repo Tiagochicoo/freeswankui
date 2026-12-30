@@ -24,7 +24,7 @@ const sections: NavSection[] = [
   {
     label: "Watching",
     items: [
-      { label: "Harbor Lines", badge: "+2.4%" },
+      { label: "Skua Shipping", badge: "+2.4%" },
       { label: "Cedar Foods", badge: "-0.8%" },
       { label: "Lantern Power", badge: "+1.1%" },
       { label: "Oakridge Tools", badge: "+0.3%" },
@@ -60,7 +60,7 @@ const quarters = [
 ]
 
 export function StockResearch() {
-  const [active, setActive] = React.useState("Harbor Lines")
+  const [active, setActive] = React.useState("Skua Shipping")
   const [span, setSpan] = React.useState<keyof typeof spans>("1Y")
   const [notes, setNotes] = React.useState(["New routes open in March. Check fuel costs before then."])
   const [watching, setWatching] = React.useState(true)
@@ -77,7 +77,7 @@ export function StockResearch() {
           user={{ name: "Tom Reed", detail: "Analyst" }}
         />
       }
-      title={<Breadcrumb items={["Companies", "Harbor Lines"]} />}
+      title={<Breadcrumb items={["Companies", "Skua Shipping"]} />}
       actions={
         <>
           <SwankButton size="sm" aria-pressed={watching} onClick={() => setWatching(!watching)}>
@@ -109,7 +109,7 @@ export function StockResearch() {
             <Ship className="size-6" />
           </span>
           <div>
-            <h1 className="text-xl font-semibold tracking-[-0.02em]">Harbor Lines</h1>
+            <h1 className="text-xl font-semibold tracking-[-0.02em]">Skua Shipping</h1>
             <p className="text-[13px] text-muted-foreground">HBL, shipping and ports</p>
           </div>
         </div>
@@ -184,7 +184,7 @@ export function StockResearch() {
           <PanelHeader title="In the news" />
           <ul className="divide-y divide-border/70 border-t border-border/70 text-[13px]">
             {[
-              ["Harbor Lines adds two routes for spring", "Trade Weekly, 2 h ago"],
+              ["Skua Shipping adds two routes for spring", "Trade Weekly, 2 h ago"],
               ["Port fees drop for the first time in three years", "Coast Daily, yesterday"],
               ["Fourth quarter beats the company's own forecast", "Market Desk, Monday"],
             ].map(([title, from]) => (

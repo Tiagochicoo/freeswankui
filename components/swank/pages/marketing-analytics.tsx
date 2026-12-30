@@ -49,9 +49,9 @@ const leads: Lead[] = [
   { name: "Julia Stone", company: "Northfield Mill", source: "Search", score: 94, stage: "Ready", tone: "success" },
   { name: "Tom Reed", company: "Reed and Sons", source: "Email", score: 88, stage: "Ready", tone: "success" },
   { name: "Ana Beck", company: "Studio Beck", source: "Social", score: 71, stage: "Warming up", tone: "warning" },
-  { name: "Kenji Mori", company: "Mori Ceramics", source: "Search", score: 64, stage: "Warming up", tone: "warning" },
-  { name: "Priya Nair", company: "Lantern Labs", source: "Event", score: 52, stage: "New", tone: "info" },
-  { name: "Omar Haddad", company: "Cedar Works", source: "Social", score: 37, stage: "New", tone: "info" },
+  { name: "Ryo Tanabe", company: "Tanabe Ceramics", source: "Search", score: 64, stage: "Warming up", tone: "warning" },
+  { name: "Leela Varma", company: "Lantern Labs", source: "Event", score: 52, stage: "New", tone: "info" },
+  { name: "Idris Kaplan", company: "Cedar Works", source: "Social", score: 37, stage: "New", tone: "info" },
 ]
 
 export function MarketingAnalytics() {
@@ -66,7 +66,7 @@ export function MarketingAnalytics() {
           sections={sections}
           active={active}
           onSelect={setActive}
-          user={{ name: "Priya Nair", detail: "Growth" }}
+          user={{ name: "Leela Varma", detail: "Growth" }}
         />
       }
       title={<Breadcrumb items={["Lantern", active]} />}

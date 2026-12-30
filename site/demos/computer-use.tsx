@@ -4,7 +4,7 @@ export default function Demo() {
   return (
     <ComputerUse
       className="max-w-2xl"
-      agent="Scout"
+      agent="Finch"
       address="cedarmill.example/order"
       title="Order flour"
       fields={["Product", "Amount", "Delivery day"]}

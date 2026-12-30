@@ -5,7 +5,7 @@ import { ProfileMenu } from "@/components/swank/profile-menu"
 export default function Demo() {
   return (
     <ProfileMenu
-      user={{ name: "Mina Okoye", email: "mina@harbor.example", plan: "Free" }}
+      user={{ name: "Mina Okoye", email: "mina@paperkite.example", plan: "Free" }}
       complete={60}
       items={[
         { label: "Account", icon: <CircleUser /> },

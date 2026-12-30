@@ -4,5 +4,5 @@ import { RunWindow } from "@/components/swank/run-window"
 
 export default function Demo() {
   const [value, setValue] = React.useState<[number, number]>([9, 15.5])
-  return <RunWindow className="max-w-md" agent="Scout" value={value} onValueChange={setValue} now={14.25} />
+  return <RunWindow className="max-w-md" agent="Finch" value={value} onValueChange={setValue} now={14.25} />
 }

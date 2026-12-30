@@ -26,13 +26,13 @@ type Task = {
 }
 const first: Task[] = [
   ["Test team permissions", "Discovery", "Ana Beck", "Jan 3", "High", "doing"],
-  ["Plan the referral flow", "Discovery", "Omar Haddad", "Jan 5", "Medium", "todo"],
-  ["Write billing emails", "Discovery", "Priya Nair", "Jan 9", "Low", "todo"],
-  ["Draft help center links", "Discovery", "Kenji Mori", "Dec 28", "Medium", "done"],
+  ["Plan the referral flow", "Discovery", "Idris Kaplan", "Jan 5", "Medium", "todo"],
+  ["Write billing emails", "Discovery", "Leela Varma", "Jan 9", "Low", "todo"],
+  ["Draft help center links", "Discovery", "Ryo Tanabe", "Dec 28", "Medium", "done"],
   ["Sketch empty states", "Prototype", "Ana Beck", "Jan 12", "Medium", "doing"],
-  ["Build usage dashboard", "Prototype", "Omar Haddad", "Jan 14", "High", "doing"],
-  ["Polish the pricing page", "Prototype", "Kenji Mori", "Jan 16", "Low", "todo"],
-  ["Update the invite window", "Launch", "Priya Nair", "Jan 20", "Medium", "todo"],
+  ["Build usage dashboard", "Prototype", "Idris Kaplan", "Jan 14", "High", "doing"],
+  ["Polish the pricing page", "Prototype", "Ryo Tanabe", "Jan 16", "Low", "todo"],
+  ["Update the invite window", "Launch", "Leela Varma", "Jan 20", "Medium", "todo"],
   ["Plan dark mode colors", "Launch", "Ana Beck", "Jan 21", "High", "todo"],
   ["Record a product tour", "Launch", "Mina Okoye", "Jan 23", "Low", "todo"],
 ].map(([title, phase, who, due, priority, column], i) => ({ id: String(i), title, phase, who, due, priority, column }) as Task)

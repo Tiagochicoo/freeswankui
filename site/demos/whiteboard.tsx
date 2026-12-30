@@ -11,7 +11,7 @@ const board: Board = {
       width: 168,
       height: 168,
       color: "pink",
-      author: "Kenji",
+      author: "Ryo",
       text: "They import a file, then nothing tells them what to do next",
     },
     { id: "a", type: "shape", x: 292, y: 74, width: 140, height: 84, kind: "rectangle", tone: "blue", text: "Import a file" },
@@ -46,15 +46,15 @@ const board: Board = {
       x: 720,
       y: 58,
       comments: [
-        { id: "1", author: "Priya Nair", time: "9:41", body: "Can we test this with five people first?" },
-        { id: "2", author: "Kenji Mori", time: "9:44", body: "I can set it up for Thursday." },
+        { id: "1", author: "Leela Varma", time: "9:41", body: "Can we test this with five people first?" },
+        { id: "2", author: "Ryo Tanabe", time: "9:44", body: "I can set it up for Thursday." },
       ],
     },
   ],
 }
 const people = [
   { id: "mina", name: "Mina Okoye", color: "#7c3aed", detail: "Moving notes", x: 210, y: 180 },
-  { id: "kenji", name: "Kenji Mori", color: "#0369a1", detail: "Drawing", x: 706, y: 360, message: "What about offline?" },
+  { id: "ryo", name: "Ryo Tanabe", color: "#0369a1", detail: "Drawing", x: 706, y: 360, message: "What about offline?" },
   { id: "tom", name: "Tom Reed", color: "#047857", away: true },
 ]
 export default function Demo() {

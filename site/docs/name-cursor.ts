@@ -3,7 +3,7 @@ import type { Doc } from "../doc-types"
 export default {
   usage: `import { NameCursor } from "@/components/swank/name-cursor"
 
-<NameCursor name="Ines">Your content</NameCursor>`,
+<NameCursor name="Carla">Your content</NameCursor>`,
   api: [
     {
       component: "NameCursor",

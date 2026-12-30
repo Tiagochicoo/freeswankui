@@ -1,6 +1,6 @@
 import { PhoneFrame } from "@/components/swank/phone-frame"
 
-const messages = [{ from: "Ines", text: "The keys are under the pot" }, { from: "Tom", text: "Train is ten minutes late" }, { from: "Aiko", text: "Sent you the drawings" }, { from: "Sam", text: "Lunch on Thursday?" }]
+const messages = [{ from: "Carla", text: "The keys are under the pot" }, { from: "Tom", text: "Train is ten minutes late" }, { from: "Aiko", text: "Sent you the drawings" }, { from: "Sam", text: "Lunch on Thursday?" }]
 
 export default function Demo() {
   return (

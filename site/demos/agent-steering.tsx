@@ -16,7 +16,7 @@ export default function Demo() {
   return (
     <AgentSteering
       className="w-full max-w-sm"
-      agent="Scout"
+      agent="Finch"
       steps={steps}
       at={at}
       notes={notes}

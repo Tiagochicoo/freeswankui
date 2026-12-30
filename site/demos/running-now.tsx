@@ -4,8 +4,8 @@ import { type BackgroundTask, RunningNow, RunningTasks } from "@/components/swan
 
 export default function Demo() {
   const [tasks, setTasks] = React.useState<BackgroundTask[]>([
-    { id: "1", agent: "Scout", title: "Compare suppliers", step: "Reading page 4 of 9", state: "running" },
-    { id: "2", agent: "Quill", title: "Spring newsletter", step: "Which photo should lead?", state: "waiting" },
+    { id: "1", agent: "Finch", title: "Compare suppliers", step: "Reading page 4 of 9", state: "running" },
+    { id: "2", agent: "Nib", title: "Spring newsletter", step: "Which photo should lead?", state: "waiting" },
     { id: "3", agent: "Tally", title: "Match payments", step: "61 of 88 matched", state: "running" },
   ])
   const pause = (id: string, paused: boolean) =>

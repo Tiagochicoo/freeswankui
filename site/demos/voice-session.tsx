@@ -4,7 +4,7 @@ export default function Demo() {
   return (
     <VoiceSession
       className="max-w-sm"
-      agent="Relay"
+      agent="Baton"
       lines={[
         { from: "you", text: "Hi, I'd like to know when my order gets here." },
         { from: "agent", delay: 620, text: "Of course. It left Porto this morning and should be with you on Thursday." },

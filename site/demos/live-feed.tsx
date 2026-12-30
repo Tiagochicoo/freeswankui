@@ -4,7 +4,7 @@ import { useEvery } from "@/components/swank/letters"
 import { LiveFeed } from "@/components/swank/live-feed"
 
 const events = [
-  { who: "Ines", what: "approved the budget", color: "bg-indigo-500" },
+  { who: "Carla", what: "approved the budget", color: "bg-indigo-500" },
   { who: "Tom", what: "uploaded 12 photos", color: "bg-rose-500" },
   { who: "Aiko", what: "closed three tickets", color: "bg-emerald-500" },
   { who: "Sam", what: "started a review", color: "bg-amber-500" },

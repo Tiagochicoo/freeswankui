@@ -19,7 +19,7 @@ export default function Demo() {
   }, [at, paused])
   return (
     <div className="flex min-h-52 items-start justify-center pt-4">
-      <AgentIsland agent="Relay" steps={steps} at={at} paused={paused} onPausedChange={setPaused} onStop={() => setAt(4)} />
+      <AgentIsland agent="Baton" steps={steps} at={at} paused={paused} onPausedChange={setPaused} onStop={() => setAt(4)} />
     </div>
   )
 }

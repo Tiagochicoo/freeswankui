@@ -24,13 +24,13 @@ const stages = ["Qualified", "Demo", "Proposal", "Won"] as const
 const tone = { Qualified: "info", Demo: "purple", Proposal: "warning", Won: "success" } as const
 const first: Deal[] = [
   ["Oven upgrade", "Northfield Mill", 42000, "Proposal", "Ana Beck", "Jan 12", 70],
-  ["Studio seats", "Studio Beck", 18500, "Demo", "Omar Haddad", "Jan 20", 45],
+  ["Studio seats", "Studio Beck", 18500, "Demo", "Idris Kaplan", "Jan 20", 45],
   ["Yearly plan", "Lantern Labs", 64000, "Qualified", "Mina Okoye", "Feb 4", 25],
   ["Two new sites", "Cedar Works", 31000, "Won", "Ana Beck", "Dec 22", 100],
-  ["Fleet tracking", "Fox Freight", 88000, "Demo", "Omar Haddad", "Feb 18", 40],
-  ["Pilot program", "Mori Ceramics", 9600, "Proposal", "Mina Okoye", "Jan 8", 80],
+  ["Fleet tracking", "Fox Freight", 88000, "Demo", "Idris Kaplan", "Feb 18", 40],
+  ["Pilot program", "Tanabe Ceramics", 9600, "Proposal", "Mina Okoye", "Jan 8", 80],
   ["Data import", "Bergline", 12400, "Qualified", "Ana Beck", "Jan 30", 20],
-  ["Support add-on", "Juniper Inn", 7200, "Won", "Omar Haddad", "Dec 19", 100],
+  ["Support add-on", "Snowdrop Inn", 7200, "Won", "Idris Kaplan", "Dec 19", 100],
 ].map(([name, company, value, stage, owner, close, chance], i) => ({ id: String(i), name, company, value, stage, owner, close, chance }) as Deal)
 const money = (value: number) => `$${value.toLocaleString("en-US")}`
 
@@ -46,7 +46,7 @@ export function SalesPipeline() {
     <AppShell
       sidebar={
         <AppSidebar
-          workspace={{ name: "Brightwater", mark: <Droplets />, tint: "bg-sky-600" }}
+          workspace={{ name: "Pondskipper", mark: <Droplets />, tint: "bg-sky-600" }}
           active="Deals"
           sections={[
             {
@@ -62,7 +62,7 @@ export function SalesPipeline() {
           user={{ name: "Ana Beck", detail: "Sales" }}
         />
       }
-      title={<Breadcrumb items={["Brightwater", "Deals"]} />}
+      title={<Breadcrumb items={["Pondskipper", "Deals"]} />}
       actions={
         <>
           <SwankButton size="sm" variant="primary">

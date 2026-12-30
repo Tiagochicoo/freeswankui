@@ -77,7 +77,7 @@ const firstShapes: Shape[] = [
   make("plant", "App / Plant", "screen", [874, 0, 214, 430], "#1f3d2b", { radius: 28, screen: "plant" }),
   make("remind", "App / Reminder", "screen", [1128, 0, 214, 430], "#ffffff", { radius: 28, screen: "remind" }),
   make("swatches", "Color palette", "swatches", [0, 390, 340, 120], "#ffffff", { radius: 12 }),
-  make("note1", "Note from Priya", "note", [380, 380, 170, 130], "#fde68a", {
+  make("note1", "Note from Leela", "note", [380, 380, 170, 130], "#fde68a", {
     radius: 6,
     text: "Can the leaf be the only green thing on this screen?",
   }),
@@ -92,21 +92,21 @@ const firstPins: Pin[] = [
     x: 500,
     y: 60,
     comments: [
-      { id: "c1", author: "Priya Nair", time: "12 min ago", body: "The headline wraps badly on tablets. Shorter?" },
-      { id: "c2", author: "Kenji Mori", time: "8 min ago", body: "@Priya I have a version that fits on one line." },
+      { id: "c1", author: "Leela Varma", time: "12 min ago", body: "The headline wraps badly on tablets. Shorter?" },
+      { id: "c2", author: "Ryo Tanabe", time: "8 min ago", body: "@Leela I have a version that fits on one line." },
     ],
   },
   {
     id: "p2",
     x: 1070,
     y: 250,
-    comments: [{ id: "c3", author: "Kenji Mori", time: "Yesterday", body: "Love this card. Ready to hand over from my side." }],
+    comments: [{ id: "c3", author: "Ryo Tanabe", time: "Yesterday", body: "Love this card. Ready to hand over from my side." }],
   },
 ]
 const pages = ["Round 2", "Round 1", "Icons", "Archive"]
 const people = [
   {
-    name: "Priya",
+    name: "Leela",
     color: "#7c3aed",
     path: [
       [470, 210],
@@ -117,7 +117,7 @@ const people = [
     says: [undefined, "Trying a shorter line", undefined, undefined],
   },
   {
-    name: "Kenji",
+    name: "Ryo",
     color: "#c2410c",
     path: [
       [980, 150],
@@ -262,7 +262,7 @@ export function DesignSpace() {
         </h1>
         <Badge className="max-md:hidden">Draft</Badge>
         <div className="ml-auto flex items-center gap-1.5">
-          <AvatarStack names={["Priya Nair", "Kenji Mori", "Ana Beck", "Omar Haddad"]} max={3} className="mr-1 max-sm:hidden" />
+          <AvatarStack names={["Leela Varma", "Ryo Tanabe", "Ana Beck", "Idris Kaplan"]} max={3} className="mr-1 max-sm:hidden" />
           <IconButton label="Undo" keys="mod+z" onClick={undo}>
             <Undo2 />
           </IconButton>

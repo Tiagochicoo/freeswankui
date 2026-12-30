@@ -6,9 +6,9 @@ import { KanbanBoard } from "@/components/swank/kanban-board"
 export default function Demo() {
   const [cards, setCards] = React.useState([
     { id: "1", column: "todo", title: "Draft the pricing page", who: "Ana Beck", due: "Jan 4" },
-    { id: "2", column: "todo", title: "Collect customer quotes", who: "Priya Nair", due: "Jan 6" },
-    { id: "3", column: "doing", title: "Rebuild the sign-up form", who: "Omar Haddad", due: "Today" },
-    { id: "4", column: "done", title: "Pick a new typeface", who: "Kenji Mori", due: "Dec 22" },
+    { id: "2", column: "todo", title: "Collect customer quotes", who: "Leela Varma", due: "Jan 6" },
+    { id: "3", column: "doing", title: "Rebuild the sign-up form", who: "Idris Kaplan", due: "Today" },
+    { id: "4", column: "done", title: "Pick a new typeface", who: "Ryo Tanabe", due: "Dec 22" },
   ])
   return (
     <KanbanBoard

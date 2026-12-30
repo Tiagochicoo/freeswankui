@@ -20,7 +20,7 @@ export default function Demo() {
       ]}
       lanes={[
         { id: "1", label: "Design", detail: "Ana Beck", bars: [{ id: "a", start: 0, end: 3, label: "Mockups", tone: "violet" }] },
-        { id: "2", label: "Build", detail: "Omar Haddad", bars: [{ id: "b", start: 3.4, end: 7.5, label: "Pages and forms", progress: 0.65 }] },
+        { id: "2", label: "Build", detail: "Idris Kaplan", bars: [{ id: "b", start: 3.4, end: 7.5, label: "Pages and forms", progress: 0.65 }] },
         { id: "3", label: "Launch", detail: "Mina Okoye", bars: [{ id: "c", start: 8, end: 9.6, label: "Go live", ghost: true }] },
       ]}
     />

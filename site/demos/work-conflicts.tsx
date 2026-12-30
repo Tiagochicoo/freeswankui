@@ -5,16 +5,16 @@ export default function Demo() {
     <WorkConflicts
       className="max-w-3xl"
       agents={[
-        { name: "Scout", owner: "Mina" },
-        { name: "Quill", owner: "Ana" },
-        { name: "Tally", owner: "Omar" },
-        { name: "Relay", owner: "Mina" },
-        { name: "Ledger", owner: "Kenji" },
+        { name: "Finch", owner: "Mina" },
+        { name: "Nib", owner: "Ana" },
+        { name: "Tally", owner: "Idris" },
+        { name: "Baton", owner: "Mina" },
+        { name: "Penny", owner: "Ryo" },
       ]}
       overlaps={[
-        { id: "a", title: "Both edit the price list", detail: "Row 14 changed twice today", agents: ["Scout", "Tally"], urgency: "High" },
-        { id: "b", title: "Two replies to Tom Reed", detail: "Both about order 4817", agents: ["Quill", "Relay"], urgency: "Medium" },
-        { id: "c", title: "The same report twice", detail: "December sales", agents: ["Tally", "Ledger"], urgency: "Low" },
+        { id: "a", title: "Both edit the price list", detail: "Row 14 changed twice today", agents: ["Finch", "Tally"], urgency: "High" },
+        { id: "b", title: "Two replies to Tom Reed", detail: "Both about order 4817", agents: ["Nib", "Baton"], urgency: "Medium" },
+        { id: "c", title: "The same report twice", detail: "December sales", agents: ["Tally", "Penny"], urgency: "Low" },
       ]}
     />
   )

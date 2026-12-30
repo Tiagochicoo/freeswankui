@@ -33,7 +33,7 @@ export function AwaySummary({
   return (
     <Card
       className={className}
-      title="While you were away"
+      title="Since you left"
       description={`You were gone for ${away}.`}
       action={
         onDismiss && (

@@ -17,7 +17,7 @@ export type CommandListProps = {
 }
 
 /** The searchable list on its own. CommandMenu puts it in a dialog. */
-export function CommandList({ commands, onRun, placeholder = "Type a command or search", autoFocus, className }: CommandListProps) {
+export function CommandList({ commands, onRun, placeholder = "Where do you want to go?", autoFocus, className }: CommandListProps) {
   const id = React.useId()
   const [query, setQuery] = React.useState("")
   const [cursor, setCursor] = React.useState(0)

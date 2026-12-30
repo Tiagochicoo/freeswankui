@@ -100,7 +100,7 @@ export function ComputerUse({ agent, address, title, fields, steps, button = "Su
       <div className="flex items-center gap-2.5 border-t border-border/70 px-4 py-2.5">
         <AgentMark name={agent} working={!mine && !done} />
         <span role="status" className="min-w-0 flex-1 truncate">
-          {mine ? "You have the screen" : done ? "Finished" : <ShimmerText>{now.label}</ShimmerText>}
+          {mine ? "You are in control" : done ? "Finished" : <ShimmerText>{now.label}</ShimmerText>}
         </span>
         <span className="text-xs text-muted-foreground tabular-nums">
           {Math.min(step + 1, steps.length)} / {steps.length}
