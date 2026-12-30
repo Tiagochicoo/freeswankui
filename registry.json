@@ -3529,6 +3529,31 @@
       ]
     },
     {
+      "name": "damage-check",
+      "type": "registry:component",
+      "title": "Damage Check",
+      "description": "Walk around a car and mark dents and scratches where they are. Marks from before stay visible, so new damage stands out.",
+      "categories": [
+        "Cars"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/damage-check.tsx",
+          "type": "registry:component",
+          "target": "components/swank/damage-check.tsx"
+        }
+      ]
+    },
+    {
       "name": "data-table",
       "type": "registry:component",
       "title": "Data Table",
@@ -4426,6 +4451,30 @@
           "path": "components/swank/feedback-feed.tsx",
           "type": "registry:component",
           "target": "components/swank/feedback-feed.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-map",
+      "type": "registry:component",
+      "title": "Field Map",
+      "description": "A farm from above with its fields and crop rows. Switch between crop, water in the soil and growth, and see what each field needs next.",
+      "categories": [
+        "Farming"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/field-map.tsx",
+          "type": "registry:component",
+          "target": "components/swank/field-map.tsx"
         }
       ]
     },
@@ -6090,6 +6139,30 @@
           "path": "components/swank/loan-planner.tsx",
           "type": "registry:component",
           "target": "components/swank/loan-planner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "machine-shift",
+      "type": "registry:component",
+      "title": "Machine Shift",
+      "description": "What every machine did during a shift, minute by minute. Press a stop to say why it happened, and see which reasons cost the most time.",
+      "categories": [
+        "Factories and energy"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/machine-shift.tsx",
+          "type": "registry:component",
+          "target": "components/swank/machine-shift.tsx"
         }
       ]
     },
@@ -8498,6 +8571,29 @@
       ]
     },
     {
+      "name": "pick-route",
+      "type": "registry:component",
+      "title": "Pick Route",
+      "description": "A warehouse from above with the shortest walk past everything in an order. Shows how full each shelf is, and moves on as items are picked.",
+      "categories": [
+        "Logistics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pick-route.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pick-route.tsx"
+        }
+      ]
+    },
+    {
       "name": "pile-up",
       "type": "registry:component",
       "title": "Pile up",
@@ -8755,6 +8851,29 @@
           "path": "components/swank/popover.tsx",
           "type": "registry:component",
           "target": "components/swank/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "power-flow",
+      "type": "registry:component",
+      "title": "Power Flow",
+      "description": "Where a home's power comes from and goes to right now. Light runs along the lines, faster when more power moves.",
+      "categories": [
+        "Factories and energy"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
+      ],
+      "files": [
+        {
+          "path": "components/swank/power-flow.tsx",
+          "type": "registry:component",
+          "target": "components/swank/power-flow.tsx"
         }
       ]
     },
@@ -12502,6 +12621,30 @@
           "path": "components/swank/trip-progress.tsx",
           "type": "registry:component",
           "target": "components/swank/trip-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "truck-load",
+      "type": "registry:component",
+      "title": "Truck Load",
+      "description": "Plan where each pallet goes in a trailer. Shows the weight on the axles, the balance point, and pallets that would block an earlier stop.",
+      "categories": [
+        "Logistics"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/truck-load.tsx",
+          "type": "registry:component",
+          "target": "components/swank/truck-load.tsx"
         }
       ]
     },

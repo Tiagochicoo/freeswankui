@@ -540,5 +540,11 @@
   "stay-board": { "title": "Stay Board", "description": "The front desk's view of a hotel: a row for each room and a bar for each stay. Drag a stay to another room or day, or pull its end to add a night.", "category": "Travel and hotels", "wide": true },
   "hall-seats": { "title": "Hall Seats", "description": "Pick seats in a round hall. Press an area to zoom in, see how the stage looks from there, or let it find the best seats side by side.", "category": "Events", "wide": true },
   "loan-planner": { "title": "Loan Planner", "description": "Work out a home loan. Move the sliders to see the monthly cost, how the debt shrinks, and what paying a little extra saves.", "category": "Property", "wide": true },
-  "unit-finder": { "title": "Unit Finder", "description": "Find a home in a building by its front. Filter by rooms and price, and the windows of homes that fit light up.", "category": "Property", "wide": true }
+  "unit-finder": { "title": "Unit Finder", "description": "Find a home in a building by its front. Filter by rooms and price, and the windows of homes that fit light up.", "category": "Property", "wide": true },
+  "truck-load": { "title": "Truck Load", "description": "Plan where each pallet goes in a trailer. Shows the weight on the axles, the balance point, and pallets that would block an earlier stop.", "category": "Logistics", "wide": true },
+  "pick-route": { "title": "Pick Route", "description": "A warehouse from above with the shortest walk past everything in an order. Shows how full each shelf is, and moves on as items are picked.", "category": "Logistics", "wide": true },
+  "machine-shift": { "title": "Machine Shift", "description": "What every machine did during a shift, minute by minute. Press a stop to say why it happened, and see which reasons cost the most time.", "category": "Factories and energy", "wide": true },
+  "power-flow": { "title": "Power Flow", "description": "Where a home's power comes from and goes to right now. Light runs along the lines, faster when more power moves.", "category": "Factories and energy" },
+  "field-map": { "title": "Field Map", "description": "A farm from above with its fields and crop rows. Switch between crop, water in the soil and growth, and see what each field needs next.", "category": "Farming", "wide": true },
+  "damage-check": { "title": "Damage Check", "description": "Walk around a car and mark dents and scratches where they are. Marks from before stay visible, so new damage stands out.", "category": "Cars" }
 }
