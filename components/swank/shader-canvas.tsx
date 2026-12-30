@@ -131,6 +131,39 @@ function release(sources: string[]) {
   }
 }
 
+/** A number, or a list of two or three for a vec2 or vec3. */
+export type Uniforms = Record<string, number | number[]>
+
+function paint({ gl, canvas }: Shared, { program, at }: Program, ctx: CanvasRenderingContext2D, width: number, height: number, uniforms: Uniforms) {
+  const [w, h] = [ctx.canvas.width, ctx.canvas.height]
+  if (canvas.width < w) canvas.width = w
+  if (canvas.height < h) canvas.height = h
+  gl.viewport(0, 0, w, h)
+  gl.useProgram(program)
+  gl.uniform1i(at("uImageA"), 0)
+  gl.uniform1i(at("uImageB"), 1)
+  gl.uniform2f(at("uSize"), w, h)
+  for (const name in uniforms) {
+    const value = uniforms[name]
+    if (typeof value === "number") gl.uniform1f(at(name), value)
+    else if (value.length === 2) gl.uniform2fv(at(name), value)
+    else gl.uniform3fv(at(name), value)
+  }
+  gl.drawArrays(gl.TRIANGLES, 0, 3)
+  ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, width, height)
+}
+
+/** Draws one frame of a shader into a 2D canvas, for pieces that repaint only when something moves. False without WebGL. */
+export function paintShader(ctx: CanvasRenderingContext2D, fragment: string, uniforms: Uniforms) {
+  const target = open()
+  const built = target && build(target, fragment)
+  if (!target || !built) return false
+  ctx.setTransform(1, 0, 0, 1, 0, 0)
+  ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height)
+  paint(target, built, ctx, ctx.canvas.width, ctx.canvas.height, uniforms)
+  return true
+}
+
 /**
  * Runs a fragment shader as a background. `fragment` defines `vec4 draw(vec2 uv, vec2 p)` and returns a
  * premultiplied color: `uv` runs from 0 to 1, and `p` is centered with the shorter side from -1 to 1.
@@ -171,6 +204,7 @@ export function ShaderCanvas({
     let clock: number | undefined
     let key = ""
     let rgb: number[][] = []
+    const ratios = [1, 1]
     return ({ ctx, width, height, time, delta, pointer, dark, still }) => {
       const { colors, uniforms, images } = live.current
       const speed = still ? 1 : live.current.speed
@@ -197,12 +231,6 @@ export function ShaderCanvas({
         ctx.fillRect(0, 0, width, height)
         return
       }
-      const { gl, canvas } = target
-      const [w, h] = [ctx.canvas.width, ctx.canvas.height]
-      if (canvas.width < w) canvas.width = w
-      if (canvas.height < h) canvas.height = h
-      gl.viewport(0, 0, w, h)
-      gl.useProgram(built.program)
       for (const [slot, src] of (images ?? []).slice(0, 2).entries()) {
         const ratio = bind(target, src, slot)
         if (!held.current.has(src)) {
@@ -213,18 +241,19 @@ export function ShaderCanvas({
           if (still) target.pictures.get(src)!.image.addEventListener("load", () => setReady((now) => now + 1), { once: true })
           return
         }
-        gl.uniform1i(built.at(slot ? "uImageB" : "uImageA"), slot)
-        gl.uniform1f(built.at(slot ? "uRatioB" : "uRatioA"), ratio)
+        ratios[slot] = ratio
       }
-      gl.uniform2f(built.at("uSize"), w, h)
-      gl.uniform2f(built.at("uPointer"), eased.x, eased.y)
-      gl.uniform1f(built.at("uHover"), eased.hover)
-      gl.uniform1f(built.at("uTime"), clock)
-      gl.uniform1f(built.at("uDark"), dark ? 1 : 0)
-      ;["uA", "uB", "uC"].forEach((name, i) => gl.uniform3fv(built.at(name), rgb[i] ?? rgb[0]))
-      for (const name in uniforms) gl.uniform1f(built.at(name), uniforms[name])
-      gl.drawArrays(gl.TRIANGLES, 0, 3)
-      ctx.drawImage(canvas, 0, canvas.height - h, w, h, 0, 0, width, height)
+      paint(target, built, ctx, width, height, {
+        ...uniforms,
+        ...(images && { uRatioA: ratios[0], uRatioB: ratios[1] }),
+        uPointer: [eased.x, eased.y],
+        uHover: eased.hover,
+        uTime: clock,
+        uDark: dark ? 1 : 0,
+        uA: rgb[0],
+        uB: rgb[1] ?? rgb[0],
+        uC: rgb[2] ?? rgb[0],
+      })
     }
   }
   return <CanvasStage create={create} maxPixels={maxPixels} className={className} />

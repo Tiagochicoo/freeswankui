@@ -237,7 +237,7 @@
   "pile-up": { "title": "Pile up", "description": "Holds each section in place while the next one slides over it, leaving a thin edge of the ones below.", "category": "Motion" },
   "signature-pad": { "title": "Signature Pad", "description": "A place to sign with a mouse, finger or pen, with ink that thins as you speed up.", "category": "Inputs" },
   "browser-frame": { "title": "Browser Frame", "description": "A browser window around a screenshot or a live piece of your app.", "category": "Motion" },
-  "phone-frame": { "title": "Phone Frame", "description": "A phone around a screenshot or a live screen, turned in space.", "category": "Motion" },
+  "phone-frame": { "title": "Phone Frame", "description": "A 3D phone with your screenshot or live page on its screen. Drag it to turn it around.", "category": "Motion" },
   "terminal-replay": { "title": "Terminal Replay", "description": "A terminal that types out a session, line by line.", "category": "Motion" },
   "hub-flow": { "title": "Hub Flow", "description": "Shows your product in the middle and the tools it talks to on both sides, with light traveling between them.", "category": "Motion" },
   "scratch-card": { "title": "Scratch Card", "description": "A foil you rub away to see what is under it.", "category": "Motion" },

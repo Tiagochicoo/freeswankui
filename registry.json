@@ -6391,13 +6391,15 @@
       "name": "phone-frame",
       "type": "registry:component",
       "title": "Phone Frame",
-      "description": "A phone around a screenshot or a live screen, turned in space.",
+      "description": "A 3D phone with your screenshot or live page on its screen. Drag it to turn it around.",
       "categories": [
         "Motion"
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage",
+        "Tiagochicoo/freeswankui/shader-canvas"
       ],
       "files": [
         {
