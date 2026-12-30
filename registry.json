@@ -5607,6 +5607,73 @@
       ]
     },
     {
+      "name": "change-review",
+      "type": "registry:block",
+      "title": "Change Review",
+      "description": "Read a code change file by file, comment on a line, tick off what you have seen, and approve it or ask for more.",
+      "categories": [
+        "Projects"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster",
+        "Tiagochicoo/freeswankui/underline-tabs"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/change-review.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/change-review.tsx"
+        }
+      ]
+    },
+    {
+      "name": "clinic-day",
+      "type": "registry:block",
+      "title": "Clinic Day",
+      "description": "One day at a clinic with a column for each person. Drag a visit to move it, press an empty spot to book, and follow who is waiting.",
+      "categories": [
+        "Calendars"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/clinic-day.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/clinic-day.tsx"
+        }
+      ]
+    },
+    {
       "name": "crypto-portfolio",
       "type": "registry:block",
       "title": "Crypto Portfolio",
@@ -5668,6 +5735,40 @@
           "path": "components/swank/pages/design-space.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/design-space.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-manager",
+      "type": "registry:block",
+      "title": "File Manager",
+      "description": "Browse folders as a grid or a list, look inside a file without opening it, and rename, star, move or remove several at once.",
+      "categories": [
+        "Projects"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/empty-state",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/file-manager.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/file-manager.tsx"
         }
       ]
     },
@@ -6351,6 +6452,39 @@
           "path": "components/swank/pages/team-inbox.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/team-inbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-log",
+      "type": "registry:block",
+      "title": "Time Log",
+      "description": "Start a timer, note what it was for, fix it later, and see how the week adds up for each client.",
+      "categories": [
+        "Projects"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/empty-state",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/number-input",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/time-log.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/time-log.tsx"
         }
       ]
     },
