@@ -135,7 +135,7 @@ export function useNear<T extends HTMLElement>() {
 export const previewUrl = (name: string, theme: Theme) => `./?frame=${theme}-${name}#/preview/${name}?theme=${theme}`
 
 /** A real page in an iframe, laid out at `width` and scaled to fill its box. */
-export function ScaledFrame({ name, title, theme, width = 1440 }: { name: string; title: string; theme: Theme; width?: number }) {
+export function ScaledFrame({ name, title, theme, width = 1440, src = previewUrl(name, theme) }: { name: string; title: string; theme: Theme; width?: number; src?: string }) {
   const [box, size] = useSize<HTMLDivElement>()
   const scale = size.width / width
   const [loaded, setLoaded] = React.useState<Theme>()
@@ -147,7 +147,7 @@ export function ScaledFrame({ name, title, theme, width = 1440 }: { name: string
           key={theme}
           title={title}
           tabIndex={-1}
-          src={previewUrl(name, theme)}
+          src={src}
           onLoad={() => setLoaded(theme)}
           className="pointer-events-none absolute top-0 left-0 origin-top-left"
           style={{ width, height: size.height / scale, transform: `scale(${scale})` }}

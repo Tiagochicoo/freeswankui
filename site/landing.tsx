@@ -51,6 +51,8 @@ export function Landing() {
           </div>
         </section>
 
+        <Starter />
+
         <Themes />
 
         <section aria-labelledby="install" className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
@@ -126,6 +128,37 @@ function Floating({ side, names }: { side: "left" | "right"; names: string[] }) 
         })}
       </div>
     </div>
+  )
+}
+
+const app = (path: string, theme: string) => `./?frame=${theme}-app${path}#/live/saas-starter${path}?demo=1&bare=1&theme=${theme}`
+
+/** The starter app, running: its dashboard on a wide screen and a project on a phone. */
+function Starter() {
+  const { theme } = useTheme()
+  const [ref, near] = useNear<HTMLDivElement>()
+  const [loaded, setLoaded] = React.useState(false)
+  React.useEffect(() => {
+    if (near) setLoaded(true)
+  }, [near])
+  return (
+    <section aria-labelledby="starter" className="mx-auto max-w-6xl px-4 pt-24 sm:px-6 sm:pt-32">
+      <SectionTitle id="starter" title="Or start with the whole app">
+        A SaaS front end with sign-in, projects, a team and billing already wired together. It runs on sample data until you connect your own.
+      </SectionTitle>
+      <div ref={ref} className="relative mt-10 pb-10 sm:pb-14">
+        <div className="relative mr-6 aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-xl ring-1 shadow-black/5 ring-border sm:mr-20 sm:aspect-[16/10] dark:shadow-black/40">
+          {loaded && <ScaledFrame name="app-wide" title="The starter app's dashboard" theme={theme} width={1280} src={app("/dashboard", theme)} />}
+        </div>
+        <div className="absolute right-0 bottom-0 aspect-[9/19] w-[30%] max-w-60 overflow-hidden rounded-[1.25rem] bg-muted shadow-2xl ring-4 shadow-black/20 ring-background outline-1 outline-border sm:w-[22%] sm:rounded-[1.75rem] sm:ring-8 dark:shadow-black/60">
+          {loaded && <ScaledFrame name="app-phone" title="A project in the starter app on a phone" theme={theme} width={390} src={app("/projects/puddle-shop", theme)} />}
+        </div>
+      </div>
+      <div className="mt-8 flex flex-wrap justify-center gap-2">
+        <LinkButton look="primary" href="#/live/saas-starter?demo=1" className="h-10 rounded-xl px-4 text-sm">Click through the app <ArrowRight aria-hidden className="size-4" /></LinkButton>
+        <LinkButton href="#/starters/saas-starter" className="h-10 rounded-xl px-4 text-sm">How to install it</LinkButton>
+      </div>
+    </section>
   )
 }
 
