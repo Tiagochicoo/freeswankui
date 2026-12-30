@@ -23,6 +23,20 @@ export type Frame = {
 
 export type Draw = (frame: Frame) => void
 
+export type BackdropProps = {
+  /** Three CSS colors. */
+  colors?: [string, string, string]
+  /** 1 is the normal pace, 0 stands still. */
+  speed?: number
+  className?: string
+}
+
+/** The same number from 0 to 1 for the same input, so an effect can be drawn for any moment. */
+export const rand = (n: number) => {
+  const x = Math.sin(n * 127.1 + 11.7) * 43758.5453
+  return x - Math.floor(x)
+}
+
 const running = new Set<(now: number) => void>()
 let request = 0
 function tick(now: number) {

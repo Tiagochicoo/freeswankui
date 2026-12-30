@@ -627,6 +627,27 @@
       ]
     },
     {
+      "name": "compass-field",
+      "type": "registry:component",
+      "title": "Compass Field",
+      "description": "Rows of small needles that all turn to face the pointer.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/compass-field.tsx",
+          "type": "registry:component",
+          "target": "components/swank/compass-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:component",
       "title": "Context Menu",
@@ -833,6 +854,48 @@
       ]
     },
     {
+      "name": "dot-planet",
+      "type": "registry:component",
+      "title": "Dot Planet",
+      "description": "A turning globe of points, joined where they come close.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/dot-planet.tsx",
+          "type": "registry:component",
+          "target": "components/swank/dot-planet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dot-swell",
+      "type": "registry:component",
+      "title": "Dot Swell",
+      "description": "A sheet of dots that rolls like the sea.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/dot-swell.tsx",
+          "type": "registry:component",
+          "target": "components/swank/dot-swell.tsx"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "Dropdown Menu",
@@ -902,6 +965,27 @@
           "path": "components/swank/email-draft.tsx",
           "type": "registry:component",
           "target": "components/swank/email-draft.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ember-rise",
+      "type": "registry:component",
+      "title": "Ember Rise",
+      "description": "Soft sparks that float up, sway and go out.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ember-rise.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ember-rise.tsx"
         }
       ]
     },
@@ -1098,6 +1182,111 @@
           "path": "components/swank/gauge.tsx",
           "type": "registry:component",
           "target": "components/swank/gauge.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glyph-fire",
+      "type": "registry:component",
+      "title": "Glyph Fire",
+      "description": "A bed of flames made of characters.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/glyph-fire.tsx",
+          "type": "registry:component",
+          "target": "components/swank/glyph-fire.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glyph-planet",
+      "type": "registry:component",
+      "title": "Glyph Planet",
+      "description": "A shaded, turning planet typed out in characters.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/glyph-planet.tsx",
+          "type": "registry:component",
+          "target": "components/swank/glyph-planet.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glyph-rain",
+      "type": "registry:component",
+      "title": "Glyph Rain",
+      "description": "Columns of characters that fall at different depths.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/glyph-rain.tsx",
+          "type": "registry:component",
+          "target": "components/swank/glyph-rain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glyph-tank",
+      "type": "registry:component",
+      "title": "Glyph Tank",
+      "description": "Water made of type. Sweep the pointer through it to make waves.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/glyph-tank.tsx",
+          "type": "registry:component",
+          "target": "components/swank/glyph-tank.tsx"
+        }
+      ]
+    },
+    {
+      "name": "glyph-waves",
+      "type": "registry:component",
+      "title": "Glyph Waves",
+      "description": "Moving bands drawn with nothing but type.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/glyph-waves.tsx",
+          "type": "registry:component",
+          "target": "components/swank/glyph-waves.tsx"
         }
       ]
     },
@@ -1508,6 +1697,27 @@
       ]
     },
     {
+      "name": "meteor-shower",
+      "type": "registry:component",
+      "title": "Meteor Shower",
+      "description": "Bright heads with long tails, all falling the same way.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/meteor-shower.tsx",
+          "type": "registry:component",
+          "target": "components/swank/meteor-shower.tsx"
+        }
+      ]
+    },
+    {
       "name": "metering-chart",
       "type": "registry:component",
       "title": "Metering Chart",
@@ -1548,6 +1758,27 @@
           "path": "components/swank/month-grid.tsx",
           "type": "registry:component",
           "target": "components/swank/month-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "night-road",
+      "type": "registry:component",
+      "title": "Night Road",
+      "description": "Head and tail lights left on film as cars follow the bends.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/night-road.tsx",
+          "type": "registry:component",
+          "target": "components/swank/night-road.tsx"
         }
       ]
     },
@@ -1821,6 +2052,27 @@
       ]
     },
     {
+      "name": "pixel-fall",
+      "type": "registry:component",
+      "title": "Pixel Fall",
+      "description": "Square streaks that drop down the screen in steps.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pixel-fall.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pixel-fall.tsx"
+        }
+      ]
+    },
+    {
       "name": "popover",
       "type": "registry:component",
       "title": "Popover",
@@ -2021,6 +2273,27 @@
       ]
     },
     {
+      "name": "ridge-lines",
+      "type": "registry:component",
+      "title": "Ridge Lines",
+      "description": "Mountain after mountain drawn with single strokes.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ridge-lines.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ridge-lines.tsx"
+        }
+      ]
+    },
+    {
       "name": "ripple-rings",
       "type": "registry:component",
       "title": "Ripple Rings",
@@ -2192,6 +2465,27 @@
       ]
     },
     {
+      "name": "shape-ripple",
+      "type": "registry:component",
+      "title": "Shape Ripple",
+      "description": "Circles, squares and triangles that swell as a ripple passes.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/shape-ripple.tsx",
+          "type": "registry:component",
+          "target": "components/swank/shape-ripple.tsx"
+        }
+      ]
+    },
+    {
       "name": "shimmer-text",
       "type": "registry:component",
       "title": "Shimmer Text",
@@ -2358,6 +2652,27 @@
       ]
     },
     {
+      "name": "spiral-galaxy",
+      "type": "registry:component",
+      "title": "Spiral Galaxy",
+      "description": "Two arms of stars around a warm middle, seen from the side.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/spiral-galaxy.tsx",
+          "type": "registry:component",
+          "target": "components/swank/spiral-galaxy.tsx"
+        }
+      ]
+    },
+    {
       "name": "spreadsheet",
       "type": "registry:component",
       "title": "Spreadsheet",
@@ -2395,6 +2710,69 @@
           "path": "components/swank/stacked-bars.tsx",
           "type": "registry:component",
           "target": "components/swank/stacked-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "star-rush",
+      "type": "registry:component",
+      "title": "Star Rush",
+      "description": "Stars that stream past as if you were flying through them.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/star-rush.tsx",
+          "type": "registry:component",
+          "target": "components/swank/star-rush.tsx"
+        }
+      ]
+    },
+    {
+      "name": "star-trails",
+      "type": "registry:component",
+      "title": "Star Trails",
+      "description": "A night sky photographed for hours, turning around one point.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/star-trails.tsx",
+          "type": "registry:component",
+          "target": "components/swank/star-trails.tsx"
+        }
+      ]
+    },
+    {
+      "name": "star-web",
+      "type": "registry:component",
+      "title": "Star Web",
+      "description": "Drifting points that link up with their neighbors and the pointer.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/star-web.tsx",
+          "type": "registry:component",
+          "target": "components/swank/star-web.tsx"
         }
       ]
     },
@@ -2841,6 +3219,27 @@
       ]
     },
     {
+      "name": "twinkle-grid",
+      "type": "registry:component",
+      "title": "Twinkle Grid",
+      "description": "Small squares that fade in and out, thicker toward one side.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/twinkle-grid.tsx",
+          "type": "registry:component",
+          "target": "components/swank/twinkle-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "usage-meter",
       "type": "registry:component",
       "title": "Usage Meter",
@@ -2859,6 +3258,27 @@
           "path": "components/swank/usage-meter.tsx",
           "type": "registry:component",
           "target": "components/swank/usage-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "whirlpool",
+      "type": "registry:component",
+      "title": "Whirlpool",
+      "description": "Rings of points that sink into a turning funnel.",
+      "categories": [
+        "Backgrounds"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/whirlpool.tsx",
+          "type": "registry:component",
+          "target": "components/swank/whirlpool.tsx"
         }
       ]
     }

@@ -1,14 +1,8 @@
 import * as React from "react"
 
-import { CanvasStage, toRgb, type Draw } from "@/components/swank/canvas-stage"
+import { CanvasStage, toRgb, type BackdropProps, type Draw } from "@/components/swank/canvas-stage"
 
-export type BackdropProps = {
-  /** Three CSS colors. */
-  colors?: [string, string, string]
-  /** 1 is the normal pace, 0 stands still. */
-  speed?: number
-  className?: string
-}
+export type { BackdropProps }
 
 const prelude = /* glsl */ `
 precision highp float;
