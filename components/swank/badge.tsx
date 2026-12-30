@@ -2,16 +2,43 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
-const badgeTones = {
-  gray: "bg-foreground/7 text-foreground/75",
-  blue: "bg-blue-500/12 text-blue-700 dark:text-blue-300",
-  green: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
-  amber: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
-  red: "bg-red-500/12 text-red-700 dark:text-red-300",
-  violet: "bg-violet-500/12 text-violet-700 dark:text-violet-300",
+/** One set of tones for badges, bars, lines and marks. */
+export const tones = {
+  gray: { soft: "bg-foreground/7 text-foreground/75", solid: "bg-foreground/35", stroke: "stroke-foreground/30", text: "text-muted-foreground" },
+  blue: {
+    soft: "bg-blue-500/12 text-blue-700 dark:text-blue-300",
+    solid: "bg-blue-600 dark:bg-blue-500",
+    stroke: "stroke-blue-500",
+    text: "text-blue-700 dark:text-blue-400",
+  },
+  green: {
+    soft: "bg-emerald-500/12 text-emerald-700 dark:text-emerald-300",
+    solid: "bg-emerald-600 dark:bg-emerald-500",
+    stroke: "stroke-emerald-500",
+    text: "text-emerald-700 dark:text-emerald-400",
+  },
+  amber: {
+    soft: "bg-amber-500/15 text-amber-800 dark:text-amber-300",
+    solid: "bg-amber-500",
+    stroke: "stroke-amber-500",
+    text: "text-amber-800 dark:text-amber-400",
+  },
+  red: {
+    soft: "bg-red-500/12 text-red-700 dark:text-red-300",
+    solid: "bg-red-600 dark:bg-red-500",
+    stroke: "stroke-red-500",
+    text: "text-red-700 dark:text-red-400",
+  },
+  violet: {
+    soft: "bg-violet-500/12 text-violet-700 dark:text-violet-300",
+    solid: "bg-violet-600 dark:bg-violet-500",
+    stroke: "stroke-violet-500",
+    text: "text-violet-700 dark:text-violet-400",
+  },
 }
 
-export type BadgeTone = keyof typeof badgeTones
+export type Tone = keyof typeof tones
+export type BadgeTone = Tone
 export type BadgeProps = React.ComponentProps<"span"> & {
   tone?: BadgeTone
   /** A dot in the badge's color. It pulses when "live". */
@@ -23,7 +50,7 @@ export function Badge({ tone = "gray", dot, className, children, ...props }: Bad
     <span
       className={cn(
         "inline-flex h-5 shrink-0 items-center gap-1 rounded-md px-1.5 text-xs font-medium whitespace-nowrap [&_svg]:size-3",
-        badgeTones[tone],
+        tones[tone].soft,
         className
       )}
       {...props}

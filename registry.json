@@ -24,6 +24,26 @@
       ]
     },
     {
+      "name": "agent-mark",
+      "type": "registry:component",
+      "title": "Agent Mark",
+      "description": "A small pixel face for an agent, drawn from its name, that moves while it works.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/agent-mark.tsx",
+          "type": "registry:component",
+          "target": "components/swank/agent-mark.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-steps",
       "type": "registry:component",
       "title": "Agent Steps",
@@ -131,6 +151,32 @@
       ]
     },
     {
+      "name": "billing-schedule",
+      "type": "registry:component",
+      "title": "Billing Schedule",
+      "description": "Build a billing phase with products, repeats, a discount, a minimum and a live total.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/date-picker",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/number-input"
+      ],
+      "files": [
+        {
+          "path": "components/swank/billing-schedule.tsx",
+          "type": "registry:component",
+          "target": "components/swank/billing-schedule.tsx"
+        }
+      ]
+    },
+    {
       "name": "breadcrumb",
       "type": "registry:component",
       "title": "Breadcrumb",
@@ -200,6 +246,33 @@
       ]
     },
     {
+      "name": "calendar",
+      "type": "registry:component",
+      "title": "Calendar",
+      "description": "Meetings by day, week or month, with a line for now and a way to add more.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/month-grid",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/calendar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/calendar.tsx"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:component",
       "title": "Card",
@@ -216,6 +289,27 @@
           "path": "components/swank/card.tsx",
           "type": "registry:component",
           "target": "components/swank/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "change-summary",
+      "type": "registry:component",
+      "title": "Change Summary",
+      "description": "What moved since last time, one number per row with a small trend.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "components/swank/change-summary.tsx",
+          "type": "registry:component",
+          "target": "components/swank/change-summary.tsx"
         }
       ]
     },
@@ -377,6 +471,79 @@
       ]
     },
     {
+      "name": "comment-thread",
+      "type": "registry:component",
+      "title": "Comment Thread",
+      "description": "One comment with replies, mentions and details that fold open.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/comment-thread.tsx",
+          "type": "registry:component",
+          "target": "components/swank/comment-thread.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comments-panel",
+      "type": "registry:component",
+      "title": "Comments Panel",
+      "description": "A feed of comments with filters, resolving and a composer that takes commands.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/comment-thread",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/comments-panel.tsx",
+          "type": "registry:component",
+          "target": "components/swank/comments-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "compact-breakdown",
+      "type": "registry:component",
+      "title": "Compact Breakdown",
+      "description": "A total split into its parts, with ranked rows that trade places.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/compact-breakdown.tsx",
+          "type": "registry:component",
+          "target": "components/swank/compact-breakdown.tsx"
+        }
+      ]
+    },
+    {
       "name": "context-menu",
       "type": "registry:component",
       "title": "Context Menu",
@@ -494,6 +661,30 @@
       ]
     },
     {
+      "name": "decision-inbox",
+      "type": "registry:component",
+      "title": "Decision Inbox",
+      "description": "Open decisions with two quick answers each, which confirm and fold away.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/decision-inbox.tsx",
+          "type": "registry:component",
+          "target": "components/swank/decision-inbox.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",
@@ -565,6 +756,31 @@
       ]
     },
     {
+      "name": "email-draft",
+      "type": "registry:component",
+      "title": "Email Draft",
+      "description": "An email an agent wrote, to edit, retone, send or discard with undo.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/email-draft.tsx",
+          "type": "registry:component",
+          "target": "components/swank/email-draft.tsx"
+        }
+      ]
+    },
+    {
       "name": "empty-state",
       "type": "registry:component",
       "title": "Empty State",
@@ -581,6 +797,30 @@
           "path": "components/swank/empty-state.tsx",
           "type": "registry:component",
           "target": "components/swank/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "experiment-card",
+      "type": "registry:component",
+      "title": "Experiment Card",
+      "description": "An A/B test with a metric switch, how sure the result is, and a winner to pick.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/sparkline"
+      ],
+      "files": [
+        {
+          "path": "components/swank/experiment-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/experiment-card.tsx"
         }
       ]
     },
@@ -606,6 +846,30 @@
           "path": "components/swank/filter-menu.tsx",
           "type": "registry:component",
           "target": "components/swank/filter-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "flow-canvas",
+      "type": "registry:component",
+      "title": "Flow Canvas",
+      "description": "Boxes joined by curved lines, with moving light, panning, zooming and dragging.",
+      "categories": [
+        "Layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/flow-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/swank/flow-canvas.tsx"
         }
       ]
     },
@@ -689,6 +953,77 @@
           "path": "components/swank/icon-button.tsx",
           "type": "registry:component",
           "target": "components/swank/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "integration-picker",
+      "type": "registry:component",
+      "title": "Integration Picker",
+      "description": "Search services on the left and connect the picked one on the right.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/integration-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/integration-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "integration-settings",
+      "type": "registry:component",
+      "title": "Integration Settings",
+      "description": "Settings for a connected service, with a key, an address check and a save bar.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/select",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/integration-settings.tsx",
+          "type": "registry:component",
+          "target": "components/swank/integration-settings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "kanban-board",
+      "type": "registry:component",
+      "title": "Kanban Board",
+      "description": "Columns of cards to drag, or to move with the keyboard.",
+      "categories": [
+        "Layout"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/kanban-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/kanban-board.tsx"
         }
       ]
     },
@@ -1153,6 +1488,33 @@
       ]
     },
     {
+      "name": "project-card",
+      "type": "registry:component",
+      "title": "Project Card",
+      "description": "A two-line project summary that unfolds to its tasks, people and status.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/project-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/project-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "prompt-composer",
       "type": "registry:component",
       "title": "Prompt Composer",
@@ -1176,6 +1538,27 @@
       ]
     },
     {
+      "name": "prompt-library",
+      "type": "registry:component",
+      "title": "Prompt Library",
+      "description": "Saved prompts with blanks you fill in the sentence, ready to use.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/prompt-library.tsx",
+          "type": "registry:component",
+          "target": "components/swank/prompt-library.tsx"
+        }
+      ]
+    },
+    {
       "name": "rating",
       "type": "registry:component",
       "title": "Rating",
@@ -1194,6 +1577,28 @@
           "path": "components/swank/rating.tsx",
           "type": "registry:component",
           "target": "components/swank/rating.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reaction-bar",
+      "type": "registry:component",
+      "title": "Reaction Bar",
+      "description": "Like, comment, repost and share in one pill, with counts that roll.",
+      "categories": [
+        "Buttons"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/reaction-bar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/reaction-bar.tsx"
         }
       ]
     },
@@ -1387,6 +1792,29 @@
       ]
     },
     {
+      "name": "smart-recommendation",
+      "type": "registry:component",
+      "title": "Smart Recommendation",
+      "description": "A suggestion with how sure it is, other options, and accept with undo.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/smart-recommendation.tsx",
+          "type": "registry:component",
+          "target": "components/swank/smart-recommendation.tsx"
+        }
+      ]
+    },
+    {
       "name": "sparkline",
       "type": "registry:component",
       "title": "Sparkline",
@@ -1423,6 +1851,26 @@
           "path": "components/swank/spinner.tsx",
           "type": "registry:component",
           "target": "components/swank/spinner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spreadsheet",
+      "type": "registry:component",
+      "title": "Spreadsheet",
+      "description": "A grid to select, edit, copy, paste and undo, with row and column headers.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/spreadsheet.tsx",
+          "type": "registry:component",
+          "target": "components/swank/spreadsheet.tsx"
         }
       ]
     },
@@ -1644,6 +2092,27 @@
           "path": "components/swank/tick-progress.tsx",
           "type": "registry:component",
           "target": "components/swank/tick-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-lanes",
+      "type": "registry:component",
+      "title": "Time Lanes",
+      "description": "Bars on a shared time axis, one lane each, with a now line and handoffs.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/time-lanes.tsx",
+          "type": "registry:component",
+          "target": "components/swank/time-lanes.tsx"
         }
       ]
     },

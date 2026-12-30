@@ -66,9 +66,9 @@ export function ContributionChart({ title, values, end, view = "grid", className
               const c = tops[day.level]
               return (
                 <g key={i} onPointerEnter={() => setHover(say(day))} style={{ ["--c" as string]: c }}>
-                  <path d={`M${x} ${y - h} l7 1.4 v${h} l-7 -1.400 Z`} fill="var(--c)" />
-                  <path d={`M${x + 7} ${y - h + 1.4} l4.400 -3.500 v${h} l-4.400 3.500 Z`} fill="color-mix(in oklab, var(--c), black 28%)" />
-                  <path d={`M${x} ${y - h} l4.400 -3.500 l7 1.400 l-4.400 3.500 Z`} fill="color-mix(in oklab, var(--c), white 28%)" />
+                  <path d={`M${x} ${y - h} l7 1.4 v${h} l-7 -1.4 Z`} fill="var(--c)" />
+                  <path d={`M${x + 7} ${y - h + 1.4} l4.4 -3.5 v${h} l-4.4 3.5 Z`} fill="color-mix(in oklab, var(--c), black 28%)" />
+                  <path d={`M${x} ${y - h} l4.4 -3.5 l7 1.4 l-4.4 3.5 Z`} fill="color-mix(in oklab, var(--c), white 28%)" />
                 </g>
               )
             })}
