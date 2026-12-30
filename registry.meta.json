@@ -514,5 +514,11 @@
   "emoji-picker": { "title": "Emoji Picker", "description": "Find an emoji by name or by group, pick a skin tone and get back the ones you used last.", "category": "Inputs" },
   "rich-text-editor": { "title": "Rich Text Editor", "description": "Write formatted text with a toolbar, shortcuts, or a slash for the block menu. Gives you clean HTML and needs no other package.", "category": "Inputs", "wide": true },
   "guided-tour": { "title": "Guided Tour", "description": "Shows people around a page. Dims everything but one part at a time and explains it in a small card.", "category": "Feedback", "wide": true },
-  "video-player": { "title": "Video Player", "description": "Plays video with chapters, captions, speed and full screen. Every control has a key.", "category": "Motion", "wide": true }
+  "video-player": { "title": "Video Player", "description": "Plays video with chapters, captions, speed and full screen. Every control has a key.", "category": "Motion", "wide": true },
+  "qr-code": { "title": "QR Code", "description": "Turns a link or any text into a code phones can scan, with round dots, a logo in the middle and SVG or PNG downloads.", "category": "Data display" },
+  "bottom-bar": { "title": "Bottom Bar", "description": "The tab bar of a phone app. A pill slides to the open tab, with room for badges and one main action.", "category": "Navigation" },
+  "cookie-notice": { "title": "Cookie Notice", "description": "Asks which cookies are fine. Yes and no weigh the same, and each kind can be switched on by itself.", "category": "Feedback" },
+  "condition-builder": { "title": "Condition Builder", "description": "Build a filter from plain sentences, with groups inside groups. It comes with a function that checks a row against the result.", "category": "Inputs", "wide": true },
+  "two-factor-setup": { "title": "Two-Factor Setup", "description": "Adds a second step to signing in: scan a code, type the six digits, then keep the backup codes somewhere safe.", "category": "Account" },
+  "form-designer": { "title": "Form Designer", "description": "Put a form together by picking questions, dragging them into order and trying it out. The result is plain data you can save.", "category": "Inputs" }
 }

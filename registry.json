@@ -1137,6 +1137,36 @@
       ]
     },
     {
+      "name": "form-designer",
+      "type": "registry:block",
+      "title": "Form Designer",
+      "description": "Put a form together by picking questions, dragging them into order and trying it out. The result is plain data you can save.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/date-picker",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/select",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/form-designer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/form-designer.tsx"
+        }
+      ]
+    },
+    {
       "name": "hero-collage",
       "type": "registry:block",
       "title": "Hero Collage",
@@ -1905,6 +1935,33 @@
       ]
     },
     {
+      "name": "two-factor-setup",
+      "type": "registry:block",
+      "title": "Two-Factor Setup",
+      "description": "Adds a second step to signing in: scan a code, type the six digits, then keep the backup codes somewhere safe.",
+      "categories": [
+        "Account"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/otp-input",
+        "Tiagochicoo/freeswankui/qr-code"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/two-factor-setup.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/two-factor-setup.tsx"
+        }
+      ]
+    },
+    {
       "name": "welcome-back",
       "type": "registry:block",
       "title": "Welcome Back",
@@ -1968,6 +2025,26 @@
           "path": "components/swank/blocks/whiteboard.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/whiteboard.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bottom-bar",
+      "type": "registry:component",
+      "title": "Bottom Bar",
+      "description": "The tab bar of a phone app. A pill slides to the open tab, with room for badges and one main action.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/bottom-bar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/bottom-bar.tsx"
         }
       ]
     },
@@ -2933,6 +3010,30 @@
       ]
     },
     {
+      "name": "condition-builder",
+      "type": "registry:component",
+      "title": "Condition Builder",
+      "description": "Build a filter from plain sentences, with groups inside groups. It comes with a function that checks a row against the result.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/menu-select"
+      ],
+      "files": [
+        {
+          "path": "components/swank/condition-builder.tsx",
+          "type": "registry:component",
+          "target": "components/swank/condition-builder.tsx"
+        }
+      ]
+    },
+    {
       "name": "confetti-trail",
       "type": "registry:component",
       "title": "Confetti Trail",
@@ -3070,6 +3171,32 @@
           "path": "components/swank/conversation-list.tsx",
           "type": "registry:component",
           "target": "components/swank/conversation-list.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cookie-notice",
+      "type": "registry:component",
+      "title": "Cookie Notice",
+      "description": "Asks which cookies are fine. Yes and no weigh the same, and each kind can be switched on by itself.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cookie-notice.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cookie-notice.tsx"
         }
       ]
     },
@@ -8379,6 +8506,29 @@
           "path": "components/swank/provider-usage.tsx",
           "type": "registry:component",
           "target": "components/swank/provider-usage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:component",
+      "title": "QR Code",
+      "description": "Turns a link or any text into a code phones can scan, with round dots, a logo in the middle and SVG or PNG downloads.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/qr-code.tsx",
+          "type": "registry:component",
+          "target": "components/swank/qr-code.tsx"
         }
       ]
     },
