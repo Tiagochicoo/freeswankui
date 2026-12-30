@@ -25,6 +25,13 @@ export const stages: Record<string, (root: HTMLElement) => unknown> = {
   "guided-tour": press("button"),
   "hover-card": point("a"),
   "menu-select": (root) => root.querySelectorAll<HTMLElement>("[popovertarget], [aria-haspopup]")[1]?.click(),
+  "mention-field": (root) => {
+    const area = root.querySelector("textarea")!
+    // Set it the way typing would, so React notices.
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(area, "The spot on the left flickers. Can we swap it, @")
+    area.setSelectionRange(area.value.length, area.value.length)
+    area.dispatchEvent(new Event("input", { bubbles: true }))
+  },
   "phone-field": press("[popovertarget]"),
   popover: press("[popovertarget]"),
   select: press("[popovertarget]"),

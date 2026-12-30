@@ -1962,6 +1962,30 @@
       ]
     },
     {
+      "name": "waitlist-section",
+      "type": "registry:block",
+      "title": "Waitlist Section",
+      "description": "Collects emails before you open, then hands out a numbered ticket and a link that moves people up the line.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/waitlist-section.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/waitlist-section.tsx"
+        }
+      ]
+    },
+    {
       "name": "welcome-back",
       "type": "registry:block",
       "title": "Welcome Back",
@@ -2452,6 +2476,28 @@
           "path": "components/swank/canvas-toolbar.tsx",
           "type": "registry:component",
           "target": "components/swank/canvas-toolbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-number-field",
+      "type": "registry:component",
+      "title": "Card Number Field",
+      "description": "Card number, expiry date and code in one tidy field, with a drawn card that turns over. For looks and typing only: taking real payments needs a payment provider.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/card-number-field.tsx",
+          "type": "registry:component",
+          "target": "components/swank/card-number-field.tsx"
         }
       ]
     },
@@ -5875,6 +5921,28 @@
       ]
     },
     {
+      "name": "mention-field",
+      "type": "registry:component",
+      "title": "Mention Field",
+      "description": "A text box that suggests people after an @ and topics after a #. Mentions stay marked, and one backspace removes a whole name.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/mention-field.tsx",
+          "type": "registry:component",
+          "target": "components/swank/mention-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "menu-select",
       "type": "registry:component",
       "title": "Menu Select",
@@ -8201,6 +8269,28 @@
       ]
     },
     {
+      "name": "playlist-player",
+      "type": "registry:component",
+      "title": "Playlist Player",
+      "description": "Plays an album or a series from start to end, with shuffle, repeat, volume and a list you can jump around in. Works with the media keys.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/playlist-player.tsx",
+          "type": "registry:component",
+          "target": "components/swank/playlist-player.tsx"
+        }
+      ]
+    },
+    {
       "name": "pocket-writer",
       "type": "registry:component",
       "title": "Pocket Writer",
@@ -8825,6 +8915,32 @@
           "path": "components/swank/reorder-queue.tsx",
           "type": "registry:component",
           "target": "components/swank/reorder-queue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "repeat-picker",
+      "type": "registry:component",
+      "title": "Repeat Picker",
+      "description": "Sets how often something comes back, and shows the next dates while you choose. Gives you a standard calendar rule.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/date-picker",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/repeat-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/repeat-picker.tsx"
         }
       ]
     },

@@ -520,5 +520,10 @@
   "cookie-notice": { "title": "Cookie Notice", "description": "Asks which cookies are fine. Yes and no weigh the same, and each kind can be switched on by itself.", "category": "Feedback" },
   "condition-builder": { "title": "Condition Builder", "description": "Build a filter from plain sentences, with groups inside groups. It comes with a function that checks a row against the result.", "category": "Inputs", "wide": true },
   "two-factor-setup": { "title": "Two-Factor Setup", "description": "Adds a second step to signing in: scan a code, type the six digits, then keep the backup codes somewhere safe.", "category": "Account" },
-  "form-designer": { "title": "Form Designer", "description": "Put a form together by picking questions, dragging them into order and trying it out. The result is plain data you can save.", "category": "Inputs" }
+  "form-designer": { "title": "Form Designer", "description": "Put a form together by picking questions, dragging them into order and trying it out. The result is plain data you can save.", "category": "Inputs" },
+  "repeat-picker": { "title": "Repeat Picker", "description": "Sets how often something comes back, and shows the next dates while you choose. Gives you a standard calendar rule.", "category": "Inputs" },
+  "card-number-field": { "title": "Card Number Field", "description": "Card number, expiry date and code in one tidy field, with a drawn card that turns over. For looks and typing only: taking real payments needs a payment provider.", "category": "Inputs" },
+  "mention-field": { "title": "Mention Field", "description": "A text box that suggests people after an @ and topics after a #. Mentions stay marked, and one backspace removes a whole name.", "category": "Inputs" },
+  "playlist-player": { "title": "Playlist Player", "description": "Plays an album or a series from start to end, with shuffle, repeat, volume and a list you can jump around in. Works with the media keys.", "category": "Motion" },
+  "waitlist-section": { "title": "Waitlist Section", "description": "Collects emails before you open, then hands out a numbered ticket and a link that moves people up the line.", "category": "Marketing" }
 }

@@ -5,7 +5,7 @@ import { BottomBar } from "@/components/swank/bottom-bar"
 
 const trails = [
   { name: "Heron Marsh", note: "4.2 km, flat", when: "1h 05" },
-  { name: "Old Quarry Rim", note: "7.8 km, steep", when: "2h 40" },
+  { name: "Old Slate Rim", note: "7.8 km, steep", when: "2h 40" },
   { name: "Mill Stream", note: "3.1 km, shade", when: "0h 50" },
 ]
 
