@@ -364,5 +364,21 @@
   "scrub-field": { "title": "Scrub Field", "description": "A small number field with a label to drag left or right, as in design tools.", "category": "Canvas" },
   "shape-inspector": { "title": "Shape Inspector", "description": "A side panel for what is selected, with position, size, angle, opacity, alignment and color.", "category": "Canvas" },
   "canvas-rulers": { "title": "Canvas Rulers", "description": "Rulers along the top and left that follow the pan and zoom and mark where the selection sits.", "category": "Canvas", "wide": true },
-  "collaborator-bar": { "title": "Collaborator Bar", "description": "Who is here right now, with a ring in each person's cursor color and a way to follow along.", "category": "Canvas" }
+  "collaborator-bar": { "title": "Collaborator Bar", "description": "Who is here right now, with a ring in each person's cursor color and a way to follow along.", "category": "Canvas" },
+  "underline-tabs": { "title": "Underline Tabs", "description": "Tabs with icons and counts, and a line that slides under the open one.", "category": "Navigation" },
+  "icon-rail": { "title": "Icon Rail", "description": "A narrow bar of icons for switching between the parts of an app, with names on hover and dots for news.", "category": "Navigation" },
+  "notice-bar": { "title": "Notice Bar", "description": "A one-line announcement with a tag, an action and a way to close it.", "category": "Feedback", "wide": true },
+  "tick-timeline": { "title": "Tick Timeline", "description": "A stretch of days drawn as fine ticks, colored by phase, with a mark on the promised date.", "category": "Charts" },
+  "handoff-gantt": { "title": "Handoff Gantt", "description": "Projects on a timeline that share one crew, with lines that show who gets it next and red for what slips.", "category": "Data display", "wide": true },
+  "reorder-queue": { "title": "Reorder Queue", "description": "A numbered line of what comes next, reordered by dragging or with the arrow keys.", "category": "Data display" },
+  "plan-options": { "title": "Plan Options", "description": "A few ways forward side by side, each with its cost and a bar to compare them.", "category": "Inputs" },
+  "threshold-bars": { "title": "Threshold Bars", "description": "Small daily bars against a limit, for wind, load or anything that has to stay under a line.", "category": "Charts" },
+  "task-card": { "title": "Task Card", "description": "A task with status, priority, a due date, subtasks that fold open, and who is on it.", "category": "Cards" },
+  "conversation-list": { "title": "Conversation List", "description": "Threads grouped by pinned and recent, with status, source and an accent on the open one.", "category": "Navigation" },
+  "mail-message": { "title": "Mail Message", "description": "One email in a thread, with sender details, a star, quick answers and attachments.", "category": "AI chat", "wide": true },
+  "summary-card": { "title": "Summary Card", "description": "A short summary written by an assistant, with where it came from and a way to refresh it.", "category": "AI chat" },
+  "task-suggestions": { "title": "Task Suggestions", "description": "Tasks an assistant found in a conversation, to add one by one or all together.", "category": "AI agents" },
+  "rollout-plan": { "title": "Rollout Plan", "description": "New sites that all need the same crew: see which ones slip and why, rearrange the line, and compare ways to win time back.", "category": "Projects" },
+  "task-board": { "title": "Task Board", "description": "A team's home for work: nested spaces, a board, list and month view of the same tasks, and an assistant that answers about them.", "category": "Projects" },
+  "smart-inbox": { "title": "Smart Inbox", "description": "Email, chat and calls in one place, with the full thread, a short summary and to-dos pulled from what people wrote.", "category": "Inbox" }
 }

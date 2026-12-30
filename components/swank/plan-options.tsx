@@ -1,0 +1,53 @@
+"use client"
+
+import * as React from "react"
+
+import { cn } from "@/lib/utils"
+
+export type PlanOption = { value: string; label: string; detail: string; amount: number }
+
+export type PlanOptionsProps = {
+  label: string
+  options: PlanOption[]
+  value: string
+  onValueChange: (value: string) => void
+  format?: (amount: number) => string
+  className?: string
+}
+
+export function PlanOptions({ label, options, value, onValueChange, format = String, className }: PlanOptionsProps) {
+  const name = React.useId()
+  const most = Math.max(1, ...options.map((option) => option.amount))
+  return (
+    <div role="radiogroup" aria-label={label} className={cn("w-full space-y-1 text-[13px]", className)}>
+      {options.map((option) => (
+        <label
+          key={option.value}
+          className="flex cursor-pointer gap-3 rounded-xl p-2.5 transition-colors hover:bg-muted/60 has-checked:bg-blue-500/8 has-focus-visible:ring-2 has-focus-visible:ring-ring"
+        >
+          <input type="radio" name={name} checked={option.value === value} onChange={() => onValueChange(option.value)} className="peer sr-only" />
+          <span
+            aria-hidden
+            className="mt-0.5 size-4 shrink-0 rounded-full bg-background ring-1 ring-foreground/25 transition-[box-shadow] ring-inset peer-checked:ring-[5px] peer-checked:ring-blue-600 dark:peer-checked:ring-blue-500"
+          />
+          <span className="min-w-0 flex-1">
+            <span className="flex justify-between gap-3 font-medium">
+              <span>{option.label}</span>
+              <span className="tabular-nums">{format(option.amount)}</span>
+            </span>
+            <span className="block text-xs text-muted-foreground">{option.detail}</span>
+            <span aria-hidden className="mt-2 block h-1 rounded-full bg-foreground/8">
+              <span
+                className={cn(
+                  "block h-full rounded-full transition-[width] duration-300 motion-reduce:transition-none",
+                  option.value === value ? "bg-blue-600 dark:bg-blue-500" : "bg-foreground/30"
+                )}
+                style={{ width: `${(option.amount / most) * 100}%` }}
+              />
+            </span>
+          </span>
+        </label>
+      ))}
+    </div>
+  )
+}

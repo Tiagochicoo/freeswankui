@@ -2061,6 +2061,30 @@
       ]
     },
     {
+      "name": "conversation-list",
+      "type": "registry:component",
+      "title": "Conversation List",
+      "description": "Threads grouped by pinned and recent, with status, source and an accent on the open one.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/conversation-list.tsx",
+          "type": "registry:component",
+          "target": "components/swank/conversation-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "corona",
       "type": "registry:component",
       "title": "Corona",
@@ -3328,6 +3352,26 @@
       ]
     },
     {
+      "name": "handoff-gantt",
+      "type": "registry:component",
+      "title": "Handoff Gantt",
+      "description": "Projects on a timeline that share one crew, with lines that show who gets it next and red for what slips.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/handoff-gantt.tsx",
+          "type": "registry:component",
+          "target": "components/swank/handoff-gantt.tsx"
+        }
+      ]
+    },
+    {
       "name": "helix-gallery",
       "type": "registry:component",
       "title": "Helix Gallery",
@@ -3429,6 +3473,26 @@
           "path": "components/swank/icon-button.tsx",
           "type": "registry:component",
           "target": "components/swank/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "icon-rail",
+      "type": "registry:component",
+      "title": "Icon Rail",
+      "description": "A narrow bar of icons for switching between the parts of an app, with names on hover and dots for news.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/icon-rail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/icon-rail.tsx"
         }
       ]
     },
@@ -3989,6 +4053,30 @@
           "path": "components/swank/mail-compose.tsx",
           "type": "registry:component",
           "target": "components/swank/mail-compose.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mail-message",
+      "type": "registry:component",
+      "title": "Mail Message",
+      "description": "One email in a thread, with sender details, a star, quick answers and attachments.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/mail-message.tsx",
+          "type": "registry:component",
+          "target": "components/swank/mail-message.tsx"
         }
       ]
     },
@@ -4558,6 +4646,30 @@
           "path": "components/swank/northern-veil.tsx",
           "type": "registry:component",
           "target": "components/swank/northern-veil.tsx"
+        }
+      ]
+    },
+    {
+      "name": "notice-bar",
+      "type": "registry:component",
+      "title": "Notice Bar",
+      "description": "A one-line announcement with a tag, an action and a way to close it.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/notice-bar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/notice-bar.tsx"
         }
       ]
     },
@@ -5160,6 +5272,43 @@
       ]
     },
     {
+      "name": "rollout-plan",
+      "type": "registry:block",
+      "title": "Rollout Plan",
+      "description": "New sites that all need the same crew: see which ones slip and why, rearrange the line, and compare ways to win time back.",
+      "categories": [
+        "Projects"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/handoff-gantt",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/number-input",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/plan-options",
+        "Tiagochicoo/freeswankui/reorder-queue",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/threshold-bars",
+        "Tiagochicoo/freeswankui/tick-timeline",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/rollout-plan.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/rollout-plan.tsx"
+        }
+      ]
+    },
+    {
       "name": "sales-analytics",
       "type": "registry:block",
       "title": "Sales Analytics",
@@ -5215,6 +5364,43 @@
           "path": "components/swank/pages/sales-pipeline.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/sales-pipeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "smart-inbox",
+      "type": "registry:block",
+      "title": "Smart Inbox",
+      "description": "Email, chat and calls in one place, with the full thread, a short summary and to-dos pulled from what people wrote.",
+      "categories": [
+        "Inbox"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/conversation-list",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/icon-rail",
+        "Tiagochicoo/freeswankui/mail-message",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/summary-card",
+        "Tiagochicoo/freeswankui/task-suggestions",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/smart-inbox.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/smart-inbox.tsx"
         }
       ]
     },
@@ -5299,6 +5485,51 @@
           "path": "components/swank/pages/stock-research.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/stock-research.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task-board",
+      "type": "registry:block",
+      "title": "Task Board",
+      "description": "A team's home for work: nested spaces, a board, list and month view of the same tasks, and an assistant that answers about them.",
+      "categories": [
+        "Projects"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/calendar",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/date-picker",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/empty-state",
+        "Tiagochicoo/freeswankui/filter-menu",
+        "Tiagochicoo/freeswankui/kanban-board",
+        "Tiagochicoo/freeswankui/notice-bar",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/select",
+        "Tiagochicoo/freeswankui/task-card",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster",
+        "Tiagochicoo/freeswankui/underline-tabs"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/task-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/task-board.tsx"
         }
       ]
     },
@@ -5708,6 +5939,26 @@
       ]
     },
     {
+      "name": "plan-options",
+      "type": "registry:component",
+      "title": "Plan Options",
+      "description": "A few ways forward side by side, each with its cost and a bar to compare them.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/plan-options.tsx",
+          "type": "registry:component",
+          "target": "components/swank/plan-options.tsx"
+        }
+      ]
+    },
+    {
       "name": "pond-text",
       "type": "registry:component",
       "title": "Pond Text",
@@ -6038,6 +6289,28 @@
           "path": "components/swank/record-shelf.tsx",
           "type": "registry:component",
           "target": "components/swank/record-shelf.tsx"
+        }
+      ]
+    },
+    {
+      "name": "reorder-queue",
+      "type": "registry:component",
+      "title": "Reorder Queue",
+      "description": "A numbered line of what comes next, reordered by dragging or with the arrow keys.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/reorder-queue.tsx",
+          "type": "registry:component",
+          "target": "components/swank/reorder-queue.tsx"
         }
       ]
     },
@@ -7415,6 +7688,30 @@
       ]
     },
     {
+      "name": "summary-card",
+      "type": "registry:component",
+      "title": "Summary Card",
+      "description": "A short summary written by an assistant, with where it came from and a way to refresh it.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/summary-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/summary-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "swell",
       "type": "registry:component",
       "title": "Swell",
@@ -7475,6 +7772,55 @@
           "path": "components/swank/tag-input.tsx",
           "type": "registry:component",
           "target": "components/swank/tag-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task-card",
+      "type": "registry:component",
+      "title": "Task Card",
+      "description": "A task with status, priority, a due date, subtasks that fold open, and who is on it.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/task-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/task-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "task-suggestions",
+      "type": "registry:component",
+      "title": "Task Suggestions",
+      "description": "Tasks an assistant found in a conversation, to add one by one or all together.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/task-suggestions.tsx",
+          "type": "registry:component",
+          "target": "components/swank/task-suggestions.tsx"
         }
       ]
     },
@@ -7643,6 +7989,26 @@
       ]
     },
     {
+      "name": "threshold-bars",
+      "type": "registry:component",
+      "title": "Threshold Bars",
+      "description": "Small daily bars against a limit, for wind, load or anything that has to stay under a line.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/threshold-bars.tsx",
+          "type": "registry:component",
+          "target": "components/swank/threshold-bars.tsx"
+        }
+      ]
+    },
+    {
       "name": "tick-progress",
       "type": "registry:component",
       "title": "Tick Progress",
@@ -7659,6 +8025,26 @@
           "path": "components/swank/tick-progress.tsx",
           "type": "registry:component",
           "target": "components/swank/tick-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tick-timeline",
+      "type": "registry:component",
+      "title": "Tick Timeline",
+      "description": "A stretch of days drawn as fine ticks, colored by phase, with a mark on the promised date.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tick-timeline.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tick-timeline.tsx"
         }
       ]
     },
@@ -8176,6 +8562,26 @@
           "path": "components/swank/type-globe.tsx",
           "type": "registry:component",
           "target": "components/swank/type-globe.tsx"
+        }
+      ]
+    },
+    {
+      "name": "underline-tabs",
+      "type": "registry:component",
+      "title": "Underline Tabs",
+      "description": "Tabs with icons and counts, and a line that slides under the open one.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/underline-tabs.tsx",
+          "type": "registry:component",
+          "target": "components/swank/underline-tabs.tsx"
         }
       ]
     },
