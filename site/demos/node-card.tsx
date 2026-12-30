@@ -19,7 +19,7 @@ export default function Demo() {
         footer={{ label: "Running for", value: "2.4 s" }}
       />
       <div className="space-y-3">
-        <NodeCard status="done" tone="blue" icon={<Mail />} title="New email" subtitle="support@tidewater.co" />
+        <NodeCard status="done" tone="blue" icon={<Mail />} title="New email" subtitle="hello@fernpost.example" />
         <NodeCard status="error" tone="green" icon={<Send />} title="Send a reply" subtitle="Address not found" />
         <NodeCard skipped tone="amber" icon={<UserRound />} title="Ask a person" subtitle="Only when unsure" />
       </div>

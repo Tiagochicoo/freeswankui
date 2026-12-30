@@ -355,5 +355,14 @@
   "tool-calls-network": { "title": "Tool Calls Network", "description": "Every model and tool call as a row, with filters, sorting, a waterfall and the request and response.", "category": "AI agents", "wide": true },
   "rerank-list": { "title": "Rerank List", "description": "What a search found and what a second look kept, with a line that cuts off what the model reads.", "category": "AI agents" },
   "source-map": { "title": "Source Map", "description": "What a model pulled out of a document, with a line from every field to the words it came from.", "category": "AI agents", "wide": true },
-  "extraction-review": { "title": "Extraction Review", "description": "Check what an agent read from documents, see where each value came from, and turn mistakes into lessons.", "category": "AI agents", "wide": true }
+  "extraction-review": { "title": "Extraction Review", "description": "Check what an agent read from documents, see where each value came from, and turn mistakes into lessons.", "category": "AI agents", "wide": true },
+  "node-picker": { "title": "Node Picker", "description": "A searchable list of steps to add to a flow, in groups, made for a popover or a side panel.", "category": "Canvas" },
+  "canvas-shape": { "title": "Canvas Shape", "description": "Eight flowchart shapes that hold text, stretch to any size and come in six tones.", "category": "Canvas", "wide": true },
+  "canvas-arrow": { "title": "Canvas Arrow", "description": "An arrow between two things that stays attached to their nearest sides, curved, straight or stepped.", "category": "Canvas", "wide": true },
+  "ink-layer": { "title": "Ink Layer", "description": "Freehand drawing with a pen that thins as it speeds up, a highlighter and an eraser.", "category": "Canvas", "wide": true },
+  "layers-panel": { "title": "Layers Panel", "description": "Everything on the canvas as a list, to select, rename, hide, lock and drag into a new order.", "category": "Canvas" },
+  "scrub-field": { "title": "Scrub Field", "description": "A small number field with a label to drag left or right, as in design tools.", "category": "Canvas" },
+  "shape-inspector": { "title": "Shape Inspector", "description": "A side panel for what is selected, with position, size, angle, opacity, alignment and color.", "category": "Canvas" },
+  "canvas-rulers": { "title": "Canvas Rulers", "description": "Rulers along the top and left that follow the pan and zoom and mark where the selection sits.", "category": "Canvas", "wide": true },
+  "collaborator-bar": { "title": "Collaborator Bar", "description": "Who is here right now, with a ring in each person's cursor color and a way to follow along.", "category": "Canvas" }
 }

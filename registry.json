@@ -1132,6 +1132,27 @@
       ]
     },
     {
+      "name": "canvas-arrow",
+      "type": "registry:component",
+      "title": "Canvas Arrow",
+      "description": "An arrow between two things that stays attached to their nearest sides, curved, straight or stepped.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-arrow.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-arrow.tsx"
+        }
+      ]
+    },
+    {
       "name": "canvas-frame",
       "type": "registry:component",
       "title": "Canvas Frame",
@@ -1214,6 +1235,50 @@
           "path": "components/swank/canvas-object.tsx",
           "type": "registry:component",
           "target": "components/swank/canvas-object.tsx"
+        }
+      ]
+    },
+    {
+      "name": "canvas-rulers",
+      "type": "registry:component",
+      "title": "Canvas Rulers",
+      "description": "Rulers along the top and left that follow the pan and zoom and mark where the selection sits.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/infinite-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-rulers.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-rulers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "canvas-shape",
+      "type": "registry:component",
+      "title": "Canvas Shape",
+      "description": "Eight flowchart shapes that hold text, stretch to any size and come in six tones.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/canvas-object"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-shape.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-shape.tsx"
         }
       ]
     },
@@ -1502,6 +1567,31 @@
           "path": "components/swank/code-block.tsx",
           "type": "registry:component",
           "target": "components/swank/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "collaborator-bar",
+      "type": "registry:component",
+      "title": "Collaborator Bar",
+      "description": "Who is here right now, with a ring in each person's cursor color and a way to follow along.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/collaborator-bar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/collaborator-bar.tsx"
         }
       ]
     },
@@ -3450,6 +3540,27 @@
       ]
     },
     {
+      "name": "ink-layer",
+      "type": "registry:component",
+      "title": "Ink Layer",
+      "description": "Freehand drawing with a pen that thins as it speeds up, a highlighter and an eraser.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ink-layer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ink-layer.tsx"
+        }
+      ]
+    },
+    {
       "name": "ink-trail",
       "type": "registry:component",
       "title": "Ink Trail",
@@ -3644,6 +3755,28 @@
           "path": "components/swank/latency-range.tsx",
           "type": "registry:component",
           "target": "components/swank/latency-range.tsx"
+        }
+      ]
+    },
+    {
+      "name": "layers-panel",
+      "type": "registry:component",
+      "title": "Layers Panel",
+      "description": "Everything on the canvas as a list, to select, rename, hide, lock and drag into a new order.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/layers-panel.tsx",
+          "type": "registry:component",
+          "target": "components/swank/layers-panel.tsx"
         }
       ]
     },
@@ -4400,6 +4533,29 @@
           "path": "components/swank/node-links.tsx",
           "type": "registry:component",
           "target": "components/swank/node-links.tsx"
+        }
+      ]
+    },
+    {
+      "name": "node-picker",
+      "type": "registry:component",
+      "title": "Node Picker",
+      "description": "A searchable list of steps to add to a flow, in groups, made for a popover or a side panel.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/node-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/node-picker.tsx"
         }
       ]
     },
@@ -6390,6 +6546,26 @@
       ]
     },
     {
+      "name": "scrub-field",
+      "type": "registry:component",
+      "title": "Scrub Field",
+      "description": "A small number field with a label to drag left or right, as in design tools.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/scrub-field.tsx",
+          "type": "registry:component",
+          "target": "components/swank/scrub-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:component",
       "title": "Segmented Control",
@@ -6540,6 +6716,31 @@
           "path": "components/swank/shader-canvas.tsx",
           "type": "registry:component",
           "target": "components/swank/shader-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "shape-inspector",
+      "type": "registry:component",
+      "title": "Shape Inspector",
+      "description": "A side panel for what is selected, with position, size, angle, opacity, alignment and color.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/scrub-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/shape-inspector.tsx",
+          "type": "registry:component",
+          "target": "components/swank/shape-inspector.tsx"
         }
       ]
     },
