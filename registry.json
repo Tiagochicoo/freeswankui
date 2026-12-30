@@ -818,6 +818,27 @@
       ]
     },
     {
+      "name": "arc-gallery",
+      "type": "registry:component",
+      "title": "Arc Gallery",
+      "description": "A big wheel of pictures of which you see the top.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/spin-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/arc-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/swank/arc-gallery.tsx"
+        }
+      ]
+    },
+    {
       "name": "avatar",
       "type": "registry:component",
       "title": "Avatar",
@@ -1261,6 +1282,29 @@
       ]
     },
     {
+      "name": "carousel",
+      "type": "registry:component",
+      "title": "Carousel",
+      "description": "Slides you can swipe, step through with buttons or move with the keyboard.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/carousel.tsx",
+          "type": "registry:component",
+          "target": "components/swank/carousel.tsx"
+        }
+      ]
+    },
+    {
       "name": "cell-wall",
       "type": "registry:component",
       "title": "Cell Wall",
@@ -1675,6 +1719,28 @@
       ]
     },
     {
+      "name": "compare-slider",
+      "type": "registry:component",
+      "title": "Compare Slider",
+      "description": "Two versions of a picture with a handle between them.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/compare-slider.tsx",
+          "type": "registry:component",
+          "target": "components/swank/compare-slider.tsx"
+        }
+      ]
+    },
+    {
       "name": "compass-field",
       "type": "registry:component",
       "title": "Compass Field",
@@ -1801,6 +1867,27 @@
           "path": "components/swank/corona.tsx",
           "type": "registry:component",
           "target": "components/swank/corona.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cover-flow",
+      "type": "registry:component",
+      "title": "Cover Flow",
+      "description": "A row of covers that turn to the side as they leave the middle.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/spin-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cover-flow.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cover-flow.tsx"
         }
       ]
     },
@@ -2166,6 +2253,26 @@
       ]
     },
     {
+      "name": "drift-wall",
+      "type": "registry:component",
+      "title": "Drift Wall",
+      "description": "A leaning wall of picture columns that slide in opposite directions.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/drift-wall.tsx",
+          "type": "registry:component",
+          "target": "components/swank/drift-wall.tsx"
+        }
+      ]
+    },
+    {
       "name": "dropdown-menu",
       "type": "registry:component",
       "title": "Dropdown Menu",
@@ -2337,6 +2444,26 @@
           "path": "components/swank/empty-state.tsx",
           "type": "registry:component",
           "target": "components/swank/empty-state.tsx"
+        }
+      ]
+    },
+    {
+      "name": "endless-grid",
+      "type": "registry:component",
+      "title": "Endless Grid",
+      "description": "A field of pictures you can drag in any direction without reaching an end.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/endless-grid.tsx",
+          "type": "registry:component",
+          "target": "components/swank/endless-grid.tsx"
         }
       ]
     },
@@ -2514,6 +2641,27 @@
           "path": "components/swank/flow-canvas.tsx",
           "type": "registry:component",
           "target": "components/swank/flow-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fluted-image",
+      "type": "registry:component",
+      "title": "Fluted Image",
+      "description": "A picture behind ribbed glass that shifts as you move.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/image-effect"
+      ],
+      "files": [
+        {
+          "path": "components/swank/fluted-image.tsx",
+          "type": "registry:component",
+          "target": "components/swank/fluted-image.tsx"
         }
       ]
     },
@@ -2828,6 +2976,27 @@
       ]
     },
     {
+      "name": "halftone-image",
+      "type": "registry:component",
+      "title": "Halftone Image",
+      "description": "A picture printed as dots that swell under the pointer.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/image-effect"
+      ],
+      "files": [
+        {
+          "path": "components/swank/halftone-image.tsx",
+          "type": "registry:component",
+          "target": "components/swank/halftone-image.tsx"
+        }
+      ]
+    },
+    {
       "name": "halftone-spin",
       "type": "registry:component",
       "title": "Halftone Spin",
@@ -2845,6 +3014,27 @@
           "path": "components/swank/halftone-spin.tsx",
           "type": "registry:component",
           "target": "components/swank/halftone-spin.tsx"
+        }
+      ]
+    },
+    {
+      "name": "helix-gallery",
+      "type": "registry:component",
+      "title": "Helix Gallery",
+      "description": "Pictures climbing a slow spiral.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/spin-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/helix-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/swank/helix-gallery.tsx"
         }
       ]
     },
@@ -2891,6 +3081,26 @@
       ]
     },
     {
+      "name": "hover-preview",
+      "type": "registry:component",
+      "title": "Hover Preview",
+      "description": "Words in a sentence that show a picture when you point at them.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/hover-preview.tsx",
+          "type": "registry:component",
+          "target": "components/swank/hover-preview.tsx"
+        }
+      ]
+    },
+    {
       "name": "hub-flow",
       "type": "registry:component",
       "title": "Hub Flow",
@@ -2929,6 +3139,49 @@
           "path": "components/swank/icon-button.tsx",
           "type": "registry:component",
           "target": "components/swank/icon-button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-effect",
+      "type": "registry:component",
+      "title": "Image Effect",
+      "description": "Draws a picture through a shader, with the plain image underneath as a fallback.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/image-effect.tsx",
+          "type": "registry:component",
+          "target": "components/swank/image-effect.tsx"
+        }
+      ]
+    },
+    {
+      "name": "image-swap",
+      "type": "registry:component",
+      "title": "Image Swap",
+      "description": "Pictures that change with a liquid, burning, pixel or blinds transition.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/image-swap.tsx",
+          "type": "registry:component",
+          "target": "components/swank/image-swap.tsx"
         }
       ]
     },
@@ -3171,6 +3424,26 @@
           "path": "components/swank/led-wall.tsx",
           "type": "registry:component",
           "target": "components/swank/led-wall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "lens-image",
+      "type": "registry:component",
+      "title": "Lens Image",
+      "description": "A picture with a magnifying glass that follows the pointer.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/lens-image.tsx",
+          "type": "registry:component",
+          "target": "components/swank/lens-image.tsx"
         }
       ]
     },
@@ -3741,6 +4014,27 @@
           "path": "components/swank/number-input.tsx",
           "type": "registry:component",
           "target": "components/swank/number-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orbit-gallery",
+      "type": "registry:component",
+      "title": "Orbit Gallery",
+      "description": "Round pictures circling a point on a tilted plane.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/spin-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/orbit-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/swank/orbit-gallery.tsx"
         }
       ]
     },
@@ -4659,6 +4953,26 @@
       ]
     },
     {
+      "name": "photo-trail",
+      "type": "registry:component",
+      "title": "Photo Trail",
+      "description": "Pictures that drop behind the pointer like prints on a table.",
+      "categories": [
+        "Cursors"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/photo-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/photo-trail.tsx"
+        }
+      ]
+    },
+    {
       "name": "pin-board",
       "type": "registry:component",
       "title": "Pin Board",
@@ -4742,6 +5056,27 @@
       ]
     },
     {
+      "name": "pixel-image",
+      "type": "registry:component",
+      "title": "Pixel Image",
+      "description": "A picture in big pixels that turns sharp around the pointer.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/image-effect"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pixel-image.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pixel-image.tsx"
+        }
+      ]
+    },
+    {
       "name": "pixel-trail",
       "type": "registry:component",
       "title": "Pixel Trail",
@@ -4801,6 +5136,27 @@
           "path": "components/swank/popover.tsx",
           "type": "registry:component",
           "target": "components/swank/popover.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prism-image",
+      "type": "registry:component",
+      "title": "Prism Image",
+      "description": "A picture whose colors split and lean away from the pointer.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/image-effect"
+      ],
+      "files": [
+        {
+          "path": "components/swank/prism-image.tsx",
+          "type": "registry:component",
+          "target": "components/swank/prism-image.tsx"
         }
       ]
     },
@@ -5031,6 +5387,26 @@
       ]
     },
     {
+      "name": "record-shelf",
+      "type": "registry:component",
+      "title": "Record Shelf",
+      "description": "Album sleeves with a record that slides out and spins on hover.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/record-shelf.tsx",
+          "type": "registry:component",
+          "target": "components/swank/record-shelf.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",
@@ -5136,6 +5512,48 @@
           "path": "components/swank/ring-cursor.tsx",
           "type": "registry:component",
           "target": "components/swank/ring-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ring-gallery",
+      "type": "registry:component",
+      "title": "Ring Gallery",
+      "description": "Pictures on the inside or outside of a turning ring.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/spin-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ring-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ring-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ripple-image",
+      "type": "registry:component",
+      "title": "Ripple Image",
+      "description": "A picture under water that stirs around the pointer.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/image-effect"
+      ],
+      "files": [
+        {
+          "path": "components/swank/ripple-image.tsx",
+          "type": "registry:component",
+          "target": "components/swank/ripple-image.tsx"
         }
       ]
     },
@@ -5357,6 +5775,26 @@
           "path": "components/swank/scroll-stack.tsx",
           "type": "registry:component",
           "target": "components/swank/scroll-stack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-window",
+      "type": "registry:component",
+      "title": "Scroll Window",
+      "description": "A small window onto a picture that opens to full size as you scroll.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/scroll-window.tsx",
+          "type": "registry:component",
+          "target": "components/swank/scroll-window.tsx"
         }
       ]
     },
@@ -5659,6 +6097,26 @@
       ]
     },
     {
+      "name": "slice-gallery",
+      "type": "registry:component",
+      "title": "Slice Gallery",
+      "description": "A row of narrow slices. Point at one and it opens to the full picture.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/slice-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/swank/slice-gallery.tsx"
+        }
+      ]
+    },
+    {
       "name": "slot-text",
       "type": "registry:component",
       "title": "Slot Text",
@@ -5761,6 +6219,26 @@
           "path": "components/swank/sparkline.tsx",
           "type": "registry:component",
           "target": "components/swank/sparkline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "spin-stage",
+      "type": "registry:component",
+      "title": "Spin Stage",
+      "description": "The base of the spinning galleries: drag, throw, arrow keys and slow drift.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/spin-stage.tsx",
+          "type": "registry:component",
+          "target": "components/swank/spin-stage.tsx"
         }
       ]
     },
@@ -6055,6 +6533,29 @@
           "path": "components/swank/sticky-note.tsx",
           "type": "registry:component",
           "target": "components/swank/sticky-note.tsx"
+        }
+      ]
+    },
+    {
+      "name": "story-player",
+      "type": "registry:component",
+      "title": "Story Player",
+      "description": "Full height stories with progress bars. Tap the sides to move, hold to pause.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/story-player.tsx",
+          "type": "registry:component",
+          "target": "components/swank/story-player.tsx"
         }
       ]
     },
@@ -6637,6 +7138,26 @@
           "path": "components/swank/tumble-box.tsx",
           "type": "registry:component",
           "target": "components/swank/tumble-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tunnel-gallery",
+      "type": "registry:component",
+      "title": "Tunnel Gallery",
+      "description": "Pictures that fly toward you out of the distance.",
+      "categories": [
+        "Images"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tunnel-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tunnel-gallery.tsx"
         }
       ]
     },

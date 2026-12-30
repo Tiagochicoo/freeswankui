@@ -31,6 +31,14 @@ vec4 glow(vec3 color, float amount) {
   color = uDark > .5 ? mix(color, vec3(1), core * .8) : pow(color, vec3(1. + core * 1.8));
   return vec4(color * a, a);
 }
+// A picture that covers the box. Pass uImageA with uRatioA, or uImageB with uRatioB.
+uniform sampler2D uImageA, uImageB;
+uniform float uRatioA, uRatioB;
+vec4 photo(sampler2D image, float ratio, vec2 uv) {
+  float box = uSize.x / uSize.y;
+  vec2 fit = box > ratio ? vec2(1., ratio / box) : vec2(box / ratio, 1.);
+  return texture2D(image, (uv - .5) * fit + .5);
+}
 vec4 solid(vec3 color) { return vec4(clamp(color, 0., 1.), 1.); }
 `
 
@@ -44,7 +52,8 @@ void main() {
 `
 
 type Program = { program: WebGLProgram; at: (name: string) => WebGLUniformLocation | null }
-type Shared = { gl: WebGLRenderingContext; canvas: HTMLCanvasElement; programs: Map<string, Program | null> }
+type Picture = { image: HTMLImageElement; texture: WebGLTexture | null; failed: boolean; users: number }
+type Shared = { gl: WebGLRenderingContext; canvas: HTMLCanvasElement; programs: Map<string, Program | null>; pictures: Map<string, Picture> }
 let shared: Shared | null | undefined
 
 /** One WebGL context for the whole page, since browsers allow only a few. Each canvas gets a copy of its frame. */
@@ -58,7 +67,7 @@ function open(): Shared | null {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW)
   gl.enableVertexAttribArray(0)
   gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0)
-  return (shared = { gl, canvas, programs: new Map() })
+  return (shared = { gl, canvas, programs: new Map(), pictures: new Map() })
 }
 
 function build({ gl, programs }: Shared, fragment: string) {
@@ -85,6 +94,43 @@ function build({ gl, programs }: Shared, fragment: string) {
   return built
 }
 
+/** Binds a picture and returns its shape, or null while it loads. */
+function bind({ gl, pictures }: Shared, src: string, slot: number) {
+  let picture = pictures.get(src)
+  if (!picture) {
+    const image = new Image()
+    picture = { image, texture: null, failed: false, users: 0 }
+    pictures.set(src, picture)
+    image.crossOrigin = "anonymous"
+    image.onerror = () => (pictures.get(src)!.failed = true)
+    image.src = src
+  }
+  const { image } = picture
+  if (picture.failed || !image.complete || !image.naturalWidth) return null
+  gl.activeTexture(gl.TEXTURE0 + slot)
+  if (picture.texture) gl.bindTexture(gl.TEXTURE_2D, picture.texture)
+  else {
+    picture.texture = gl.createTexture()
+    gl.bindTexture(gl.TEXTURE_2D, picture.texture)
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image)
+    for (const side of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, side, gl.CLAMP_TO_EDGE)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+  }
+  return image.naturalWidth / image.naturalHeight
+}
+
+/** Frees pictures that no canvas uses any more. */
+function release(sources: string[]) {
+  if (!shared) return
+  for (const src of sources) {
+    const picture = shared.pictures.get(src)
+    if (!picture || --picture.users > 0) continue
+    shared.gl.deleteTexture(picture.texture)
+    shared.pictures.delete(src)
+  }
+}
+
 /**
  * Runs a fragment shader as a background. `fragment` defines `vec4 draw(vec2 uv, vec2 p)` and returns a
  * premultiplied color: `uv` runs from 0 to 1, and `p` is centered with the shorter side from -1 to 1.
@@ -94,13 +140,31 @@ export function ShaderCanvas({
   colors = ["#6366f1", "#a855f7", "#f0abfc"],
   speed = 1,
   uniforms,
+  images,
   maxPixels = 900_000,
   className,
-}: BackdropProps & { fragment: string; uniforms?: Record<string, number>; maxPixels?: number }) {
-  const live = React.useRef({ colors, speed, uniforms })
+}: BackdropProps & {
+  fragment: string
+  uniforms?: Record<string, number>
+  /** Up to two pictures for photo(uImageA, uRatioA, uv) and photo(uImageB, uRatioB, uv). Nothing is drawn until they load. */
+  images?: string[]
+  maxPixels?: number
+}) {
+  const live = React.useRef({ colors, speed, uniforms, images })
   React.useEffect(() => {
-    live.current = { colors, speed, uniforms }
+    live.current = { colors, speed, uniforms, images }
   })
+  const held = React.useRef(new Set<string>())
+  React.useEffect(() => {
+    const mine = held.current
+    return () => {
+      release([...mine])
+      mine.clear()
+    }
+  }, [])
+
+  // Under reduced motion nothing repaints on its own, so a loaded picture asks for one more frame.
+  const [, setReady] = React.useState(0)
 
   const create = (): Draw => {
     const eased = { x: 0.5, y: 0.5, hover: 0 }
@@ -108,7 +172,8 @@ export function ShaderCanvas({
     let key = ""
     let rgb: number[][] = []
     return ({ ctx, width, height, time, delta, pointer, dark, still }) => {
-      const { colors, speed, uniforms } = still ? { colors: live.current.colors, speed: 1, uniforms: live.current.uniforms } : live.current
+      const { colors, uniforms, images } = live.current
+      const speed = still ? 1 : live.current.speed
       clock = still ? time : (clock ?? 6) + delta * speed
       if (key !== colors.join()) {
         key = colors.join()
@@ -123,6 +188,7 @@ export function ShaderCanvas({
 
       const target = open()
       const built = target && build(target, fragment)
+      if (images && (!target || !built)) return
       if (!target || !built) {
         const fill = ctx.createLinearGradient(0, 0, width, height)
         colors.forEach((color, i) => fill.addColorStop(i / (colors.length - 1), color))
@@ -137,6 +203,19 @@ export function ShaderCanvas({
       if (canvas.height < h) canvas.height = h
       gl.viewport(0, 0, w, h)
       gl.useProgram(built.program)
+      for (const [slot, src] of (images ?? []).slice(0, 2).entries()) {
+        const ratio = bind(target, src, slot)
+        if (!held.current.has(src)) {
+          held.current.add(src)
+          target.pictures.get(src)!.users++
+        }
+        if (ratio === null) {
+          if (still) target.pictures.get(src)!.image.addEventListener("load", () => setReady((now) => now + 1), { once: true })
+          return
+        }
+        gl.uniform1i(built.at(slot ? "uImageB" : "uImageA"), slot)
+        gl.uniform1f(built.at(slot ? "uRatioB" : "uRatioA"), ratio)
+      }
       gl.uniform2f(built.at("uSize"), w, h)
       gl.uniform2f(built.at("uPointer"), eased.x, eased.y)
       gl.uniform1f(built.at("uHover"), eased.hover)
