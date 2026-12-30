@@ -6,7 +6,10 @@ import { cn } from "@/lib/utils"
 import { demos, type Item } from "./catalog"
 
 export const repo = "Tiagochicoo/freeswankui"
-export const installCommand = (name: string) => `npx shadcn@latest add ${repo}/${name}`
+export const managers = ["npm", "pnpm", "yarn", "bun"] as const
+export type Manager = (typeof managers)[number]
+const runners: Record<Manager, string> = { npm: "npx", pnpm: "pnpm dlx", yarn: "yarn dlx", bun: "bunx --bun" }
+export const installCommand = (name: string, manager: Manager = "npm") => `${runners[manager]} shadcn@latest add ${repo}/${name}`
 
 export type Theme = "light" | "dark"
 const ThemeContext = React.createContext<{ theme: Theme; toggle: () => void }>({ theme: "light", toggle: () => {} })
@@ -103,7 +106,7 @@ export class Boundary extends React.Component<{ children: React.ReactNode }, { f
   }
 }
 
-function useSize<T extends HTMLElement>() {
+export function useSize<T extends HTMLElement>() {
   const ref = React.useRef<T>(null)
   const [size, setSize] = React.useState({ width: 0, height: 0 })
   React.useEffect(() => {

@@ -13,7 +13,8 @@ npm run dev
    - a full page goes in `components/swank/pages/<name>.tsx` and exports a component named after the file, so `audit-log.tsx` exports `AuditLog`
 2. Add its title, description and category to `registry.meta.json`. Add `"wide": true` if its demo needs more than about 480px.
 3. For components and blocks, add a demo with a default export at `site/demos/<name>.tsx`.
-4. Run `npm run registry` to update `registry.json`, then `npm run build`.
+4. Optional: write its docs in `site/docs/<name>.ts` and add examples in `site/examples/<name>/`. `status-pill` shows the format.
+5. Run `npm run registry` to update `registry.json`, then `npm run build`.
 
 The demo site picks up new items on its own.
 

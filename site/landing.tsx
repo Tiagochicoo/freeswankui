@@ -4,7 +4,8 @@ import { ArrowRight, ChevronsLeftRight } from "lucide-react"
 import { SegmentedControl } from "@/components/swank/segmented-control"
 import { cn } from "@/lib/utils"
 import { demos, find, items, type Item } from "./catalog"
-import { Boundary, Install, ItemCard, LinkButton, Logo, repo, ScaledFrame, ThemeButton } from "./ui"
+import { Header } from "./shell"
+import { Boundary, Install, ItemCard, LinkButton, Logo, repo, ScaledFrame } from "./ui"
 
 const pick = (names: string[]) => names.map(find).filter((item): item is Item => Boolean(item))
 const stage = pick(["finance-overview", "agent-chat", "audit-log"])
@@ -14,19 +15,7 @@ const count = (kind: Item["kind"]) => items.filter((item) => item.kind === kind)
 export function Landing() {
   return (
     <div className="overflow-x-clip">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:px-6">
-          <Logo />
-          <nav aria-label="Main" className="ml-4 max-sm:hidden">
-            <LinkButton look="quiet" href="#/components">Components</LinkButton>
-            <LinkButton look="quiet" href={`https://github.com/${repo}`}>GitHub</LinkButton>
-          </nav>
-          <div className="ml-auto flex items-center gap-1.5">
-            <ThemeButton />
-            <LinkButton look="primary" href="#/components">Browse</LinkButton>
-          </div>
-        </div>
-      </header>
+      <Header className="max-w-6xl" />
 
       <main>
         <section className="relative mx-auto max-w-[96rem] px-4 pt-16 pb-14 text-center sm:pt-28 sm:pb-20">

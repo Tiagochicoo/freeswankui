@@ -8,17 +8,25 @@ import "./index.css"
 
 const Landing = React.lazy(() => import("./landing").then((m) => ({ default: m.Landing })))
 const Browse = React.lazy(() => import("./browse").then((m) => ({ default: m.Browse })))
+const DocsShell = React.lazy(() => import("./shell").then((m) => ({ default: m.DocsShell })))
+const Guide = React.lazy(async () => {
+  const { guides } = await import("./guides")
+  return { default: ({ name }: { name: string }) => React.createElement(guides[name].Guide) }
+})
 const Detail = React.lazy(() => import("./detail").then((m) => ({ default: m.Detail })))
+
+const guideTitles: Record<string, string | undefined> = { installation: "Installation", theming: "Theming" }
 
 function Screen() {
   const { path, params } = useRoute()
   const [section, name] = path
+  const guide = section === "docs" ? guideTitles[name] : undefined
   const item = find(name ?? "")
 
   React.useEffect(() => {
-    const page = item?.title ?? (section === "components" ? "Components" : undefined)
+    const page = item?.title ?? guide ?? (section === "components" ? "Components" : undefined)
     document.title = page ? `${page} · FreeSwankUI` : "FreeSwankUI: free shadcn pages and components"
-  }, [item, section])
+  }, [item, guide, section])
 
   if (section === "preview" && item) {
     const Page = pages[item.name]
@@ -26,9 +34,17 @@ function Screen() {
     const Demo = demos[item.name]
     return <div className="flex min-h-dvh items-center justify-center p-4 sm:p-8"><Demo /></div>
   }
-  if (section === "components") {
-    if (!name) return <Browse params={params} />
-    if (item) return <Detail key={item.name} item={item} />
+  const content =
+    guide ? <Guide key={name} name={name} />
+    : section === "components" && !name ? <Browse params={params} />
+    : section === "components" && item ? <Detail key={item.name} item={item} />
+    : null
+  if (content) {
+    return (
+      <DocsShell current={`#/${path.join("/")}`}>
+        <Boundary key={name}><React.Suspense>{content}</React.Suspense></Boundary>
+      </DocsShell>
+    )
   }
   if (section) {
     return (

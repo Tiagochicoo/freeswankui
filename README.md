@@ -13,6 +13,7 @@ Every item has a live preview, its code and an install command on the website.
 | Light | Dark |
 | --- | --- |
 | ![The library page, light](docs/library-light.png) | ![The library page, dark](docs/library-dark.png) |
+| ![A component page, light](docs/item-light.png) | ![A component page, dark](docs/item-dark.png) |
 
 ## Install
 
