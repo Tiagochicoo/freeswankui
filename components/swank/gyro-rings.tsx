@@ -70,7 +70,7 @@ vec4 draw(vec2 uv, vec2 p) {
   vec3 tone = id < .5 ? uB : uA;
   vec3 color = tone * (room(r) * .95 + room(n) * .35) * shade + room(r) * fresnel * .3;
   color *= .74 + .16 * smoothstep(-.9, .9, q.z);
-  color = pow(clamp(color / (1. + max(color - .8, 0.) * .5), 0., 1.), vec3(1. / 1.9));
+  color = pow(clamp(color / (1. + color * .6), 0., 1.), vec3(1. / 2.));
   return vec4(color, 1.) * cover;
 }`
 
