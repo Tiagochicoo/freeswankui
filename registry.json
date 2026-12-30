@@ -722,6 +722,27 @@
       ]
     },
     {
+      "name": "alignment-guides",
+      "type": "registry:component",
+      "title": "Alignment Guides",
+      "description": "Lines that appear while dragging when edges, middles or gaps line up, and pull the item into place.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object"
+      ],
+      "files": [
+        {
+          "path": "components/swank/alignment-guides.tsx",
+          "type": "registry:component",
+          "target": "components/swank/alignment-guides.tsx"
+        }
+      ]
+    },
+    {
       "name": "app-shell",
       "type": "registry:component",
       "title": "App Shell",
@@ -1069,6 +1090,92 @@
       ]
     },
     {
+      "name": "canvas-frame",
+      "type": "registry:component",
+      "title": "Canvas Frame",
+      "description": "A named area that groups what sits on it. Drag it by its name, double-click to rename.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/canvas-object"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-frame.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "canvas-grid",
+      "type": "registry:component",
+      "title": "Canvas Grid",
+      "description": "An endless grid of dots, lines or crosses that follows the pan and stays readable at every zoom.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/infinite-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-grid.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "canvas-minimap",
+      "type": "registry:component",
+      "title": "Canvas Minimap",
+      "description": "A small map of the whole canvas. Drag the window to travel, or press anywhere to jump there.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/infinite-canvas",
+        "Tiagochicoo/freeswankui/selection-box"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-minimap.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-minimap.tsx"
+        }
+      ]
+    },
+    {
+      "name": "canvas-object",
+      "type": "registry:component",
+      "title": "Canvas Object",
+      "description": "A place on a canvas for anything you like, with dragging, selecting and arrow keys that work at any zoom.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-object.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-object.tsx"
+        }
+      ]
+    },
+    {
       "name": "canvas-stage",
       "type": "registry:component",
       "title": "Canvas Stage",
@@ -1085,6 +1192,31 @@
           "path": "components/swank/canvas-stage.tsx",
           "type": "registry:component",
           "target": "components/swank/canvas-stage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "canvas-toolbar",
+      "type": "registry:component",
+      "title": "Canvas Toolbar",
+      "description": "A floating bar of tools with single-key shortcuts and fly-out groups that remember the last pick.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/kbd",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/tooltip"
+      ],
+      "files": [
+        {
+          "path": "components/swank/canvas-toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/canvas-toolbar.tsx"
         }
       ]
     },
@@ -1417,6 +1549,32 @@
           "path": "components/swank/command-menu.tsx",
           "type": "registry:component",
           "target": "components/swank/command-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "comment-pin",
+      "type": "registry:component",
+      "title": "Comment Pin",
+      "description": "A comment pinned to a spot, which opens its thread in place and can be dragged somewhere else.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/comment-thread"
+      ],
+      "files": [
+        {
+          "path": "components/swank/comment-pin.tsx",
+          "type": "registry:component",
+          "target": "components/swank/comment-pin.tsx"
         }
       ]
     },
@@ -2341,7 +2499,7 @@
       "title": "Flow Canvas",
       "description": "Boxes joined by curved lines, with moving light, panning, zooming and dragging.",
       "categories": [
-        "Layout"
+        "Canvas"
       ],
       "dependencies": [
         "lucide-react"
@@ -2780,7 +2938,7 @@
       "title": "Infinite Canvas",
       "description": "A surface to pan and zoom, with items to select, drag, resize and nudge from the keyboard.",
       "categories": [
-        "Layout"
+        "Canvas"
       ],
       "dependencies": [
         "lucide-react"
@@ -3124,7 +3282,7 @@
       "title": "Live Cursor",
       "description": "Another person's pointer with their name, gliding to each new spot.",
       "categories": [
-        "Feedback"
+        "Canvas"
       ],
       "dependencies": [],
       "registryDependencies": [
@@ -3203,6 +3361,28 @@
           "path": "components/swank/mail-compose.tsx",
           "type": "registry:component",
           "target": "components/swank/mail-compose.tsx"
+        }
+      ]
+    },
+    {
+      "name": "marquee-select",
+      "type": "registry:component",
+      "title": "Marquee Select",
+      "description": "Drag across empty space to select everything the box touches. Shift adds to the selection.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/infinite-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/marquee-select.tsx",
+          "type": "registry:component",
+          "target": "components/swank/marquee-select.tsx"
         }
       ]
     },
@@ -5225,6 +5405,51 @@
       ]
     },
     {
+      "name": "selection-box",
+      "type": "registry:component",
+      "title": "Selection Box",
+      "description": "A frame around what is selected, with handles to resize and turn it and a label for its size.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object"
+      ],
+      "files": [
+        {
+          "path": "components/swank/selection-box.tsx",
+          "type": "registry:component",
+          "target": "components/swank/selection-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selection-toolbar",
+      "type": "registry:component",
+      "title": "Selection Toolbar",
+      "description": "A small bar that floats over the selection, with colors and the actions that fit it.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/selection-toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/selection-toolbar.tsx"
+        }
+      ]
+    },
+    {
       "name": "separator",
       "type": "registry:component",
       "title": "Separator",
@@ -5809,6 +6034,27 @@
           "path": "components/swank/stepper-form.tsx",
           "type": "registry:component",
           "target": "components/swank/stepper-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sticky-note",
+      "type": "registry:component",
+      "title": "Sticky Note",
+      "description": "A colored note that sizes its text to fit. Double-click or press Enter to write.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-object"
+      ],
+      "files": [
+        {
+          "path": "components/swank/sticky-note.tsx",
+          "type": "registry:component",
+          "target": "components/swank/sticky-note.tsx"
         }
       ]
     },

@@ -44,6 +44,7 @@ const sectionList: { id: string; label: string; categories?: string[]; kind?: Ki
   { id: "blocks", label: "Blocks", kind: "block" },
   { id: "ai", label: "AI", categories: ["AI agents", "AI chat"] },
   { id: "components", label: "Components" },
+  { id: "canvas", label: "Canvas", categories: ["Canvas"] },
   { id: "charts", label: "Charts", categories: ["Charts"] },
   { id: "effects", label: "Effects", categories: ["Text effects", "Images", "Cursors", "Motion"] },
   { id: "backgrounds", label: "Backgrounds", categories: ["Backgrounds"] },
