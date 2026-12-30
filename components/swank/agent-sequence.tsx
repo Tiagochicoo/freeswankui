@@ -19,17 +19,25 @@ export type AgentSequenceProps = { actors: { name: string; kind?: "agent" | "per
 
 export function AgentSequence({ actors, messages, className }: AgentSequenceProps) {
   const [over, setOver] = React.useState<number>()
-  const [gap, row, top] = [150, 38, 54]
+  const [gap, row, top] = [168, 34, 50]
   const width = actors.length * gap
   const x = (name: string) => actors.findIndex((actor) => actor.name === name) * gap + gap / 2
-  const height = top + messages.length * row + 24
+  // A frame gets a line of its own for the label, so it never sits on a message.
+  const above = (i: number) => messages.slice(0, i + 1).filter((message) => message.frame).length * 18
+  const line = (i: number) => top + i * row + 16 + above(i)
+  const height = line(messages.length - 1) + 22
+  /** From the first to the last message of an actor, which is when it is at work. */
+  const busy = (name: string) => {
+    const mine = messages.flatMap((message, i) => (message.from === name || message.to === name ? [i] : []))
+    return mine.length ? [line(mine[0]), line(mine.at(-1)!)] : undefined
+  }
   return (
     <div className={cn("w-full overflow-x-auto rounded-2xl bg-card p-3 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <div className="relative mx-auto" style={{ width, height }}>
         {actors.map((actor) => (
           <div
             key={actor.name}
-            className="absolute top-0 flex h-9 w-32 items-center justify-center gap-2 rounded-lg bg-muted font-medium"
+            className="absolute top-0 flex h-9 w-32 items-center justify-center gap-2 rounded-xl bg-card font-medium shadow-xs ring-1 ring-border"
             style={{ left: x(actor.name) - 64 }}
           >
             {actor.kind === "person" ? (
@@ -44,7 +52,7 @@ export function AgentSequence({ actors, messages, className }: AgentSequenceProp
         ))}
         <svg role="img" aria-label="Messages between the agents" width={width} height={height} className="absolute inset-0">
           {actors.map((actor) => (
-            <line key={actor.name} x1={x(actor.name)} x2={x(actor.name)} y1="36" y2={height} className="stroke-border" strokeDasharray="4 4" />
+            <line key={actor.name} x1={x(actor.name)} x2={x(actor.name)} y1="36" y2={height} className="stroke-foreground/20" strokeDasharray="3 4" />
           ))}
           {messages.map((message, i) => {
             if (!message.frame) return null
@@ -54,21 +62,37 @@ export function AgentSequence({ actors, messages, className }: AgentSequenceProp
               <g key={i}>
                 <rect
                   x={left}
-                  y={top + i * row - 14}
+                  y={line(i) - 38}
                   width={Math.max(...group) - left + 26}
-                  height={message.frame.count * row + 2}
-                  rx="8"
+                  height={line(i + message.frame.count - 1) - line(i) + 50}
+                  rx="10"
                   className="fill-foreground/3 stroke-foreground/20"
                 />
-                <text x={left + 8} y={top + i * row - 2} className="fill-muted-foreground text-[10px] font-medium">
+                <text x={left + 36} y={line(i) - 23} className="fill-muted-foreground text-[11px] font-medium">
                   {message.frame.label}
                 </text>
               </g>
             )
           })}
+          {actors.map((actor) => {
+            const span = actor.kind === "person" ? undefined : busy(actor.name)
+            return (
+              span && (
+                <rect
+                  key={actor.name}
+                  x={x(actor.name) - 4}
+                  y={span[0] - 6}
+                  width="8"
+                  height={span[1] - span[0] + 12}
+                  rx="4"
+                  className={actor.kind === "tool" ? "fill-muted stroke-foreground/25" : "fill-blue-100 stroke-blue-500/60 dark:fill-blue-950"}
+                />
+              )
+            )
+          })}
           {messages.map((message, i) => {
-            const [a, b, y] = [x(message.from), x(message.to), top + i * row + 14]
-            const dir = b > a ? 1 : -1
+            const dir = x(message.to) > x(message.from) ? 1 : -1
+            const [a, b, y] = [x(message.from) + dir * 5, x(message.to) - dir * 5, line(i)]
             return (
               <g
                 key={i}
@@ -76,8 +100,8 @@ export function AgentSequence({ actors, messages, className }: AgentSequenceProp
                 onMouseLeave={() => setOver(undefined)}
                 className={cn(
                   "transition-opacity",
-                  over !== undefined && over !== i && "opacity-35",
-                  message.failed ? "stroke-red-500" : message.reply ? "stroke-foreground/50" : "stroke-blue-500"
+                  over !== undefined && over !== i && "opacity-40",
+                  message.failed ? "stroke-red-500" : message.reply ? "stroke-foreground/55" : "stroke-blue-600 dark:stroke-blue-400"
                 )}
               >
                 <rect x={Math.min(a, b)} y={y - 18} width={Math.abs(a - b)} height="26" fill="transparent" stroke="none" />
@@ -85,10 +109,10 @@ export function AgentSequence({ actors, messages, className }: AgentSequenceProp
                 <path d={`M${b - dir * 7} ${y - 4}L${b - dir} ${y}L${b - dir * 7} ${y + 4}`} fill="none" strokeWidth="1.5" />
                 <text
                   x={(a + b) / 2}
-                  y={y - 5}
+                  y={y - 6}
                   textAnchor="middle"
                   stroke="none"
-                  className={cn("text-[11px]", message.failed ? "fill-red-700 dark:fill-red-400" : "fill-foreground")}
+                  className={cn("text-xs", message.failed ? "fill-red-700 dark:fill-red-400" : "fill-foreground")}
                 >
                   {message.text}
                 </text>

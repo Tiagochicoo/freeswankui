@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CircleCheck, CircleX } from "lucide-react"
+import { CircleCheck, CircleX, Pause, Play } from "lucide-react"
 
 import { AgentMark } from "@/components/swank/agent-mark"
 import { Badge } from "@/components/swank/badge"
@@ -72,15 +72,19 @@ export function ApprovalCard({ agent, action, reason, risk = "Medium", autoAfter
         {reason && <p className="mt-1 leading-5 text-muted-foreground">{reason}</p>}
         {children && <div className="mt-3 rounded-xl bg-muted/60 p-3">{children}</div>}
       </div>
-      <div className="flex items-center gap-2 border-t border-border/70 px-4 py-3">
+      <div className="relative flex flex-wrap items-center gap-2 border-t border-border/70 px-4 py-3">
         {left !== undefined && (
-          <button
-            type="button"
-            onClick={() => setHeld(!held)}
-            className="mr-auto rounded text-xs text-muted-foreground tabular-nums underline-offset-3 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            {held ? "Waiting for you" : `Goes ahead in ${left}s. Hold`}
-          </button>
+          <span
+            aria-hidden
+            className={cn("absolute -top-px left-0 h-0.5 transition-[width] duration-1000 ease-linear motion-reduce:transition-none", held ? "bg-foreground/25" : "bg-blue-600 dark:bg-blue-500")}
+            style={{ width: `${(left / autoAfter!) * 100}%` }}
+          />
+        )}
+        {left !== undefined && (
+          <SwankButton variant="ghost" className="mr-auto -ml-2 px-2 text-xs tabular-nums" aria-pressed={held} onClick={() => setHeld(!held)}>
+            {held ? <Play /> : <Pause />}
+            {held ? "On hold" : `Goes ahead in ${left}s`}
+          </SwankButton>
         )}
         <SwankButton className={cn(left === undefined && "ml-auto")} onClick={() => decide(false)}>
           Decline

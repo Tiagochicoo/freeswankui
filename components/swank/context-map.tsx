@@ -1,4 +1,5 @@
-import { Badge, type Tone } from "@/components/swank/badge"
+import { Badge, type Tone, tones } from "@/components/swank/badge"
+import { cn } from "@/lib/utils"
 import { Card } from "@/components/swank/card"
 import { shortTokens } from "@/components/swank/context-window"
 import { Treemap } from "@/components/swank/treemap"
@@ -24,6 +25,7 @@ export function ContextMap({ parts, limit, className }: ContextMapProps) {
       }
     >
       <Treemap
+        className="aspect-[7/4]"
         label="What fills the memory"
         format={shortTokens}
         items={[
@@ -31,6 +33,16 @@ export function ContextMap({ parts, limit, className }: ContextMapProps) {
           { id: "free", label: "Free", value: Math.max(0, limit - used), tone: "gray" },
         ]}
       />
+      {/* Names every part, because the small tiles have no room for one. */}
+      <ul className="mt-3 grid grid-cols-2 gap-x-6 text-xs">
+        {parts.map((part) => (
+          <li key={part.id} className="flex h-6 items-center gap-2">
+            <span aria-hidden className={cn("size-2 rounded-[3px]", tones[part.tone ?? "blue"].solid)} />
+            <span className="min-w-0 flex-1 truncate text-muted-foreground">{part.label}</span>
+            <span className="tabular-nums">{shortTokens(part.tokens)}</span>
+          </li>
+        ))}
+      </ul>
     </Card>
   )
 }

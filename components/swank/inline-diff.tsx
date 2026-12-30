@@ -35,20 +35,27 @@ export function InlineDiff({ parts, onDone, className }: InlineDiffProps) {
           if (typeof part === "string") return part
           if (i in picked) return <span key={i}>{picked[i] ? part.next : part.old}</span>
           return (
-            <button
+            // A button would drop the spaces at its ends and could not wrap, so this is a span.
+            <span
               key={i}
-              type="button"
+              role="button"
+              tabIndex={0}
               aria-pressed={at === i}
               aria-label={`Change "${part.old}" to "${part.next}"`}
               onClick={() => setAt(at === i ? undefined : i)}
+              onKeyDown={(event) => {
+                if (event.key !== "Enter" && event.key !== " ") return
+                event.preventDefault()
+                setAt(at === i ? undefined : i)
+              }}
               className={cn(
-                "inline rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                "cursor-pointer rounded-sm box-decoration-clone outline-none hover:brightness-95 focus-visible:ring-2 focus-visible:ring-ring dark:hover:brightness-125",
                 at === i && "ring-2 ring-foreground/25"
               )}
             >
-              {part.old && <del className={cn("rounded-sm px-0.5", tones.red.soft)}>{part.old}</del>}
-              {part.next && <ins className={cn("rounded-sm px-0.5 no-underline", tones.green.soft)}>{part.next}</ins>}
-            </button>
+              {part.old && <del className={cn("rounded-sm box-decoration-clone px-0.5 decoration-current/50", tones.red.soft)}>{part.old}</del>}
+              {part.next && <ins className={cn("rounded-sm box-decoration-clone px-0.5 no-underline", tones.green.soft)}>{part.next}</ins>}
+            </span>
           )
         })}
       </p>

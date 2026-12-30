@@ -4,6 +4,7 @@ export default function Demo() {
   return (
     <ComputerUse
       className="max-w-2xl"
+      startAt={1}
       agent="Finch"
       address="cedarmill.example/order"
       title="Order flour"

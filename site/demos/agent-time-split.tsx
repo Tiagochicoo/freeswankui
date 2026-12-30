@@ -3,7 +3,7 @@ import { AgentTimeSplit } from "@/components/swank/agent-time-split"
 export default function Demo() {
   return (
     <AgentTimeSplit
-      className="w-full max-w-xs"
+      className="w-full max-w-sm"
       title="Finch today"
       parts={[
         { label: "Working", seconds: 5040 },

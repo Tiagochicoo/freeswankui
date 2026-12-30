@@ -18,23 +18,24 @@ export type ComputerUseProps = {
   steps: ComputerStep[]
   button?: string
   /** Milliseconds per step. */ speed?: number
+  /** Steps already done when it first shows. */ startAt?: number
   className?: string
 }
 
-export function ComputerUse({ agent, address, title, fields, steps, button = "Submit", speed = 1900, className }: ComputerUseProps) {
+export function ComputerUse({ agent, address, title, fields, steps, button = "Submit", speed = 1900, startAt = 0, className }: ComputerUseProps) {
   const [mine, setMine] = React.useState(false)
-  const [step, restart] = useSteps(steps.length, speed, !mine)
+  const [step, restart] = useSteps(steps.length, speed, !mine, startAt)
   const [typed, setTyped] = React.useState<Record<number, string>>({})
   const done = step >= steps.length
   const now = steps[Math.min(step, steps.length - 1)]
   const value = (i: number) =>
-    typed[i] ?? steps.slice(0, step).findLast((item) => item.field === i && item.type)?.type ?? (steps[step]?.field === i ? "" : "")
+    typed[i] ?? steps.slice(0, step).findLast((item) => item.field === i && item.type)?.type ?? ""
   return (
     <section
       aria-label={`${agent} at work`}
       className={cn(
         "w-full overflow-hidden rounded-2xl bg-card text-[13px] shadow-sm ring-1 ring-border/70",
-        mine && "ring-2 ring-blue-500",
+        mine && "shadow-[0_0_0_4px_--alpha(var(--color-blue-500)/15%)] ring-2 ring-blue-500",
         className
       )}
     >
@@ -44,15 +45,15 @@ export function ComputerUse({ agent, address, title, fields, steps, button = "Su
             <span key={i} className="size-2.5 rounded-full bg-foreground/15" />
           ))}
         </span>
-        <span className="mx-auto flex h-6 w-full max-w-xs items-center justify-center gap-1.5 rounded-md bg-background text-xs text-muted-foreground">
+        <span className="mx-auto flex h-6 w-full max-w-xs items-center justify-center gap-1.5 rounded-md bg-background text-xs text-muted-foreground ring-1 ring-border/60">
           <Lock aria-hidden className="size-3" />
           {address}
         </span>
         <span className="w-10" />
       </div>
-      <div className="relative bg-background px-6 py-7">
+      <div className="relative bg-background px-6 py-5">
         <div className="mx-auto max-w-sm">
-          <h3 className="mb-4 text-base font-semibold">{title}</h3>
+          <h3 className="mb-3 text-base font-semibold">{title}</h3>
           <div className="space-y-3">
             {fields.map((field, i) => (
               <label key={field} className="block">
@@ -63,8 +64,8 @@ export function ComputerUse({ agent, address, title, fields, steps, button = "Su
                   value={value(i)}
                   onChange={(event) => setTyped({ ...typed, [i]: event.target.value })}
                   className={cn(
-                    "h-9 w-full rounded-lg bg-card px-3 ring-1 ring-border transition-shadow outline-none focus:ring-2 focus:ring-ring",
-                    !mine && !done && now.field === i && "ring-2 ring-blue-500"
+                    "h-9 w-full rounded-lg bg-card px-3 ring-1 ring-border transition-shadow outline-none",
+                    mine ? "focus:ring-2 focus:ring-ring" : !done && now.field === i && "shadow-[0_0_0_4px_--alpha(var(--color-blue-500)/15%)] ring-2 ring-blue-500"
                   )}
                 />
               </label>
@@ -72,8 +73,8 @@ export function ComputerUse({ agent, address, title, fields, steps, button = "Su
           </div>
           <div
             className={cn(
-              "mt-4 flex h-9 items-center justify-center rounded-lg bg-foreground font-medium text-background transition-opacity",
-              done ? "opacity-100" : "opacity-80"
+              "mt-4 flex h-9 items-center justify-center rounded-lg font-medium text-white shadow-sm inset-shadow-[0_1px_0_rgb(255_255_255/0.16)] transition-colors duration-300",
+              done ? "bg-emerald-700" : "bg-zinc-900 dark:bg-zinc-700"
             )}
           >
             {done ? (
@@ -88,8 +89,8 @@ export function ComputerUse({ agent, address, title, fields, steps, button = "Su
           {!mine && !done && (
             <span
               aria-hidden
-              className="pointer-events-none absolute left-1/2 transition-[top] duration-700 ease-in-out motion-reduce:transition-none"
-              style={{ top: 92 + now.field * 68 + (now.field >= fields.length ? -8 : 0) }}
+              className="pointer-events-none absolute left-1/2 transition-[top] duration-700 ease-[cubic-bezier(.5,0,.2,1)] motion-reduce:transition-none"
+              style={{ top: 78 + now.field * 68 + (now.field >= fields.length ? -8 : 0) }}
             >
               <MousePointer2 className="size-5 fill-blue-600 stroke-white drop-shadow" />
               <span className="ml-3.5 block w-fit rounded-md bg-blue-600 px-1.5 py-0.5 text-[11px] font-medium text-white">{agent}</span>

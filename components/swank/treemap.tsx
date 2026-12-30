@@ -71,11 +71,11 @@ export function Treemap({
       {items.map((item, i) => {
         const rect = place.get(item.id)
         if (!rect) return null
-        const small = rect.w < 18 || rect.h < 14
+        const small = rect.w < 18 || rect.h < 16
         const body = !small && (
           <>
             <span className="block truncate font-medium">{item.label}</span>
-            <span className="block truncate text-xs opacity-75 tabular-nums">{item.detail ?? format(item.value)}</span>
+            {rect.h >= 24 && <span className="block truncate text-xs opacity-85 tabular-nums">{item.detail ?? format(item.value)}</span>}
             {renderTile?.(item)}
           </>
         )

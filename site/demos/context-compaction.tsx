@@ -4,6 +4,7 @@ import { ContextCompaction, type ContextTurn } from "@/components/swank/context-
 
 export default function Demo() {
   const [turns, setTurns] = React.useState<ContextTurn[]>([
+    { id: "0", label: "Set the goal", tokens: 6000 },
     { id: "1", label: "Read the brief", tokens: 14000 },
     { id: "2", label: "Opened 6 files", tokens: 31000 },
     { id: "3", label: "Ran the tests", tokens: 12000 },

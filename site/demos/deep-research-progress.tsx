@@ -4,6 +4,8 @@ export default function Demo() {
   return (
     <DeepResearchProgress
       className="max-w-3xl"
+      startAt={3}
+      speed={1600}
       question="Should the bakery open a second shop in Porto?"
       sources={[
         { title: "Shop rents by street", site: "City Office", section: 0 },

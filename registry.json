@@ -955,6 +955,7 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/elapsed-time"
       ],
       "files": [
@@ -3108,7 +3109,8 @@
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text"
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {

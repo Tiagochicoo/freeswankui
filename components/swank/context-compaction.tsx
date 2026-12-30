@@ -45,17 +45,18 @@ export function ContextCompaction({ turns, limit, threshold = 0.85, onCompact, c
             title={`${turn.label}, ${shortTokens(turn.tokens)}`}
             style={{ width: `${(turn.tokens / limit) * 100}%` }}
             className={cn(
-              "h-full shrink-0 rounded-md transition-[width,opacity] duration-500 starting:w-0! starting:opacity-0",
+              "h-full shrink-0 rounded-md transition-[width,opacity] duration-500 motion-reduce:transition-none motion-safe:starting:w-0! motion-safe:starting:opacity-0",
               turn.summary ? tones.violet.solid : close ? tones.amber.solid : tones.blue.solid
             )}
           />
         ))}
         <span aria-hidden className="absolute inset-y-0 w-px bg-foreground/40" style={{ left: `${threshold * 100}%` }} />
       </div>
-      <ul className="mt-3 space-y-1">
+      {/* Always as tall as four rows, so the card keeps its size as turns come and go. */}
+      <ul className="mt-3 h-28">
         {turns.slice(-4).map((turn) => (
-          <li key={turn.id} className="flex items-center gap-2 transition-opacity duration-300 starting:opacity-0">
-            <span aria-hidden className={cn("size-2 rounded-full", turn.summary ? tones.violet.solid : tones.blue.solid)} />
+          <li key={turn.id} className="flex items-center h-7 gap-2 transition-opacity duration-300 motion-safe:starting:opacity-0">
+            <span aria-hidden className={cn("size-2 rounded-full", turn.summary ? tones.violet.solid : close ? tones.amber.solid : tones.blue.solid)} />
             <span className="min-w-0 flex-1 truncate">{turn.label}</span>
             <span className="text-xs text-muted-foreground tabular-nums">{shortTokens(turn.tokens)}</span>
           </li>
