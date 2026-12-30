@@ -33,7 +33,7 @@ function LogTail({ log, working }: { log: string; working?: boolean }) {
               "absolute inset-x-2.5 bottom-1.5 flex h-4.5 items-center gap-1.5 transition-[translate,opacity] duration-350 ease-out motion-safe:starting:translate-y-full motion-safe:starting:opacity-0 motion-reduce:transition-none",
               back === 0 ? "text-foreground" : "text-muted-foreground"
             )}
-            style={{ translate: `0 ${back * -100}%`, opacity: back > 1 ? 0 : 1 }}
+            style={{ translate: `0 ${(lines.length === 1 ? 1 : back) * -100}%`, opacity: back > 1 ? 0 : 1 }}
           >
             <span aria-hidden className={cn(back === 0 && working ? "text-blue-600 dark:text-blue-400" : "text-muted-foreground")}>
               ›

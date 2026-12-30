@@ -31,7 +31,9 @@
       "categories": [
         "AI agents"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",

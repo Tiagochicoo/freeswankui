@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { Check, X } from "lucide-react"
+
 import { AgentMark } from "@/components/swank/agent-mark"
 import { Badge } from "@/components/swank/badge"
 import { BranchGraph, type BranchRow } from "@/components/swank/branch-graph"
@@ -48,11 +50,13 @@ export function AgentActivityLog({
                 <Badge tone={answers[entry.id] ? "green" : "gray"}>{answers[entry.id] ? entry.question.yes : entry.question.no}</Badge>
               ) : (
                 <span className="flex gap-1.5">
-                  <SwankButton size="sm" onClick={() => answer(entry.id, false)}>
-                    {entry.question.no}
+                  <SwankButton size="sm" aria-label={entry.question.no} className="max-sm:size-8 max-sm:px-0" onClick={() => answer(entry.id, false)}>
+                    <X aria-hidden className="sm:hidden" />
+                    <span className="max-sm:hidden">{entry.question.no}</span>
                   </SwankButton>
-                  <SwankButton size="sm" variant="primary" onClick={() => answer(entry.id, true)}>
-                    {entry.question.yes}
+                  <SwankButton size="sm" variant="primary" aria-label={entry.question.yes} className="max-sm:size-8 max-sm:px-0" onClick={() => answer(entry.id, true)}>
+                    <Check aria-hidden className="sm:hidden" />
+                    <span className="max-sm:hidden">{entry.question.yes}</span>
                   </SwankButton>
                 </span>
               ))}
