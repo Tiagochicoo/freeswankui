@@ -36,7 +36,8 @@ jobs:
     needs: latest
     if: needs.latest.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    # Installing a browser can take over ten minutes on a slow day.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
