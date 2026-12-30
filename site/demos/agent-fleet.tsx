@@ -21,7 +21,8 @@ export default function Demo() {
           state: "Needs you",
           helpers: [
             { name: "Echo", text: "Drafted 12 dishes", done: true },
-            { name: "Sage", text: "Checking allergens" },
+            { name: "Pip", text: "Priced every dish", done: true },
+            { name: "Sage", text: "Is the pesto nut free?" },
           ],
         },
         {
@@ -30,6 +31,7 @@ export default function Demo() {
           state: "Done",
           helpers: [
             { name: "Penny", text: "Matched 88 payments", done: true },
+            { name: "Otto", text: "Checked the totals", done: true },
             { name: "Cole", text: "Filed the report", done: true },
           ],
         },

@@ -82,7 +82,7 @@ export function BranchGraph<Row extends BranchRow>({
       </svg>
       <ol aria-label={label}>
         {rows.map((row) => (
-          <li key={row.id} style={{ height: rowHeight, paddingLeft: width + 6 }} className={cn("flex items-center", row.faded && "opacity-50")}>
+          <li key={row.id} style={{ height: rowHeight, paddingLeft: width + 6 }} className={cn("flex items-center", row.faded && "text-muted-foreground")}>
             {onSelect ? (
               <button
                 type="button"

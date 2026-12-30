@@ -10,8 +10,8 @@ export default function Demo() {
     { id: "4", title: "Ask the mill for prices", minutes: 12 },
   ])
   return (
-    <div className="min-h-32 w-full max-w-sm">
-      <AgentTaskQueue agent="Baton" tasks={tasks} onTasksChange={setTasks} />
+    <div className="min-h-70 w-full max-w-md">
+      <AgentTaskQueue defaultOpen agent="Baton" tasks={tasks} onTasksChange={setTasks} />
     </div>
   )
 }

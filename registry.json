@@ -236,6 +236,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/spinner",
         "Tiagochicoo/freeswankui/status-pill"
       ],
@@ -414,6 +415,7 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/shimmer-text"
       ],
       "files": [
@@ -908,6 +910,7 @@
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/shimmer-text",
         "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
@@ -976,6 +979,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/shimmer-text",
         "Tiagochicoo/freeswankui/spinner"
@@ -5533,8 +5537,11 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner",
         "Tiagochicoo/freeswankui/status-pill"
       ],
       "files": [

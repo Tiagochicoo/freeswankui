@@ -14,13 +14,16 @@ export type HealthAgent = { name: string; /** Share of runs that worked per slot
 export function AgentHealthCard({
   agents,
   slotLabel = (i) => `Hour ${i + 1}`,
+  defaultOpen = false,
   className,
 }: {
   agents: HealthAgent[]
   slotLabel?: (slot: number) => string
+  /** Starts with one strip per agent. */
+  defaultOpen?: boolean
   className?: string
 }) {
-  const [open, setOpen] = React.useState(false)
+  const [open, setOpen] = React.useState(defaultOpen)
   const [over, setOver] = React.useState<string>()
   const average = (list: number[]) => list.reduce((a, b) => a + b, 0) / list.length
   const all = agents[0].slots.map((_, i) => average(agents.map((agent) => agent.slots[i])))
@@ -29,15 +32,15 @@ export function AgentHealthCard({
       role="img"
       aria-label={`${name}, ${average(slots).toFixed(1)}% of runs worked`}
       onMouseLeave={() => setOver(undefined)}
-      className={cn("flex w-full gap-0.5", tall ? "h-8" : "h-4")}
+      className={cn("flex w-full gap-0.5", tall ? "h-9" : "h-5")}
     >
       {slots.map((value, i) => (
         <span
           key={i}
           onMouseEnter={() => setOver(`${name}, ${slotLabel(i)}: ${Math.round(value)}% worked`)}
           className={cn(
-            "flex-1 rounded-[2px] transition-opacity hover:opacity-70",
-            value >= 98 ? tones.green.solid : value >= 90 ? tones.amber.solid : tones.red.solid
+            "flex-1 rounded-[3px] transition-[opacity,scale] duration-150 hover:scale-y-115 motion-reduce:transition-none",
+            value >= 98 ? "bg-emerald-500/75 dark:bg-emerald-500/65" : value >= 90 ? tones.amber.solid : tones.red.solid
           )}
         />
       ))}
@@ -61,12 +64,12 @@ export function AgentHealthCard({
     >
       <Collapse open={!open}>{strip(all, "All agents", true)}</Collapse>
       <Collapse open={open}>
-        <ul className="space-y-3">
+        <ul className="space-y-3 pt-0.5">
           {agents.map((agent) => (
             <li key={agent.name}>
-              <p className="mb-1 flex items-center gap-2">
-                <AgentMark name={agent.name} className="size-3.5" />
-                {agent.name}
+              <p className="mb-1.5 flex items-center gap-2">
+                <AgentMark name={agent.name} />
+                <span className="font-medium">{agent.name}</span>
                 <span className="ml-auto text-xs text-muted-foreground tabular-nums">{agent.response}</span>
                 <span className="w-12 text-right text-xs tabular-nums">{average(agent.slots).toFixed(1)}%</span>
               </p>
@@ -75,6 +78,10 @@ export function AgentHealthCard({
           ))}
         </ul>
       </Collapse>
+      <p aria-hidden className="mt-2 flex justify-between text-[11px] text-muted-foreground">
+        <span>{slotLabel(0)}</span>
+        <span>{slotLabel(all.length - 1)}</span>
+      </p>
     </Card>
   )
 }
