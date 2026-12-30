@@ -507,5 +507,11 @@
   "project-stories": { "title": "Project Stories", "description": "Project list where a large picture follows the row you point at or reach by keyboard, with a filter.", "category": "Portfolio", "wide": true },
   "career-path": { "title": "Career Path", "description": "Work history on a line that fills while you scroll, with each role folding open for details.", "category": "Portfolio", "wide": true },
   "skill-shelf": { "title": "Skill Shelf", "description": "Skills by group. Picking one lights up the projects that used it, with years of practice as a bar.", "category": "Portfolio", "wide": true },
-  "call-booker": { "title": "Call Booker", "description": "Meeting picker with length, day and time, a short form and a confirmed state.", "category": "Portfolio", "wide": true }
+  "call-booker": { "title": "Call Booker", "description": "Meeting picker with length, day and time, a short form and a confirmed state.", "category": "Portfolio", "wide": true },
+  "folder-nav": { "title": "Folder Nav", "description": "Sidebar with a workspace switcher, a filter, folders that nest and new items typed in place.", "category": "Navigation" },
+  "twin-nav": { "title": "Twin Nav", "description": "Icon rail with a panel that changes per area. The panel hides, and the arrow keys move along the rail.", "category": "Navigation" },
+  "desk-nav": { "title": "Desk Nav", "description": "Sidebar for desktop apps with shortcuts that work, unread counts, a quick action and a slim mode.", "category": "Navigation" },
+  "shop-nav": { "title": "Shop Nav", "description": "Shop sidebar with a side for pages and a side for asking an assistant, which keeps its answers.", "category": "Navigation" },
+  "crew-showcase": { "title": "Crew Showcase", "description": "Section that introduces AI helpers as cards, each with a small looping view of its work.", "category": "Marketing", "wide": true },
+  "crew-relay": { "title": "Crew Relay", "description": "Section where a typed request travels to AI helpers, who work side by side and hand back one answer.", "category": "Marketing", "wide": true }
 }

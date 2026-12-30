@@ -1622,6 +1622,54 @@
       ]
     },
     {
+      "name": "crew-relay",
+      "type": "registry:block",
+      "title": "Crew Relay",
+      "description": "Section where a typed request travels to AI helpers, who work side by side and hand back one answer.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/crew-relay.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/crew-relay.tsx"
+        }
+      ]
+    },
+    {
+      "name": "crew-showcase",
+      "type": "registry:block",
+      "title": "Crew Showcase",
+      "description": "Section that introduces AI helpers as cards, each with a small looping view of its work.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/elapsed-time"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/crew-showcase.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/crew-showcase.tsx"
+        }
+      ]
+    },
+    {
       "name": "cta-panel",
       "type": "registry:block",
       "title": "CTA Panel",
@@ -4317,6 +4365,31 @@
       ]
     },
     {
+      "name": "desk-nav",
+      "type": "registry:component",
+      "title": "Desk Nav",
+      "description": "Sidebar for desktop apps with shortcuts that work, unread counts, a quick action and a slim mode.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/kbd"
+      ],
+      "files": [
+        {
+          "path": "components/swank/desk-nav.tsx",
+          "type": "registry:component",
+          "target": "components/swank/desk-nav.tsx"
+        }
+      ]
+    },
+    {
       "name": "dialog",
       "type": "registry:component",
       "title": "Dialog",
@@ -5066,6 +5139,31 @@
           "path": "components/swank/focus-highlight.tsx",
           "type": "registry:component",
           "target": "components/swank/focus-highlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "folder-nav",
+      "type": "registry:component",
+      "title": "Folder Nav",
+      "description": "Sidebar with a workspace switcher, a filter, folders that nest and new items typed in place.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/folder-nav.tsx",
+          "type": "registry:component",
+          "target": "components/swank/folder-nav.tsx"
         }
       ]
     },
@@ -10020,6 +10118,32 @@
       ]
     },
     {
+      "name": "shop-nav",
+      "type": "registry:component",
+      "title": "Shop Nav",
+      "description": "Shop sidebar with a side for pages and a side for asking an assistant, which keeps its answers.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/shop-nav.tsx",
+          "type": "registry:component",
+          "target": "components/swank/shop-nav.tsx"
+        }
+      ]
+    },
+    {
       "name": "sign-off-desk",
       "type": "registry:component",
       "title": "Sign Off Desk",
@@ -11647,6 +11771,31 @@
           "path": "components/swank/tunnel-gallery.tsx",
           "type": "registry:component",
           "target": "components/swank/tunnel-gallery.tsx"
+        }
+      ]
+    },
+    {
+      "name": "twin-nav",
+      "type": "registry:component",
+      "title": "Twin Nav",
+      "description": "Icon rail with a panel that changes per area. The panel hides, and the arrow keys move along the rail.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/twin-nav.tsx",
+          "type": "registry:component",
+          "target": "components/swank/twin-nav.tsx"
         }
       ]
     },
