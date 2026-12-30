@@ -157,7 +157,9 @@ export function DataTable<Row>({
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground">
         <p aria-live="polite" className="tabular-nums">
-          {selected.size > 0 ? `${selected.size} selected` : `Viewing ${rows.length ? start + 1 : 0} to ${start + visible.length} of ${rows.length} ${noun}`}
+          {selected.size > 0 ? `${selected.size} selected` : rows.length === 0
+              ? `0 ${noun}`
+              : `Viewing ${start + 1} to ${start + visible.length} of ${rows.length} ${noun}`}
         </p>
         <div className="flex items-center gap-3">
           {pageCount > 1 && (
@@ -222,7 +224,7 @@ function Checkbox({
           if (node) node.indeterminate = indeterminate
         }}
         onChange={(event) => onChange(event.target.checked)}
-        className="peer size-4 cursor-pointer appearance-none rounded-[5px] border border-foreground/20 bg-background transition-colors outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background dark:bg-input/30"
+        className="peer size-4 cursor-pointer appearance-none rounded-[5px] border border-foreground/20 bg-background transition-colors outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background dark:not-checked:not-indeterminate:bg-input/30"
       />
       <Check
         aria-hidden
