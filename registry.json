@@ -3514,6 +3514,31 @@
       ]
     },
     {
+      "name": "cup-bracket",
+      "type": "registry:component",
+      "title": "Cup Bracket",
+      "description": "A knockout cup that fills itself in as you pick winners. Changing your mind early on clears only the matches it affects.",
+      "categories": [
+        "Sport and fitness"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cup-bracket.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cup-bracket.tsx"
+        }
+      ]
+    },
+    {
       "name": "cursor-area",
       "type": "registry:component",
       "title": "Cursor Area",
@@ -5849,6 +5874,30 @@
           "path": "components/swank/layers-panel.tsx",
           "type": "registry:component",
           "target": "components/swank/layers-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "leader-board",
+      "type": "registry:component",
+      "title": "Leaderboard",
+      "description": "A ranking that slides into its new order when scores change. Always shows where you are and how far the next place is.",
+      "categories": [
+        "Sport and fitness"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/avatar"
+      ],
+      "files": [
+        {
+          "path": "components/swank/leader-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/leader-board.tsx"
         }
       ]
     },
@@ -8667,6 +8716,34 @@
       ]
     },
     {
+      "name": "piano-roll",
+      "type": "registry:component",
+      "title": "Piano Roll",
+      "description": "Write a tune on a grid. Click to add notes, drag to move them or make them longer, and hear it play while you edit.",
+      "categories": [
+        "Music and video"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/slider",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/piano-roll.tsx",
+          "type": "registry:component",
+          "target": "components/swank/piano-roll.tsx"
+        }
+      ]
+    },
+    {
       "name": "pick-route",
       "type": "registry:component",
       "title": "Pick Route",
@@ -9384,7 +9461,7 @@
       "name": "quiz-player",
       "type": "registry:component",
       "title": "Quiz Player",
-      "description": "One question at a time, with choices, blanks to fill in and lists to put in order. Explains each answer and ends with a review.",
+      "description": "Quizzes with choices, blanks and lists to put in order. Every answer is explained, and the score comes with a review.",
       "categories": [
         "Education"
       ],
@@ -12034,6 +12111,28 @@
       ]
     },
     {
+      "name": "team-lineup",
+      "type": "registry:component",
+      "title": "Team Lineup",
+      "description": "Set up a football team on the pitch. Drag players to swap them, change the formation, and see who is out of position.",
+      "categories": [
+        "Sport and fitness"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/menu-select"
+      ],
+      "files": [
+        {
+          "path": "components/swank/team-lineup.tsx",
+          "type": "registry:component",
+          "target": "components/swank/team-lineup.tsx"
+        }
+      ]
+    },
+    {
       "name": "team-stream",
       "type": "registry:component",
       "title": "Team Stream",
@@ -13137,6 +13236,32 @@
       ]
     },
     {
+      "name": "video-trimmer",
+      "type": "registry:component",
+      "title": "Video Trimmer",
+      "description": "Cut a video down without leaving the page. Drag the ends, split it where you are, take parts out, and watch only what is left.",
+      "categories": [
+        "Music and video"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/video-trimmer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/video-trimmer.tsx"
+        }
+      ]
+    },
+    {
       "name": "vital-signs",
       "type": "registry:component",
       "title": "Vital Signs",
@@ -13440,6 +13565,30 @@
           "path": "components/swank/workflow-history.tsx",
           "type": "registry:component",
           "target": "components/swank/workflow-history.tsx"
+        }
+      ]
+    },
+    {
+      "name": "workout-log",
+      "type": "registry:component",
+      "title": "Workout Log",
+      "description": "Write down sets while you train. Ticking one starts a rest timer, and last time's numbers are ready to beat.",
+      "categories": [
+        "Sport and fitness"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/workout-log.tsx",
+          "type": "registry:component",
+          "target": "components/swank/workout-log.tsx"
         }
       ]
     },

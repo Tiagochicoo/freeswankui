@@ -548,9 +548,15 @@
   "field-map": { "title": "Field Map", "description": "A farm from above with its fields and crop rows. Switch between crop, water in the soil and growth, and see what each field needs next.", "category": "Farming", "wide": true },
   "damage-check": { "title": "Damage Check", "description": "Walk around a car and mark dents and scratches where they are. Marks from before stay visible, so new damage stands out.", "category": "Cars" },
   "grade-book": { "title": "Grade Book", "description": "Marks for a whole class that you type straight into. Averages follow the weight of each task, and missing work stands out.", "category": "Education", "wide": true },
-  "quiz-player": { "title": "Quiz Player", "description": "One question at a time, with choices, blanks to fill in and lists to put in order. Explains each answer and ends with a review.", "category": "Education" },
+  "quiz-player": { "title": "Quiz Player", "description": "Quizzes with choices, blanks and lists to put in order. Every answer is explained, and the score comes with a review.", "category": "Education" },
   "candle-chart": { "title": "Candle Chart", "description": "Price candles with volume and an average line. Drag to look back, zoom in on a week, and read every value under the pointer.", "category": "Finance", "wide": true },
   "order-ladder": { "title": "Order Ladder", "description": "Everyone who wants to buy or sell, by price. Bars show how much is waiting, and pressing a price fills in your order.", "category": "Finance" },
   "clause-picker": { "title": "Clause Picker", "description": "Put a contract together from approved wording. Each clause has a mild, a middle and a strict version, and what differs from your standard is marked.", "category": "Legal", "wide": true },
-  "plate-map": { "title": "Plate Map", "description": "Plan what goes in every well of a lab plate. Drag over wells to select them, fill them in, or let it thin a sample down step by step.", "category": "Science", "wide": true }
+  "plate-map": { "title": "Plate Map", "description": "Plan what goes in every well of a lab plate. Drag over wells to select them, fill them in, or let it thin a sample down step by step.", "category": "Science", "wide": true },
+  "cup-bracket": { "title": "Cup Bracket", "description": "A knockout cup that fills itself in as you pick winners. Changing your mind early on clears only the matches it affects.", "category": "Sport and fitness", "wide": true },
+  "team-lineup": { "title": "Team Lineup", "description": "Set up a football team on the pitch. Drag players to swap them, change the formation, and see who is out of position.", "category": "Sport and fitness" },
+  "leader-board": { "title": "Leaderboard", "description": "A ranking that slides into its new order when scores change. Always shows where you are and how far the next place is.", "category": "Sport and fitness" },
+  "workout-log": { "title": "Workout Log", "description": "Write down sets while you train. Ticking one starts a rest timer, and last time's numbers are ready to beat.", "category": "Sport and fitness" },
+  "piano-roll": { "title": "Piano Roll", "description": "Write a tune on a grid. Click to add notes, drag to move them or make them longer, and hear it play while you edit.", "category": "Music and video", "wide": true },
+  "video-trimmer": { "title": "Video Trimmer", "description": "Cut a video down without leaving the page. Drag the ends, split it where you are, take parts out, and watch only what is left.", "category": "Music and video", "wide": true }
 }
