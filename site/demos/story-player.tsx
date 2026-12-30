@@ -4,7 +4,7 @@ import { images } from "../sample-images"
 export default function Demo() {
   return (
     <StoryPlayer
-      className="w-55"
+      className="w-50"
       author={{ name: "Leela Varma", note: "3 days away" }}
       stories={[
         { ...images[0], title: "Day one", text: "Sand in every shoe." },

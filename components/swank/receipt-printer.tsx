@@ -121,7 +121,7 @@ export function ReceiptPrinter({
           {/* More paper follows from the roll while it is pulled. */}
           {!torn && <span aria-hidden className="absolute inset-x-0 -top-24 h-24 bg-[#fdfdfb] shadow-[inset_0_-40px_30px_-16px_rgb(0_0_0/0.1)]" />}
           <div
-            className="bg-[#fdfdfb] px-4 pt-8 pb-7 font-mono text-[11px] leading-[1.5] text-[#26262b]"
+            className="bg-[#fdfdfb] px-4 pt-7 pb-6 font-mono text-[11px] leading-[1.5] text-[#26262b]"
             style={{
               // Dark under the mouth, then the soft roll of the paper.
               backgroundImage: "linear-gradient(rgb(0 0 0 / 0.1) 10px, transparent 44px), linear-gradient(transparent 55%, rgb(0 0 0 / 0.035) 78%, transparent 92%, rgb(0 0 0 / 0.05)), linear-gradient(90deg, rgb(0 0 0 / 0.05), transparent 6% 94%, rgb(0 0 0 / 0.05))",
