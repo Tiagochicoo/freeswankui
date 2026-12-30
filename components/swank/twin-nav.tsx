@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown, PanelLeftClose, PanelLeftOpen, Plus } from "lucide-react"
+import { ArrowDown, ArrowUp, ChevronDown, PanelLeftClose, PanelLeftOpen, Plus } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { Collapse } from "@/components/swank/collapse"
