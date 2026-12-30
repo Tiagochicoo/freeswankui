@@ -5,7 +5,7 @@ import { Minus, Plus } from "lucide-react"
 
 import { AgentMark } from "@/components/swank/agent-mark"
 import { IconButton } from "@/components/swank/icon-button"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type TreeAgent = {
@@ -16,7 +16,7 @@ export type TreeAgent = {
   state: "running" | "done" | "waiting" | "failed"
   /** Its own cost in dollars. */ cost: number
 }
-const treeTone = { running: "info", done: "success", waiting: "neutral", failed: "danger" } as const
+const treeTone = { running: "blue", done: "green", waiting: "gray", failed: "red" } as const
 
 export function HelperTree({ agents, className }: { agents: TreeAgent[]; className?: string }) {
   const [closed, setClosed] = React.useState<string[]>([])
@@ -26,32 +26,32 @@ export function HelperTree({ agents, className }: { agents: TreeAgent[]; classNa
     const below = kids(agent.id)
     const open = !closed.includes(agent.id)
     return (
-        <div className={cn("rounded-xl bg-card p-3 text-left shadow-xs ring-1 ring-border/70", agent.state === "running" && "ring-blue-500/50")}>
-          <div className="flex items-center gap-2">
-            <AgentMark name={agent.name} working={agent.state === "running"} />
-            <span className="min-w-0 flex-1 truncate font-medium">{agent.name}</span>
-            {below.length > 0 && (
-              <IconButton
-                small
-                label={`${open ? "Fold" : "Unfold"} ${agent.name}`}
-                aria-expanded={open}
-                className="-my-1 -mr-1"
-                onClick={() => setClosed(open ? [...closed, agent.id] : closed.filter((id) => id !== agent.id))}
-              >
-                {open ? <Minus /> : <Plus />}
-              </IconButton>
-            )}
-          </div>
-          <p className="mt-1 truncate text-xs text-muted-foreground">{agent.task}</p>
-          <p className="mt-2.5 flex items-center justify-between text-xs">
-            <StatusPill tone={treeTone[agent.state]} live={agent.state === "running"}>
-              {agent.state[0].toUpperCase() + agent.state.slice(1)}
-            </StatusPill>
-            <span title="With everyone below" className="text-muted-foreground tabular-nums">
-              ${sum(agent).toFixed(2)}
-            </span>
-          </p>
+      <div className={cn("rounded-xl bg-card p-3 text-left shadow-xs ring-1 ring-border/70", agent.state === "running" && "ring-blue-500/50")}>
+        <div className="flex items-center gap-2">
+          <AgentMark name={agent.name} working={agent.state === "running"} />
+          <span className="min-w-0 flex-1 truncate font-medium">{agent.name}</span>
+          {below.length > 0 && (
+            <IconButton
+              small
+              label={`${open ? "Fold" : "Unfold"} ${agent.name}`}
+              aria-expanded={open}
+              className="-my-1 -mr-1"
+              onClick={() => setClosed(open ? [...closed, agent.id] : closed.filter((id) => id !== agent.id))}
+            >
+              {open ? <Minus /> : <Plus />}
+            </IconButton>
+          )}
         </div>
+        <p className="mt-1 truncate text-xs text-muted-foreground">{agent.task}</p>
+        <p className="mt-2.5 flex items-center justify-between text-xs">
+          <Badge appearance="outline" tone={treeTone[agent.state]} dot={agent.state === "running" ? "live" : true}>
+            {agent.state[0].toUpperCase() + agent.state.slice(1)}
+          </Badge>
+          <span title="With everyone below" className="text-muted-foreground tabular-nums">
+            ${sum(agent).toFixed(2)}
+          </span>
+        </p>
+      </div>
     )
   }
   /** The same tree as an indented list, for phones. */

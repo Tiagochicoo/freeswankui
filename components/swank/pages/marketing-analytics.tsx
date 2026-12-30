@@ -5,14 +5,13 @@ import { Images, Lamp, LayoutDashboard, Mail, Megaphone, PanelsTopLeft, Plus, Ta
 
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
 import { SwankAvatar } from "@/components/swank/avatar"
-import { Badge } from "@/components/swank/badge"
+import { Badge, type BadgeTone } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { DataTable } from "@/components/swank/data-table"
 import { MenuSelect } from "@/components/swank/menu-select"
 import { Panel, PanelHeader } from "@/components/swank/panel"
 import { StackedBars } from "@/components/swank/stacked-bars"
 import { StatCard, StatGroup } from "@/components/swank/stat-card"
-import { StatusPill, type StatusTone } from "@/components/swank/status-pill"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 
 const sections: NavSection[] = [
@@ -44,14 +43,14 @@ const funnel = [
   { label: "Started a trial", value: 2380 },
   { label: "Became a customer", value: 742 },
 ]
-type Lead = { name: string; company: string; source: string; score: number; stage: string; tone: StatusTone }
+type Lead = { name: string; company: string; source: string; score: number; stage: string; tone: BadgeTone }
 const leads: Lead[] = [
-  { name: "Julia Stone", company: "Northfield Mill", source: "Search", score: 94, stage: "Ready", tone: "success" },
-  { name: "Tom Reed", company: "Reed and Sons", source: "Email", score: 88, stage: "Ready", tone: "success" },
-  { name: "Ana Beck", company: "Studio Beck", source: "Social", score: 71, stage: "Warming up", tone: "warning" },
-  { name: "Ryo Tanabe", company: "Tanabe Ceramics", source: "Search", score: 64, stage: "Warming up", tone: "warning" },
-  { name: "Leela Varma", company: "Lantern Labs", source: "Event", score: 52, stage: "New", tone: "info" },
-  { name: "Idris Kaplan", company: "Cedar Works", source: "Social", score: 37, stage: "New", tone: "info" },
+  { name: "Julia Stone", company: "Northfield Mill", source: "Search", score: 94, stage: "Ready", tone: "green" },
+  { name: "Tom Reed", company: "Reed and Sons", source: "Email", score: 88, stage: "Ready", tone: "green" },
+  { name: "Ana Beck", company: "Studio Beck", source: "Social", score: 71, stage: "Warming up", tone: "amber" },
+  { name: "Ryo Tanabe", company: "Tanabe Ceramics", source: "Search", score: 64, stage: "Warming up", tone: "amber" },
+  { name: "Leela Varma", company: "Lantern Labs", source: "Event", score: 52, stage: "New", tone: "blue" },
+  { name: "Idris Kaplan", company: "Cedar Works", source: "Social", score: 37, stage: "New", tone: "blue" },
 ]
 
 export function MarketingAnalytics() {
@@ -166,7 +165,15 @@ export function MarketingAnalytics() {
                 </span>
               ),
             },
-            { id: "stage", header: "Stage", cell: (row) => <StatusPill tone={row.tone}>{row.stage}</StatusPill> },
+            {
+              id: "stage",
+              header: "Stage",
+              cell: (row) => (
+                <Badge appearance="outline" tone={row.tone}>
+                  {row.stage}
+                </Badge>
+              ),
+            },
           ]}
         />
       </div>

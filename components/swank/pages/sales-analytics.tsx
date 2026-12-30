@@ -23,7 +23,7 @@ import { Panel, PanelHeader } from "@/components/swank/panel"
 import { RoundedPie } from "@/components/swank/rounded-pie"
 import { SegmentedControl } from "@/components/swank/segmented-control"
 import { StatCard, StatGroup } from "@/components/swank/stat-card"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 
 const sections: NavSection[] = [
@@ -62,11 +62,11 @@ const products = [
   { name: "Glass jar set", sold: 502, revenue: 15060, share: 45 },
 ]
 const orders = [
-  { id: "4821", who: "Julia Stone", total: 64, state: "Paid", tone: "success", when: "4 min ago" },
-  { id: "4820", who: "Idris Kaplan", total: 212.5, state: "Packed", tone: "info", when: "18 min ago" },
-  { id: "4819", who: "Ryo Tanabe", total: 38, state: "Refunded", tone: "neutral", when: "1 h ago" },
-  { id: "4818", who: "Leela Varma", total: 149, state: "Paid", tone: "success", when: "2 h ago" },
-  { id: "4817", who: "Tom Reed", total: 86.4, state: "Late", tone: "warning", when: "Yesterday" },
+  { id: "4821", who: "Julia Stone", total: 64, state: "Paid", tone: "green", when: "4 min ago" },
+  { id: "4820", who: "Idris Kaplan", total: 212.5, state: "Packed", tone: "blue", when: "18 min ago" },
+  { id: "4819", who: "Ryo Tanabe", total: 38, state: "Refunded", tone: "gray", when: "1 h ago" },
+  { id: "4818", who: "Leela Varma", total: 149, state: "Paid", tone: "green", when: "2 h ago" },
+  { id: "4817", who: "Tom Reed", total: 86.4, state: "Late", tone: "amber", when: "Yesterday" },
 ] as const
 const money = (value: number) => value.toLocaleString("en-US", { style: "currency", currency: "USD" })
 
@@ -199,7 +199,9 @@ export function SalesAnalytics() {
                       Order {o.id}, {o.when}
                     </p>
                   </div>
-                  <StatusPill tone={o.tone}>{o.state}</StatusPill>
+                  <Badge appearance="outline" tone={o.tone}>
+                    {o.state}
+                  </Badge>
                   <span className="w-16 text-right font-medium tabular-nums">{money(o.total)}</span>
                 </li>
               ))}

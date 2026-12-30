@@ -4,12 +4,11 @@ import * as React from "react"
 import { ArrowDown, Check, Hand, X } from "lucide-react"
 
 import { AgentMark } from "@/components/swank/agent-mark"
-import { tones } from "@/components/swank/badge"
+import { Badge, tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { clock, ElapsedTime } from "@/components/swank/elapsed-time"
 import { ShimmerText } from "@/components/swank/shimmer-text"
 import { Spinner } from "@/components/swank/spinner"
-import { StatusPill } from "@/components/swank/status-pill"
 import { cn } from "@/lib/utils"
 
 export type RunLine = {
@@ -36,7 +35,12 @@ function Row({ line, children }: { line: RunLine; children?: React.ReactNode }) 
     <>
       <AgentMark name={line.agent} working={line.state === "running"} />
       <span className="shrink-0 font-medium">{line.agent}</span>
-      <span className={cn("min-w-0 flex-1 truncate", line.state === "waiting" ? tones.amber.text : line.state === "failed" ? tones.red.text : "text-muted-foreground")}>
+      <span
+        className={cn(
+          "min-w-0 flex-1 truncate",
+          line.state === "waiting" ? tones.amber.text : line.state === "failed" ? tones.red.text : "text-muted-foreground"
+        )}
+      >
         {line.state === "running" ? <ShimmerText>{line.text}</ShimmerText> : line.text}
       </span>
       {children}
@@ -79,22 +83,29 @@ export function GroupedRun({ goal, lines, className }: GroupedRunProps) {
           </p>
         </div>
         {waiting > 0 ? (
-          <StatusPill tone="warning" live>
+          <Badge appearance="outline" tone="amber" dot="live">
             {waiting} {waiting > 1 ? "need" : "needs"} you
-          </StatusPill>
+          </Badge>
         ) : running > 0 ? (
-          <StatusPill tone="info" live>
+          <Badge appearance="outline" tone="blue" dot="live">
             {running} working
-          </StatusPill>
+          </Badge>
         ) : failed > 0 ? (
-          <StatusPill tone="danger">{failed} failed</StatusPill>
+          <Badge appearance="outline" tone="red">
+            {failed} failed
+          </Badge>
         ) : (
-          <StatusPill tone="success">Done</StatusPill>
+          <Badge appearance="outline" tone="green">
+            Done
+          </Badge>
         )}
       </div>
       <div aria-hidden className="flex h-0.5 bg-foreground/8">
         <span
-          className={cn("h-full transition-[width] duration-500 ease-out motion-reduce:transition-none", running ? tones.blue.solid : tones.green.solid)}
+          className={cn(
+            "h-full transition-[width] duration-500 ease-out motion-reduce:transition-none",
+            running ? tones.blue.solid : tones.green.solid
+          )}
           style={{ width: `${(done / Math.max(1, lines.length)) * 100}%` }}
         />
         {failed > 0 && <span className={tones.red.solid} style={{ width: `${(failed / lines.length) * 100}%` }} />}
@@ -139,7 +150,10 @@ export function GroupedRun({ goal, lines, className }: GroupedRunProps) {
                         data-newest={line.id === newest || undefined}
                         className="relative grid grid-rows-[1fr] pl-7 transition-[grid-template-rows,opacity] duration-300 ease-out motion-safe:starting:grid-rows-[0fr] motion-safe:starting:opacity-0"
                       >
-                        <span aria-hidden className={cn("absolute top-0 left-[7.5px] border-l border-input", i < helpers.length - 1 ? "h-full" : "h-1")} />
+                        <span
+                          aria-hidden
+                          className={cn("absolute top-0 left-[7.5px] border-l border-input", i < helpers.length - 1 ? "h-full" : "h-1")}
+                        />
                         <span aria-hidden className="absolute top-0 left-[7.5px] h-1/2 w-4 rounded-bl-lg border-b border-l border-input" />
                         <div className="min-h-0 overflow-hidden">
                           <div className="flex h-8 items-center gap-2">

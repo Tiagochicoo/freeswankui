@@ -7,7 +7,7 @@ import { SwankButton } from "@/components/swank/button"
 import { IconButton } from "@/components/swank/icon-button"
 import { ProductArt, type ProductKind } from "@/components/swank/product-art"
 import { money } from "@/components/swank/shop-card"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type PastOrder = {
@@ -31,7 +31,7 @@ export function OrderArchive({
 }) {
   const [query, setQuery] = React.useState("")
   const [again, setAgain] = React.useState<string[]>([])
-  const tone = { "On its way": "info", Delivered: "success", Returned: "neutral" } as const
+  const tone = { "On its way": "blue", Delivered: "green", Returned: "gray" } as const
   const shown = orders.filter((order) =>
     `${order.id} ${order.items.map((item) => item.name).join(" ")}`.toLowerCase().includes(query.trim().toLowerCase())
   )
@@ -66,7 +66,9 @@ export function OrderArchive({
               <div className="min-w-0 flex-1 basis-0 sm:basis-48">
                 <p className="flex items-center gap-2.5">
                   <span className="font-semibold tabular-nums">{order.id}</span>
-                  <StatusPill tone={tone[order.state]}>{order.state}</StatusPill>
+                  <Badge appearance="outline" tone={tone[order.state]}>
+                    {order.state}
+                  </Badge>
                 </p>
                 <p className="mt-1 truncate text-muted-foreground">{order.items.map((item) => item.name).join(", ")}</p>
               </div>

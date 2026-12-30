@@ -2,7 +2,7 @@ import { Check, Circle, FileText } from "lucide-react"
 
 import { AgentMark } from "@/components/swank/agent-mark"
 import { Card } from "@/components/swank/card"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type BatonRunner = { agent: string; job: string; /** What it adds. */ adds: string }
@@ -26,9 +26,9 @@ export function BatonPass({
       className={className}
       title={task}
       action={
-        <StatusPill tone={finished ? "success" : "info"} live={!finished}>
+        <Badge appearance="outline" tone={finished ? "green" : "blue"} dot={!finished ? "live" : true}>
           {finished ? "Finished" : `Leg ${at + 1} of ${runners.length}`}
-        </StatusPill>
+        </Badge>
       }
     >
       <div className="relative pt-9">

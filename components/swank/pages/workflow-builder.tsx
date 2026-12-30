@@ -38,7 +38,6 @@ import { FlowCanvas, type FlowEdge, type FlowNode } from "@/components/swank/flo
 import { IconButton } from "@/components/swank/icon-button"
 import { Popover } from "@/components/swank/popover"
 import { Spinner } from "@/components/swank/spinner"
-import { StatusPill } from "@/components/swank/status-pill"
 import { Switch } from "@/components/swank/switch"
 import { TextArea } from "@/components/swank/text-area"
 import { TextField } from "@/components/swank/text-field"
@@ -266,9 +265,9 @@ export function WorkflowBuilder() {
       title={<Breadcrumb items={["Workflows", "New wholesale order"]} />}
       actions={
         <>
-          <StatusPill tone={live ? "success" : "neutral"} live={live} className="max-md:hidden">
+          <Badge appearance="outline" tone={live ? "green" : "gray"} dot={live ? "live" : true} className="max-md:hidden">
             {live ? "Live" : "Draft"}
-          </StatusPill>
+          </Badge>
           <SwankButton size="sm" onClick={run} loading={running}>
             <Play />
             {running ? "Running" : "Test run"}

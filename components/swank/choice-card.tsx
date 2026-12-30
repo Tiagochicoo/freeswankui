@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { SwankButton } from "@/components/swank/button"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type Choice = {
@@ -30,14 +30,26 @@ export type ChoiceCardProps = {
 const other = "other"
 
 /** A question an agent asks mid-task. Number keys pick an option while the card has focus. */
-export function ChoiceCard({ question, choices, onSubmit, allowOther = false, otherPlaceholder = "Something else", onSkip, className }: ChoiceCardProps) {
+export function ChoiceCard({
+  question,
+  choices,
+  onSubmit,
+  allowOther = false,
+  otherPlaceholder = "Something else",
+  onSkip,
+  className,
+}: ChoiceCardProps) {
   const name = React.useId()
   const input = React.useRef<HTMLInputElement>(null)
   const [value, setValue] = React.useState<string>()
   const [text, setText] = React.useState("")
   const [sent, setSent] = React.useState(false)
   const picked =
-    value === other && allowOther ? (text.trim() ? { value: other, label: text.trim() } : undefined) : choices.find((choice) => choice.value === value)
+    value === other && allowOther
+      ? text.trim()
+        ? { value: other, label: text.trim() }
+        : undefined
+      : choices.find((choice) => choice.value === value)
   const count = choices.length + (allowOther ? 1 : 0)
   const badge = (number: number, on: boolean) => (
     <span
@@ -90,11 +102,7 @@ export function ChoiceCard({ question, choices, onSubmit, allowOther = false, ot
                 <span className="block font-medium">{choice.label}</span>
                 {choice.description && <span className="block text-muted-foreground">{choice.description}</span>}
               </span>
-              {choice.recommended && (
-                <StatusPill appearance="tint" tone="info">
-                  Recommended
-                </StatusPill>
-              )}
+              {choice.recommended && <Badge tone="blue">Recommended</Badge>}
             </label>
           ))}
           {allowOther && (

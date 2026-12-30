@@ -41,23 +41,32 @@ export type Tone = keyof typeof tones
 export type BadgeTone = Tone
 export type BadgeProps = React.ComponentProps<"span"> & {
   tone?: BadgeTone
-  /** A dot in the badge's color. It pulses when "live". */
+  /** "tint" fills the badge with its tone. "outline" is a hairline badge with a dot in its tone. */
+  appearance?: "tint" | "outline"
+  /** A dot in the badge's tone. "live" makes it pulse, for something happening right now. On by default when outlined. */
   dot?: boolean | "live"
+  /** Replaces the dot. */
+  icon?: React.ReactNode
 }
 
-export function Badge({ tone = "gray", dot, className, children, ...props }: BadgeProps) {
+export function Badge({ tone = "gray", appearance = "tint", dot = appearance === "outline", icon, className, children, ...props }: BadgeProps) {
+  const fill = appearance === "tint" ? "bg-current" : tones[tone].solid
   return (
     <span
       className={cn(
-        "inline-flex h-5 shrink-0 items-center gap-1 rounded-md px-1.5 text-xs font-medium whitespace-nowrap [&_svg]:size-3",
-        tones[tone].soft,
+        "inline-flex h-5 shrink-0 items-center gap-1 rounded-md px-1.5 text-xs font-medium whitespace-nowrap [&_svg]:size-3 [&_svg]:shrink-0",
+        appearance === "tint" ? tones[tone].soft : "bg-background text-foreground ring-1 ring-border ring-inset dark:bg-input/30",
         className
       )}
       {...props}
     >
-      {dot && (
-        <span aria-hidden className={cn("mr-0.5 size-1.5 rounded-full bg-current", dot === "live" && "animate-pulse motion-reduce:animate-none")} />
-      )}
+      {icon ??
+        (dot && (
+          <span aria-hidden className="relative mr-0.5 size-1.5 shrink-0">
+            {dot === "live" && <span className={cn("absolute inset-0 rounded-full opacity-60 motion-safe:animate-ping", fill)} />}
+            <span className={cn("absolute inset-0 rounded-full", fill)} />
+          </span>
+        ))}
       {children}
     </span>
   )

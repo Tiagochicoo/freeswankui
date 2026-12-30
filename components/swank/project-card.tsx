@@ -7,11 +7,11 @@ import { SwankAvatar } from "@/components/swank/avatar"
 import { SwankButton } from "@/components/swank/button"
 import { Checkbox } from "@/components/swank/checkbox"
 import { DropdownMenu } from "@/components/swank/dropdown-menu"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type ProjectTask = { id: string; label: string; who: string; done?: boolean }
-const projectStates = { "On track": "success", "At risk": "warning", Paused: "neutral", Done: "info" } as const
+const projectStates = { "On track": "green", "At risk": "amber", Paused: "gray", Done: "blue" } as const
 export type ProjectState = keyof typeof projectStates
 
 export function ProjectCard({
@@ -70,7 +70,11 @@ export function ProjectCard({
         <DropdownMenu
           label="Project status"
           placement="bottom-end"
-          trigger={<StatusPill tone={projectStates[status]}>{status}</StatusPill>}
+          trigger={
+            <Badge appearance="outline" tone={projectStates[status]}>
+              {status}
+            </Badge>
+          }
           triggerProps={{ variant: "ghost", size: "sm", className: "px-0.5" }}
           items={(Object.keys(projectStates) as ProjectState[]).map((label) => ({
             label,

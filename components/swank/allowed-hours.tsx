@@ -2,9 +2,8 @@
 
 import * as React from "react"
 
-
 import { AgentMark } from "@/components/swank/agent-mark"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type AllowedHoursProps = {
@@ -55,9 +54,9 @@ export function AllowedHours({ agent, value: [start, end], onValueChange, now, c
         <span className="text-muted-foreground tabular-nums">
           {hourText(start)} to {hourText(end)}
         </span>
-        <StatusPill className="ml-auto" tone={active ? "success" : "neutral"}>
+        <Badge appearance="outline" className="ml-auto" tone={active ? "green" : "gray"}>
           {active ? "May run now" : "Resting"}
-        </StatusPill>
+        </Badge>
       </div>
       <div ref={ruler} className="relative h-12 rounded-xl bg-muted/60">
         <div aria-hidden className="absolute inset-x-0 bottom-0 flex justify-between px-px">
@@ -87,7 +86,11 @@ export function AllowedHours({ agent, value: [start, end], onValueChange, now, c
           </button>
         ))}
         {now !== undefined && (
-          <span aria-hidden className="pointer-events-none absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-red-500 ring-2 ring-card before:absolute before:-top-1 before:left-1/2 before:size-2 before:-translate-x-1/2 before:rounded-full before:bg-red-500" style={{ left: `${(now / 24) * 100}%` }} />
+          <span
+            aria-hidden
+            className="pointer-events-none absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-red-500 ring-2 ring-card before:absolute before:-top-1 before:left-1/2 before:size-2 before:-translate-x-1/2 before:rounded-full before:bg-red-500"
+            style={{ left: `${(now / 24) * 100}%` }}
+          />
         )}
       </div>
       <div aria-hidden className="mt-1.5 flex justify-between text-[11px] text-muted-foreground tabular-nums">

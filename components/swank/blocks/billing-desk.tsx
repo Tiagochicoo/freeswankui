@@ -6,7 +6,7 @@ import { Download, FileText } from "lucide-react"
 import { SwankButton } from "@/components/swank/button"
 import { IconButton } from "@/components/swank/icon-button"
 import { SegmentedControl } from "@/components/swank/segmented-control"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type BillingInvoice = { id: string; date: string; year: number; amount: number; state: "Paid" | "Due" | "Failed" }
@@ -32,7 +32,7 @@ export function BillingDesk({
   const [year, setYear] = React.useState(years[0])
   const [paid, setPaid] = React.useState<string[]>([])
   const [busy, setBusy] = React.useState("")
-  const tone = { Paid: "success", Due: "warning", Failed: "danger" } as const
+  const tone = { Paid: "green", Due: "amber", Failed: "red" } as const
   const list = invoices.filter((invoice) => String(invoice.year) === year)
   return (
     <section className={cn("mx-auto w-full max-w-5xl px-5 py-12 text-sm", className)}>
@@ -124,7 +124,9 @@ export function BillingDesk({
                 <span className="block font-medium tabular-nums">{invoice.id}</span>
                 <span className="block text-[13px] text-muted-foreground">{invoice.date}</span>
               </span>
-              <StatusPill tone={tone[state]}>{state}</StatusPill>
+              <Badge appearance="outline" tone={tone[state]}>
+                {state}
+              </Badge>
               <span className="w-16 text-right tabular-nums">${invoice.amount}</span>
               {state === "Paid" ? (
                 <span className="flex w-19 justify-end">

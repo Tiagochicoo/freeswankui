@@ -7,7 +7,7 @@ import { AgentMark } from "@/components/swank/agent-mark"
 import { SwankButton } from "@/components/swank/button"
 import { Collapse } from "@/components/swank/collapse"
 import { SegmentedControl } from "@/components/swank/segmented-control"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type InboxTask = {
@@ -19,7 +19,7 @@ export type InboxTask = {
   note: string
   steps: string[]
 }
-const inboxTone = { "Needs you": "warning", Working: "info", Failed: "danger", Done: "success" } as const
+const inboxTone = { "Needs you": "amber", Working: "blue", Failed: "red", Done: "green" } as const
 
 export function JobList({
   tasks,
@@ -58,9 +58,9 @@ export function JobList({
                   {task.agent}, {task.note}
                 </span>
               </span>
-              <StatusPill tone={inboxTone[task.state]} live={task.state === "Working"}>
+              <Badge appearance="outline" tone={inboxTone[task.state]} dot={task.state === "Working" ? "live" : true}>
                 {task.state}
-              </StatusPill>
+              </Badge>
               <span className="w-14 text-right text-xs text-muted-foreground max-sm:hidden">{task.when}</span>
             </button>
             <Collapse open={open === task.id}>

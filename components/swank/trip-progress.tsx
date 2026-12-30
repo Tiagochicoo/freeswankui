@@ -1,5 +1,5 @@
 import { AgentMark } from "@/components/swank/agent-mark"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type TripProgressProps = {
@@ -21,9 +21,9 @@ export function TripProgress({ agent, from, to, progress, left, status = "On the
           <p className="truncate text-lg font-semibold tracking-[-0.02em]">{from.name}</p>
           <p className="truncate text-muted-foreground">{from.detail}</p>
         </div>
-        <StatusPill tone={done ? "success" : "info"} live={!done} className="mt-1">
+        <Badge appearance="outline" tone={done ? "green" : "blue"} dot={!done ? "live" : true} className="mt-1">
           {done ? "Delivered" : status}
-        </StatusPill>
+        </Badge>
         <div className="min-w-0 text-right">
           <p className="truncate text-lg font-semibold tracking-[-0.02em]">{to.name}</p>
           <p className="truncate text-muted-foreground">{to.detail}</p>

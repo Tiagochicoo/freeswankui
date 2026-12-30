@@ -6,7 +6,7 @@ import { ChartColumn, CircleDollarSign, Contact, Droplets, House, Phone, Plus, X
 import { AppShell, AppSidebar, Breadcrumb } from "@/components/swank/app-shell"
 import { SwankButton } from "@/components/swank/button"
 import { DataTable } from "@/components/swank/data-table"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { cn } from "@/lib/utils"
 
@@ -21,7 +21,7 @@ type Deal = {
   chance: number
 }
 const stages = ["Qualified", "Demo", "Proposal", "Won"] as const
-const tone = { Qualified: "info", Demo: "purple", Proposal: "warning", Won: "success" } as const
+const tone = { Qualified: "blue", Demo: "violet", Proposal: "amber", Won: "green" } as const
 const first: Deal[] = [
   ["Oven upgrade", "Northfield Mill", 42000, "Proposal", "Ana Beck", "Jan 12", 70],
   ["Studio seats", "Studio Beck", 18500, "Demo", "Idris Kaplan", "Jan 20", 45],
@@ -197,7 +197,15 @@ export function SalesPipeline() {
               ),
             },
             { id: "company", header: "Company", sortValue: (row) => row.company, cell: (row) => row.company },
-            { id: "stage", header: "Stage", cell: (row) => <StatusPill tone={tone[row.stage]}>{row.stage}</StatusPill> },
+            {
+              id: "stage",
+              header: "Stage",
+              cell: (row) => (
+                <Badge appearance="outline" tone={tone[row.stage]}>
+                  {row.stage}
+                </Badge>
+              ),
+            },
             { id: "value", header: "Value", align: "end", sortValue: (row) => row.value, cell: (row) => money(row.value) },
             { id: "chance", header: "Chance", align: "end", sortValue: (row) => row.chance, cell: (row) => `${row.chance}%` },
             { id: "close", header: "Close", cell: (row) => <span className="text-muted-foreground">{row.close}</span> },

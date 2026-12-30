@@ -11,6 +11,7 @@ import {
   ChartTip,
   niceScale,
   shortNumber,
+  type Series,
   useReadout,
 } from "@/components/swank/line-chart"
 import { cn } from "@/lib/utils"
@@ -18,10 +19,13 @@ import { cn } from "@/lib/utils"
 export type BarChartDatum = { label: string; primary: number; secondary?: number }
 
 export type BarChartProps = Omit<React.ComponentProps<"figure">, "title"> & {
-  data: BarChartDatum[]
   title: string
-  primaryLabel: string
+  data?: BarChartDatum[]
+  primaryLabel?: string
   secondaryLabel?: string
+  /** The same data a LineChart takes, instead of `data`: one label per group, and one or two series. */
+  labels?: string[]
+  series?: Series[]
   format?: (value: number) => string
   /** For the scale, when it needs a shorter format than the readout. */
   formatTick?: (value: number) => string
@@ -40,10 +44,12 @@ const fills = {
 
 /** Paired bars. The last period is highlighted until you read another one. */
 export function BarChart({
-  data,
   title,
-  primaryLabel,
-  secondaryLabel,
+  labels = [],
+  series = [],
+  data = labels.map((label, i) => ({ label, primary: series[0]?.values[i] ?? 0, secondary: series[1]?.values[i] })),
+  primaryLabel = series[0]?.label ?? title,
+  secondaryLabel = series[1]?.label,
   format,
   formatTick = format ?? shortNumber,
   legend,

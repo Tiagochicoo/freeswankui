@@ -9,7 +9,6 @@ import { Card } from "@/components/swank/card"
 import { clock, ElapsedTime } from "@/components/swank/elapsed-time"
 import { ShimmerText } from "@/components/swank/shimmer-text"
 import { Spinner } from "@/components/swank/spinner"
-import { StatusPill } from "@/components/swank/status-pill"
 
 export type MonitorStep = { label: string; tool?: string; seconds: number }
 export type LiveStatusProps = {
@@ -39,15 +38,17 @@ export function LiveStatus({ agent, task, done, current, cost, command, onAllow,
       }
       action={
         command ? (
-          <StatusPill tone="warning" live>
+          <Badge appearance="outline" tone="amber" dot="live">
             Needs you
-          </StatusPill>
+          </Badge>
         ) : current ? (
-          <StatusPill tone="info" live>
+          <Badge appearance="outline" tone="blue" dot="live">
             Working
-          </StatusPill>
+          </Badge>
         ) : (
-          <StatusPill tone="success">Done</StatusPill>
+          <Badge appearance="outline" tone="green">
+            Done
+          </Badge>
         )
       }
       footer={

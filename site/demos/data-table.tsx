@@ -4,16 +4,16 @@ import { Archive, CalendarDays, Shapes, Type } from "lucide-react"
 import { SwankAvatar } from "@/components/swank/avatar"
 import { SwankButton } from "@/components/swank/button"
 import { DataTable } from "@/components/swank/data-table"
-import { StatusPill, type StatusTone } from "@/components/swank/status-pill"
+import { Badge, type BadgeTone } from "@/components/swank/badge"
 
-const suppliers: { name: string; kind: string; tone: StatusTone; renews: string; price: number }[] = [
-  { name: "Northfield Mill", kind: "Flour", tone: "warning", renews: "2027-03-12", price: 1846 },
-  { name: "Bay Dairy", kind: "Milk", tone: "info", renews: "2027-01-04", price: 920 },
-  { name: "City Power", kind: "Utilities", tone: "neutral", renews: "2027-08-21", price: 418 },
-  { name: "Green Crate", kind: "Produce", tone: "success", renews: "2027-05-02", price: 1130 },
-  { name: "Paper & Twine", kind: "Packaging", tone: "purple", renews: "2027-11-18", price: 264 },
-  { name: "Oak & Iron", kind: "Repairs", tone: "neutral", renews: "2027-02-27", price: 310 },
-  { name: "Tidy Vans", kind: "Delivery", tone: "info", renews: "2027-06-09", price: 1275 },
+const suppliers: { name: string; kind: string; tone: BadgeTone; renews: string; price: number }[] = [
+  { name: "Northfield Mill", kind: "Flour", tone: "amber", renews: "2027-03-12", price: 1846 },
+  { name: "Bay Dairy", kind: "Milk", tone: "blue", renews: "2027-01-04", price: 920 },
+  { name: "City Power", kind: "Utilities", tone: "gray", renews: "2027-08-21", price: 418 },
+  { name: "Green Crate", kind: "Produce", tone: "green", renews: "2027-05-02", price: 1130 },
+  { name: "Paper & Twine", kind: "Packaging", tone: "violet", renews: "2027-11-18", price: 264 },
+  { name: "Oak & Iron", kind: "Repairs", tone: "gray", renews: "2027-02-27", price: 310 },
+  { name: "Tidy Vans", kind: "Delivery", tone: "blue", renews: "2027-06-09", price: 1275 },
 ]
 const day = new Intl.DateTimeFormat("en-US", { dateStyle: "medium", timeZone: "UTC" })
 
@@ -60,11 +60,7 @@ export default function Demo() {
           id: "kind",
           header: "Category",
           icon: <Shapes />,
-          cell: (row) => (
-            <StatusPill tone={row.tone} appearance="tint">
-              {row.kind}
-            </StatusPill>
-          ),
+          cell: (row) => <Badge tone={row.tone}>{row.kind}</Badge>,
         },
         {
           id: "renews",

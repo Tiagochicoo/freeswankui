@@ -6,7 +6,7 @@ import { Bell, Blocks, Bot, ChevronRight, History, House, MessagesSquare, Pause,
 import { AgentMark } from "@/components/swank/agent-mark"
 import { AppShell, AppSidebar, Breadcrumb } from "@/components/swank/app-shell"
 import { SwankButton } from "@/components/swank/button"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { TickProgress } from "@/components/swank/tick-progress"
 import { UsageMeter } from "@/components/swank/usage-meter"
@@ -56,7 +56,7 @@ const agents: Row[] = [
   { name: "Stock Watcher", job: "Warns before items run out", state: "Live", runs: [1, 1, 2, 1, 2, 2, 2], credits: 320, limit: 1000 },
   { name: "Review Reader", job: "Sorts reviews by topic", state: "Live", runs: [3, 2, 4, 3, 5, 4, 5], credits: 1450, limit: 2500 },
 ]
-const tone = { Live: "success", Running: "info", Paused: "neutral", Failing: "danger" } as const
+const tone = { Live: "green", Running: "blue", Paused: "gray", Failing: "red" } as const
 
 export function AgentDirectory() {
   const [open, setOpen] = React.useState(["Returns Desk"])
@@ -225,7 +225,9 @@ export function AgentDirectory() {
                   </td>
                   <td className="px-4 text-muted-foreground">{row.job}</td>
                   <td className="px-4">
-                    <StatusPill tone={tone[state(row)]}>{state(row)}</StatusPill>
+                    <Badge appearance="outline" tone={tone[state(row)]}>
+                      {state(row)}
+                    </Badge>
                   </td>
                   <td className="px-4">
                     <MiniBars values={row.runs} label={`Runs of ${row.name}`} />

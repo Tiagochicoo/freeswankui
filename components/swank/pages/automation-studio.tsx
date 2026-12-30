@@ -34,7 +34,7 @@ import {
 } from "lucide-react"
 
 import { AvatarStack, SwankAvatar } from "@/components/swank/avatar"
-import { type Tone, tones } from "@/components/swank/badge"
+import { Badge, type Tone, tones } from "@/components/swank/badge"
 import { BarChart } from "@/components/swank/bar-chart"
 import { SwankButton } from "@/components/swank/button"
 import { CanvasMinimap } from "@/components/swank/canvas-minimap"
@@ -53,7 +53,6 @@ import { SegmentedControl } from "@/components/swank/segmented-control"
 import { Slider } from "@/components/swank/slider"
 import { SplitButton } from "@/components/swank/split-button"
 import { StatCard, StatGroup } from "@/components/swank/stat-card"
-import { StatusPill } from "@/components/swank/status-pill"
 import { stepDataType, StepPalette } from "@/components/swank/step-palette"
 import { StickyNote } from "@/components/swank/sticky-note"
 import { Switch } from "@/components/swank/switch"
@@ -550,9 +549,9 @@ export function AutomationStudio() {
           }
           triggerProps={{ size: "sm" }}
         />
-        <StatusPill tone={info.live ? "success" : "neutral"} className="max-md:hidden">
+        <Badge appearance="outline" tone={info.live ? "green" : "gray"} className="max-md:hidden">
           {info.live ? "Live" : "Draft"}
-        </StatusPill>
+        </Badge>
         <SegmentedControl className="mx-auto max-md:hidden" label="View" options={["Build", "Runs", "Numbers"]} value={tab} onValueChange={setTab} />
         <div className="flex items-center gap-2 max-md:ml-auto">
           <AvatarStack names={["Edda Frost", "Milo Okafor"]} size="size-7" className="max-xl:hidden" />
@@ -913,7 +912,9 @@ export function AutomationStudio() {
                   <li key={entry.id} className="flex h-12 items-center gap-3 px-4">
                     <span className="w-9 text-muted-foreground tabular-nums">{entry.id}</span>
                     <span className="min-w-0 flex-1 truncate font-medium">{entry.who}</span>
-                    <StatusPill tone={entry.failed ? "danger" : "success"}>{entry.failed ? "Stopped" : "Done"}</StatusPill>
+                    <Badge appearance="outline" tone={entry.failed ? "red" : "green"}>
+                      {entry.failed ? "Stopped" : "Done"}
+                    </Badge>
                     <SwankButton
                       size="sm"
                       onClick={() => {

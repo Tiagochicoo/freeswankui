@@ -4,9 +4,8 @@ import * as React from "react"
 import { Check, CircleDashed, Hand, X } from "lucide-react"
 
 import { AgentMark } from "@/components/swank/agent-mark"
-import { tones } from "@/components/swank/badge"
+import { Badge, tones } from "@/components/swank/badge"
 import { Spinner } from "@/components/swank/spinner"
-import { StatusPill } from "@/components/swank/status-pill"
 import { cn } from "@/lib/utils"
 
 export type FleetAgent = {
@@ -23,7 +22,7 @@ export type AgentColumnsProps = {
   onOpenChange?: (name: string) => void
   className?: string
 }
-const fleetTone = { Working: "info", "Needs you": "warning", Done: "success", Failed: "danger" } as const
+const fleetTone = { Working: "blue", "Needs you": "amber", Done: "green", Failed: "red" } as const
 const fleetBar = { Working: tones.blue.solid, "Needs you": tones.amber.solid, Done: tones.green.solid, Failed: tones.red.solid }
 
 function HelperState({ agent, done }: { agent: FleetAgent; done?: boolean }) {
@@ -61,9 +60,13 @@ export function AgentColumns({ agents, open: given, defaultOpen, onOpenChange, c
             >
               <span className="flex items-start justify-between gap-2">
                 <AgentMark tile name={agent.name} working={agent.state === "Working"} className="size-10.5 rounded-xl" />
-                <StatusPill tone={fleetTone[agent.state]} live={agent.state === "Working" || agent.state === "Needs you"}>
+                <Badge
+                  appearance="outline"
+                  tone={fleetTone[agent.state]}
+                  dot={agent.state === "Working" || agent.state === "Needs you" ? "live" : true}
+                >
                   {agent.state}
-                </StatusPill>
+                </Badge>
               </span>
               <span className="mt-3 block font-semibold tracking-[-0.01em]">{agent.name}</span>
               <span className="block truncate text-muted-foreground">{agent.task}</span>
@@ -88,7 +91,10 @@ export function AgentColumns({ agents, open: given, defaultOpen, onOpenChange, c
             <div className="mt-2 flex items-center gap-2.5 px-4 pb-4 text-xs text-muted-foreground tabular-nums">
               <span aria-hidden className="flex h-1 flex-1 gap-0.5">
                 {agent.helpers.map((helper, i) => (
-                  <span key={helper.name} className={cn("flex-1 rounded-full transition-colors", i < done ? fleetBar[agent.state] : "bg-foreground/10")} />
+                  <span
+                    key={helper.name}
+                    className={cn("flex-1 rounded-full transition-colors", i < done ? fleetBar[agent.state] : "bg-foreground/10")}
+                  />
                 ))}
               </span>
               {done} of {agent.helpers.length}

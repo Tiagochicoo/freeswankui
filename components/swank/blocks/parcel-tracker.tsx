@@ -3,7 +3,7 @@ import { PackageCheck, Truck } from "lucide-react"
 
 import { ActionLink } from "@/components/swank/action-link"
 import { ProductArt, type ProductKind } from "@/components/swank/product-art"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type ParcelStop = { title: string; place: string; time?: string }
@@ -40,9 +40,9 @@ export function ParcelTracker({
             <p className="text-muted-foreground">Order {order}</p>
             <h2 className="mt-1 text-2xl font-semibold tracking-[-0.03em] sm:text-3xl">{done ? "It is at your door" : arrives}</h2>
           </div>
-          <StatusPill tone={done ? "success" : "info"} live={!done}>
+          <Badge appearance="outline" tone={done ? "green" : "blue"} dot={!done ? "live" : true}>
             {stops[at].title}
-          </StatusPill>
+          </Badge>
         </div>
         <svg role="img" aria-label={`${at + 1} of ${stops.length} stops reached`} viewBox="0 0 600 170" className="w-full">
           <path d={line} fill="none" strokeWidth="3" strokeDasharray="2 9" strokeLinecap="round" className="stroke-foreground/25" />

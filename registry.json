@@ -161,8 +161,7 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/spinner",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
@@ -370,7 +369,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -626,7 +625,7 @@
       "name": "badge",
       "type": "registry:component",
       "title": "Badge",
-      "description": "Status tag in gray, blue, green, amber, red or violet, with an optional dot.",
+      "description": "A status in six tones, tinted or outlined, with an optional dot, live pulse or icon.",
       "categories": [
         "Data display"
       ],
@@ -678,7 +677,7 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -844,7 +843,7 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/segmented-control",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -1467,7 +1466,7 @@
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/product-art",
         "Tiagochicoo/freeswankui/shop-card",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -1492,7 +1491,7 @@
         "utils",
         "Tiagochicoo/freeswankui/action-link",
         "Tiagochicoo/freeswankui/product-art",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -2610,7 +2609,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -4603,8 +4602,7 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
@@ -4756,7 +4754,7 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -5121,7 +5119,7 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/collapse",
         "Tiagochicoo/freeswankui/segmented-control",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -5597,8 +5595,7 @@
         "Tiagochicoo/freeswankui/card",
         "Tiagochicoo/freeswankui/elapsed-time",
         "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
@@ -6382,7 +6379,7 @@
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle",
         "Tiagochicoo/freeswankui/tick-progress",
         "Tiagochicoo/freeswankui/usage-meter"
@@ -6443,7 +6440,7 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/data-table",
         "Tiagochicoo/freeswankui/menu-select",
-        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle"
       ],
       "files": [
@@ -6487,7 +6484,6 @@
         "Tiagochicoo/freeswankui/slider",
         "Tiagochicoo/freeswankui/split-button",
         "Tiagochicoo/freeswankui/stat-card",
-        "Tiagochicoo/freeswankui/status-pill",
         "Tiagochicoo/freeswankui/step-palette",
         "Tiagochicoo/freeswankui/sticky-note",
         "Tiagochicoo/freeswankui/switch",
@@ -6722,7 +6718,7 @@
         "Tiagochicoo/freeswankui/prompt-composer",
         "Tiagochicoo/freeswankui/segmented-control",
         "Tiagochicoo/freeswankui/stat-card",
-        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle",
         "Tiagochicoo/freeswankui/tick-progress"
       ],
@@ -6889,7 +6885,7 @@
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/dropdown-menu",
-        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle",
         "Tiagochicoo/freeswankui/tick-progress"
       ],
@@ -6954,7 +6950,6 @@
         "Tiagochicoo/freeswankui/panel",
         "Tiagochicoo/freeswankui/stacked-bars",
         "Tiagochicoo/freeswankui/stat-card",
-        "Tiagochicoo/freeswankui/status-pill",
         "Tiagochicoo/freeswankui/theme-toggle"
       ],
       "files": [
@@ -7012,7 +7007,7 @@
         "Tiagochicoo/freeswankui/data-table",
         "Tiagochicoo/freeswankui/dropdown-menu",
         "Tiagochicoo/freeswankui/filter-menu",
-        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle"
       ],
       "files": [
@@ -7103,7 +7098,7 @@
         "Tiagochicoo/freeswankui/feedback-feed",
         "Tiagochicoo/freeswankui/dropdown-menu",
         "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle",
         "Tiagochicoo/freeswankui/toaster"
       ],
@@ -7262,7 +7257,7 @@
         "Tiagochicoo/freeswankui/rounded-pie",
         "Tiagochicoo/freeswankui/segmented-control",
         "Tiagochicoo/freeswankui/stat-card",
-        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle"
       ],
       "files": [
@@ -7289,7 +7284,7 @@
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/data-table",
-        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle"
       ],
       "files": [
@@ -7651,7 +7646,6 @@
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/popover",
         "Tiagochicoo/freeswankui/spinner",
-        "Tiagochicoo/freeswankui/status-pill",
         "Tiagochicoo/freeswankui/switch",
         "Tiagochicoo/freeswankui/text-area",
         "Tiagochicoo/freeswankui/text-field",
@@ -8229,7 +8223,7 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/checkbox",
         "Tiagochicoo/freeswankui/dropdown-menu",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -10453,26 +10447,6 @@
       ]
     },
     {
-      "name": "status-pill",
-      "type": "registry:component",
-      "title": "Status Pill",
-      "description": "A status with a dot, a tint or an icon, in six tones, with a live pulse.",
-      "categories": [
-        "Data display"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/swank/status-pill.tsx",
-          "type": "registry:component",
-          "target": "components/swank/status-pill.tsx"
-        }
-      ]
-    },
-    {
       "name": "steer-run",
       "type": "registry:component",
       "title": "Steer Run",
@@ -10867,7 +10841,7 @@
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/flow-canvas",
         "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {
@@ -11627,29 +11601,6 @@
       ]
     },
     {
-      "name": "trend-chart",
-      "type": "registry:component",
-      "title": "Trend Chart",
-      "description": "Time series with four display styles and an optional comparison line.",
-      "categories": [
-        "Charts"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/bar-chart",
-        "Tiagochicoo/freeswankui/line-chart",
-        "Tiagochicoo/freeswankui/sparkline"
-      ],
-      "files": [
-        {
-          "path": "components/swank/trend-chart.tsx",
-          "type": "registry:component",
-          "target": "components/swank/trend-chart.tsx"
-        }
-      ]
-    },
-    {
       "name": "trip-progress",
       "type": "registry:component",
       "title": "Trip Progress",
@@ -11661,7 +11612,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/status-pill"
+        "Tiagochicoo/freeswankui/badge"
       ],
       "files": [
         {

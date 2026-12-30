@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import {
-  
   ArrowUp,
   Copy,
   FileText,
@@ -26,7 +25,7 @@ import { Checkbox } from "@/components/swank/checkbox"
 import { FeedbackFeed, type PanelComment } from "@/components/swank/feedback-feed"
 import { DropdownMenu } from "@/components/swank/dropdown-menu"
 import { IconButton } from "@/components/swank/icon-button"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { toast, Toaster } from "@/components/swank/toaster"
 import { cn } from "@/lib/utils"
@@ -190,7 +189,9 @@ export function ProjectDocument() {
         <main className="min-w-0 flex-1 overflow-y-auto">
           <div className="mx-auto max-w-2xl px-6 py-10 sm:py-14">
             <div className="mb-3 flex flex-wrap items-center gap-2">
-              <StatusPill tone="warning">In review</StatusPill>
+              <Badge appearance="outline" tone="amber">
+                In review
+              </Badge>
               <span className="text-xs text-muted-foreground">Written by Ana Beck</span>
             </div>
             <textarea

@@ -133,13 +133,13 @@ A message box that grows, with tools and a send or stop button.
 | --- | --- |
 | ![Prompt Composer, light](docs/prompt-composer-light.png) | ![Prompt Composer, dark](docs/prompt-composer-dark.png) |
 
-### Status Pill
+### Badge
 
-A status with a dot or a tint, in five tones.
+A status in six tones, tinted or outlined, with an optional dot, live pulse or icon.
 
 | Light | Dark |
 | --- | --- |
-| ![Status Pill, light](docs/status-pill-light.png) | ![Status Pill, dark](docs/status-pill-dark.png) |
+| ![Badge, light](docs/badge-light.png) | ![Badge, dark](docs/badge-dark.png) |
 
 ### All components
 
@@ -158,7 +158,7 @@ A status with a dot or a tint, in five tones.
 | `prompt-composer` | A message box that grows, with tools and a send or stop button. |
 | `menu-select` | A compact dropdown select with full keyboard support. |
 | `segmented-control` | A small switch between a few options. |
-| `status-pill` | A status with a dot or a tint, in five tones. |
+| `badge` | A status in six tones, tinted or outlined, with an optional dot, live pulse or icon. |
 | `avatar` | A photo or initials, alone or stacked. |
 | `button` | Four variants and four sizes. |
 | `theme-toggle` | Switches between light and dark. |

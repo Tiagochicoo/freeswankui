@@ -22,7 +22,7 @@ import { AgentMark } from "@/components/swank/agent-mark"
 import { AppShell, AppSidebar, Breadcrumb } from "@/components/swank/app-shell"
 import { SwankButton } from "@/components/swank/button"
 import { DropdownMenu } from "@/components/swank/dropdown-menu"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { TickProgress } from "@/components/swank/tick-progress"
 import { cn } from "@/lib/utils"
@@ -46,7 +46,7 @@ const first: Source[] = [
   { name: "Do you ship to Norway?", kind: "Answers", size: "1 answer", pages: 1, state: "Ready", when: "Dec 20", agents: ["Baton"] },
   { name: "How do I wash linen?", kind: "Answers", size: "1 answer", pages: 1, state: "Ready", when: "Dec 18", agents: ["Baton", "Nib"] },
 ]
-const tone = { Ready: "success", Reading: "info", Failed: "danger" } as const
+const tone = { Ready: "green", Reading: "blue", Failed: "red" } as const
 
 export function KnowledgeHub() {
   const [sources, setSources] = React.useState(first)
@@ -166,7 +166,9 @@ export function KnowledgeHub() {
                         </td>
                         <td className="px-4 text-muted-foreground">{source.when}</td>
                         <td className="px-4">
-                          <StatusPill tone={tone[source.state]}>{source.state}</StatusPill>
+                          <Badge appearance="outline" tone={tone[source.state]}>
+                            {source.state}
+                          </Badge>
                         </td>
                         <td className="px-4 text-muted-foreground tabular-nums">{source.size}</td>
                         <td className="px-4">

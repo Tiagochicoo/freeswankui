@@ -13,6 +13,13 @@ export default {
     { label: "Last year", values: [15, 17, 19], dashed: true, color: "var(--muted-foreground)" },
   ]}
 />`,
+  examples: [
+    {
+      file: "switcher",
+      title: "Switch the style",
+      description: "LineChart and BarChart take the same data, so one object can feed an area, lines and bars. Add bare for a plain trend, or use Sparkline inside a row of text.",
+    },
+  ],
   api: [
     {
       component: "LineChart",

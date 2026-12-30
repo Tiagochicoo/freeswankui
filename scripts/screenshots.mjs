@@ -5,7 +5,7 @@ import { chromium } from "playwright"
 import { preview } from "vite"
 
 const pages = ["finance-overview", "audit-log", "agent-chat"]
-const components = ["app-shell", "data-table", "bar-chart", "stat-card", "agent-steps", "choice-card", "prompt-composer", "status-pill"]
+const components = ["app-shell", "data-table", "bar-chart", "stat-card", "agent-steps", "choice-card", "prompt-composer", "badge"]
 mkdirSync("docs", { recursive: true })
 const server = await preview({ preview: { port: 4179 } })
 const url = "http://localhost:4179/"
@@ -26,7 +26,7 @@ await Promise.all(
     await page.locator("article iframe").nth(2).waitFor()
     await page.waitForTimeout(1500)
     await page.screenshot({ path: `docs/library-${theme}.png` })
-    await page.goto(`${url}?p=docs#/components/status-pill`)
+    await page.goto(`${url}?p=docs#/components/badge`)
     await page.getByRole("heading", { name: "Usage" }).waitFor()
     await page.waitForTimeout(600)
     await page.screenshot({ path: `docs/item-${theme}.png` })

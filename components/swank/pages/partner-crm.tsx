@@ -9,7 +9,7 @@ import { SwankButton } from "@/components/swank/button"
 import { DataTable } from "@/components/swank/data-table"
 import { DropdownMenu } from "@/components/swank/dropdown-menu"
 import { FilterMenu, type Filters } from "@/components/swank/filter-menu"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { cn } from "@/lib/utils"
 
@@ -23,7 +23,7 @@ type Partner = {
   stage: "New" | "In talks" | "Review" | "Signed" | "Lost"
   next: string
 }
-const stages = { New: "info", "In talks": "warning", Review: "purple", Signed: "success", Lost: "neutral" } as const
+const stages = { New: "blue", "In talks": "amber", Review: "violet", Signed: "green", Lost: "gray" } as const
 const names = [
   "Julia Stone",
   "Tom Reed",
@@ -219,11 +219,7 @@ export function PartnerCrm() {
               id: "stage",
               header: "Stage",
               sortValue: (row) => row.stage,
-              cell: (row) => (
-                <StatusPill appearance="tint" tone={stages[row.stage]}>
-                  {row.stage}
-                </StatusPill>
-              ),
+              cell: (row) => <Badge tone={stages[row.stage]}>{row.stage}</Badge>,
             },
             { id: "city", header: "City", sortValue: (row) => row.city, cell: (row) => row.city },
             { id: "next", header: "Next step", cell: (row) => <span className="text-muted-foreground">{row.next}</span> },

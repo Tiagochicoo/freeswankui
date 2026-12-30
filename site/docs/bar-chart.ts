@@ -24,6 +24,11 @@ export default {
           description: "One entry per period. Values below 0 hang under the line.",
         },
         { name: "title", type: "string", description: "Names the chart and its table for screen readers." },
+        {
+          name: "labels, series",
+          type: "string[], { label: string; values: number[] }[]",
+          description: "The same data a LineChart takes, instead of data. The first two series are drawn.",
+        },
         { name: "primaryLabel", type: "string", description: "Name of the first series." },
         { name: "secondaryLabel", type: "string", description: "Name of the second series." },
         { name: "legend", type: "boolean", default: "false", description: "Adds a legend above the bars." },

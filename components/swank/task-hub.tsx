@@ -5,7 +5,7 @@ import { AgentMark } from "@/components/swank/agent-mark"
 import { SwankAvatar } from "@/components/swank/avatar"
 import { FlowBox, FlowCanvas } from "@/components/swank/flow-canvas"
 import { ShimmerText } from "@/components/swank/shimmer-text"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 export type TaskHubProps = {
@@ -47,9 +47,9 @@ export function TaskHub({ agent, person, task, doing, files, tools, using, class
           <div className="flex items-center gap-2.5">
             <AgentMark tile name={agent} working />
             <span className="font-semibold">{agent}</span>
-            <StatusPill tone="info" live className="ml-auto">
+            <Badge appearance="outline" tone="blue" dot="live" className="ml-auto">
               Working
-            </StatusPill>
+            </Badge>
           </div>
           <p className="mt-3 truncate rounded-lg bg-muted/60 px-2.5 py-1.5">
             <ShimmerText>{doing}</ShimmerText>

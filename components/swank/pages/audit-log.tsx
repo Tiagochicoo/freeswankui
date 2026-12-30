@@ -1,44 +1,93 @@
 "use client"
 
 import * as React from "react"
-import { Activity, Boxes, Download, Globe, History, Package, Plug, Search, Settings, ShoppingBag, Store, UserRound, Users, X, Zap, type LucideIcon } from "lucide-react"
+import {
+  Activity,
+  Boxes,
+  Download,
+  Globe,
+  History,
+  Package,
+  Plug,
+  Search,
+  Settings,
+  ShoppingBag,
+  Store,
+  UserRound,
+  Users,
+  X,
+  Zap,
+  type LucideIcon,
+} from "lucide-react"
 
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
 import { SwankAvatar } from "@/components/swank/avatar"
 import { SwankButton } from "@/components/swank/button"
 import { DataTable, type Column } from "@/components/swank/data-table"
 import { MenuSelect } from "@/components/swank/menu-select"
-import { StatusPill, type StatusTone } from "@/components/swank/status-pill"
+import { Badge, type BadgeTone } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { cn } from "@/lib/utils"
 
 const sections: NavSection[] = [
-  { label: "Store", items: [{ label: "Storefront", icon: Store }, { label: "Orders", icon: ShoppingBag, badge: 12 }, { label: "Products", icon: Package }, { label: "Inventory", icon: Boxes }] },
-  { label: "People", items: [{ label: "Customers", icon: Users }, { label: "Staff", icon: UserRound }] },
-  { label: "System", items: [{ label: "Domains", icon: Globe }, { label: "Automations", icon: Zap }, { label: "Integrations", icon: Plug }, { label: "Audit log", icon: History }, { label: "Settings", icon: Settings }] },
+  {
+    label: "Store",
+    items: [
+      { label: "Storefront", icon: Store },
+      { label: "Orders", icon: ShoppingBag, badge: 12 },
+      { label: "Products", icon: Package },
+      { label: "Inventory", icon: Boxes },
+    ],
+  },
+  {
+    label: "People",
+    items: [
+      { label: "Customers", icon: Users },
+      { label: "Staff", icon: UserRound },
+    ],
+  },
+  {
+    label: "System",
+    items: [
+      { label: "Domains", icon: Globe },
+      { label: "Automations", icon: Zap },
+      { label: "Integrations", icon: Plug },
+      { label: "Audit log", icon: History },
+      { label: "Settings", icon: Settings },
+    ],
+  },
 ]
 
-type Entry = { id: string; type: string; subject: string; verb: string; status: string; tone: StatusTone; author: string; at: Date }
+type Entry = { id: string; type: string; subject: string; verb: string; status: string; tone: BadgeTone; author: string; at: Date }
 
-const events: [type: string, subject: string, verb: string, status: string, tone: StatusTone][] = [
-  ["Orders", "Parcel 6612", "left the shop", "On its way", "success"],
-  ["Products", "Walnut stool", "is back on the site", "In stock", "success"],
-  ["Staff", "Noah Vester", "can now approve refunds", "More access", "info"],
-  ["Orders", "Parcel 6598", "came back damaged", "Money returned", "danger"],
-  ["Products", "Speckled bowl", "went from $24 to $28", "Repriced", "info"],
-  ["Customers", "Greenhouse Cafe", "opened a trade account", "Welcome", "success"],
-  ["Apps", "Label printer", "was paired with the packing desk", "Paired", "success"],
-  ["Orders", "Parcel 6571", "was signed for at the door", "Finished", "neutral"],
-  ["Products", "Beeswax candle", "is down to the last 6", "Running out", "warning"],
-  ["Apps", "Old stock counter", "lost its connection", "Unplugged", "danger"],
-  ["Customers", "Dora Finley", "moved to a new address", "Details changed", "info"],
+const events: [type: string, subject: string, verb: string, status: string, tone: BadgeTone][] = [
+  ["Orders", "Parcel 6612", "left the shop", "On its way", "green"],
+  ["Products", "Walnut stool", "is back on the site", "In stock", "green"],
+  ["Staff", "Noah Vester", "can now approve refunds", "More access", "blue"],
+  ["Orders", "Parcel 6598", "came back damaged", "Money returned", "red"],
+  ["Products", "Speckled bowl", "went from $24 to $28", "Repriced", "blue"],
+  ["Customers", "Greenhouse Cafe", "opened a trade account", "Welcome", "green"],
+  ["Apps", "Label printer", "was paired with the packing desk", "Paired", "green"],
+  ["Orders", "Parcel 6571", "was signed for at the door", "Finished", "gray"],
+  ["Products", "Beeswax candle", "is down to the last 6", "Running out", "amber"],
+  ["Apps", "Old stock counter", "lost its connection", "Unplugged", "red"],
+  ["Customers", "Dora Finley", "moved to a new address", "Details changed", "blue"],
 ]
 const people = ["Ana Beck", "Idris Kaplan", "Julia Stone", "Ryo Tanabe"]
 const latest = Date.UTC(2026, 11, 29, 16, 42, 10)
 
 const entries: Entry[] = Array.from({ length: 128 }, (_, i) => {
   const [type, subject, verb, status, tone] = events[i % events.length]
-  return { id: String(i), type, subject, verb, status, tone, author: people[(i * 7 + (i >> 2)) % people.length], at: new Date(latest - i * 7_013_000) }
+  return {
+    id: String(i),
+    type,
+    subject,
+    verb,
+    status,
+    tone,
+    author: people[(i * 7 + (i >> 2)) % people.length],
+    at: new Date(latest - i * 7_013_000),
+  }
 })
 
 const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeZone: "UTC" })
@@ -56,11 +105,17 @@ const columns = (open: (subject: string) => void): Column<Entry>[] => [
     sortValue: (e) => e.subject,
     cell: (e) => (
       <span className="flex items-center gap-1.5">
-        <button type="button" onClick={() => open(e.subject)} className="rounded font-medium decoration-foreground/30 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring">
+        <button
+          type="button"
+          onClick={() => open(e.subject)}
+          className="rounded font-medium decoration-foreground/30 underline-offset-4 outline-none hover:underline focus-visible:ring-2 focus-visible:ring-ring"
+        >
           {e.subject}
         </button>
         <span className="text-muted-foreground">{e.verb}</span>
-        <StatusPill tone={e.tone}>{e.status}</StatusPill>
+        <Badge appearance="outline" tone={e.tone}>
+          {e.status}
+        </Badge>
       </span>
     ),
   },
@@ -68,9 +123,23 @@ const columns = (open: (subject: string) => void): Column<Entry>[] => [
     id: "author",
     header: "Who",
     sortValue: (e) => e.author,
-    cell: (e) => <span className="flex items-center gap-2"><SwankAvatar name={e.author} className="size-5" />{e.author}</span>,
+    cell: (e) => (
+      <span className="flex items-center gap-2">
+        <SwankAvatar name={e.author} className="size-5" />
+        {e.author}
+      </span>
+    ),
   },
-  { id: "time", header: "Time (UTC)", sortValue: (e) => e.at.getTime(), cell: (e) => <span className="tabular-nums"><span className="text-muted-foreground">{day.format(e.at)}</span> {time.format(e.at)}</span> },
+  {
+    id: "time",
+    header: "Time (UTC)",
+    sortValue: (e) => e.at.getTime(),
+    cell: (e) => (
+      <span className="tabular-nums">
+        <span className="text-muted-foreground">{day.format(e.at)}</span> {time.format(e.at)}
+      </span>
+    ),
+  },
 ]
 
 function downloadCsv(rows: Entry[]) {
@@ -129,10 +198,12 @@ export function AuditLog() {
   }, [])
 
   const picked = rows.filter((e) => selected.has(e.id))
-  const filter = <T,>(set: (value: T) => void) => (value: T) => {
-    set(value)
-    setSelected(new Set())
-  }
+  const filter =
+    <T,>(set: (value: T) => void) =>
+    (value: T) => {
+      set(value)
+      setSelected(new Set())
+    }
 
   return (
     <AppShell
@@ -147,15 +218,27 @@ export function AuditLog() {
                 key={name}
                 className={cn(
                   "group/tab flex h-8 w-44 shrink-0 items-center rounded-[10px] text-[13px] transition-colors",
-                  current ? "bg-background font-medium shadow-xs ring-1 ring-border/70 dark:bg-input/50" : "bg-foreground/4 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
+                  current
+                    ? "bg-background font-medium shadow-xs ring-1 ring-border/70 dark:bg-input/50"
+                    : "bg-foreground/4 text-muted-foreground hover:bg-foreground/7 hover:text-foreground"
                 )}
               >
-                <button type="button" aria-current={current ? "page" : undefined} onClick={() => select(name)} className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] px-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                <button
+                  type="button"
+                  aria-current={current ? "page" : undefined}
+                  onClick={() => select(name)}
+                  className="flex h-full min-w-0 flex-1 items-center gap-2 rounded-[inherit] px-2.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
                   <Icon aria-hidden className="size-3.5 shrink-0" />
                   <span className="truncate">{name}</span>
                 </button>
                 {name !== log && (
-                  <button type="button" aria-label={`Close ${name}`} onClick={() => close(name)} className="mr-1.5 flex size-5 shrink-0 items-center justify-center rounded-md outline-none hover:bg-foreground/8 focus-visible:ring-2 focus-visible:ring-ring">
+                  <button
+                    type="button"
+                    aria-label={`Close ${name}`}
+                    onClick={() => close(name)}
+                    className="mr-1.5 flex size-5 shrink-0 items-center justify-center rounded-md outline-none hover:bg-foreground/8 focus-visible:ring-2 focus-visible:ring-ring"
+                  >
                     <X aria-hidden className="size-3" />
                   </button>
                 )}
@@ -164,7 +247,15 @@ export function AuditLog() {
           })}
         </nav>
       }
-      sidebar={<AppSidebar workspace={{ name: "Tidewater Goods", mark: <Store />, tint: "bg-teal-700" }} sections={sections} active={active} onSelect={setActive} user={{ name: "Ana Beck", detail: "Administrator" }} />}
+      sidebar={
+        <AppSidebar
+          workspace={{ name: "Tidewater Goods", mark: <Store />, tint: "bg-teal-700" }}
+          sections={sections}
+          active={active}
+          onSelect={setActive}
+          user={{ name: "Ana Beck", detail: "Administrator" }}
+        />
+      }
       title={<Breadcrumb items={tab === log ? ["System", log] : ["System", log, tab]} />}
       actions={<ThemeToggle />}
     >
@@ -172,7 +263,9 @@ export function AuditLog() {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 className="text-[22px] leading-7 font-medium tracking-[-0.03em]">{tab}</h1>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">{tab === log ? "Who changed what in the shop. The latest change is on top." : "The full story of this one."}</p>
+            <p className="mt-0.5 text-[13px] text-muted-foreground">
+              {tab === log ? "Who changed what in the shop. The latest change is on top." : "The full story of this one."}
+            </p>
           </div>
           <SwankButton onClick={() => downloadCsv(picked.length ? picked : rows)}>
             <Download />
@@ -180,9 +273,27 @@ export function AuditLog() {
           </SwankButton>
         </div>
         <div className="my-4 flex flex-wrap items-center gap-2">
-          <MenuSelect label="Kind" icon={<Activity className="text-muted-foreground" />} options={types} value={type} onValueChange={filter(setType)} />
-          <MenuSelect label="Person" icon={<UserRound className="text-muted-foreground" />} options={authors} value={author} onValueChange={filter(setAuthor)} />
-          <MenuSelect label="Time" icon={<History className="text-muted-foreground" />} options={Object.keys(spans) as Span[]} value={span} onValueChange={filter(setSpan)} />
+          <MenuSelect
+            label="Kind"
+            icon={<Activity className="text-muted-foreground" />}
+            options={types}
+            value={type}
+            onValueChange={filter(setType)}
+          />
+          <MenuSelect
+            label="Person"
+            icon={<UserRound className="text-muted-foreground" />}
+            options={authors}
+            value={author}
+            onValueChange={filter(setAuthor)}
+          />
+          <MenuSelect
+            label="Time"
+            icon={<History className="text-muted-foreground" />}
+            options={Object.keys(spans) as Span[]}
+            value={span}
+            onValueChange={filter(setSpan)}
+          />
           <label className="flex h-8 w-full items-center gap-2 rounded-lg bg-background px-2.5 shadow-xs ring-1 ring-border ring-inset focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset sm:ml-auto sm:w-64 dark:bg-input/30">
             <Search aria-hidden className="size-3.5 text-muted-foreground" />
             <input
@@ -194,10 +305,25 @@ export function AuditLog() {
               onChange={(event) => filter(setQuery)(event.target.value)}
               className="min-w-0 flex-1 bg-transparent text-[13px] outline-none placeholder:text-muted-foreground"
             />
-            <kbd aria-hidden className="flex size-5 items-center justify-center rounded-[5px] bg-muted font-sans text-[11px] text-muted-foreground max-sm:hidden">/</kbd>
+            <kbd
+              aria-hidden
+              className="flex size-5 items-center justify-center rounded-[5px] bg-muted font-sans text-[11px] text-muted-foreground max-sm:hidden"
+            >
+              /
+            </kbd>
           </label>
         </div>
-        <DataTable key={tab} label={tab} noun="changes" rows={rows} columns={columns(open)} getRowId={(e) => e.id} getRowLabel={(e) => e.subject} selected={selected} onSelectedChange={setSelected} />
+        <DataTable
+          key={tab}
+          label={tab}
+          noun="changes"
+          rows={rows}
+          columns={columns(open)}
+          getRowId={(e) => e.id}
+          getRowLabel={(e) => e.subject}
+          selected={selected}
+          onSelectedChange={setSelected}
+        />
       </div>
     </AppShell>
   )

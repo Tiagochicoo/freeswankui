@@ -2,8 +2,35 @@
 
 import * as React from "react"
 import {
-  ArrowLeftRight, BookOpen, Calendar, ChartColumn, Check, ChevronRight, CircleAlert, CircleCheck, CircleDashed, CreditCard, Croissant, FileText, House, Inbox,
-  ListChecks, PartyPopper, Paperclip, Plug, Plus, Receipt, Settings, Sparkles, ThumbsDown, ThumbsUp, Users, Wheat, Wrench, X, type LucideIcon,
+  ArrowLeftRight,
+  BookOpen,
+  Calendar,
+  ChartColumn,
+  Check,
+  ChevronRight,
+  CircleAlert,
+  CircleCheck,
+  CircleDashed,
+  CreditCard,
+  Croissant,
+  FileText,
+  House,
+  Inbox,
+  ListChecks,
+  PartyPopper,
+  Paperclip,
+  Plug,
+  Plus,
+  Receipt,
+  Settings,
+  Sparkles,
+  ThumbsDown,
+  ThumbsUp,
+  Users,
+  Wheat,
+  Wrench,
+  X,
+  type LucideIcon,
 } from "lucide-react"
 
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
@@ -16,24 +43,52 @@ import { Panel, PanelHeader } from "@/components/swank/panel"
 import { PromptComposer } from "@/components/swank/prompt-composer"
 import { SegmentedControl } from "@/components/swank/segmented-control"
 import { StatCard, StatGroup } from "@/components/swank/stat-card"
-import { StatusPill } from "@/components/swank/status-pill"
+import { Badge } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { TickProgress } from "@/components/swank/tick-progress"
 import { cn } from "@/lib/utils"
 
 const sections: NavSection[] = [
-  { label: "Books", items: [{ label: "Overview", icon: House }, { label: "Inbox", icon: Inbox, badge: 4 }, { label: "Transactions", icon: ArrowLeftRight }, { label: "Receipts", icon: Receipt }] },
-  { label: "Reporting", items: [{ label: "Month close", icon: ListChecks }, { label: "Reports", icon: ChartColumn, items: [{ label: "Profit and loss" }, { label: "Balance sheet" }, { label: "Cash flow" }] }, { label: "Journal", icon: BookOpen }, { label: "Invoices", icon: FileText, badge: <StatusPill tone="info" appearance="tint">New</StatusPill> }] },
-  { label: "Workspace", items: [{ label: "Team", icon: Users }, { label: "Settings", icon: Settings }] },
+  {
+    label: "Books",
+    items: [
+      { label: "Overview", icon: House },
+      { label: "Inbox", icon: Inbox, badge: 4 },
+      { label: "Transactions", icon: ArrowLeftRight },
+      { label: "Receipts", icon: Receipt },
+    ],
+  },
+  {
+    label: "Reporting",
+    items: [
+      { label: "Month close", icon: ListChecks },
+      { label: "Reports", icon: ChartColumn, items: [{ label: "Profit and loss" }, { label: "Balance sheet" }, { label: "Cash flow" }] },
+      { label: "Journal", icon: BookOpen },
+      { label: "Invoices", icon: FileText, badge: <Badge tone="blue">New</Badge> },
+    ],
+  },
+  {
+    label: "Workspace",
+    items: [
+      { label: "Team", icon: Users },
+      { label: "Settings", icon: Settings },
+    ],
+  },
 ]
 
 const months = [
-  { label: "Jan", primary: 61200, secondary: 48900 }, { label: "Feb", primary: 58400, secondary: 50100 },
-  { label: "Mar", primary: 66900, secondary: 52300 }, { label: "Apr", primary: 71500, secondary: 55800 },
-  { label: "May", primary: 69800, secondary: 57200 }, { label: "Jun", primary: 77300, secondary: 58600 },
-  { label: "Jul", primary: 82100, secondary: 63400 }, { label: "Aug", primary: 79600, secondary: 64900 },
-  { label: "Sep", primary: 74200, secondary: 60700 }, { label: "Oct", primary: 80900, secondary: 62100 },
-  { label: "Nov", primary: 85400, secondary: 66300 }, { label: "Dec", primary: 94750, secondary: 70120 },
+  { label: "Jan", primary: 61200, secondary: 48900 },
+  { label: "Feb", primary: 58400, secondary: 50100 },
+  { label: "Mar", primary: 66900, secondary: 52300 },
+  { label: "Apr", primary: 71500, secondary: 55800 },
+  { label: "May", primary: 69800, secondary: 57200 },
+  { label: "Jun", primary: 77300, secondary: 58600 },
+  { label: "Jul", primary: 82100, secondary: 63400 },
+  { label: "Aug", primary: 79600, secondary: 64900 },
+  { label: "Sep", primary: 74200, secondary: 60700 },
+  { label: "Oct", primary: 80900, secondary: 62100 },
+  { label: "Nov", primary: 85400, secondary: 66300 },
+  { label: "Dec", primary: 94750, secondary: 70120 },
 ]
 
 type Transaction = { name: string; date: string; category: string; amount: number; icon: LucideIcon }
@@ -60,7 +115,12 @@ const short = (value: number) => (value ? `$${(value / 1000).toFixed(value % 100
 /** Mutes the cents so the whole amount reads first. */
 function Amount({ children }: { children: string }) {
   const [whole, cents] = children.split(/(?=\.\d+$)/)
-  return <>{whole}<span className="text-muted-foreground/70">{cents}</span></>
+  return (
+    <>
+      {whole}
+      <span className="text-muted-foreground/70">{cents}</span>
+    </>
+  )
 }
 
 export function FinanceOverview() {
@@ -108,7 +168,9 @@ export function FinanceOverview() {
                 <span className="text-xs text-muted-foreground tabular-nums">214 of 300</span>
               </div>
               <TickProgress value={71} label="Transactions used this month" ticks={30} className="my-2.5 h-3" />
-              <SwankButton size="sm" variant="secondary" className="w-full">See plans</SwankButton>
+              <SwankButton size="sm" variant="secondary" className="w-full">
+                See plans
+              </SwankButton>
             </Panel>
           }
         />
@@ -117,8 +179,15 @@ export function FinanceOverview() {
       actions={
         <>
           <AvatarStack names={["Carla Pinto", "Marco Silva", "Leela Varma", "Tom Reed"]} max={2} className="mr-1 max-sm:hidden" />
-          <SwankButton><Plus />New entry</SwankButton>
-          {!assistant && <SwankButton variant="ghost" size="icon" aria-label="Open the assistant" className="max-xl:hidden" onClick={() => setAssistant(true)}><Sparkles /></SwankButton>}
+          <SwankButton>
+            <Plus />
+            New entry
+          </SwankButton>
+          {!assistant && (
+            <SwankButton variant="ghost" size="icon" aria-label="Open the assistant" className="max-xl:hidden" onClick={() => setAssistant(true)}>
+              <Sparkles />
+            </SwankButton>
+          )}
           <ThemeToggle />
         </>
       }
@@ -128,27 +197,68 @@ export function FinanceOverview() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-[22px] leading-7 font-medium tracking-[-0.03em]">Good morning, Carla</h1>
-            <p className="mt-0.5 text-[13px] text-muted-foreground">{open.length ? `${open.length} ${open.length > 1 ? "transactions need" : "transaction needs"} a look before you close the month.` : "Every transaction is sorted. You can close the month soon."}</p>
+            <p className="mt-0.5 text-[13px] text-muted-foreground">
+              {open.length
+                ? `${open.length} ${open.length > 1 ? "transactions need" : "transaction needs"} a look before you close the month.`
+                : "Every transaction is sorted. You can close the month soon."}
+            </p>
           </div>
-          <MenuSelect label="Period" icon={<Calendar className="text-muted-foreground" />} options={periods} value={period} onValueChange={setPeriod} align="end" />
+          <MenuSelect
+            label="Period"
+            icon={<Calendar className="text-muted-foreground" />}
+            options={periods}
+            value={period}
+            onValueChange={setPeriod}
+            align="end"
+          />
         </div>
 
         <StatGroup>
-          <StatCard label="Cash on hand" value={money(cash(end))} change={change(cash(end), cash(end - 1))} comparison={`vs. ${previous.label}`} trend={months.slice(0, end).map((_, i) => cash(i + 1))} />
-          <StatCard label="Money in" value={money(current.primary)} change={change(current.primary, previous.primary)} comparison={`vs. ${previous.label}`} trend={months.slice(0, end).map((d) => d.primary)} />
-          <StatCard label="Money out" value={money(current.secondary)} change={change(current.secondary, previous.secondary)} comparison={`vs. ${previous.label}`} trend={months.slice(0, end).map((d) => d.secondary)} invert />
+          <StatCard
+            label="Cash on hand"
+            value={money(cash(end))}
+            change={change(cash(end), cash(end - 1))}
+            comparison={`vs. ${previous.label}`}
+            trend={months.slice(0, end).map((_, i) => cash(i + 1))}
+          />
+          <StatCard
+            label="Money in"
+            value={money(current.primary)}
+            change={change(current.primary, previous.primary)}
+            comparison={`vs. ${previous.label}`}
+            trend={months.slice(0, end).map((d) => d.primary)}
+          />
+          <StatCard
+            label="Money out"
+            value={money(current.secondary)}
+            change={change(current.secondary, previous.secondary)}
+            comparison={`vs. ${previous.label}`}
+            trend={months.slice(0, end).map((d) => d.secondary)}
+            invert
+          />
         </StatGroup>
 
         <Panel>
-          <PanelHeader title="Cash flow" description="Money in and out, by month" action={<SegmentedControl label="Range" options={ranges} value={range} onValueChange={setRange} />} />
+          <PanelHeader
+            title="Cash flow"
+            description="Money in and out, by month"
+            action={<SegmentedControl label="Range" options={ranges} value={range} onValueChange={setRange} />}
+          />
           <div className="px-4 pb-4">
             <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
               <p className="text-[26px] leading-8 font-medium tracking-[-0.03em] tabular-nums">
-                +<Amount>{money(net)}</Amount> <span className="ml-1 text-[13px] font-normal tracking-normal text-muted-foreground">net over {data.length} months</span>
+                +<Amount>{money(net)}</Amount>{" "}
+                <span className="ml-1 text-[13px] font-normal tracking-normal text-muted-foreground">net over {data.length} months</span>
               </p>
               <div aria-hidden className="flex gap-4 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-blue-600 dark:bg-blue-500" />Money in <span className="font-medium text-foreground tabular-nums">{short(current.primary)}</span></span>
-                <span className="flex items-center gap-1.5"><span className="size-2 rounded-full bg-foreground/30" />Money out <span className="font-medium text-foreground tabular-nums">{short(current.secondary)}</span></span>
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2 rounded-full bg-blue-600 dark:bg-blue-500" />
+                  Money in <span className="font-medium text-foreground tabular-nums">{short(current.primary)}</span>
+                </span>
+                <span className="flex items-center gap-1.5">
+                  <span className="size-2 rounded-full bg-foreground/30" />
+                  Money out <span className="font-medium text-foreground tabular-nums">{short(current.secondary)}</span>
+                </span>
               </div>
             </div>
             <BarChart title="Cash flow by month" data={data} primaryLabel="Money in" secondaryLabel="Money out" format={short} />
@@ -157,18 +267,44 @@ export function FinanceOverview() {
 
         <div className="grid gap-4 md:grid-cols-5">
           <Panel className="md:col-span-3">
-            <PanelHeader title="Latest transactions" description="214 booked in December" action={<SegmentedControl label="Show" options={[{ value: "all", label: "All" }, { value: "review", label: <>To review <span className="text-muted-foreground tabular-nums">{open.length}</span></> }]} value={filter} onValueChange={setFilter} />} />
+            <PanelHeader
+              title="Latest transactions"
+              description="214 booked in December"
+              action={
+                <SegmentedControl
+                  label="Show"
+                  options={[
+                    { value: "all", label: "All" },
+                    {
+                      value: "review",
+                      label: (
+                        <>
+                          To review <span className="text-muted-foreground tabular-nums">{open.length}</span>
+                        </>
+                      ),
+                    },
+                  ]}
+                  value={filter}
+                  onValueChange={setFilter}
+                />
+              }
+            />
             <ul className="divide-y divide-border/70 border-t border-border/70">
               {rows.map((t) => (
                 <li key={t.name} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/40">
-                  <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><t.icon className="size-3.5" /></span>
+                  <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
+                    <t.icon className="size-3.5" />
+                  </span>
                   <div className="min-w-0 flex-1">
                     <div className="truncate text-[13px] font-medium">{t.name}</div>
-                    <div className="truncate text-xs text-muted-foreground">{t.date} · {t.category}</div>
+                    <div className="truncate text-xs text-muted-foreground">
+                      {t.date} · {t.category}
+                    </div>
                   </div>
                   <div className="text-right">
                     <div className={cn("text-[13px] font-medium tabular-nums", t.amount > 0 && "text-emerald-700 dark:text-emerald-400")}>
-                      {t.amount > 0 ? "+" : "−"}{money(Math.abs(t.amount))}
+                      {t.amount > 0 ? "+" : "−"}
+                      {money(Math.abs(t.amount))}
                     </div>
                     <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
                       <span aria-hidden className={cn("size-1.5 rounded-full", needsReview(t.name) ? "bg-amber-500" : "bg-emerald-500")} />
@@ -184,8 +320,13 @@ export function FinanceOverview() {
             <PanelHeader title="Month close" description="Due January 5" />
             <div className="px-4 pb-4">
               <div className="mb-3 flex items-baseline justify-between">
-                <span className="text-[26px] leading-8 font-medium tracking-[-0.03em] tabular-nums">{(matched / accounts.length) * 100}<span className="text-muted-foreground/70">%</span></span>
-                <span className="text-xs text-muted-foreground">{matched} of {accounts.length} matched</span>
+                <span className="text-[26px] leading-8 font-medium tracking-[-0.03em] tabular-nums">
+                  {(matched / accounts.length) * 100}
+                  <span className="text-muted-foreground/70">%</span>
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  {matched} of {accounts.length} matched
+                </span>
               </div>
               <TickProgress value={(matched / accounts.length) * 100} label="Month close progress" />
               <ul className="mt-4 space-y-3">
@@ -193,9 +334,26 @@ export function FinanceOverview() {
                   const Icon = account.done ? CircleCheck : account.waiting ? CircleDashed : CircleAlert
                   return (
                     <li key={account.label} className="flex items-center gap-2.5 text-[13px]">
-                      <Icon aria-hidden className={cn("size-4", account.done ? "text-emerald-600 dark:text-emerald-400" : account.waiting ? "text-muted-foreground/60" : "text-amber-600 dark:text-amber-400")} />
+                      <Icon
+                        aria-hidden
+                        className={cn(
+                          "size-4",
+                          account.done
+                            ? "text-emerald-600 dark:text-emerald-400"
+                            : account.waiting
+                              ? "text-muted-foreground/60"
+                              : "text-amber-600 dark:text-amber-400"
+                        )}
+                      />
                       {account.label}
-                      <span className={cn("ml-auto", account.done || account.waiting ? "text-muted-foreground" : "font-medium text-amber-800 dark:text-amber-400")}>{account.state}</span>
+                      <span
+                        className={cn(
+                          "ml-auto",
+                          account.done || account.waiting ? "text-muted-foreground" : "font-medium text-amber-800 dark:text-amber-400"
+                        )}
+                      >
+                        {account.state}
+                      </span>
                     </li>
                   )
                 })}
@@ -214,23 +372,47 @@ function Assistant({ answered, onToggle, onClose }: { answered: string[]; onTogg
   return (
     <div className="flex h-full flex-col">
       <div className="flex h-13 shrink-0 items-center gap-2.5 border-b border-border/70 pr-2.5 pl-4">
-        <span aria-hidden className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white"><Sparkles className="size-3.5" /></span>
+        <span aria-hidden className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white">
+          <Sparkles className="size-3.5" />
+        </span>
         <div className="mr-auto leading-4">
           <div className="text-[13px] font-medium">Ask your books</div>
           <div className="text-xs text-muted-foreground">Synced 2 min ago</div>
         </div>
-        <SwankButton variant="ghost" size="icon-sm" aria-label="Close the assistant" onClick={onClose}><X /></SwankButton>
+        <SwankButton variant="ghost" size="icon-sm" aria-label="Close the assistant" onClick={onClose}>
+          <X />
+        </SwankButton>
       </div>
       <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
-        <ChatMessage from="user" className="text-[13px] leading-5">What is left before I can close December?</ChatMessage>
+        <ChatMessage from="user" className="text-[13px] leading-5">
+          What is left before I can close December?
+        </ChatMessage>
         <ChatMessage
           from="assistant"
           className="text-[13px] leading-5"
           copyText="Two things. The oven repair has no receipt yet, and the power bill needs a category. After that, only sales tax is left."
           actions={
             <>
-              <SwankButton variant="ghost" size="icon-sm" aria-label="Good answer" aria-pressed={vote === "up"} className="aria-pressed:text-foreground" onClick={() => setVote("up")}><ThumbsUp /></SwankButton>
-              <SwankButton variant="ghost" size="icon-sm" aria-label="Bad answer" aria-pressed={vote === "down"} className="aria-pressed:text-foreground" onClick={() => setVote("down")}><ThumbsDown /></SwankButton>
+              <SwankButton
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Good answer"
+                aria-pressed={vote === "up"}
+                className="aria-pressed:text-foreground"
+                onClick={() => setVote("up")}
+              >
+                <ThumbsUp />
+              </SwankButton>
+              <SwankButton
+                variant="ghost"
+                size="icon-sm"
+                aria-label="Bad answer"
+                aria-pressed={vote === "down"}
+                className="aria-pressed:text-foreground"
+                onClick={() => setVote("down")}
+              >
+                <ThumbsDown />
+              </SwankButton>
             </>
           }
         >
@@ -238,7 +420,9 @@ function Assistant({ answered, onToggle, onClose }: { answered: string[]; onTogg
           <div>
             <div className="mb-2 flex items-baseline justify-between">
               <span className="font-medium">Next steps</span>
-              <span role="status" className="text-xs text-muted-foreground tabular-nums">{answered.length} of {questions.length} done</span>
+              <span role="status" className="text-xs text-muted-foreground tabular-nums">
+                {answered.length} of {questions.length} done
+              </span>
             </div>
             <ul className="divide-y divide-border/70 overflow-hidden rounded-xl bg-card shadow-xs ring-1 ring-border/70">
               {questions.map((q) => {
@@ -252,12 +436,25 @@ function Assistant({ answered, onToggle, onClose }: { answered: string[]; onTogg
                       onClick={() => onToggle(q.transaction)}
                       className="group flex w-full items-center gap-3 p-3 text-left outline-none transition-colors hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
                     >
-                      <span aria-hidden className={cn("flex size-8 shrink-0 items-center justify-center rounded-lg", done ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground")}><Icon className="size-3.5" /></span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "flex size-8 shrink-0 items-center justify-center rounded-lg",
+                          done ? "bg-emerald-500/12 text-emerald-700 dark:text-emerald-400" : "bg-muted text-muted-foreground"
+                        )}
+                      >
+                        <Icon className="size-3.5" />
+                      </span>
                       <span className="min-w-0 flex-1 leading-[18px]">
                         <span className={cn("block truncate font-medium", done && "text-muted-foreground line-through")}>{q.title}</span>
                         <span className="block truncate text-xs text-muted-foreground">{done ? "Done. Click to undo" : q.detail}</span>
                       </span>
-                      {!done && <ChevronRight aria-hidden className="size-3.5 text-muted-foreground transition-[translate] group-hover:translate-x-0.5 motion-reduce:transition-none" />}
+                      {!done && (
+                        <ChevronRight
+                          aria-hidden
+                          className="size-3.5 text-muted-foreground transition-[translate] group-hover:translate-x-0.5 motion-reduce:transition-none"
+                        />
+                      )}
                     </button>
                   </li>
                 )
@@ -267,19 +464,29 @@ function Assistant({ answered, onToggle, onClose }: { answered: string[]; onTogg
         </ChatMessage>
         {messages.map((message, i) => (
           <React.Fragment key={i}>
-            <ChatMessage from="user" className="text-[13px] leading-5">{message}</ChatMessage>
-            <ChatMessage from="assistant" className="text-[13px] leading-5"><p>This is a demo reply. Connect your own model in the send handler.</p></ChatMessage>
+            <ChatMessage from="user" className="text-[13px] leading-5">
+              {message}
+            </ChatMessage>
+            <ChatMessage from="assistant" className="text-[13px] leading-5">
+              <p>This is a demo reply. Connect your own model in the send handler.</p>
+            </ChatMessage>
           </React.Fragment>
         ))}
       </div>
       <div className="p-3">
         {messages.length === 0 && (
-          <SwankButton size="sm" className="mb-2 rounded-full" onClick={() => setMessages(["Why did ingredients cost more?"])}>Why did ingredients cost more?</SwankButton>
+          <SwankButton size="sm" className="mb-2 rounded-full" onClick={() => setMessages(["Why did ingredients cost more?"])}>
+            Why did ingredients cost more?
+          </SwankButton>
         )}
         <PromptComposer
           placeholder="Ask a question"
           onSend={(text) => setMessages([...messages, text])}
-          tools={<SwankButton variant="ghost" size="icon" aria-label="Attach a file"><Paperclip /></SwankButton>}
+          tools={
+            <SwankButton variant="ghost" size="icon" aria-label="Attach a file">
+              <Paperclip />
+            </SwankButton>
+          }
         />
         <p className="pt-2 text-center text-[11px] text-muted-foreground">Answers can be wrong. Check them before you file.</p>
       </div>
