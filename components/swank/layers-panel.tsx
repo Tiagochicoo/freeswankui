@@ -5,7 +5,14 @@ import { Eye, EyeOff, LockKeyhole, LockOpen, type LucideIcon, Square } from "luc
 
 import { cn } from "@/lib/utils"
 
-export type Layer = { id: string; name: string; icon?: React.ReactNode; hidden?: boolean; locked?: boolean }
+export type Layer = {
+  id: string
+  name: string
+  /** An icon or a small picture. */ icon?: React.ReactNode
+  /** Steps it is set in, for a layer inside a group. */ depth?: number
+  hidden?: boolean
+  locked?: boolean
+}
 export type LayersPanelProps = {
   label?: string
   /** The front layer first. */
@@ -17,7 +24,7 @@ export type LayersPanelProps = {
   className?: string
 }
 
-const rowHeight = 32
+const rowHeight = 34
 
 export function LayersPanel({ label = "Layers", layers, onLayersChange, selected = [], onSelect, onRemove, className }: LayersPanelProps) {
   const list = React.useRef<HTMLUListElement>(null)
@@ -52,7 +59,8 @@ export function LayersPanel({ label = "Layers", layers, onLayersChange, selected
             aria-pressed={Boolean(layer[key])}
             onClick={() => change(layer.id, { [key]: !layer[key] })}
             className={cn(
-              "flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:opacity-100 [&_svg]:size-3.5",
+              "flex size-6 shrink-0 items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-foreground/8 hover:text-foreground focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:size-8 pointer-coarse:opacity-100 [&_svg]:size-3.5",
+              layer[key] && "text-foreground/80",
               !layer[key] && "opacity-0 group-hover:opacity-100"
             )}
           >
@@ -65,8 +73,8 @@ export function LayersPanel({ label = "Layers", layers, onLayersChange, selected
             className={cn(
               "group relative flex items-center gap-0.5 rounded-lg pr-1",
               !held && (on ? "bg-blue-500/12" : "hover:bg-foreground/5"),
-              held && "z-10 bg-popover shadow-lg ring-1 ring-border",
-              drag?.moved && !held && "transition-transform duration-150 motion-reduce:transition-none"
+              held && "z-10 scale-[1.02] cursor-grabbing bg-popover shadow-[0_1px_2px_rgb(0_0_0/0.08),0_10px_24px_-8px_rgb(0_0_0/0.3)] ring-1 ring-border",
+              drag?.moved && !held && "transition-transform duration-200 ease-[cubic-bezier(0.3,1.3,0.5,1)] motion-reduce:transition-none"
             )}
             style={{ height: rowHeight, transform: held ? `translateY(${drag!.dy}px)` : shift ? `translateY(${shift}px)` : undefined }}
           >
@@ -116,11 +124,13 @@ export function LayersPanel({ label = "Layers", layers, onLayersChange, selected
                   event.stopPropagation()
                 }}
                 className={cn(
-                  "flex h-full min-w-0 flex-1 touch-none items-center gap-2 rounded-lg px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-500 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
-                  layer.hidden && "opacity-45"
+                  "flex h-full min-w-0 flex-1 touch-none items-center gap-2.5 rounded-lg px-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-blue-500 [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground",
+                  on && "font-medium",
+                  layer.hidden && "text-muted-foreground"
                 )}
+                style={layer.depth ? { paddingLeft: 8 + layer.depth * 16 } : undefined}
               >
-                {layer.icon ?? <Square aria-hidden />}
+                <span className={cn("flex size-4.5 shrink-0 items-center justify-center", layer.hidden && "opacity-50")}>{layer.icon ?? <Square aria-hidden />}</span>
                 <span className="truncate">{layer.name}</span>
               </button>
             )}

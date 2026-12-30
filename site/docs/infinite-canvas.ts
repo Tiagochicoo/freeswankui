@@ -9,7 +9,7 @@ export default {
       component: "InfiniteCanvas",
       props: [
         { name: "label", type: "string", description: "The accessible name, shown when the component has a visible label." },
-        { name: "items", type: "Item[]", description: "The rows to show, in order." },
+        { name: "items", type: "Item[]", description: "What is on the canvas, from back to front." },
         { name: "renderItem", type: "(item: Item, selected: boolean) => React.ReactNode", description: "Required." },
         { name: "selected", type: "string", description: "The selected item." },
         { name: "onSelect", type: "(id: string | undefined) => void", description: "Called with the item the person picks." },
@@ -31,5 +31,12 @@ export default {
         { name: "children", type: "React.ReactNode", description: "Drawn over the items in canvas coordinates, such as cursors and comment pins." },
       ],
     },
+  ],
+  keyboard: [
+    { keys: "Tab", action: "Go to the next item" },
+    { keys: "Arrow keys", action: "Move the item. Hold Shift for bigger steps." },
+    { keys: "Delete", action: "Remove the item" },
+    { keys: "Shift while resizing", action: "Keep the shape" },
+    { keys: "Two fingers", action: "Pinch to zoom and drag to pan, whatever is under them" },
   ],
 } satisfies Doc

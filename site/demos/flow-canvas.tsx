@@ -18,9 +18,9 @@ export default function Demo() {
     <FlowCanvas
       interactive
       label="Ticket flow"
-      className="h-72 rounded-2xl ring-1 ring-border/70"
+      className="h-80 bg-muted/40 rounded-2xl ring-1 ring-border/70"
       width={650}
-      height={240}
+      height={236}
       nodes={nodes}
       edges={[
         { from: "in", to: "read", live: true },

@@ -36,9 +36,9 @@ export type CanvasDrag = {
 
 /** Pointer handlers for dragging inside a zoomed canvas. The canvas under the element does not pan. */
 export function useCanvasDrag({ onStart, onMove, onEnd, disabled, ownScale = 1 }: CanvasDrag) {
-  const start = React.useRef<{ x: number; y: number; scale: number; moved: boolean } | null>(null)
+  const start = React.useRef<{ id: number; x: number; y: number; scale: number; moved: boolean } | null>(null)
   const end = (event: React.PointerEvent<HTMLElement>) => {
-    if (!start.current) return
+    if (start.current?.id !== event.pointerId) return
     const { moved } = start.current
     start.current = null
     onEnd?.(moved, event)
@@ -46,15 +46,15 @@ export function useCanvasDrag({ onStart, onMove, onEnd, disabled, ownScale = 1 }
   return {
     onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
       const control = (event.target as Element).closest("input, textarea, select, button, a, [contenteditable=true], [data-no-drag]")
-      if (disabled || event.button !== 0 || (control && control !== event.currentTarget && event.currentTarget.contains(control))) return
+      if (disabled || start.current || event.button !== 0 || (control && control !== event.currentTarget && event.currentTarget.contains(control))) return
       event.stopPropagation()
       event.currentTarget.setPointerCapture(event.pointerId)
-      start.current = { x: event.clientX, y: event.clientY, scale: scaleOf(event.currentTarget) / ownScale, moved: false }
+      start.current = { id: event.pointerId, x: event.clientX, y: event.clientY, scale: scaleOf(event.currentTarget) / ownScale, moved: false }
       onStart?.(event)
     },
     onPointerMove: (event: React.PointerEvent<HTMLElement>) => {
       const from = start.current
-      if (!from) return
+      if (from?.id !== event.pointerId) return
       const [dx, dy] = [event.clientX - from.x, event.clientY - from.y]
       if (!from.moved && Math.hypot(dx, dy) < 4) return
       from.moved = true
@@ -118,6 +118,7 @@ export function CanvasObject({
     onMove: (dx, dy) => !locked && onMove?.(Math.round(from.current.x + dx), Math.round(from.current.y + dy)),
     onEnd: (moved) => moved && onMoveEnd?.(),
   })
+  const movable = Boolean(onMove) && !locked
   return (
     <div
       role="group"
@@ -149,9 +150,11 @@ export function CanvasObject({
         onMoveEnd?.()
       }}
       className={cn(
-        "absolute top-0 left-0 rounded-xl outline-none select-none focus-visible:ring-2 focus-visible:ring-blue-500",
-        onMove && !locked && "cursor-grab touch-none active:cursor-grabbing",
-        selected && "ring-2 ring-blue-500",
+        // The outline starts a little wide and springs onto the edge.
+        "absolute top-0 left-0 rounded-xl outline-2 outline-offset-6 outline-transparent transition-[outline-color,outline-offset,box-shadow] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] select-none focus-visible:outline-offset-1 focus-visible:outline-blue-500 motion-reduce:transition-none",
+        movable && "cursor-grab touch-none active:cursor-grabbing",
+        movable && !selected && "hover:outline-offset-0 hover:outline-blue-500/40",
+        selected && "outline-offset-0 outline-blue-500",
         className
       )}
       style={{ width, height, transform: `translate(${x}px, ${y}px)${tilt ? ` rotate(${tilt}deg)` : ""}`, ...style }}

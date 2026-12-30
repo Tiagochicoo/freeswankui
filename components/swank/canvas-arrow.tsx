@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { type Tone, tones } from "@/components/swank/badge"
+import { type Tone } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
 
 type End = { x: number; y: number; width?: number; height?: number }
@@ -19,6 +19,22 @@ export type CanvasArrowProps = {
   gap?: number
 }
 
+const paints: Record<Tone | "plain", { stroke: string; fill: string }> = {
+  plain: {
+    stroke: "[stroke:color-mix(in_oklab,var(--foreground)_52%,var(--background))]",
+    fill: "[fill:color-mix(in_oklab,var(--foreground)_52%,var(--background))]",
+  },
+  gray: {
+    stroke: "[stroke:color-mix(in_oklab,var(--foreground)_36%,var(--background))]",
+    fill: "[fill:color-mix(in_oklab,var(--foreground)_36%,var(--background))]",
+  },
+  blue: { stroke: "stroke-blue-500", fill: "fill-blue-500" },
+  green: { stroke: "stroke-emerald-500", fill: "fill-emerald-500" },
+  amber: { stroke: "stroke-amber-500", fill: "fill-amber-500" },
+  red: { stroke: "stroke-red-500", fill: "fill-red-500" },
+  violet: { stroke: "stroke-violet-500", fill: "fill-violet-500" },
+}
+
 type Side = { x: number; y: number; dx: number; dy: number }
 
 /** Leaves each box from the middle of the side that faces the other one. */
@@ -34,9 +50,10 @@ function sides(a: End, b: End, gap: number): [Side, Side] {
 }
 
 export function CanvasArrow({ from, to, shape = "curved", heads = "end", tone, dashed, label, gap = 6 }: CanvasArrowProps) {
+  const paint = paints[tone ?? "plain"]
   const [a, b] = sides(from, to, gap)
   const [midX, midY] = [(a.x + b.x) / 2, (a.y + b.y) / 2]
-  const pull = Math.max(20, Math.hypot(b.x - a.x, b.y - a.y) / 2.4)
+  const pull = Math.max(10, Math.abs(a.dx ? b.x - a.x : b.y - a.y) * 0.55)
   let path = `M${a.x} ${a.y}L${b.x} ${b.y}`
   if (shape === "curved") path = `M${a.x} ${a.y}C${a.x + a.dx * pull} ${a.y + a.dy * pull} ${b.x + b.dx * pull} ${b.y + b.dy * pull} ${b.x} ${b.y}`
   if (shape === "stepped") {
@@ -49,7 +66,15 @@ export function CanvasArrow({ from, to, shape = "curved", heads = "end", tone, d
   }
   const head = (end: Side, other: Side) => {
     const turn = shape === "straight" ? Math.atan2(end.y - other.y, end.x - other.x) : Math.atan2(-end.dy, -end.dx)
-    return <path d="M-8 -5L0 0L-8 5" transform={`translate(${end.x} ${end.y}) rotate(${(turn * 180) / Math.PI})`} />
+    return (
+      <path
+        d="M-8.5 -4.5L0 0L-8.5 4.5L-6.8 0Z"
+        strokeWidth="1.5"
+        strokeDasharray="none"
+        className={paint.fill}
+        transform={`translate(${end.x} ${end.y}) rotate(${(turn * 180) / Math.PI})`}
+      />
+    )
   }
   return (
     <div className="pointer-events-none absolute top-0 left-0">
@@ -61,15 +86,18 @@ export function CanvasArrow({ from, to, shape = "curved", heads = "end", tone, d
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className={cn("absolute overflow-visible", tone ? tones[tone].stroke : "stroke-foreground/45")}
+        className={cn("absolute overflow-visible", paint.stroke)}
       >
-        <path d={path} strokeDasharray={dashed ? "2 7" : undefined} />
+        {/* A gap in the color of the board, so lines that cross stay apart. */}
+        <path d={path} strokeWidth="7" className="stroke-background" />
+        <path d={path} strokeDasharray={dashed ? "1 6.5" : undefined} />
+        {heads !== "both" && <circle cx={a.x} cy={a.y} r="2.25" strokeWidth="0" className={paint.fill} />}
         {heads !== "none" && head(b, a)}
         {heads === "both" && head(a, b)}
       </svg>
       {label && (
         <span
-          className="absolute -translate-1/2 rounded-md bg-background px-1.5 text-xs leading-5 font-medium whitespace-nowrap text-muted-foreground"
+          className="absolute -translate-1/2 rounded-full bg-popover px-2 text-[11px] leading-5 font-medium whitespace-nowrap text-foreground/80 shadow-[0_1px_2px_rgb(0_0_0/0.08)] ring-1 ring-border"
           style={{ left: midX, top: midY }}
         >
           {label}

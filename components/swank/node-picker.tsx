@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { Search } from "lucide-react"
+import { CornerDownLeft, Search, SearchX } from "lucide-react"
 
 import { type Tone, tones } from "@/components/swank/badge"
 import { cn } from "@/lib/utils"
@@ -48,7 +48,7 @@ export function NodePicker({ label = "Add a step", groups, onPick, onClose, auto
     <div
       onPointerDown={(event) => event.stopPropagation()}
       className={cn(
-        "flex max-h-80 w-72 flex-col overflow-hidden rounded-2xl bg-popover text-[13px] text-popover-foreground shadow-lg ring-1 ring-border",
+        "flex max-h-88 w-72 flex-col overflow-hidden rounded-2xl bg-popover text-[13px] text-popover-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.08),0_12px_32px_-10px_rgb(0_0_0/0.3)] ring-1 ring-border",
         className
       )}
     >
@@ -79,7 +79,7 @@ export function NodePicker({ label = "Add a step", groups, onPick, onClose, auto
           className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
         />
       </label>
-      <div ref={list} id={id} role="listbox" aria-label={label} className="min-h-0 overflow-y-auto overscroll-contain p-1.5">
+      <div ref={list} id={id} role="listbox" aria-label={label} className="min-h-0 scroll-py-1.5 overflow-y-auto overscroll-contain p-1.5 pb-3 [mask-image:linear-gradient(to_bottom,#000_calc(100%-22px),transparent)]">
         {shown.map((group) => (
           <div key={group.label} role="group" aria-label={group.label}>
             <p aria-hidden className="px-2 pt-2 pb-1 text-xs text-muted-foreground">
@@ -93,22 +93,28 @@ export function NodePicker({ label = "Add a step", groups, onPick, onClose, auto
                 aria-selected={item === flat[at]}
                 onPointerMove={() => setAt(flat.indexOf(item))}
                 onClick={() => onPick(item)}
-                className={cn("flex cursor-pointer items-center gap-2.5 rounded-xl p-1.5", item === flat[at] && "bg-muted")}
+                className={cn("flex cursor-pointer items-center gap-2.5 rounded-xl p-1.5 active:bg-foreground/8", item === flat[at] && "bg-muted")}
               >
                 <span
-                  className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] [&_svg]:size-4", tones[item.tone ?? "gray"].soft)}
+                  className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.35)] dark:shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent)] [&_svg]:size-4", tones[item.tone ?? "gray"].soft)}
                 >
                   {item.icon}
                 </span>
-                <span className="min-w-0">
+                <span className="min-w-0 flex-1">
                   <span className="block truncate leading-4.5 font-medium">{item.title}</span>
                   {item.detail && <span className="block truncate text-xs text-muted-foreground">{item.detail}</span>}
                 </span>
+                {item === flat[at] && <CornerDownLeft aria-hidden className="mr-1.5 size-3.5 shrink-0 text-muted-foreground pointer-coarse:hidden" />}
               </div>
             ))}
           </div>
         ))}
-        {!flat.length && <p className="px-2 py-6 text-center text-muted-foreground">Nothing matches "{query}"</p>}
+        {!flat.length && (
+          <p className="flex flex-col items-center gap-2 px-4 py-8 text-center text-balance wrap-anywhere text-muted-foreground">
+            <SearchX aria-hidden className="size-5" />
+            Nothing matches "{query}"
+          </p>
+        )}
       </div>
     </div>
   )

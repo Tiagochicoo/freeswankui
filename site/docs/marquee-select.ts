@@ -9,8 +9,8 @@ export default {
       component: "MarqueeSelect",
       props: [
         { name: "label", type: "string", default: '"Canvas"', description: "The accessible name, shown when the component has a visible label." },
-        { name: "items", type: "(CanvasRect & { id: string })[]", description: "The rows to show, in order." },
-        { name: "selected", type: "string[]", description: "The selected item." },
+        { name: "items", type: "(CanvasRect & { id: string })[]", description: "The boxes that can be selected." },
+        { name: "selected", type: "string[]", description: "The ids of what is selected." },
         { name: "onSelectedChange", type: "(ids: string[]) => void", description: "Required." },
         {
           name: "mode",

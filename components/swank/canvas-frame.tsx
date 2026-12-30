@@ -63,7 +63,7 @@ export function CanvasFrame({
     if (draft?.trim()) onNameChange?.(draft.trim())
     setDraft(undefined)
   }
-  const label = "h-6 max-w-full rounded-md px-1.5 text-xs font-medium"
+  const label = "h-6 max-w-full rounded-md px-1.5 text-xs font-medium tracking-[-0.005em] pointer-coarse:h-9"
   return (
     <section
       aria-label={name}
@@ -92,6 +92,7 @@ export function CanvasFrame({
               onMove && "cursor-grab touch-none active:cursor-grabbing",
               selected && "text-blue-700 dark:text-blue-400"
             )}
+            title={onNameChange && "Double-click to rename"}
           >
             {name}
           </button>
@@ -112,7 +113,7 @@ export function CanvasFrame({
           />
         )}
       </div>
-      <div className={cn("size-full rounded-2xl ring-1 ring-inset", fills[tone], selected && "ring-2 ring-blue-500", className)}>
+      <div className={cn("size-full rounded-2xl shadow-[inset_0_1px_0_rgb(255_255_255/0.5)] ring-1 ring-inset outline-2 outline-offset-6 outline-transparent transition-[outline-color,outline-offset] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none dark:shadow-none", fills[tone], selected && "outline-offset-0 outline-blue-500", className)}>
         <div className="pointer-events-auto absolute top-0 left-0">{children}</div>
       </div>
     </section>

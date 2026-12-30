@@ -17,7 +17,7 @@ export default {
         { name: "onResolve", type: "() => void", description: "Adds a button that marks the thread as done." },
         { name: "onMove", type: "(x: number, y: number) => void", description: "" },
         { name: "resolved", type: "boolean", description: "" },
-        { name: "side", type: '"left" | "right"', default: '"right"', description: "Which way the thread opens." },
+        { name: "side", type: '"left" | "right"', default: '"right"', description: "Which way the thread opens. It moves over when the board would cut it off." },
         { name: "zoom", type: "number", default: "1", description: "The zoom of the canvas around it. Keeps the pin at one size." },
       ],
     },

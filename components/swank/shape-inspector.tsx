@@ -9,8 +9,10 @@ import {
   AlignStartHorizontal,
   AlignStartVertical,
   Blend,
+  Link2,
   RotateCw,
   SquareRoundCorner,
+  Unlink2,
 } from "lucide-react"
 
 import { type CanvasRect } from "@/components/swank/canvas-object"
@@ -70,22 +72,71 @@ export function alignRect(rect: CanvasRect, inside: CanvasRect, to: AlignTo): { 
 
 function Group({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <fieldset className="space-y-2 px-3 py-3">
-      <legend className="float-left mb-2 w-full text-xs text-muted-foreground">{label}</legend>
+    <fieldset className="px-3 pt-2.5 pb-3">
+      <legend className="float-left mb-2 w-full text-xs font-medium text-muted-foreground">{label}</legend>
       <div className="clear-both grid grid-cols-2 gap-2">{children}</div>
     </fieldset>
   )
 }
 
+/** The color as text. A half-typed value stays put until it is a whole color. */
+function FillField({ fill, onFill }: { fill: string; onFill: (fill: string) => void }) {
+  const [draft, setDraft] = React.useState<string>()
+  return (
+    <div className="col-span-2 flex h-8 items-center gap-1 rounded-lg bg-muted pl-1.5 text-xs ring-1 ring-transparent transition-shadow ring-inset focus-within:ring-2 focus-within:ring-ring hover:not-focus-within:ring-foreground/10 pointer-coarse:h-10">
+      <label className="relative size-5 shrink-0 cursor-pointer">
+        <span
+          aria-hidden
+          className="absolute inset-0 rounded-md shadow-[inset_0_0_0_1px_rgb(0_0_0/0.14),inset_0_1px_1px_rgb(255_255_255/0.3)] dark:shadow-[inset_0_0_0_1px_rgb(255_255_255/0.18)]"
+          style={{ background: fill }}
+        />
+        <input
+          type="color"
+          aria-label="Fill color"
+          value={fill}
+          onChange={(event) => onFill(event.target.value)}
+          className="absolute -inset-1.5 size-8 cursor-pointer opacity-0"
+        />
+      </label>
+      <input
+        aria-label="Fill color as hex"
+        spellCheck={false}
+        maxLength={7}
+        value={draft ?? fill.replace("#", "").toUpperCase()}
+        onFocus={(event) => event.target.select()}
+        onChange={(event) => {
+          setDraft(event.target.value)
+          const hex = event.target.value.replace("#", "")
+          if (/^[\da-f]{6}$/i.test(hex)) onFill(`#${hex.toLowerCase()}`)
+        }}
+        onBlur={() => setDraft(undefined)}
+        onKeyDown={(event) => event.stopPropagation()}
+        className="h-full w-0 min-w-0 flex-1 bg-transparent px-1 font-medium uppercase tabular-nums outline-none"
+      />
+      <span className="pr-2.5 text-muted-foreground">Fill</span>
+    </div>
+  )
+}
+
 export function ShapeInspector({ title = "Shape", shape, onShapeChange, onAlign, children, className }: ShapeInspectorProps) {
   const set = (key: keyof InspectedShape) => (value: number | string) => onShapeChange({ [key]: value })
+  const [linked, setLinked] = React.useState(false)
+  const ratio = shape.width / shape.height || 1
+  const resize = (side: "width" | "height") => (value: number) =>
+    onShapeChange(
+      !linked
+        ? { [side]: value }
+        : side === "width"
+          ? { width: value, height: Math.max(1, Math.round(value / ratio)) }
+          : { height: value, width: Math.max(1, Math.round(value * ratio)) }
+    )
   const looks = shape.radius !== undefined || shape.opacity !== undefined || shape.fill !== undefined
   return (
     <section
       aria-label="Properties"
-      className={cn("w-60 divide-y divide-border/70 rounded-2xl bg-card text-[13px] text-card-foreground shadow-xs ring-1 ring-border/70", className)}
+      className={cn("w-60 divide-y divide-border/70 rounded-2xl bg-card text-[13px] text-card-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_1px_2px_rgb(0_0_0/0.05),0_12px_28px_-14px_rgb(0_0_0/0.2)] ring-1 ring-border", className)}
     >
-      <h3 className="truncate px-3 py-2.5 font-medium">{title}</h3>
+      <h3 className="truncate flex items-center gap-2 px-3 py-2.5 font-medium [&_svg]:size-3.5 [&_svg]:shrink-0 [&_svg]:text-muted-foreground">{title}</h3>
       {onAlign && (
         <div role="group" aria-label="Align" className="flex justify-between px-2 py-1.5">
           {aligns.map((align) => (
@@ -98,11 +149,23 @@ export function ShapeInspector({ title = "Shape", shape, onShapeChange, onAlign,
       <Group label="Position and size">
         <ScrubField label="X position" mark="X" value={Math.round(shape.x)} onValueChange={set("x")} />
         <ScrubField label="Y position" mark="Y" value={Math.round(shape.y)} onValueChange={set("y")} />
-        <ScrubField label="Width" mark="W" value={Math.round(shape.width)} onValueChange={set("width")} min={1} />
-        <ScrubField label="Height" mark="H" value={Math.round(shape.height)} onValueChange={set("height")} min={1} />
+        <ScrubField label="Width" mark="W" value={Math.round(shape.width)} onValueChange={resize("width")} min={1} />
+        <ScrubField label="Height" mark="H" value={Math.round(shape.height)} onValueChange={resize("height")} min={1} />
         {shape.angle !== undefined && (
           <ScrubField label="Angle" mark={<RotateCw />} value={shape.angle} onValueChange={set("angle")} min={-180} max={180} unit="°" />
         )}
+        <button
+          type="button"
+          aria-pressed={linked}
+          onClick={() => setLinked(!linked)}
+          className={cn(
+            "flex h-8 items-center gap-2 rounded-lg px-2.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring pointer-coarse:h-10 [&_svg]:size-3.5",
+            linked && "bg-blue-500/12 text-blue-700 hover:bg-blue-500/16 hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-300"
+          )}
+        >
+          {linked ? <Link2 aria-hidden /> : <Unlink2 aria-hidden />}
+          Keep ratio
+        </button>
       </Group>
       {looks && (
         <Group label="Look">
@@ -113,18 +176,7 @@ export function ShapeInspector({ title = "Shape", shape, onShapeChange, onAlign,
             <ScrubField label="Opacity" mark={<Blend />} value={shape.opacity} onValueChange={set("opacity")} min={0} max={100} unit="%" />
           )}
           {shape.fill !== undefined && (
-            <label className="relative col-span-2 flex h-7.5 items-center gap-2 rounded-lg bg-muted px-1.5 text-xs ring-ring focus-within:ring-2">
-              <span aria-hidden className="size-4.5 rounded-md ring-1 ring-foreground/15 ring-inset" style={{ background: shape.fill }} />
-              <span className="uppercase tabular-nums">{shape.fill.replace("#", "")}</span>
-              <span className="ml-auto pr-1 text-muted-foreground">Fill</span>
-              <input
-                type="color"
-                aria-label="Fill color"
-                value={shape.fill}
-                onChange={(event) => onShapeChange({ fill: event.target.value })}
-                className="absolute inset-0 size-full cursor-pointer opacity-0"
-              />
-            </label>
+            <FillField fill={shape.fill} onFill={(fill) => onShapeChange({ fill })} />
           )}
         </Group>
       )}

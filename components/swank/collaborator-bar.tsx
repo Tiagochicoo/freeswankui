@@ -44,7 +44,7 @@ export function CollaboratorBar({ people, following, onFollow, max = 4, children
   return (
     <div
       className={cn(
-        "flex w-fit items-center gap-1 rounded-2xl bg-popover p-1 text-[13px] text-popover-foreground shadow-lg ring-1 ring-border",
+        "flex w-fit items-center gap-1 rounded-2xl bg-popover p-1 text-[13px] text-popover-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.08),0_12px_32px_-10px_rgb(0_0_0/0.3)] ring-1 ring-border",
         className
       )}
     >
@@ -66,7 +66,7 @@ export function CollaboratorBar({ people, following, onFollow, max = 4, children
         <button
           type="button"
           onClick={() => onFollow?.(undefined)}
-          className="flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-white outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="flex h-7 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.22),0_1px_2px_rgb(0_0_0/0.2)] transition-[scale,opacity] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] outline-none active:scale-96 motion-reduce:transition-none starting:scale-90 starting:opacity-0 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           style={{ background: leader.color }}
         >
           Following {leader.name.split(" ")[0]}

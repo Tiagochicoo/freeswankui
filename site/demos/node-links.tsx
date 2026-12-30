@@ -7,15 +7,19 @@ import { CanvasObject } from "@/components/swank/canvas-object"
 import { NodeCard } from "@/components/swank/node-card"
 import { type LinkedNode, type NodeLink, NodeLinks } from "@/components/swank/node-links"
 
+import { Scene } from "../canvas-art"
+
+type Step = LinkedNode & { icon: React.ReactNode; tone: Tone; detail: string }
 const start = [
-  { id: "mail", x: 22, y: 104, width: 168, height: 56, label: "New email", inputs: [], icon: <Mail />, tone: "blue" },
+  { id: "mail", x: 24, y: 132, width: 176, height: 60, label: "New email", detail: "Support inbox", inputs: [], icon: <Mail />, tone: "blue" },
   {
     id: "sort",
     x: 256,
-    y: 92,
-    width: 168,
-    height: 80,
+    y: 112,
+    width: 176,
+    height: 100,
     label: "Sort it",
+    detail: "Six topics",
     outputs: [
       { id: "yes", label: "Sure", tone: "green" },
       { id: "no", label: "Not sure", tone: "amber" },
@@ -23,19 +27,22 @@ const start = [
     icon: <Sparkles />,
     tone: "violet",
   },
-  { id: "reply", x: 494, y: 40, width: 156, height: 56, label: "Send a reply", outputs: [], icon: <Send />, tone: "green" },
-  { id: "ask", x: 494, y: 176, width: 156, height: 56, label: "Ask a person", outputs: [], icon: <UserRound />, tone: "amber" },
-] satisfies (LinkedNode & { icon: React.ReactNode; tone: Tone })[]
+  { id: "reply", x: 488, y: 60, width: 160, height: 60, label: "Send a reply", detail: "Drafted for you", outputs: [], icon: <Send />, tone: "green" },
+  { id: "ask", x: 488, y: 216, width: 160, height: 60, label: "Ask a person", detail: "Usually Carla", outputs: [], icon: <UserRound />, tone: "amber" },
+] satisfies Step[]
 export default function Demo() {
-  const [nodes, setNodes] = React.useState<(LinkedNode & { icon: React.ReactNode; tone: Tone })[]>(start)
+  const [nodes, setNodes] = React.useState<Step[]>(start)
   const [links, setLinks] = React.useState<NodeLink[]>([
     { id: "1", from: "mail", to: "sort", live: true },
     { id: "2", from: "sort", fromPort: "yes", to: "reply", tone: "green" },
   ])
   return (
-    <div className="relative mx-auto h-72 w-full max-w-2xl overflow-hidden rounded-2xl bg-background ring-1 ring-border/70">
+    <Scene height={330}>
+      {(zoom) => (
+        <>
       <CanvasGrid />
       <NodeLinks
+        zoom={zoom}
         nodes={nodes}
         links={links}
         onConnect={(ends) => setLinks((old) => [...old, { ...ends, id: crypto.randomUUID() }])}
@@ -52,10 +59,12 @@ export default function Demo() {
             onMove={(x, y) => setNodes((old) => old.map((one) => (one.id === node.id ? { ...one, x, y } : one)))}
             className="rounded-2xl"
           >
-            <NodeCard className="h-full justify-center" title={node.label} icon={node.icon} tone={node.tone} />
+            <NodeCard className="h-full justify-center" title={node.label} subtitle={node.detail} icon={node.icon} tone={node.tone} />
           </CanvasObject>
         ))}
       </NodeLinks>
-    </div>
+        </>
+      )}
+    </Scene>
   )
 }

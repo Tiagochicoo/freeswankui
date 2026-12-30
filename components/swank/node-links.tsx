@@ -51,6 +51,15 @@ export type NodeLinksProps = {
   children?: React.ReactNode
 }
 
+const toneFill: Record<Tone, string> = {
+  gray: "fill-foreground/45",
+  blue: "fill-blue-500",
+  green: "fill-emerald-500",
+  amber: "fill-amber-500",
+  red: "fill-red-500",
+  violet: "fill-violet-500",
+}
+
 type Port = NodePort & { key: string; node: string; nodeLabel: string; side: "in" | "out"; x: number; y: number }
 
 function portsOf(node: LinkedNode, down: boolean): Port[] {
@@ -110,6 +119,7 @@ function PortButton({
 }) {
   const moving = React.useRef(false)
   const size = Math.min(2, Math.max(1, 0.8 / zoom))
+  const tint = port.tone && port.tone !== "gray" ? tones[port.tone].stroke : "stroke-foreground/45"
   const drag = useCanvasDrag({
     ownScale: size,
     onMove: (dx, dy) => {
@@ -136,23 +146,42 @@ function PortButton({
         event.stopPropagation()
         onCancel()
       }}
-      className="group pointer-events-auto absolute flex size-7 cursor-crosshair touch-none items-center justify-center outline-none"
+      className="group pointer-events-auto absolute flex size-8 cursor-crosshair pointer-coarse:size-11 touch-none items-center justify-center outline-none"
       style={{ transform: `translate(${port.x}px, ${port.y}px) scale(${size}) translate(-50%, -50%)`, transformOrigin: "0 0" }}
     >
-      <span
+      {/* An open port is a ring. A joined one has a solid middle, like a plug in a socket. */}
+      <svg
+        aria-hidden
+        viewBox="0 0 14 14"
         className={cn(
-          "size-2.5 rounded-full bg-background ring-[1.5px] ring-foreground/35 transition-[scale,background-color,box-shadow] duration-150 group-hover:scale-140 group-hover:bg-blue-500 group-hover:ring-blue-500 group-focus-visible:scale-140 group-focus-visible:ring-3 group-focus-visible:ring-blue-500 motion-reduce:transition-none",
-          linked && (port.tone ? tones[port.tone].solid : "bg-neutral-400 dark:bg-neutral-500"),
-          linked && "ring-background",
-          picking && "scale-140 bg-blue-500/25 ring-blue-500",
-          active && "scale-140 bg-blue-500 ring-blue-500"
+          "size-3.5 overflow-visible drop-shadow-[0_1px_1px_rgb(0_0_0/0.15)] transition-[scale] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] group-hover:scale-130 group-focus-visible:scale-130 motion-reduce:transition-none",
+          (picking || active) && "scale-130"
         )}
-      />
+      >
+        {(picking || active) && <circle cx="7" cy="7" r="9.5" className={cn("fill-blue-500/18", picking && "animate-pulse motion-reduce:animate-none")} />}
+        <circle
+          cx="7"
+          cy="7"
+          r="5"
+          strokeWidth="1.5"
+          className={cn(
+            "fill-card transition-[stroke] group-hover:stroke-blue-500 group-focus-visible:stroke-blue-500 group-focus-visible:stroke-[2.5]",
+            picking || active ? "stroke-blue-500" : tint
+          )}
+        />
+        <circle
+          cx="7"
+          cy="7"
+          r={linked || active ? 2.5 : 0}
+          strokeWidth="0"
+          className={cn("transition-[r] duration-200 group-hover:fill-blue-500", active ? "fill-blue-500" : port.tone ? toneFill[port.tone] : "fill-foreground/55")}
+        />
+      </svg>
       {port.label && (
         <span
           className={cn(
             "pointer-events-none absolute text-[11px] leading-4 whitespace-nowrap text-muted-foreground",
-            down ? (port.side === "out" ? "bottom-5.5" : "top-5.5") : port.side === "out" ? "right-5.5" : "left-5.5"
+            down ? (port.side === "out" ? "bottom-6" : "top-6") : port.side === "out" ? "right-6" : "left-6"
           )}
         >
           {port.label}
@@ -166,6 +195,13 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
   const down = direction === "down"
   const [hot, setHot] = React.useState<string>()
   const [draft, setDraft] = React.useState<{ from: Port; x: number; y: number; to?: Port; picking?: boolean } | null>(null)
+  // After a tap, the buttons stay until the next tap somewhere else.
+  React.useEffect(() => {
+    if (!hot) return
+    const away = (event: PointerEvent) => !(event.target as Element).closest?.("[data-link]") && setHot(undefined)
+    addEventListener("pointerdown", away, true)
+    return () => removeEventListener("pointerdown", away, true)
+  }, [hot])
   const ports = nodes.flatMap((node) => portsOf(node, down))
   const find = new Map(ports.map((port) => [port.key, port]))
   const lines = links.flatMap((link) => {
@@ -207,6 +243,8 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
       <svg aria-hidden width="1" height="1" fill="none" className="pointer-events-none absolute top-0 left-0 overflow-visible">
         {lines.map((line) => (
           <g key={line.id}>
+            {/* A gap in the color of the board, so lines that cross stay apart. */}
+            <path d={line.path} strokeWidth="6" className="stroke-background" />
             <path
               d={line.path}
               strokeWidth={hot === line.id ? 2.5 : 1.75}
@@ -214,21 +252,36 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
               strokeDasharray={line.dashed ? "2 6" : undefined}
               className={cn(
                 "transition-[stroke]",
-                hot === line.id ? "stroke-blue-500" : line.tone ? tones[line.tone].stroke : "stroke-foreground/25"
+                hot === line.id
+                  ? "stroke-blue-500"
+                  : line.tone && line.tone !== "gray"
+                    ? tones[line.tone].stroke
+                    : "[stroke:color-mix(in_oklab,var(--foreground)_32%,var(--background))]"
               )}
             />
             {line.live && (
-              <circle r="3.5" className="fill-blue-500 motion-reduce:hidden">
-                <animateMotion dur="1.800s" repeatCount="indefinite" path={line.path} />
-              </circle>
+              <g className="motion-reduce:hidden">
+                <path d={line.path} pathLength="100" strokeWidth="2.5" strokeLinecap="round" strokeDasharray="14 186" className="stroke-blue-500/60">
+                  <animate attributeName="stroke-dashoffset" from="14" to="-86" dur="1.8s" repeatCount="indefinite" />
+                </path>
+                <circle r="7" className="fill-blue-500/20">
+                  <animateMotion dur="1.8s" repeatCount="indefinite" path={line.path} />
+                </circle>
+                <circle r="3" className="fill-blue-500">
+                  <animateMotion dur="1.8s" repeatCount="indefinite" path={line.path} />
+                </circle>
+              </g>
             )}
             {(onRemove || onInsert) && (
               <path
                 d={line.path}
                 strokeWidth={20 / Math.min(1, zoom)}
+                data-link=""
                 className="pointer-events-auto stroke-transparent"
                 onPointerEnter={() => setHot(line.id)}
-                onPointerLeave={() => setHot(undefined)}
+                onPointerLeave={(event) => event.pointerType !== "touch" && setHot(undefined)}
+                // A finger has no hover, so a tap shows the buttons and keeps them.
+                onPointerDown={(event) => event.pointerType === "touch" && event.stopPropagation()}
               />
             )}
           </g>
@@ -248,12 +301,13 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
         {lines.map((line) => {
           const [x, y] = [(line.a.x + line.b.x) / 2, (line.a.y + line.b.y) / 2]
           const button =
-            "flex size-6 items-center justify-center text-muted-foreground outline-none first:rounded-l-full last:rounded-r-full hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground [&_svg]:size-3.5"
+            "flex size-7 items-center justify-center text-muted-foreground outline-none pointer-coarse:size-9 first:rounded-l-full last:rounded-r-full hover:bg-muted hover:text-foreground focus-visible:bg-muted focus-visible:text-foreground [&_svg]:size-3.5"
           return (
             <div
               key={line.id}
+              data-link=""
               onPointerEnter={() => setHot(line.id)}
-              onPointerLeave={() => setHot(undefined)}
+              onPointerLeave={(event) => event.pointerType !== "touch" && setHot(undefined)}
               onFocus={() => setHot(line.id)}
               onBlur={() => setHot(undefined)}
               onKeyDown={(event) => {
@@ -268,7 +322,7 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
               {line.label && (
                 <span
                   className={cn(
-                    "rounded-full bg-background px-2 text-[11px] leading-5 font-medium whitespace-nowrap ring-1 ring-border",
+                    "rounded-full bg-popover px-2 text-[11px] leading-5 font-medium whitespace-nowrap shadow-[0_1px_2px_rgb(0_0_0/0.08)] ring-1 ring-border",
                     line.tone ? tones[line.tone].text : "text-muted-foreground"
                   )}
                 >
@@ -278,9 +332,9 @@ export function NodeLinks({ nodes, links, onConnect, onRemove, onInsert, onDrop,
               {(onInsert || onRemove) && (
                 <span
                   className={cn(
-                    "flex rounded-full bg-popover opacity-0 shadow-sm ring-1 ring-border transition-opacity duration-150 focus-within:opacity-100 motion-reduce:transition-none",
+                    "flex scale-80 rounded-full bg-popover opacity-0 shadow-[0_1px_2px_rgb(0_0_0/0.1),0_6px_14px_-5px_rgb(0_0_0/0.3)] ring-1 ring-border transition-[opacity,scale] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] focus-within:scale-100 focus-within:opacity-100 motion-reduce:transition-none",
                     line.label && "absolute left-full ml-1",
-                    hot === line.id && !draft && "pointer-events-auto opacity-100"
+                    hot === line.id && !draft && "pointer-events-auto scale-100 opacity-100"
                   )}
                 >
                   {onInsert && (

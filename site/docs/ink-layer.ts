@@ -6,7 +6,7 @@ export default {
 <InkPath strokes={strokes} onStrokesChange={onStrokesChange} />`,
   api: [
     {
-      component: "InkPath",
+      component: "InkLayer",
       props: [
         { name: "strokes", type: "InkStroke[]", description: "Required." },
         { name: "onStrokesChange", type: "(strokes: InkStroke[]) => void", description: "Required." },

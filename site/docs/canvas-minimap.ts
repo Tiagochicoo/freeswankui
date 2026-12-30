@@ -11,8 +11,8 @@ export default {
         { name: "label", type: "string", default: '"Map"', description: "The accessible name, shown when the component has a visible label." },
         {
           name: "items",
-          type: "(CanvasRect & { id: string; color?: string })[]",
-          description: "Everything on the canvas. `color` is any CSS color.",
+          type: "(CanvasRect & { id: string; color?: string; image?: string })[]",
+          description: "Everything on the canvas. `color` is any CSS color, and `image` shows a small picture.",
         },
         { name: "view", type: "CanvasView", description: "Required." },
         { name: "screen", type: "{ width: number; height: number }", description: "The size of the canvas on screen." },
@@ -25,5 +25,6 @@ export default {
   keyboard: [
     { keys: "Arrow keys", action: "Move the view" },
     { keys: "Shift + Arrow keys", action: "Move the view further" },
+    { keys: "+ or -", action: "Zoom in or out" },
   ],
 } satisfies Doc

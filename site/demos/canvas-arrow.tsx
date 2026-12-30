@@ -2,33 +2,39 @@ import * as React from "react"
 
 import { CanvasArrow } from "@/components/swank/canvas-arrow"
 import { CanvasGrid } from "@/components/swank/canvas-grid"
+import { CanvasObject } from "@/components/swank/canvas-object"
 import { CanvasShape } from "@/components/swank/canvas-shape"
 
+import { AppScreen, Scene } from "../canvas-art"
+
 const start = {
-  a: { x: 40, y: 40, width: 120, height: 72, text: "Draft" },
-  b: { x: 276, y: 120, width: 124, height: 84, text: "Good?" },
-  c: { x: 500, y: 40, width: 120, height: 72, text: "Publish" },
-  d: { x: 500, y: 184, width: 120, height: 72, text: "Fix it" },
+  browse: { x: 20, y: 36, width: 124, height: 248 },
+  hut: { x: 228, y: 36, width: 124, height: 248 },
+  free: { x: 396, y: 92, width: 104, height: 100 },
+  booked: { x: 542, y: 28, width: 110, height: 220 },
+  dates: { x: 392, y: 262, width: 112, height: 56 },
 }
 type Id = keyof typeof start
+const screens: Id[] = ["browse", "hut", "booked"]
 export default function Demo() {
   const [items, setItems] = React.useState(start)
-  const look = { a: ["rectangle", "blue"], b: ["diamond", "amber"], c: ["pill", "green"], d: ["rectangle", "red"] } as const
+  const move = (id: Id) => (x: number, y: number) => setItems((old) => ({ ...old, [id]: { ...old[id], x, y } }))
   return (
-    <div className="relative mx-auto h-72 w-full max-w-2xl overflow-hidden rounded-2xl bg-background ring-1 ring-border/70">
+    <Scene height={346}>
       <CanvasGrid />
-      <CanvasArrow from={items.a} to={items.b} />
-      <CanvasArrow from={items.b} to={items.c} shape="stepped" tone="green" label="Yes" />
-      <CanvasArrow from={items.b} to={items.d} shape="stepped" tone="red" dashed label="No" />
-      {(Object.keys(items) as Id[]).map((id) => (
-        <CanvasShape
-          key={id}
-          {...items[id]}
-          kind={look[id][0]}
-          tone={look[id][1]}
-          onMove={(x, y) => setItems((old) => ({ ...old, [id]: { ...old[id], x, y } }))}
-        />
+      <CanvasArrow from={items.browse} to={items.hut} label="Tap" />
+      <CanvasArrow from={items.hut} to={items.free} />
+      <CanvasArrow from={items.free} to={items.booked} tone="green" />
+      <CanvasArrow from={items.free} to={items.dates} shape="stepped" tone="red" dashed label="No" />
+      {screens.map((id) => (
+        <CanvasObject key={id} {...items[id]} label={`${id} screen`} onMove={move(id)} className="rounded-2xl">
+          <div className="size-full overflow-hidden rounded-2xl shadow-lg ring-1 ring-black/10 dark:ring-white/15">
+            <AppScreen step={id as "hut"} />
+          </div>
+        </CanvasObject>
       ))}
-    </div>
+      <CanvasShape {...items.free} kind="diamond" tone="amber" text="Free?" onMove={move("free")} />
+      <CanvasShape {...items.dates} kind="rectangle" tone="red" text="Pick other dates" onMove={move("dates")} />
+    </Scene>
   )
 }

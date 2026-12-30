@@ -4,7 +4,7 @@ import { NodeCard } from "@/components/swank/node-card"
 
 export default function Demo() {
   return (
-    <div className="grid w-full max-w-lg gap-3 sm:grid-cols-2">
+    <div className="grid w-full max-w-lg items-start gap-3 sm:grid-cols-2">
       <NodeCard
         selected
         status="running"
@@ -15,6 +15,7 @@ export default function Demo() {
         rows={[
           { label: "Reads", value: "Subject, body" },
           { label: "Answers with", value: "One of 6 topics" },
+          { label: "If unsure", value: "Asks a person" },
         ]}
         footer={{ label: "Running for", value: "2.4 s" }}
       />

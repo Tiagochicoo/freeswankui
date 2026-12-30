@@ -30,13 +30,14 @@ export default function Demo() {
   return (
     <NodeEditor
       label="Garden visits"
+      className="h-[440px]"
       kinds={kinds}
       defaultSteps={[
-        step("1", "form", 0, 112),
-        step("2", "ai", 290, 112),
-        step("3", "split", 580, 100),
-        step("4", "book", 890, 24),
-        step("5", "mail", 890, 200),
+        step("1", "form", 0, 60),
+        step("2", "ai", 252, 150),
+        step("3", "split", 504, 48),
+        step("4", "book", 764, 0),
+        step("5", "mail", 764, 142),
       ]}
       defaultLinks={[
         { id: "a", from: "1", to: "2" },

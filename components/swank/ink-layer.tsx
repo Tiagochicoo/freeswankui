@@ -43,21 +43,26 @@ export function inkOutline(points: InkStroke["points"], size: number) {
     left.push(`${(x + nx).toFixed(1)} ${(y + ny).toFixed(1)}`)
     right.unshift(`${(x - nx).toFixed(1)} ${(y - ny).toFixed(1)}`)
   })
-  return `M${[...left, ...right].join("L")}Z`
+  // Curves through the middle of every pair of points, so fast strokes have no corners.
+  const ring = [...left, ...right].map((point) => point.split(" ").map(Number))
+  const mid = (i: number) => {
+    const [p, q] = [ring[i % ring.length], ring[(i + 1) % ring.length]]
+    return `${((p[0] + q[0]) / 2).toFixed(1)} ${((p[1] + q[1]) / 2).toFixed(1)}`
+  }
+  return `M${mid(0)}${ring.map((_, i) => `Q${ring[(i + 1) % ring.length].join(" ")} ${mid(i + 1)}`).join("")}Z`
 }
 
 export function InkPath({ stroke, className }: { stroke: InkStroke; className?: string }) {
   if (stroke.kind === "highlighter")
     return (
       <path
-        d={`M${stroke.points.map(([x, y]) => `${x} ${y}`).join("L")}`}
+        d={`M${stroke.points.map(([x, y]) => `${x} ${y}`).join("L")}${stroke.points.length < 2 ? "h0.1" : ""}`}
         fill="none"
         stroke={stroke.color}
         strokeWidth={stroke.size * 4}
-        strokeLinecap="round"
+        strokeLinecap="square"
         strokeLinejoin="round"
-        opacity={0.35}
-        className={className}
+        className={cn("opacity-45 mix-blend-multiply dark:opacity-35 dark:mix-blend-normal", className)}
       />
     )
   return (
@@ -114,12 +119,20 @@ export function InkLayer({ strokes, onStrokesChange, tool, color = "#3b82f6", si
     setDraft(null)
     if (done?.points.length) onStrokesChange([...latest.current, done])
   }
+  const drop = () => {
+    pen.current = null
+    setDraft(null)
+  }
+  // The pointer shows the size and color of the tip.
+  const tip = Math.max(5, Math.min(60, tool === "highlighter" ? size * 4 : tool === "eraser" ? 18 : size))
+  const half = Math.ceil(tip / 2) + 2
+  const dot = `<svg xmlns='http://www.w3.org/2000/svg' width='${half * 2}' height='${half * 2}'><circle cx='${half}' cy='${half}' r='${tip / 2}' fill='${tool === "eraser" ? "white" : color}' fill-opacity='${tool === "pen" ? 1 : 0.5}' stroke='${tool === "eraser" ? "black" : "white"}' stroke-opacity='.7'/></svg>`
   return (
     <div
       role="img"
       aria-label={`Drawing with ${strokes.length} ${strokes.length === 1 ? "line" : "lines"}`}
       onPointerDown={(event) => {
-        if (!tool || event.button !== 0) return
+        if (!tool || pen.current || event.button !== 0) return
         event.stopPropagation()
         event.currentTarget.setPointerCapture(event.pointerId)
         pen.current = {
@@ -130,9 +143,9 @@ export function InkLayer({ strokes, onStrokesChange, tool, color = "#3b82f6", si
       }}
       onPointerMove={(event) => pen.current && add(event)}
       onPointerUp={finish}
-      onPointerCancel={finish}
+      onPointerCancel={drop}
       className={cn("absolute touch-none", tool ? "cursor-crosshair" : "pointer-events-none", className)}
-      style={{ inset: -reach }}
+      style={{ inset: -reach, cursor: tool && `url("data:image/svg+xml,${encodeURIComponent(dot)}") ${half} ${half}, crosshair` }}
     >
       <svg aria-hidden className="pointer-events-none absolute overflow-visible" width="1" height="1" style={{ left: reach, top: reach }}>
         {strokes.map((stroke) => (

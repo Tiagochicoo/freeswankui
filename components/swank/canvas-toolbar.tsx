@@ -37,8 +37,8 @@ function ToolButton({ tool, active, onPick, ...props }: { tool: CanvasTool; acti
         aria-label={tool.label}
         onClick={onPick}
         className={cn(
-          "flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,scale] duration-150 outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-95 motion-reduce:transition-none [&_svg]:size-4",
-          active && "bg-primary text-primary-foreground hover:bg-primary hover:text-primary-foreground"
+          "flex size-8 items-center justify-center rounded-lg text-muted-foreground transition-[background-color,color,scale,box-shadow] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-92 motion-reduce:transition-none pointer-coarse:size-10 [&_svg]:size-4",
+          active && "bg-primary bg-linear-to-b from-white/18 to-transparent text-primary-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.18),0_1px_2px_rgb(0_0_0/0.25)] hover:bg-primary hover:text-primary-foreground dark:from-transparent dark:to-black/10"
         )}
         {...props}
       >
@@ -77,7 +77,7 @@ function ToolGroup({
         aria-label={`More ${group.label.toLowerCase()}`}
         className={cn(
           "flex items-center justify-center rounded-md text-muted-foreground outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-          up ? "h-8 w-4" : "h-4 w-8"
+          up ? "h-8 w-4 pointer-coarse:h-10 pointer-coarse:w-5" : "h-4 w-8 pointer-coarse:h-5 pointer-coarse:w-10"
         )}
       >
         <ChevronDown aria-hidden className={cn("size-3", up ? "rotate-180" : "-rotate-90")} />
@@ -155,7 +155,7 @@ export function CanvasToolbar({
   return (
     <div
       className={cn(
-        "flex w-fit items-center gap-0.5 rounded-2xl bg-popover p-1 text-[13px] text-popover-foreground shadow-lg ring-1 ring-border",
+        "flex w-fit items-center gap-0.5 rounded-2xl bg-popover p-1 text-[13px] text-popover-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.08),0_12px_32px_-10px_rgb(0_0_0/0.3)] ring-1 ring-border",
         !across && "flex-col",
         className
       )}

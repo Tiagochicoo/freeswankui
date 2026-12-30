@@ -3,14 +3,14 @@
 import * as React from "react"
 
 import { arrowStep, type CanvasRect, scaleOf, useCanvasDrag } from "@/components/swank/canvas-object"
-import { type CanvasView } from "@/components/swank/infinite-canvas"
+import { type CanvasView, zoomAt } from "@/components/swank/infinite-canvas"
 import { boundsOf } from "@/components/swank/selection-box"
 import { cn } from "@/lib/utils"
 
 export type CanvasMinimapProps = {
   label?: string
-  /** Everything on the canvas. `color` is any CSS color. */
-  items: (CanvasRect & { id: string; color?: string })[]
+  /** Everything on the canvas. `color` is any CSS color, and `image` shows a small picture. */
+  items: (CanvasRect & { id: string; color?: string; image?: string })[]
   view: CanvasView
   /** The size of the canvas on screen. */
   screen: { width: number; height: number }
@@ -29,6 +29,7 @@ export function CanvasMinimap({ label = "Map", items, view, screen, onViewChange
   const zoom = Math.min(width / (all.width + pad * 2), height / (all.height + pad * 2))
   const left = all.x + all.width / 2 - width / zoom / 2
   const top = all.y + all.height / 2 - height / zoom / 2
+  const id = React.useId()
   const start = React.useRef({ x: 0, y: 0 })
   const centerOn = (x: number, y: number) => onViewChange?.({ ...view, x: screen.width / 2 - x * view.zoom, y: screen.height / 2 - y * view.zoom })
   const drag = useCanvasDrag({
@@ -48,37 +49,57 @@ export function CanvasMinimap({ label = "Map", items, view, screen, onViewChange
   return (
     <div
       role="group"
-      aria-label={`${label}. Use the arrow keys to move the view.`}
+      aria-label={`${label}. Use the arrow keys to move the view, and plus or minus to zoom.`}
       tabIndex={0}
       {...drag}
       onKeyDown={(event) => {
         const step = arrowStep(event)
-        if (!step) return
+        const zooms = event.metaKey || event.ctrlKey ? 0 : event.key === "+" || event.key === "=" ? 1.25 : event.key === "-" ? 0.8 : 0
+        if (!step && !zooms) return
         event.preventDefault()
         event.stopPropagation()
+        if (!step) return onViewChange?.(zoomAt(view, view.zoom * zooms, screen.width / 2, screen.height / 2))
         const far = event.shiftKey ? 20 : 40
         onViewChange?.({ ...view, x: view.x - step[0] * far, y: view.y - step[1] * far })
       }}
       className={cn(
-        "relative cursor-pointer touch-none overflow-hidden rounded-xl bg-popover shadow-lg ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-blue-500",
+        "relative cursor-pointer touch-none overflow-hidden rounded-xl bg-popover/97 shadow-[0_1px_2px_rgb(0_0_0/0.08),0_10px_28px_-8px_rgb(0_0_0/0.28)] ring-1 ring-border outline-none backdrop-blur-md focus-visible:ring-2 focus-visible:ring-blue-500",
         className
       )}
       style={{ width, height }}
     >
       <svg aria-hidden width={width} height={height} viewBox={`${left} ${top} ${width / zoom} ${height / zoom}`} className="block">
-        {items.map((item) => (
-          <rect
-            key={item.id}
-            x={item.x}
-            y={item.y}
-            width={item.width}
-            height={item.height}
-            rx={3 / zoom}
-            fill={item.color ?? "currentColor"}
-            className={cn(!item.color && "text-foreground/25")}
-          />
-        ))}
-        <rect {...seen} rx={5 / zoom} strokeWidth={1.5 / zoom} className="fill-blue-500/10 stroke-blue-500" />
+        {items.map((item) =>
+          item.image ? (
+            <image
+              key={item.id}
+              href={item.image}
+              x={item.x}
+              y={item.y}
+              width={item.width}
+              height={item.height}
+              preserveAspectRatio="xMidYMid slice"
+            />
+          ) : (
+            <rect
+              key={item.id}
+              x={item.x}
+              y={item.y}
+              width={item.width}
+              height={item.height}
+              rx={Math.min(2.5 / zoom, item.width / 4, item.height / 4)}
+              fill={item.color ?? "currentColor"}
+              className={cn(!item.color && "text-foreground/25")}
+            />
+          )
+        )}
+        {/* Everything out of view is dimmed, so the window reads as light. */}
+        <mask id={id} maskUnits="userSpaceOnUse" x={left} y={top} width={width / zoom} height={height / zoom}>
+          <rect x={left} y={top} width={width / zoom} height={height / zoom} fill="white" />
+          <rect {...seen} rx={5 / zoom} fill="black" />
+        </mask>
+        <rect x={left} y={top} width={width / zoom} height={height / zoom} mask={`url(#${id})`} className="fill-background/45" />
+        <rect {...seen} rx={5 / zoom} strokeWidth={1.75 / zoom} className={cn("cursor-grab fill-blue-500/5 stroke-blue-500", held && "cursor-grabbing fill-blue-500/10")} />
       </svg>
     </div>
   )

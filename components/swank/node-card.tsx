@@ -65,27 +65,29 @@ export function NodeCard({
   return (
     <div
       className={cn(
-        "relative flex w-full flex-col rounded-2xl bg-card text-left text-[13px] text-card-foreground shadow-sm ring-1 ring-border transition-[box-shadow,opacity] duration-200 motion-reduce:transition-none",
-        status === "running" && "ring-blue-500/50",
+        "relative flex w-full flex-col rounded-2xl bg-card text-left text-[13px] text-card-foreground shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_1px_2px_rgb(0_0_0/0.06),0_6px_16px_-8px_rgb(0_0_0/0.16)] ring-1 ring-border outline-2 outline-offset-6 outline-transparent transition-[box-shadow,opacity,outline-color,outline-offset] duration-200 ease-[cubic-bezier(0.3,1.6,0.5,1)] motion-reduce:transition-none",
+        status === "running" && "shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_0_0_4px_rgb(59_130_246/0.12),0_6px_16px_-8px_rgb(0_0_0/0.16)] ring-blue-500/60",
         status === "error" && "ring-red-500/60",
-        selected && "ring-2 ring-blue-500",
-        skipped && "border-dashed opacity-50 shadow-none",
+        selected && "outline-offset-0 outline-blue-500",
+        // A dashed edge drawn just inside, so the card keeps its size.
+        skipped && "bg-card/60 shadow-none ring-0 not-data-selected:outline-1 not-data-selected:-outline-offset-1 not-data-selected:outline-foreground/25 not-data-selected:outline-dashed",
         className
       )}
+      data-selected={selected || undefined}
       {...props}
     >
-      <div className="flex items-center gap-2.5 p-3">
+      <div className={cn("flex items-center gap-2.5 p-3", skipped && "opacity-60")}>
         {icon && (
-          <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] [&_svg]:size-4", tones[tone].soft)}>{icon}</span>
+          <span className={cn("flex size-8 shrink-0 items-center justify-center rounded-[10px] shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent),inset_0_1px_0_rgb(255_255_255/0.35)] dark:shadow-[inset_0_0_0_1px_color-mix(in_oklab,currentColor_14%,transparent)] [&_svg]:size-4", tones[tone].soft)}>{icon}</span>
         )}
         <span className="min-w-0 flex-1">
-          <span className="block truncate leading-4.5 font-medium">{title}</span>
+          <span className="block truncate leading-4.5 font-medium tracking-[-0.01em]">{title}</span>
           {subtitle && <span className="block truncate text-xs leading-4 text-muted-foreground">{subtitle}</span>}
         </span>
         {skipped ? <span className="text-xs text-muted-foreground">Skipped</span> : status && <NodeStatusMark status={status} />}
       </div>
       {rows && rows.length > 0 && (
-        <dl className="mx-3 mb-3 space-y-1.5 rounded-lg bg-muted/60 px-2.5 py-2 text-xs">
+        <dl className="mx-3 mb-3 space-y-1.5 rounded-lg bg-muted/60 px-2.5 py-2 text-xs ring-1 ring-foreground/4 ring-inset">
           {rows.map((row) => (
             <div key={row.label} className="flex items-center justify-between gap-3">
               <dt className="shrink-0 text-muted-foreground">{row.label}</dt>

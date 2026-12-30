@@ -149,12 +149,12 @@ export function FlowCanvas<Node extends FlowNode>({
         className
       )}
       tabIndex={scrolls ? 0 : undefined}
-      style={interactive ? undefined : { height: height * fit + (scrolls ? 24 : 0), visibility: space ? undefined : "hidden" }}
+      style={interactive ? { backgroundPosition: `calc(50% + ${pan.x}px) ${pan.y}px` } : { height: height * fit + (scrolls ? 24 : 0), visibility: space ? undefined : "hidden" }}
     >
       {scrolls && <div aria-hidden style={{ width: width * fit + 32, height: 1 }} />}
       <div
         className={cn("absolute origin-top-left", scrolls ? "top-3 left-3" : "top-0 left-1/2")}
-        style={{ width, height, transform: scrolls ? `scale(${scale})` : `translate(${pan.x - (width * scale) / 2}px, ${pan.y}px) scale(${scale})` }}
+        style={{ width, height, transform: scrolls ? `scale(${scale})` : `translate(${pan.x - (width * scale) / 2}px, ${pan.y + (interactive && space ? Math.max(0, (space.height - height * fit) / 2) : 0)}px) scale(${scale})` }}
       >
         <svg aria-hidden width={width} height={height} fill="none" className="pointer-events-none absolute inset-0 overflow-visible">
           {stacked.map((line) => (
@@ -206,7 +206,7 @@ export function FlowCanvas<Node extends FlowNode>({
         ))}
       </div>
       {interactive && (
-        <div className="absolute right-3 bottom-3 flex rounded-lg bg-background p-0.5 shadow-sm ring-1 ring-border">
+        <div className="absolute right-3 bottom-3 flex rounded-xl bg-popover p-0.5 shadow-[inset_0_1px_0_rgb(255_255_255/0.08),0_1px_2px_rgb(0_0_0/0.08),0_8px_20px_-8px_rgb(0_0_0/0.22)] ring-1 ring-border">
           <SwankButton variant="ghost" size="icon-sm" aria-label="Zoom out" onClick={() => setZoom(Math.max(0.4, zoom - 0.2))}>
             <Minus />
           </SwankButton>
@@ -252,7 +252,7 @@ export function FlowBox({
   return (
     <div
       className={cn(
-        "flex h-full min-h-[inherit] flex-col justify-center rounded-xl bg-card px-3 py-2 shadow-xs ring-1 ring-border transition-shadow",
+        "flex h-full min-h-[inherit] flex-col justify-center rounded-xl bg-card px-3 py-2 shadow-[inset_0_1px_0_rgb(255_255_255/0.07),0_1px_2px_rgb(0_0_0/0.05),0_5px_12px_-7px_rgb(0_0_0/0.15)] ring-1 ring-border transition-shadow",
         active && "ring-2 ring-blue-500",
         className
       )}

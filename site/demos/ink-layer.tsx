@@ -5,32 +5,59 @@ import { CanvasGrid } from "@/components/swank/canvas-grid"
 import { CanvasToolbar } from "@/components/swank/canvas-toolbar"
 import { InkLayer, type InkStroke } from "@/components/swank/ink-layer"
 
-const wave = (x: number, y: number, wide: number, tall: number, turns: number): InkStroke["points"] =>
-  Array.from({ length: 90 }, (_, i) => {
-    const t = i / 89
-    return [x + wide * t, y + Math.sin(t * Math.PI * 2 * turns) * tall * (1 - t * 0.4), 0.35 + 0.6 * Math.abs(Math.sin(t * Math.PI * turns * 2))]
+import { Photo, Scene, sheet } from "../canvas-art"
+
+/** A smooth line through a few spots, a little thinner at the ends. */
+function trace(spots: number[][], pressure = 0.75): InkStroke["points"] {
+  return spots.slice(0, -1).flatMap(([x, y], i) => {
+    const [before, next, after] = [spots[i - 1] ?? [x, y], spots[i + 1], spots[i + 2] ?? spots[i + 1]]
+    return Array.from({ length: 10 }, (_, step): [number, number, number] => {
+      const t = step / 9
+      const curve = (p: number, q: number, r: number, s: number) =>
+        0.5 * (2 * q + (r - p) * t + (2 * p - 5 * q + 4 * r - s) * t * t + (3 * q - p - 3 * r + s) * t * t * t)
+      return [curve(before[0], x, next[0], after[0]), curve(before[1], y, next[1], after[1]), pressure + 0.18 * Math.sin(i * 1.7 + t * 2)]
+    })
   })
-const loop: InkStroke["points"] = Array.from({ length: 70 }, (_, i) => [
-  470 + Math.cos(i / 10.5 - 2) * (66 + i / 14),
-  122 + Math.sin(i / 10.5 - 2) * (44 + i / 18),
-  0.4 + 0.5 * Math.sin((i / 69) * Math.PI),
-])
+}
+const ring = trace(
+  Array.from({ length: 17 }, (_, i) => {
+    const turn = -2.2 + (i / 14) * Math.PI * 2
+    return [222 + Math.cos(turn) * (66 + i * 0.7), 118 + Math.sin(turn) * (50 + i * 0.6)]
+  })
+)
 const start: InkStroke[] = [
-  { id: "a", kind: "highlighter", color: "#facc15", size: 6, points: wave(60, 190, 330, 3, 1) },
-  { id: "b", kind: "pen", color: "#3b82f6", size: 7, points: wave(60, 120, 320, 34, 4) },
-  { id: "c", kind: "pen", color: "#f43f5e", size: 6, points: loop },
+  { id: "mark", kind: "highlighter", color: "#facc15", size: 5, points: trace([[432, 128], [510, 126], [604, 128]]) },
+  { id: "ring", kind: "pen", color: "#f43f5e", size: 6, points: ring },
+  { id: "arrow", kind: "pen", color: "#f43f5e", size: 5, points: trace([[428, 214], [392, 222], [344, 206], [306, 172]]) },
+  { id: "head", kind: "pen", color: "#f43f5e", size: 5, points: trace([[330, 170], [312, 168], [304, 168], [306, 180], [310, 196]], 0.7) },
+  { id: "cut", kind: "pen", color: "#3b82f6", size: 4, points: trace([[96, 46], [98, 130], [95, 236]]) },
+  { id: "under", kind: "pen", color: "#3b82f6", size: 4, points: trace([[434, 90], [480, 85], [530, 91], [588, 84]]) },
 ]
-const colors = ["#3b82f6", "#f43f5e", "#10b981", "#facc15"]
+const colors = [
+  { name: "Blue", value: "#3b82f6" },
+  { name: "Red", value: "#f43f5e" },
+  { name: "Green", value: "#10b981" },
+  { name: "Yellow", value: "#facc15" },
+]
 export default function Demo() {
   const [strokes, setStrokes] = React.useState(start)
   const [tool, setTool] = React.useState("pen")
-  const [color, setColor] = React.useState(colors[0])
+  const [color, setColor] = React.useState(colors[1].value)
   return (
-    <div className="relative mx-auto h-80 w-full max-w-2xl overflow-hidden rounded-2xl bg-background ring-1 ring-border/70">
-      <CanvasGrid />
-      <InkLayer strokes={strokes} onStrokesChange={setStrokes} tool={tool as "pen" | "highlighter" | "eraser"} color={color} size={6} />
+    <div className="relative mx-auto w-full max-w-2xl">
+      <Scene>
+        <CanvasGrid />
+        <div className={`absolute top-7 left-9 h-[236px] w-[356px] rounded-[3px] p-2.5 ${sheet}`}>
+          <Photo name="canyon" className="rounded-[1px]" />
+        </div>
+        <div className="absolute top-14 left-[434px] w-[204px] text-[13px] leading-5">
+          <p className="text-lg font-semibold tracking-[-0.02em]">Cover, round two</p>
+          <p className="mt-3 text-muted-foreground">Crop tighter on the left. The bright wall has to be the first thing you see.</p>
+        </div>
+        <InkLayer strokes={strokes} onStrokesChange={setStrokes} tool={tool as "pen" | "highlighter" | "eraser"} color={color} size={6} />
+      </Scene>
       <CanvasToolbar
-        className="absolute bottom-3 left-1/2 -translate-x-1/2"
+        className="mx-auto mt-3 sm:absolute sm:bottom-3 sm:left-1/2 sm:mt-0 sm:-translate-x-1/2"
         tools={[
           { id: "pen", label: "Pen", icon: <Pencil /> },
           { id: "highlighter", label: "Highlighter", icon: <Highlighter /> },
@@ -41,16 +68,16 @@ export default function Demo() {
       >
         {colors.map((one) => (
           <button
-            key={one}
+            key={one.value}
             type="button"
-            aria-label={`Color ${one}`}
-            aria-pressed={one === color}
-            onClick={() => setColor(one)}
-            className="flex size-7 items-center justify-center rounded-lg outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+            aria-label={one.name}
+            aria-pressed={one.value === color}
+            onClick={() => setColor(one.value)}
+            className="flex size-8 items-center justify-center rounded-lg outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
           >
             <span
-              className={`size-4 rounded-full ${one === color ? "outline-2 outline-offset-2 outline-foreground" : ""}`}
-              style={{ background: one }}
+              className={`size-4 rounded-full ${one.value === color ? "outline-2 outline-offset-2 outline-foreground" : ""}`}
+              style={{ background: one.value }}
             />
           </button>
         ))}
