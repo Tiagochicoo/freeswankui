@@ -5,7 +5,7 @@ import { chromium } from "playwright"
 import { preview } from "vite"
 
 const pages = ["finance-overview", "audit-log", "agent-chat"]
-const components = ["app-shell", "data-table", "bar-chart", "stat-card", "agent-steps", "choice-card", "prompt-composer", "badge"]
+const components = ["app-shell", "data-table", "bar-chart", "stat-card", "agent-steps", "agent-question", "prompt-composer", "badge"]
 mkdirSync("docs", { recursive: true })
 const server = await preview({ preview: { port: 4179 } })
 const url = "http://localhost:4179/"

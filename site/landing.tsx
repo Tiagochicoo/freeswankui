@@ -9,7 +9,7 @@ import { Boundary, Install, ItemCard, LinkButton, Logo, repo, ScaledFrame } from
 
 const pick = (names: string[]) => names.map(find).filter((item): item is Item => Boolean(item))
 const stage = pick(["finance-overview", "agent-chat", "audit-log"])
-const featured = pick(["bar-chart", "agent-steps", "choice-card", "stat-card", "data-table", "prompt-composer"])
+const featured = pick(["bar-chart", "agent-steps", "agent-question", "stat-card", "data-table", "prompt-composer"])
 const count = (kind: Item["kind"]) => items.filter((item) => item.kind === kind).length
 
 export function Landing() {
@@ -20,7 +20,7 @@ export function Landing() {
       <main>
         <section className="relative mx-auto max-w-[96rem] px-4 pt-16 pb-14 text-center sm:pt-28 sm:pb-20">
           <Floating side="left" names={["prompt-composer", "stat-card"]} />
-          <Floating side="right" names={["agent-steps", "choice-card"]} />
+          <Floating side="right" names={["agent-steps", "agent-question"]} />
           <div className="rise relative mx-auto max-w-2xl">
             <h1 className="text-[2.75rem] leading-[1.02] font-semibold tracking-[-0.045em] text-balance sm:text-7xl">Premium UI without the paywall</h1>
             <p className="mx-auto mt-5 max-w-md text-pretty text-muted-foreground sm:text-lg">

@@ -244,7 +244,7 @@
       "name": "agent-question",
       "type": "registry:component",
       "title": "Agent Question",
-      "description": "Multiple-choice prompt from an agent. Press a number key to choose or type a different answer.",
+      "description": "Multiple-choice prompt from an agent. Press a number key to choose or type a different answer, with a preview of each and an optional confirm step.",
       "categories": [
         "AI agents"
       ],
@@ -255,8 +255,7 @@
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
         "Tiagochicoo/freeswankui/badge",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/kbd"
+        "Tiagochicoo/freeswankui/button"
       ],
       "files": [
         {
@@ -270,7 +269,7 @@
       "name": "agent-steps",
       "type": "registry:component",
       "title": "Agent Steps",
-      "description": "An agent's work log, with running and finished steps and its sources.",
+      "description": "An agent's work log, with running and finished steps, live lines under the current one, its sources and steps that wait for your approval.",
       "categories": [
         "AI agents"
       ],
@@ -279,7 +278,11 @@
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/shimmer-text"
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
@@ -2574,28 +2577,6 @@
       ]
     },
     {
-      "name": "choice-card",
-      "type": "registry:component",
-      "title": "Choice Card",
-      "description": "Asks one question. Pick an answer with a click or its number, or type another.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/badge"
-      ],
-      "files": [
-        {
-          "path": "components/swank/choice-card.tsx",
-          "type": "registry:component",
-          "target": "components/swank/choice-card.tsx"
-        }
-      ]
-    },
-    {
       "name": "clash-radar",
       "type": "registry:component",
       "title": "Clash Radar",
@@ -3652,31 +3633,6 @@
           "path": "components/swank/draft-refiner.tsx",
           "type": "registry:component",
           "target": "components/swank/draft-refiner.tsx"
-        }
-      ]
-    },
-    {
-      "name": "draft-reply",
-      "type": "registry:component",
-      "title": "Draft Reply",
-      "description": "Editable message with tone presets, then send or delete. Both can be reversed for a few seconds.",
-      "categories": [
-        "AI chat"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/menu-select",
-        "Tiagochicoo/freeswankui/segmented-control"
-      ],
-      "files": [
-        {
-          "path": "components/swank/draft-reply.tsx",
-          "type": "registry:component",
-          "target": "components/swank/draft-reply.tsx"
         }
       ]
     },
@@ -6298,11 +6254,11 @@
       ],
       "registryDependencies": [
         "utils",
+        "Tiagochicoo/freeswankui/agent-question",
         "Tiagochicoo/freeswankui/agent-steps",
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/chat-message",
-        "Tiagochicoo/freeswankui/choice-card",
         "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/prompt-composer",
         "Tiagochicoo/freeswankui/theme-toggle"
@@ -9406,7 +9362,7 @@
       "name": "self-writing-email",
       "type": "registry:component",
       "title": "Self Writing Email",
-      "description": "An email that writes itself while you watch, with fill-in fields as tinted pills and contacts to pick from.",
+      "description": "An email that writes itself while you watch, with tones to switch between, fill-in fields, attachments, and a few seconds to undo sending.",
       "categories": [
         "AI chat"
       ],
@@ -9419,7 +9375,8 @@
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/dropdown-menu",
-        "Tiagochicoo/freeswankui/elapsed-time"
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/segmented-control"
       ],
       "files": [
         {
@@ -10499,33 +10456,6 @@
           "path": "components/swank/step-palette.tsx",
           "type": "registry:component",
           "target": "components/swank/step-palette.tsx"
-        }
-      ]
-    },
-    {
-      "name": "step-path",
-      "type": "registry:component",
-      "title": "Step Path",
-      "description": "The steps of one agent on a quiet line, with live sub-steps under the current one and a dashed ring for approvals.",
-      "categories": [
-        "AI agents"
-      ],
-      "dependencies": [
-        "lucide-react"
-      ],
-      "registryDependencies": [
-        "utils",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/collapse",
-        "Tiagochicoo/freeswankui/elapsed-time",
-        "Tiagochicoo/freeswankui/shimmer-text",
-        "Tiagochicoo/freeswankui/spinner"
-      ],
-      "files": [
-        {
-          "path": "components/swank/step-path.tsx",
-          "type": "registry:component",
-          "target": "components/swank/step-path.tsx"
         }
       ]
     },

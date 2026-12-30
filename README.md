@@ -117,13 +117,13 @@ An agent's work log, with running and finished steps and its sources.
 | --- | --- |
 | ![Agent Steps, light](docs/agent-steps-light.png) | ![Agent Steps, dark](docs/agent-steps-dark.png) |
 
-### Choice Card
+### Agent Question
 
-A question with numbered options, answered by click or number key.
+A question from an agent with numbered options, answered by click, number key or in your own words.
 
 | Light | Dark |
 | --- | --- |
-| ![Choice Card, light](docs/choice-card-light.png) | ![Choice Card, dark](docs/choice-card-dark.png) |
+| ![Agent Question, light](docs/agent-question-light.png) | ![Agent Question, dark](docs/agent-question-dark.png) |
 
 ### Prompt Composer
 
@@ -153,7 +153,7 @@ A status in six tones, tinted or outlined, with an optional dot, live pulse or i
 | `tick-progress` | A progress bar made of fine ticks. |
 | `panel` | A hairline card with a header and an action. |
 | `agent-steps` | An agent's work log, with running and finished steps and its sources. |
-| `choice-card` | A question with numbered options, answered by click or number key. |
+| `agent-question` | A question from an agent with numbered options, answered by click, number key or in your own words. |
 | `chat-message` | User and assistant messages with a copy button. |
 | `prompt-composer` | A message box that grows, with tools and a send or stop button. |
 | `menu-select` | A compact dropdown select with full keyboard support. |

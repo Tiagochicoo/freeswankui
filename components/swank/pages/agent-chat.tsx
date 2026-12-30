@@ -6,11 +6,11 @@ import {
   ThumbsUp, Users,
 } from "lucide-react"
 
+import { AgentQuestion } from "@/components/swank/agent-question"
 import { AgentSteps, type AgentStep } from "@/components/swank/agent-steps"
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
 import { SwankButton } from "@/components/swank/button"
 import { ChatMessage } from "@/components/swank/chat-message"
-import { ChoiceCard } from "@/components/swank/choice-card"
 import { MenuSelect } from "@/components/swank/menu-select"
 import { PromptComposer } from "@/components/swank/prompt-composer"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
@@ -150,16 +150,17 @@ export function AgentChat() {
                   <AgentSteps steps={firstSteps} summary="Worked for 24s" />
                   <p>{intro}</p>
                 </ChatMessage>
-                <ChoiceCard
+                <AgentQuestion
+                  confirm
+                  allowChange={false}
                   question="Who should the launch speak to first?"
-                  allowOther
-                  otherPlaceholder="Someone else"
-                  choices={[
-                    { value: "teams", label: "Small teams", description: "They ask for it most and can switch today.", recommended: true },
-                    { value: "admins", label: "Company admins", description: "They care about access and permissions." },
-                    { value: "everyone", label: "Everyone at once", description: "One announcement by email, blog and in the app." },
+                  ownPlaceholder="Someone else"
+                  options={[
+                    { value: "teams", label: "Small teams", detail: "They ask for it most and can switch today.", suggested: true },
+                    { value: "admins", label: "Company admins", detail: "They care about access and permissions." },
+                    { value: "everyone", label: "Everyone at once", detail: "One announcement by email, blog and in the app." },
                   ]}
-                  onSubmit={(choice) => send(choice.label)}
+                  onAnswer={(answer) => send(answer)}
                 />
               </>
             )}
