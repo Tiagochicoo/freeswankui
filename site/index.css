@@ -83,3 +83,25 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 700ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .drift {
+    animation: drift 9s ease-in-out infinite;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes drift {
+  50% {
+    translate: 0 -10px;
+  }
+}

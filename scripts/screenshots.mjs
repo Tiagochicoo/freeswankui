@@ -20,9 +20,16 @@ await Promise.all(
       await page.evaluate(() => document.fonts.ready)
       await page.screenshot({ path: `docs/${name}-${theme}.png` })
     }
-    await page.goto(url)
-    await page.evaluate(() => document.fonts.ready)
-    for (const name of components) await page.locator(`article#${name} > div.my-3`).screenshot({ path: `docs/${name}-${theme}.png` })
+    await page.goto(`${url}#/components`)
+    await page.locator("article iframe").nth(2).waitFor()
+    await page.waitForTimeout(1500)
+    await page.screenshot({ path: `docs/library-${theme}.png` })
+    await page.setViewportSize({ width: 810, height: 432 })
+    for (const name of components) {
+      await page.goto(`${url}?p=${name}#/preview/${name}?theme=${theme}`)
+      await page.waitForTimeout(300)
+      await page.screenshot({ path: `docs/${name}-${theme}.png` })
+    }
     await context.close()
   })
 )

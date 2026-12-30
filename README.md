@@ -4,7 +4,15 @@ Polished pages and components for [shadcn/ui](https://ui.shadcn.com). MIT licens
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="docs/finance-overview-dark.png"><img src="docs/finance-overview-light.png" alt="Finance Overview" width="100%"></picture>
 
-**[See the live demo](https://tiagochicoo.github.io/freeswankui/)**
+**[Website](https://tiagochicoo.github.io/freeswankui/)** · **[Browse the library](https://tiagochicoo.github.io/freeswankui/#/components)**
+
+## Browse
+
+Every item has a live preview, its code and an install command on the website.
+
+| Light | Dark |
+| --- | --- |
+| ![The library page, light](docs/library-light.png) | ![The library page, dark](docs/library-dark.png) |
 
 ## Install
 
