@@ -66,27 +66,27 @@ export function TreeView({ label, items, selected, onSelect, defaultOpen = [], c
             setStop(item.id)
           }}
           onKeyDown={(event) => onKeyDown(event, item)}
-          className="outline-none focus-visible:[&>div]:ring-2 focus-visible:[&>div]:ring-ring"
+          className="outline-none focus-visible:[&>div]:outline-2 focus-visible:[&>div]:-outline-offset-1 focus-visible:[&>div]:outline-ring"
         >
           <div
             onClick={() => press(item)}
             className={cn(
-              "flex h-7.5 cursor-pointer items-center gap-1.5 rounded-lg pr-2 hover:bg-foreground/5 [&_svg]:size-3.5 [&_svg]:shrink-0",
+              "flex h-7.5 cursor-pointer items-center gap-1.5 rounded-lg pr-2 transition-colors duration-100 hover:bg-foreground/4 pointer-coarse:h-10 [&_svg]:size-3.5 [&_svg]:shrink-0",
               item.id === selected && "bg-foreground/7 font-medium"
             )}
             style={{ paddingLeft: 6 + depth * 14 }}
           >
             <ChevronRight
               aria-hidden
-              className={cn("text-muted-foreground transition-[rotate]", isOpen && "rotate-90", !item.items && "invisible")}
+              className={cn("text-muted-foreground transition-[rotate] duration-200 motion-reduce:transition-none", isOpen && "rotate-90", !item.items && "invisible")}
             />
             <span className="text-muted-foreground">{item.icon ?? (item.items ? isOpen ? <FolderOpen /> : <Folder /> : <FileText />)}</span>
             <span className="truncate">{item.label}</span>
-            {item.detail && <span className="ml-auto text-xs font-normal text-muted-foreground">{item.detail}</span>}
+            {item.detail && <span className="ml-auto shrink-0 text-xs font-normal text-muted-foreground">{item.detail}</span>}
           </div>
           {item.items && isOpen && (
-            <ul role="group" className="relative">
-              <span aria-hidden className="absolute inset-y-0 w-px bg-border" style={{ left: 12 + depth * 14 }} />
+            <ul role="group" className="relative transition-[opacity,translate] duration-200 starting:-translate-y-1 starting:opacity-0 motion-reduce:transition-none">
+              <span aria-hidden className="absolute inset-y-0.5 w-px bg-foreground/10" style={{ left: 12 + depth * 14 }} />
               {draw(item.items, depth + 1)}
             </ul>
           )}

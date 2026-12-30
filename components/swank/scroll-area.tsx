@@ -38,7 +38,7 @@ export function ScrollArea({ label, orientation = "vertical", fade = true, class
       tabIndex={0}
       style={fade ? { maskImage: mask } : undefined}
       className={cn(
-        "scrollbar-thin rounded-[inherit] outline-none [scrollbar-color:transparent_transparent] [scrollbar-width:thin] hover:[scrollbar-color:var(--border)_transparent] focus-visible:ring-2 focus-visible:ring-ring",
+        "overscroll-contain rounded-[inherit] [scrollbar-color:transparent_transparent] [scrollbar-width:thin] hover:[scrollbar-color:color-mix(in_oklab,var(--foreground)_28%,transparent)_transparent] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring focus-visible:[scrollbar-color:color-mix(in_oklab,var(--foreground)_28%,transparent)_transparent]",
         down ? "overflow-x-hidden overflow-y-auto" : "overflow-x-auto overflow-y-hidden",
         className
       )}

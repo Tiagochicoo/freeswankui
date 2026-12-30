@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-
 import { cn } from "@/lib/utils"
 
 export type ResizableProps = {
@@ -16,6 +15,8 @@ export type ResizableProps = {
   /** Dragging well below the minimum folds the first pane away. */
   collapsible?: boolean
   label?: string
+  /** Called while it moves, with the size of the first pane in percent. */
+  onSizeChange?: (size: number) => void
   className?: string
 }
 
@@ -27,11 +28,16 @@ export function Resizable({
   max = 80,
   collapsible,
   label = "Resize panes",
+  onSizeChange,
   className,
 }: ResizableProps) {
   const root = React.useRef<HTMLDivElement>(null)
-  const [size, setSize] = React.useState(defaultSize)
+  const [size, resize] = React.useState(defaultSize)
   const across = orientation === "horizontal"
+  const setSize = (value: number) => {
+    resize(value)
+    onSizeChange?.(value)
+  }
   const set = (value: number) => setSize(collapsible && value < min / 2 ? 0 : Math.min(max, Math.max(min, value)))
   return (
     <div ref={root} className={cn("flex h-full w-full overflow-hidden", !across && "flex-col", className)}>
@@ -47,7 +53,11 @@ export function Resizable({
         aria-valuemin={collapsible ? 0 : min}
         aria-valuemax={max}
         onDoubleClick={() => setSize(defaultSize)}
-        onPointerDown={(event) => event.currentTarget.setPointerCapture(event.pointerId)}
+        onPointerDown={(event) => {
+          event.preventDefault()
+          event.currentTarget.focus({ preventScroll: true })
+          event.currentTarget.setPointerCapture(event.pointerId)
+        }}
         onPointerMove={(event) => {
           if (!event.buttons) return
           const box = root.current!.getBoundingClientRect()
@@ -66,19 +76,23 @@ export function Resizable({
           } else if (event.key === "Enter" && collapsible) setSize(size ? 0 : defaultSize)
         }}
         className={cn(
-          "group relative shrink-0 touch-none bg-border outline-none select-none after:absolute hover:bg-blue-500 focus-visible:bg-blue-500",
+          "group relative z-10 shrink-0 touch-none bg-border transition-colors duration-150 outline-none select-none after:absolute hover:bg-blue-500 focus-visible:bg-blue-500 active:bg-blue-500",
           across
-            ? "w-px cursor-col-resize after:inset-y-0 after:-left-1.5 after:w-3"
-            : "h-px cursor-row-resize after:inset-x-0 after:-top-1.5 after:h-3"
+            ? "w-px cursor-col-resize after:inset-y-0 after:-left-2 after:w-4"
+            : "h-px cursor-row-resize after:inset-x-0 after:-top-2 after:h-4"
         )}
       >
         <span
           aria-hidden
           className={cn(
-            "absolute top-1/2 left-1/2 z-10 -translate-1/2 rounded-full bg-background ring-1 ring-border group-hover:ring-blue-500",
-            across ? "h-6 w-1.5" : "h-1.5 w-6"
+            "absolute top-1/2 left-1/2 flex -translate-1/2 items-center justify-center gap-[2px] rounded-[5px] bg-background text-foreground/35 shadow-[0_1px_2px_rgb(0_0_0/0.1)] ring-1 ring-foreground/12 transition-[background-color,color,scale,box-shadow] duration-150 group-hover:bg-blue-500 group-hover:text-white group-hover:ring-blue-500 group-focus-visible:bg-blue-500 group-focus-visible:text-white group-focus-visible:ring-3 group-focus-visible:ring-blue-500/30 group-active:scale-110 motion-reduce:transition-none dark:bg-neutral-800",
+            across ? "h-6 w-2.5 flex-col" : "h-2.5 w-6"
           )}
-        />
+        >
+          {[0, 1, 2].map((dot) => (
+            <span key={dot} className="size-[2px] rounded-full bg-current" />
+          ))}
+        </span>
       </div>
       <div className="min-h-0 min-w-0 flex-1 overflow-auto">{children[1]}</div>
     </div>

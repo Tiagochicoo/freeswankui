@@ -37,7 +37,7 @@ export function AppSidebar({ workspace, sections, active, onSelect, onSearch, us
           aria-hidden
           className={cn(
             "flex size-6 shrink-0 items-center justify-center rounded-[7px] [&_svg]:size-3.5",
-            workspace.tint ? cn("text-white", workspace.tint) : "bg-foreground text-background"
+            workspace.tint ? cn("bg-linear-to-b from-white/25 to-white/0 text-white shadow-[0_1px_2px_rgb(0_0_0/0.2)]", workspace.tint) : "bg-foreground text-background"
           )}
         >
           {workspace.mark}
@@ -93,7 +93,7 @@ function SidebarItem({ item, active, onSelect }: { item: NavItem; active: string
         aria-expanded={item.items ? open : undefined}
         onClick={() => (item.items ? setOpen(!open) : onSelect?.(item.label))}
         className={cn(
-          "flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] text-foreground/75 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-left text-[13px] text-foreground/75 pointer-coarse:h-10 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
           current &&
             "bg-foreground/7 font-medium text-foreground group-data-[variant=inset]/shell:bg-background group-data-[variant=inset]/shell:shadow-xs group-data-[variant=inset]/shell:ring-1 group-data-[variant=inset]/shell:ring-border/70 dark:group-data-[variant=inset]/shell:bg-input/50"
         )}
@@ -139,10 +139,14 @@ export type AppShellProps = {
 /** Sidebar, top bar and content. The sidebar becomes a drawer below the lg breakpoint. */
 export function AppShell({ sidebar, title, actions, aside, variant = "flush", top, children, className }: AppShellProps) {
   const drawer = React.useRef<HTMLDialogElement>(null)
+  const side = React.useRef<HTMLElement>(null)
   const [collapsed, setCollapsed] = React.useState(false)
+  const [width, setWidth] = React.useState(0)
   const toggle = () => {
-    if (window.matchMedia("(min-width: 64rem)").matches) setCollapsed(!collapsed)
-    else drawer.current?.showModal()
+    if (window.matchMedia("(min-width: 64rem)").matches) {
+      setWidth(side.current?.offsetWidth ?? 0)
+      setCollapsed(!collapsed)
+    } else drawer.current?.showModal()
   }
   const inset = variant === "inset"
   return (
@@ -150,7 +154,17 @@ export function AppShell({ sidebar, title, actions, aside, variant = "flush", to
       data-variant={variant}
       className={cn("group/shell flex h-dvh overflow-hidden text-sm text-foreground", inset ? "bg-sidebar" : "bg-background", className)}
     >
-      {!collapsed && <aside className={cn("hidden shrink-0 lg:block", !inset && "border-r border-border/70")}>{sidebar}</aside>}
+      <aside
+        ref={side}
+        inert={collapsed}
+        className={cn(
+          "hidden shrink-0 overflow-hidden transition-[margin] duration-300 ease-[cubic-bezier(0.25,1,0.4,1)] motion-reduce:transition-none lg:block",
+          !inset && "border-r border-border/70",
+        )}
+        style={{ marginLeft: collapsed ? -width : 0 }}
+      >
+        {sidebar}
+      </aside>
       <dialog
         ref={drawer}
         aria-label="Navigation"
@@ -159,7 +173,7 @@ export function AppShell({ sidebar, title, actions, aside, variant = "flush", to
           const leaf = target.closest("button")
           if (target === drawer.current || (leaf && !leaf.hasAttribute("aria-expanded"))) drawer.current?.close()
         }}
-        className="m-0 h-dvh max-h-none w-60 max-w-none overflow-hidden bg-sidebar shadow-lg backdrop:bg-black/40 lg:hidden"
+        className="m-0 h-dvh max-h-none w-fit max-w-[85vw] -translate-x-full overflow-hidden bg-sidebar shadow-[0_0_40px_rgb(0_0_0/0.25)] transition-[translate,overlay,display] transition-discrete duration-250 ease-[cubic-bezier(0.25,1,0.4,1)] backdrop:bg-black/0 backdrop:transition-[background-color,overlay,display] backdrop:duration-250 backdrop:transition-discrete open:translate-x-0 open:backdrop:bg-black/40 motion-reduce:transition-none lg:hidden starting:open:-translate-x-full starting:open:backdrop:bg-black/0"
       >
         {sidebar}
       </dialog>

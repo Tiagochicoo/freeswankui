@@ -12,6 +12,7 @@ const areas = {
   "top-start": "origin-bottom-left my-1.5 [position-area:block-start_span-inline-end]",
   "top-end": "origin-bottom-right my-1.5 [position-area:block-start_span-inline-start]",
   "top-center": "origin-bottom my-1.5 [position-area:block-start]",
+  "right-center": "origin-left mx-1.5 [position-area:inline-end]",
   "right-start": "origin-top-left mx-1.5 [position-area:inline-end_span-block-end]",
 }
 

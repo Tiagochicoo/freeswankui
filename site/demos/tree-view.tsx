@@ -20,8 +20,8 @@ export default function Demo() {
                 id: "ui",
                 label: "components",
                 items: [
-                  { id: "card", label: "card.tsx", detail: "M" },
-                  { id: "menu", label: "menu.tsx" },
+                  { id: "card", label: "card.tsx", detail: <span className="font-medium text-amber-700 dark:text-amber-400">M</span> },
+                  { id: "menu", label: "menu.tsx", detail: <span className="font-medium text-emerald-700 dark:text-emerald-400">A</span> },
                 ],
               },
               { id: "lib", label: "lib", items: [{ id: "utils", label: "utils.ts" }] },

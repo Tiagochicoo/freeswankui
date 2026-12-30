@@ -43,12 +43,12 @@ export function ConversationList({ items, selected, onSelect, empty = "No conver
           </h3>
           <ul>
             {group.list.map((item) => (
-              <li key={item.id} className="border-b border-border/60">
+              <li key={item.id} className="border-b border-border/60 last:border-b-0 in-[section:not(:last-child)]:last:border-b">
                 <button
                   type="button"
                   aria-current={item.id === selected || undefined}
                   onClick={() => onSelect(item.id)}
-                  className="relative flex w-full gap-3 px-4 py-3 text-left outline-none hover:bg-muted/50 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current]:bg-muted/70 aria-[current]:before:absolute aria-[current]:before:inset-y-0 aria-[current]:before:left-0 aria-[current]:before:w-0.5 aria-[current]:before:bg-blue-600"
+                  className="relative flex w-full gap-3 px-4 py-3 cursor-pointer text-left transition-colors outline-none hover:bg-foreground/3 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset aria-[current]:bg-foreground/5 aria-[current]:before:absolute aria-[current]:before:inset-y-0 aria-[current]:before:left-0 aria-[current]:before:my-2.5 aria-[current]:before:w-[3px] aria-[current]:before:rounded-r-full aria-[current]:before:bg-blue-600 dark:aria-[current]:before:bg-blue-500"
                 >
                   <SwankAvatar name={item.name} className="size-9 text-xs" />
                   <span className="min-w-0 flex-1 leading-[1.125rem]">

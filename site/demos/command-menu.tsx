@@ -1,6 +1,8 @@
 import { CalendarPlus, Folder, Mail, Settings, Sparkles, SunMoon } from "lucide-react"
 
 import { type Command, CommandList } from "@/components/swank/command-menu"
+import { lifted } from "@/components/swank/popover"
+import { cn } from "@/lib/utils"
 
 const commands: Command[] = [
   { group: "Suggestions", label: "Write an email", detail: "Mail", icon: <Mail />, keys: "mod+1" },
@@ -11,5 +13,5 @@ const commands: Command[] = [
   { group: "Appearance", label: "Switch theme", icon: <SunMoon />, onSelect: () => document.documentElement.classList.toggle("dark") },
 ]
 export default function Demo() {
-  return <CommandList commands={commands} className="max-w-md shadow-lg ring-1 ring-border" />
+  return <CommandList commands={commands} className={cn("max-w-md", lifted)} />
 }

@@ -30,7 +30,7 @@ export function BreadcrumbNav({
         event.preventDefault()
         onNavigate(item)
       }}
-      className="flex min-w-0 items-center gap-1.5 rounded text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-3.5"
+      className="flex min-w-0 items-center gap-1.5 relative rounded text-muted-foreground transition-colors after:absolute after:-inset-x-1 after:-inset-y-2 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring [&_svg]:size-3.5"
     >
       {item.icon}
       <span className="max-w-32 truncate">{item.label}</span>
@@ -43,7 +43,7 @@ export function BreadcrumbNav({
   )
   return (
     <nav aria-label="Breadcrumb" className={cn("text-[13px]", className)}>
-      <ol className="flex items-center gap-2">
+      <ol className="flex min-w-0 items-center gap-2 whitespace-nowrap">
         {items.length > 1 && (
           <li className="flex min-w-0 items-center gap-2">
             {link(items[0])}

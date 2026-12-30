@@ -3,20 +3,22 @@ import { Spinner } from "@/components/swank/spinner"
 
 export default function Demo() {
   return (
-    <div className="flex flex-col items-center gap-5 text-[13px]">
-      <div className="flex items-center gap-5">
+    <div className="w-full max-w-sm divide-y divide-border/70 rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70">
+      <div className="flex h-24 items-center justify-center gap-8">
         <Spinner label="Loading" className="size-3.5" />
         <Spinner className="size-5" />
-        <Spinner className="size-8 text-blue-600 dark:text-blue-400" />
+        <Spinner className="size-7 text-blue-600 dark:text-blue-400" />
+        <Spinner className="size-10 text-muted-foreground" strokeWidth={1.25} />
       </div>
-      <SwankButton variant="primary" disabled>
-        <Spinner />
-        Saving
-      </SwankButton>
-      <span className="flex items-center gap-2 text-muted-foreground">
-        <Spinner />
-        Syncing 12 files
-      </span>
+      <div className="flex h-13 items-center justify-between px-4">
+        <span className="flex items-center gap-2 text-muted-foreground">
+          <Spinner />
+          Syncing 12 files
+        </span>
+        <SwankButton variant="primary" loading>
+          Saving
+        </SwankButton>
+      </div>
     </div>
   )
 }

@@ -24,7 +24,7 @@ export default function Demo() {
           <span className="font-medium">launch-plan.pdf</span>
           <span className="ml-auto text-muted-foreground">2 min ago</span>
         </div>
-        <p className="mt-3 border-t border-border/70 pt-3 text-muted-foreground">Right-click this file for its actions.</p>
+        <p className="mt-3 border-t border-border/70 pt-3 text-muted-foreground">Right-click this file, or press and hold it, for its actions.</p>
       </div>
     </ContextMenu>
   )

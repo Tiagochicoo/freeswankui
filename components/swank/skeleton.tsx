@@ -2,8 +2,16 @@ import * as React from "react"
 
 import { cn } from "@/lib/utils"
 
+const keyframes = "@keyframes swank-sweep{60%,100%{transform:translateX(200%)}}"
+
+/** Size it with a class. A soft light passes over it, and it stands still under reduced motion. */
 export function Skeleton({ className, ...props }: React.ComponentProps<"span">) {
-  return <span aria-hidden className={cn("block h-4 animate-pulse rounded-md bg-foreground/8 motion-reduce:animate-none", className)} {...props} />
+  return (
+    <span aria-hidden className={cn("relative block h-4 overflow-hidden rounded-md bg-foreground/8", className)} {...props}>
+      <style href="swank-sweep" precedence="default">{keyframes}</style>
+      <span className="absolute inset-0 -translate-x-full bg-linear-to-r from-transparent via-background/65 to-transparent motion-safe:animate-[swank-sweep_1.8s_ease-in-out_infinite] dark:via-white/8" />
+    </span>
+  )
 }
 
 export type LoadingProps = {

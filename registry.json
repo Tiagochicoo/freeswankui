@@ -5264,7 +5264,8 @@
       ],
       "dependencies": [],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/tooltip"
       ],
       "files": [
         {
@@ -8485,7 +8486,8 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/avatar",
-        "Tiagochicoo/freeswankui/badge"
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/popover"
       ],
       "files": [
         {
