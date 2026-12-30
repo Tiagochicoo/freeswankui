@@ -420,5 +420,19 @@
   "file-manager": { "title": "File Manager", "description": "Browse folders as a grid or a list, look inside a file without opening it, and rename, star, move or remove several at once.", "category": "Projects" },
   "change-review": { "title": "Change Review", "description": "Read a code change file by file, comment on a line, tick off what you have seen, and approve it or ask for more.", "category": "Projects" },
   "clinic-day": { "title": "Clinic Day", "description": "One day at a clinic with a column for each person. Drag a visit to move it, press an empty spot to book, and follow who is waiting.", "category": "Calendars" },
-  "time-log": { "title": "Time Log", "description": "Start a timer, note what it was for, fix it later, and see how the week adds up for each client.", "category": "Projects" }
+  "time-log": { "title": "Time Log", "description": "Start a timer, note what it was for, fix it later, and see how the week adds up for each client.", "category": "Projects" },
+  "delegate-board": { "title": "Delegate Board", "description": "Assign tasks by dragging them onto an agent, or use the menu on each card. Capacity per agent is shown.", "category": "AI agents", "wide": true },
+  "team-stream": { "title": "Team Stream", "description": "Merged activity feed for people and agents, with filters, attachments and a handoff marker.", "category": "AI agents" },
+  "confidence-gate": { "title": "Confidence Gate", "description": "Slider that sets how certain an agent must be before acting alone, with past results split at that point.", "category": "AI agents" },
+  "critical-path": { "title": "Critical Path", "description": "Schedule of dependent tasks that highlights the chain deciding the finish date. Finish a slow task sooner and see it shift.", "category": "AI agents", "wide": true },
+  "decision-cycle": { "title": "Decision Cycle", "description": "Circular view of an agent's observe, decide and act rounds, with a log of what each round concluded.", "category": "AI agents" },
+  "rule-table": { "title": "Rule Table", "description": "Editable if-then rules that decide what an agent may do. The first matching row wins and lights up for a test case.", "category": "AI agents", "wide": true },
+  "decision-tree": { "title": "Decision Tree", "description": "Branching questions with the taken route highlighted. Click any question to answer it differently.", "category": "AI agents", "wide": true },
+  "fan-out-grid": { "title": "Fan Out Grid", "description": "Progress of hundreds of parallel jobs as small cells. Select a failed cell to read the error and run it again.", "category": "AI agents" },
+  "guardrail-funnel": { "title": "Guardrail Funnel", "description": "How many requests each safety check lets through, with the blocked ones and their reasons per check.", "category": "AI agents" },
+  "handoff-request": { "title": "Handoff Request", "description": "An agent passes a conversation to a colleague with a summary, what was tried and a suggested next step. Take it or decline.", "category": "AI agents" },
+  "judge-bracket": { "title": "Judge Bracket", "description": "Knockout comparison of several drafts. Each pairing shows both scores and the judge's reason.", "category": "AI agents", "wide": true },
+  "merge-queue": { "title": "Merge Queue", "description": "Line of changes waiting to go out, each tested on top of the ones before it. A failure drops out and the rest retest.", "category": "AI agents" },
+  "parallel-attempts": { "title": "Parallel Attempts", "description": "Several solutions to one task compared by result, time, cost and size. Keep one and the others are closed.", "category": "AI agents", "wide": true },
+  "token-game-net": { "title": "Token Game Net", "description": "Interactive Petri net. Press a step when all its inputs hold a token and watch the tokens move on.", "category": "AI agents", "wide": true }
 }

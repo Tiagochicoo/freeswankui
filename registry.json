@@ -2432,6 +2432,27 @@
       ]
     },
     {
+      "name": "confidence-gate",
+      "type": "registry:component",
+      "title": "Confidence Gate",
+      "description": "Slider that sets how certain an agent must be before acting alone, with past results split at that point.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/confidence-gate.tsx",
+          "type": "registry:component",
+          "target": "components/swank/confidence-gate.tsx"
+        }
+      ]
+    },
+    {
       "name": "context-compaction",
       "type": "registry:component",
       "title": "Context Compaction",
@@ -2663,6 +2684,30 @@
       ]
     },
     {
+      "name": "critical-path",
+      "type": "registry:component",
+      "title": "Critical Path",
+      "description": "Schedule of dependent tasks that highlights the chain deciding the finish date. Finish a slow task sooner and see it shift.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/critical-path.tsx",
+          "type": "registry:component",
+          "target": "components/swank/critical-path.tsx"
+        }
+      ]
+    },
+    {
       "name": "crowd-text",
       "type": "registry:component",
       "title": "Crowd Text",
@@ -2825,6 +2870,27 @@
       ]
     },
     {
+      "name": "decision-cycle",
+      "type": "registry:component",
+      "title": "Decision Cycle",
+      "description": "Circular view of an agent's observe, decide and act rounds, with a log of what each round concluded.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/decision-cycle.tsx",
+          "type": "registry:component",
+          "target": "components/swank/decision-cycle.tsx"
+        }
+      ]
+    },
+    {
       "name": "decision-inbox",
       "type": "registry:component",
       "title": "Decision Inbox",
@@ -2845,6 +2911,30 @@
           "path": "components/swank/decision-inbox.tsx",
           "type": "registry:component",
           "target": "components/swank/decision-inbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "decision-tree",
+      "type": "registry:component",
+      "title": "Decision Tree",
+      "description": "Branching questions with the taken route highlighted. Click any question to answer it differently.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/decision-tree.tsx",
+          "type": "registry:component",
+          "target": "components/swank/decision-tree.tsx"
         }
       ]
     },
@@ -2893,6 +2983,31 @@
           "path": "components/swank/deep-research-progress.tsx",
           "type": "registry:component",
           "target": "components/swank/deep-research-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "delegate-board",
+      "type": "registry:component",
+      "title": "Delegate Board",
+      "description": "Assign tasks by dragging them onto an agent, or use the menu on each card. Capacity per agent is shown.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/dropdown-menu"
+      ],
+      "files": [
+        {
+          "path": "components/swank/delegate-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/delegate-board.tsx"
         }
       ]
     },
@@ -3397,6 +3512,30 @@
       ]
     },
     {
+      "name": "fan-out-grid",
+      "type": "registry:component",
+      "title": "Fan Out Grid",
+      "description": "Progress of hundreds of parallel jobs as small cells. Select a failed cell to read the error and run it again.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/fan-out-grid.tsx",
+          "type": "registry:component",
+          "target": "components/swank/fan-out-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "feedback-memory",
       "type": "registry:component",
       "title": "Feedback Memory",
@@ -3804,6 +3943,30 @@
       ]
     },
     {
+      "name": "guardrail-funnel",
+      "type": "registry:component",
+      "title": "Guardrail Funnel",
+      "description": "How many requests each safety check lets through, with the blocked ones and their reasons per check.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/guardrail-funnel.tsx",
+          "type": "registry:component",
+          "target": "components/swank/guardrail-funnel.tsx"
+        }
+      ]
+    },
+    {
       "name": "gyro-rings",
       "type": "registry:component",
       "title": "Gyro Rings",
@@ -3903,6 +4066,33 @@
           "path": "components/swank/handoff-gantt.tsx",
           "type": "registry:component",
           "target": "components/swank/handoff-gantt.tsx"
+        }
+      ]
+    },
+    {
+      "name": "handoff-request",
+      "type": "registry:component",
+      "title": "Handoff Request",
+      "description": "An agent passes a conversation to a colleague with a summary, what was tried and a suggested next step. Take it or decline.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/handoff-request.tsx",
+          "type": "registry:component",
+          "target": "components/swank/handoff-request.tsx"
         }
       ]
     },
@@ -4280,6 +4470,30 @@
           "path": "components/swank/issue-deck.tsx",
           "type": "registry:component",
           "target": "components/swank/issue-deck.tsx"
+        }
+      ]
+    },
+    {
+      "name": "judge-bracket",
+      "type": "registry:component",
+      "title": "Judge Bracket",
+      "description": "Knockout comparison of several drafts. Each pairing shows both scores and the judge's reason.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/judge-bracket.tsx",
+          "type": "registry:component",
+          "target": "components/swank/judge-bracket.tsx"
         }
       ]
     },
@@ -4800,6 +5014,33 @@
           "path": "components/swank/menu-select.tsx",
           "type": "registry:component",
           "target": "components/swank/menu-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "merge-queue",
+      "type": "registry:component",
+      "title": "Merge Queue",
+      "description": "Line of changes waiting to go out, each tested on top of the ones before it. A failure drops out and the rest retest.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/merge-queue.tsx",
+          "type": "registry:component",
+          "target": "components/swank/merge-queue.tsx"
         }
       ]
     },
@@ -6568,6 +6809,32 @@
       ]
     },
     {
+      "name": "parallel-attempts",
+      "type": "registry:component",
+      "title": "Parallel Attempts",
+      "description": "Several solutions to one task compared by result, time, cost and size. Keep one and the others are closed.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/parallel-attempts.tsx",
+          "type": "registry:component",
+          "target": "components/swank/parallel-attempts.tsx"
+        }
+      ]
+    },
+    {
       "name": "peek-word",
       "type": "registry:component",
       "title": "Peek word",
@@ -7438,6 +7705,29 @@
           "path": "components/swank/rounded-pie.tsx",
           "type": "registry:component",
           "target": "components/swank/rounded-pie.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rule-table",
+      "type": "registry:component",
+      "title": "Rule Table",
+      "description": "Editable if-then rules that decide what an agent may do. The first matching row wins and lights up for a test case.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge"
+      ],
+      "files": [
+        {
+          "path": "components/swank/rule-table.tsx",
+          "type": "registry:component",
+          "target": "components/swank/rule-table.tsx"
         }
       ]
     },
@@ -8843,6 +9133,32 @@
       ]
     },
     {
+      "name": "team-stream",
+      "type": "registry:component",
+      "title": "Team Stream",
+      "description": "Merged activity feed for people and agents, with filters, attachments and a handoff marker.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/team-stream.tsx",
+          "type": "registry:component",
+          "target": "components/swank/team-stream.tsx"
+        }
+      ]
+    },
+    {
       "name": "terminal-replay",
       "type": "registry:component",
       "title": "Terminal Replay",
@@ -9263,6 +9579,27 @@
           "path": "components/swank/token-forecast.tsx",
           "type": "registry:component",
           "target": "components/swank/token-forecast.tsx"
+        }
+      ]
+    },
+    {
+      "name": "token-game-net",
+      "type": "registry:component",
+      "title": "Token Game Net",
+      "description": "Interactive Petri net. Press a step when all its inputs hold a token and watch the tokens move on.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/token-game-net.tsx",
+          "type": "registry:component",
+          "target": "components/swank/token-game-net.tsx"
         }
       ]
     },
