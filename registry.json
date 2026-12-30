@@ -2094,6 +2094,31 @@
       ]
     },
     {
+      "name": "boarding-pass",
+      "type": "registry:component",
+      "title": "Boarding Pass",
+      "description": "A ticket with a tear-off part and a working code. Press the code to fill the screen with it, and swipe between travelers.",
+      "categories": [
+        "Travel and hotels"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/qr-code"
+      ],
+      "files": [
+        {
+          "path": "components/swank/boarding-pass.tsx",
+          "type": "registry:component",
+          "target": "components/swank/boarding-pass.tsx"
+        }
+      ]
+    },
+    {
       "name": "body-map",
       "type": "registry:component",
       "title": "Body Map",
@@ -2250,6 +2275,29 @@
           "path": "components/swank/button.tsx",
           "type": "registry:component",
           "target": "components/swank/button.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cabin-seats",
+      "type": "registry:component",
+      "title": "Cabin Seats",
+      "description": "Choose seats on a plane for everyone who travels. Shows the wings, exits, extra legroom and what each seat costs.",
+      "categories": [
+        "Travel and hotels"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cabin-seats.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cabin-seats.tsx"
         }
       ]
     },
@@ -3678,6 +3726,28 @@
       ]
     },
     {
+      "name": "departure-board",
+      "type": "registry:component",
+      "title": "Departure Board",
+      "description": "A split-flap board like in old stations. Letters flip one by one until each line is right, and only what changed moves.",
+      "categories": [
+        "Travel and hotels"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/departure-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/departure-board.tsx"
+        }
+      ]
+    },
+    {
       "name": "desk-nav",
       "type": "registry:component",
       "title": "Desk Nav",
@@ -4305,6 +4375,32 @@
           "path": "components/swank/fan-cards.tsx",
           "type": "registry:component",
           "target": "components/swank/fan-cards.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fare-calendar",
+      "type": "registry:component",
+      "title": "Fare Calendar",
+      "description": "Two months with the lowest price on every day. Cheap days stand out, and picking two dates gives the price of the whole trip.",
+      "categories": [
+        "Travel and hotels"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/number-input"
+      ],
+      "files": [
+        {
+          "path": "components/swank/fare-calendar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/fare-calendar.tsx"
         }
       ]
     },
@@ -4955,6 +5051,31 @@
           "path": "components/swank/halftone-image.tsx",
           "type": "registry:component",
           "target": "components/swank/halftone-image.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hall-seats",
+      "type": "registry:component",
+      "title": "Hall Seats",
+      "description": "Pick seats in a round hall. Press an area to zoom in, see how the stage looks from there, or let it find the best seats side by side.",
+      "categories": [
+        "Events"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/number-input"
+      ],
+      "files": [
+        {
+          "path": "components/swank/hall-seats.tsx",
+          "type": "registry:component",
+          "target": "components/swank/hall-seats.tsx"
         }
       ]
     },
@@ -5946,6 +6067,29 @@
           "path": "components/swank/living-star.tsx",
           "type": "registry:component",
           "target": "components/swank/living-star.tsx"
+        }
+      ]
+    },
+    {
+      "name": "loan-planner",
+      "type": "registry:component",
+      "title": "Loan Planner",
+      "description": "Work out a home loan. Move the sliders to see the monthly cost, how the debt shrinks, and what paying a little extra saves.",
+      "categories": [
+        "Property"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/slider",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/loan-planner.tsx",
+          "type": "registry:component",
+          "target": "components/swank/loan-planner.tsx"
         }
       ]
     },
@@ -11118,6 +11262,30 @@
       ]
     },
     {
+      "name": "stay-board",
+      "type": "registry:component",
+      "title": "Stay Board",
+      "description": "The front desk's view of a hotel: a row for each room and a bar for each stay. Drag a stay to another room or day, or pull its end to add a night.",
+      "categories": [
+        "Travel and hotels"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/stay-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/stay-board.tsx"
+        }
+      ]
+    },
+    {
       "name": "steer-run",
       "type": "registry:component",
       "title": "Steer Run",
@@ -12511,6 +12679,31 @@
           "path": "components/swank/undo-log.tsx",
           "type": "registry:component",
           "target": "components/swank/undo-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "unit-finder",
+      "type": "registry:component",
+      "title": "Unit Finder",
+      "description": "Find a home in a building by its front. Filter by rooms and price, and the windows of homes that fit light up.",
+      "categories": [
+        "Property"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/swank/unit-finder.tsx",
+          "type": "registry:component",
+          "target": "components/swank/unit-finder.tsx"
         }
       ]
     },
