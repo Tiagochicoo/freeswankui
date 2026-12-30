@@ -36,7 +36,7 @@ export default function Demo() {
           phases: [
             { label: "Collect", start: 22, end: 30 },
             { label: "Check", start: 30, end: 38 },
-            { label: "Approve", start: 38, end: ok ? 44 : 52, state: ok ? "done" : "waiting" },
+            { label: "Approve", start: 38, end: ok ? 44 : 54, state: ok ? "done" : "waiting" },
           ],
         },
         {

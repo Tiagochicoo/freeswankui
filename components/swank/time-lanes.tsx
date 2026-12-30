@@ -1,3 +1,5 @@
+"use client"
+
 import * as React from "react"
 
 import { type Tone, tones } from "@/components/swank/badge"
@@ -15,6 +17,23 @@ export type LaneBar = {
   title?: string
 }
 export type Lane = { id: string; label: React.ReactNode; detail?: React.ReactNode; bars: LaneBar[] }
+
+/** The live width of an element in pixels, 0 until it is measured. */
+export function useWidth<T extends HTMLElement>() {
+  const ref = React.useRef<T>(null)
+  const [width, setWidth] = React.useState(0)
+  React.useLayoutEffect(() => {
+    const read = () => setWidth(ref.current?.clientWidth ?? 0)
+    read()
+    const observer = new ResizeObserver(read)
+    observer.observe(ref.current!)
+    return () => observer.disconnect()
+  }, [])
+  return [ref, width] as const
+}
+
+/** About how wide a short label is at 12px. */
+export const labelSize = (label: React.ReactNode) => (typeof label === "string" ? label.length * 6.8 + 18 : 0)
 
 export type TimeLanesProps = {
   label: string
@@ -50,53 +69,76 @@ export function TimeLanes({
   laneHeight = 40,
   className,
 }: TimeLanesProps) {
+  const [track, width] = useWidth<HTMLDivElement>()
   const at = (value: number) => ((value - start) / (end - start)) * 100
+  const px = (value: number) => ((value - start) / (end - start)) * width
   const marks = ticks ?? Array.from({ length: 6 }, (_, i) => start + ((end - start) * i) / 5)
+  const showNow = now !== undefined && now >= start && now <= end
   const spots = new Map(lanes.flatMap((lane, row) => lane.bars.map((bar) => [bar.id, { bar, row }] as const)))
+  /** A label goes inside its bar if it fits, else into the free space beside it, else it is left to the title. */
+  const place = (lane: Lane, bar: LaneBar) => {
+    const need = labelSize(bar.label)
+    const [left, right] = [Math.max(0, px(bar.start)), px(bar.end)]
+    if (!width || right - left >= need) return "in"
+    const stops = lane.bars.filter((other) => other !== bar).flatMap((other) => [px(other.start), px(other.end)])
+    const after = Math.min(width, ...stops.filter((stop) => stop >= right - 1))
+    const before = Math.max(0, ...stops.filter((stop) => stop <= left + 1))
+    const line = showNow ? px(now) : -1
+    const clear = (from: number, to: number) => line < from || line > to
+    if (after - right >= need && !links.some(([from]) => from === bar.id) && clear(right + 2, right + need)) return "after"
+    if (left - before >= need && !links.some(([, to]) => to === bar.id) && clear(left - need, left - 2)) return "before"
+    return "none"
+  }
   return (
     <div role="group" aria-label={label} className={cn("w-full text-xs", className)}>
-      <div aria-hidden className="relative mb-1 h-5 text-[11px] text-muted-foreground tabular-nums" style={{ marginLeft: labelWidth }}>
-        {marks.map((mark, i) => (
+      <div ref={track} aria-hidden className="relative mb-2 h-5 text-[11px] text-muted-foreground tabular-nums" style={{ marginLeft: labelWidth }}>
+        {marks.map((mark) => {
+          const near = showNow && width > 0 && Math.abs(px(mark) - px(now)) < 46
+          return (
+            <span
+              key={mark}
+              className={cn(
+                "absolute top-0.5 whitespace-nowrap transition-opacity duration-200",
+                at(mark) < 3 ? "" : at(mark) > 97 ? "-translate-x-full" : "-translate-x-1/2",
+                near && "opacity-0"
+              )}
+              style={{ left: `${at(mark)}%` }}
+            >
+              {formatTick(mark)}
+            </span>
+          )
+        })}
+        {showNow && (
           <span
-            key={mark}
-            className={cn("absolute whitespace-nowrap", i === 0 ? "" : at(mark) > 97 ? "-translate-x-full" : "-translate-x-1/2")}
-            style={{ left: `${at(mark)}%` }}
+            className="absolute top-0 z-20 -translate-x-1/2 rounded-md bg-red-600 px-1.5 py-0.5 font-medium whitespace-nowrap text-white"
+            style={{ left: `clamp(18px, ${at(now)}%, calc(100% - 18px))` }}
           >
-            {formatTick(mark)}
+            {formatTick(now)}
           </span>
-        ))}
+        )}
       </div>
       <div className="relative">
-        <div aria-hidden className="absolute inset-y-0 right-0" style={{ left: labelWidth }}>
+        <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0" style={{ left: labelWidth }}>
           {marks.map((mark) => (
             <span key={mark} className="absolute inset-y-0 w-px bg-border/60" style={{ left: `${at(mark)}%` }} />
           ))}
-          {now !== undefined && (
-            <span className="absolute inset-y-0 z-20 w-px bg-red-500" style={{ left: `${at(now)}%` }}>
-              <span className="absolute -top-1 -left-[2.500px] size-1.5 rounded-full bg-red-500" />
-            </span>
+          {showNow && <span className="absolute -top-1.5 bottom-0 z-20 -ml-px w-0.5 rounded-full bg-red-600/80 dark:bg-red-500/80" style={{ left: `${at(now)}%` }} />}
+          {width > 0 && (
+            <svg fill="none" className="absolute inset-0 z-10 size-full overflow-visible text-foreground/45">
+              {links.map(([from, to]) => {
+                const [a, b] = [spots.get(from), spots.get(to)]
+                if (!a || !b) return null
+                const [x1, y1, x2, y2] = [px(a.bar.end), (a.row + 0.5) * laneHeight, px(b.bar.start), (b.row + 0.5) * laneHeight]
+                const bend = Math.max(12, Math.min(28, Math.abs(x2 - x1) / 2))
+                return (
+                  <g key={from + to} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={`M${x1} ${y1}C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2 - 1} ${y2}`} />
+                    <path d={`M${x2 - 5} ${y2 - 3.5}L${x2 - 1} ${y2}L${x2 - 5} ${y2 + 3.5}`} />
+                  </g>
+                )
+              })}
+            </svg>
           )}
-          <svg
-            viewBox={`0 0 100 ${lanes.length * laneHeight}`}
-            preserveAspectRatio="none"
-            fill="none"
-            className="absolute inset-0 z-10 size-full overflow-visible"
-          >
-            {links.map(([from, to]) => {
-              const [a, b] = [spots.get(from), spots.get(to)]
-              if (!a || !b) return null
-              const [x1, y1, x2, y2] = [at(a.bar.end), (a.row + 0.5) * laneHeight, at(b.bar.start), (b.row + 0.5) * laneHeight]
-              return (
-                <path
-                  key={from + to}
-                  d={`M${x1} ${y1} C${x1 + 2} ${y1} ${x2 - 2} ${y2} ${x2} ${y2}`}
-                  vectorEffect="non-scaling-stroke"
-                  strokeWidth="1.5"
-                  className="stroke-foreground/35"
-                />
-              )
-            })}
-          </svg>
         </div>
         <ul>
           {lanes.map((lane) => (
@@ -109,29 +151,47 @@ export function TimeLanes({
                 {lane.bars.map((bar) => {
                   const Bar = onSelect ? "button" : "div"
                   const tone = tones[bar.tone ?? "blue"]
+                  const spot = place(lane, bar)
+                  // A bar that began before the first tick starts at the edge.
+                  const left = Math.max(0, at(bar.start))
                   return (
-                    <Bar
-                      key={bar.id}
-                      {...(onSelect ? { type: "button" as const, onClick: () => onSelect(bar.id), "aria-pressed": selected === bar.id } : {})}
-                      title={bar.title ?? (typeof bar.label === "string" ? bar.label : undefined)}
-                      className={cn(
-                        "absolute inset-y-2 flex min-w-1.5 items-center overflow-hidden rounded-md px-1.5 text-left font-medium whitespace-nowrap transition-[left,width,box-shadow] duration-300 outline-none focus-visible:z-30 focus-visible:ring-2 focus-visible:ring-ring",
-                        bar.ghost ? "border border-dashed border-foreground/30 text-muted-foreground" : tone.soft,
-                        bar.live &&
-                          "bg-[repeating-linear-gradient(-45deg,transparent_0_6px,color-mix(in_oklab,currentColor_10%,transparent)_6px_12px)]",
-                        selected === bar.id && "z-20 ring-2 ring-current/50"
-                      )}
-                      style={{ left: `${at(bar.start)}%`, width: `${at(bar.end) - at(bar.start)}%` }}
-                    >
-                      {bar.progress !== undefined && (
+                    <React.Fragment key={bar.id}>
+                      <Bar
+                        {...(onSelect ? { type: "button" as const, onClick: () => onSelect(bar.id), "aria-pressed": selected === bar.id } : {})}
+                        title={bar.title ?? (typeof bar.label === "string" ? bar.label : undefined)}
+                        aria-label={spot === "in" || typeof bar.label !== "string" ? undefined : bar.label}
+                        className={cn(
+                          "absolute inset-y-[18%] min-w-1.5 overflow-hidden rounded-md bg-card text-left font-medium whitespace-nowrap transition-[left,width,box-shadow] duration-300 outline-none focus-visible:z-30 focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none",
+                          onSelect && "hover:brightness-[.97] dark:hover:brightness-115",
+                          selected === bar.id && "z-20 ring-2 ring-foreground/50"
+                        )}
+                        style={{ left: `${left}%`, width: `${Math.min(100, at(bar.end)) - left}%` }}
+                      >
+                        <span
+                          className={cn(
+                            "absolute inset-0 flex items-center rounded-md px-[7px]",
+                            tone.soft,
+                            bar.ghost ? "border border-dashed border-current/50" : "inset-ring inset-ring-current/15",
+                            bar.live &&
+                              "bg-[repeating-linear-gradient(-45deg,transparent_0_6px,color-mix(in_oklab,currentColor_10%,transparent)_6px_12px)] bg-[length:17px_17px] motion-safe:animate-[swank-lane_1.2s_linear_infinite]"
+                          )}
+                        >
+                          {bar.progress !== undefined && (
+                            <span aria-hidden className={cn("absolute inset-y-0 left-0 opacity-25", tone.solid)} style={{ width: `${bar.progress * 100}%` }} />
+                          )}
+                          {spot === "in" && <span className="relative truncate">{bar.label}</span>}
+                        </span>
+                      </Bar>
+                      {(spot === "after" || spot === "before") && (
                         <span
                           aria-hidden
-                          className={cn("absolute inset-y-0 left-0 opacity-25", tone.solid)}
-                          style={{ width: `${bar.progress * 100}%` }}
-                        />
+                          className={cn("pointer-events-none absolute inset-y-0 flex items-center px-1.5 font-medium whitespace-nowrap", tone.text)}
+                          style={spot === "after" ? { left: `${at(bar.end)}%` } : { right: `${100 - left}%` }}
+                        >
+                          {bar.label}
+                        </span>
                       )}
-                      <span className="relative truncate">{bar.label}</span>
-                    </Bar>
+                    </React.Fragment>
                   )
                 })}
               </div>
@@ -139,6 +199,7 @@ export function TimeLanes({
           ))}
         </ul>
       </div>
+      <style href="swank-lane" precedence="default">{`@keyframes swank-lane { to { background-position: 17px 0 } }`}</style>
     </div>
   )
 }

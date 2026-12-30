@@ -204,11 +204,14 @@
       "categories": [
         "AI agents"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/time-lanes",
         "Tiagochicoo/freeswankui/trace-waterfall"
       ],
       "files": [
@@ -10276,6 +10279,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/spinner",
         "Tiagochicoo/freeswankui/time-lanes"
       ],
       "files": [

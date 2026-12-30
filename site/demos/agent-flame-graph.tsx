@@ -14,8 +14,8 @@ export default function Demo() {
         { id: "7", name: "Sum up", kind: "model", start: 19, end: 24, parent: "3" },
         { id: "8", name: "Write", kind: "model", start: 24, end: 33, parent: "4" },
         { id: "9", name: "Save", kind: "tool", start: 33, end: 37, parent: "4", failed: true },
-        { id: "10", name: "Open page", kind: "tool", start: 12, end: 15, parent: "6" },
-        { id: "11", name: "Clean text", kind: "model", start: 15, end: 19, parent: "6" },
+        { id: "10", name: "Open", kind: "tool", start: 12, end: 15, parent: "6" },
+        { id: "11", name: "Clean", kind: "model", start: 15, end: 19, parent: "6" },
       ]}
     />
   )

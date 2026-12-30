@@ -5,7 +5,7 @@ export default function Demo() {
     <AgentSwimlaneCard
       className="max-w-md"
       title="Order 200 aprons"
-      end={80}
+      end={90}
       now={70}
       handoffs={[
         ["a", "b"],
@@ -17,7 +17,7 @@ export default function Demo() {
           agent: "Wick",
           bars: [
             { id: "a", start: 0, end: 14, label: "Plan" },
-            { id: "d", start: 60, end: 70, live: true },
+            { id: "d", start: 60, end: 70, label: "Order", live: true },
           ],
         },
         { agent: "Finch", bars: [{ id: "b", start: 17, end: 38, label: "Compare", tone: "violet" }] },

@@ -10,7 +10,7 @@ export default function Demo() {
       start={0}
       end={10}
       now={6.2}
-      formatTick={(value) => `Day ${value + 1}`}
+      formatTick={(value) => `Day ${Math.floor(value + 1)}`}
       ticks={[0, 2, 4, 6, 8]}
       selected={selected}
       onSelect={setSelected}

@@ -42,17 +42,27 @@ export function AgentSwimlaneCard({ title, lanes, handoffs, end, now, defaultOpe
       </button>
       <Collapse open={open}>
         <div className="px-4 pb-4">
+          <div className="-my-1 overflow-x-auto py-1">
           <TimeLanes
+            className="min-w-100"
             label={title}
             start={0}
             end={end}
             now={now}
-            labelWidth={74}
+            labelWidth={82}
             laneHeight={36}
             links={handoffs}
             formatTick={clock}
-            lanes={lanes.map((lane) => ({ id: lane.agent, label: lane.agent, bars: lane.bars }))}
+            lanes={lanes.map((lane) => ({ id: lane.agent, label: (
+                <span className="flex items-center gap-2">
+                  <AgentMark name={lane.agent} working={lane.agent === current?.agent} className="size-3.5" />
+                  {lane.agent}
+                </span>
+              ),
+              bars: lane.bars,
+            }))}
           />
+          </div>
         </div>
       </Collapse>
     </div>

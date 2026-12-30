@@ -26,7 +26,9 @@ export function AgentLanes({ lanes, now, span = 120, links, onApprove, className
   const ask = lanes.flatMap((lane) => lane.tasks.map((item) => ({ ...item, agent: lane.agent }))).find((item) => item.asks)
   return (
     <section aria-label="Agents now" className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
+      <div className="-my-1 overflow-x-auto py-1">
       <TimeLanes
+        className="min-w-150"
         label="Agents over time"
         start={start}
         end={start + span}
@@ -37,7 +39,7 @@ export function AgentLanes({ lanes, now, span = 120, links, onApprove, className
         onSelect={setPicked}
         links={links}
         formatTick={clock}
-        ticks={Array.from({ length: 5 }, (_, i) => Math.ceil(start / 30) * 30 + i * 30).filter((tick) => tick <= start + span)}
+        ticks={Array.from({ length: 5 }, (_, i) => Math.ceil(start / (span / 4)) * (span / 4) + i * (span / 4)).filter((tick) => tick <= start + span)}
         lanes={lanes.map((lane) => ({
           id: lane.agent,
           label: (
@@ -51,11 +53,12 @@ export function AgentLanes({ lanes, now, span = 120, links, onApprove, className
             .map((item) => ({ ...item, end: Math.min(item.end, now), live: item.live, tone: item.asks ? "amber" : item.tone })),
         }))}
       />
+      </div>
       <div className="mt-3 flex min-h-8 items-center gap-2 border-t border-border/70 pt-3 text-muted-foreground">
         {ask ? (
           <>
-            <Hand aria-hidden className="size-3.5 text-amber-700 dark:text-amber-400" />
-            <span className="flex-1">
+            <Hand aria-hidden className="size-3.5 shrink-0 text-amber-700 dark:text-amber-400" />
+            <span className="min-w-0 flex-1">
               <span className="font-medium text-foreground">{ask.agent}</span> needs your OK: {ask.label}
             </span>
             <SwankButton size="sm" variant="primary" onClick={() => onApprove?.(ask.id)}>
