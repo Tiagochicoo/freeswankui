@@ -90,7 +90,7 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
                     aria-label={`Remove ${option.label}`}
                     onClick={() => onValueChange(value.filter((v) => v !== option.value))}
                     disabled={disabled}
-                    className="relative rounded p-0.5 text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                    className="relative rounded p-0.5 text-muted-foreground outline-none after:absolute after:-inset-x-1.5 after:-inset-y-2 pointer-coarse:after:-inset-x-2 pointer-coarse:after:-inset-y-3 hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <X aria-hidden className="size-3" />
                   </button>

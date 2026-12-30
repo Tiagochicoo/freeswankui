@@ -161,7 +161,7 @@ export function ColorPanel({ label, value, onValueChange, presets = [], classNam
               title={preset.name}
               aria-pressed={toHex(hsv) === preset.value.toLowerCase()}
               onClick={() => set(fromText(preset.value)!)}
-              className="flex size-7 cursor-pointer items-center justify-center rounded-lg text-white inset-ring inset-ring-black/12 inset-shadow-[0_1px_0_rgb(255_255_255/0.25)] transition-[scale] duration-200 hover:scale-108 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95 motion-reduce:transition-none"
+              className="relative flex size-7 after:absolute after:-inset-0.5 pointer-coarse:after:-inset-1.5 cursor-pointer items-center justify-center rounded-lg text-white inset-ring inset-ring-black/12 inset-shadow-[0_1px_0_rgb(255_255_255/0.25)] transition-[scale] duration-200 hover:scale-108 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring active:scale-95 motion-reduce:transition-none"
               style={{ background: preset.value }}
             >
               {toHex(hsv) === preset.value.toLowerCase() && <Check aria-hidden strokeWidth={3} className="size-3.5 drop-shadow-[0_1px_1px_rgb(0_0_0/0.4)]" />}

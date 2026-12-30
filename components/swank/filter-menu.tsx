@@ -62,7 +62,7 @@ export function FilterMenu({ groups, value, onValueChange, className }: FilterMe
             type="button"
             aria-label={`Remove ${group} ${option}`}
             onClick={() => toggle(group, option)}
-            className="relative rounded-md p-1.5 text-muted-foreground outline-none after:absolute after:-inset-1 hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+            className="relative rounded-md p-1.5 text-muted-foreground outline-none after:absolute after:-inset-1 pointer-coarse:after:-inset-2 hover:bg-foreground/8 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X aria-hidden className="size-3" />
           </button>

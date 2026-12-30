@@ -27,6 +27,7 @@ export function Detail({ item }: { item: Item }) {
 
   const sections = [
     { id: "installation", title: "Installation", show: true },
+    { id: "when", title: "When to use it", show: Boolean(doc.when) },
     { id: "usage", title: "Usage", show: Boolean(doc.usage) },
     { id: "examples", title: "Examples", show: shown.length > 0 },
     { id: "keyboard", title: "Keyboard", show: Boolean(doc.keyboard?.length) },
@@ -51,6 +52,7 @@ export function Detail({ item }: { item: Item }) {
       <Preview item={item} />
 
       <Section id="installation" title="Installation"><Installation item={item} /></Section>
+      {doc.when && <Section id="when" title="When to use it"><p className="max-w-prose text-pretty text-muted-foreground">{doc.when}</p></Section>}
       {doc.usage && <Section id="usage" title="Usage"><CodeBlock code={doc.usage} /></Section>}
       {shown.length > 0 && (
         <Section id="examples" title="Examples">

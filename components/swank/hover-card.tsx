@@ -37,7 +37,7 @@ export function HoverCard({ card, children, placement = "bottom-start", href = "
         aria-describedby={id}
         onFocus={(event) => event.target.matches(":focus-visible") && show(0)}
         onBlur={() => hide()}
-        className="rounded-sm font-medium underline decoration-foreground/25 underline-offset-3 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        className="relative rounded-sm font-medium underline after:absolute after:-inset-x-1 after:-inset-y-2 pointer-coarse:after:-inset-y-3 decoration-foreground/25 underline-offset-3 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring"
       >
         {children}
       </a>

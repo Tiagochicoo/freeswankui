@@ -90,7 +90,7 @@ export function SignaturePad({
     paint()
     changed()
   }
-  const tool = "pointer-events-auto flex size-8 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:invisible"
+  const tool = "pointer-events-auto relative flex size-8 pointer-coarse:after:absolute pointer-coarse:after:-inset-1 items-center justify-center rounded-lg text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:invisible"
   return (
     <div className={cn("relative h-48 w-full max-w-md rounded-2xl bg-card text-foreground shadow-[inset_0_1px_3px_rgb(0_0_0/0.06)] ring-1 ring-border transition-shadow has-[canvas:active]:ring-2 has-[canvas:active]:ring-ring", disabled && "opacity-60", className)} {...props}>
       <canvas

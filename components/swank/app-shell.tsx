@@ -4,6 +4,7 @@ import * as React from "react"
 import { ChevronRight, PanelLeft, Search, type LucideIcon } from "lucide-react"
 
 import { SwankAvatar } from "@/components/swank/avatar"
+import { BreadcrumbNav, type Crumb } from "@/components/swank/breadcrumb"
 import { SwankButton } from "@/components/swank/button"
 import { cn } from "@/lib/utils"
 
@@ -185,7 +186,7 @@ export function AppShell({ sidebar, title, actions, aside, variant = "flush", to
               <SwankButton variant="ghost" size="icon-sm" aria-label="Toggle sidebar" onClick={toggle}>
                 <PanelLeft />
               </SwankButton>
-              <div className="min-w-0 flex-1 truncate text-[13px]">{title}</div>
+              <div className="-mx-1 min-w-0 flex-1 truncate px-1 py-2.5 text-[13px]">{title}</div>
               <div className="flex shrink-0 items-center gap-1.5">{actions}</div>
             </header>
             <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
@@ -197,24 +198,15 @@ export function AppShell({ sidebar, title, actions, aside, variant = "flush", to
   )
 }
 
-export function Breadcrumb({ items }: { items: string[] }) {
+export type BreadcrumbProps = { items: (string | Crumb)[]; onNavigate?: (item: Crumb) => void; className?: string }
+
+/** The trail for the top bar. On a phone only the current page is left. */
+export function Breadcrumb({ items, onNavigate, className }: BreadcrumbProps) {
   return (
-    <nav aria-label="Breadcrumb">
-      <ol className="flex items-center gap-1.5">
-        {items.map((item, i) => {
-          const last = i === items.length - 1
-          return (
-            <li
-              key={item}
-              aria-current={last ? "page" : undefined}
-              className={cn("flex items-center gap-1.5", last ? "truncate font-medium" : "text-muted-foreground max-sm:hidden")}
-            >
-              {item}
-              {!last && <ChevronRight aria-hidden className="size-3" />}
-            </li>
-          )
-        })}
-      </ol>
-    </nav>
+    <BreadcrumbNav
+      items={items.map((item) => (typeof item === "string" ? { label: item } : item))}
+      onNavigate={onNavigate}
+      className={cn("max-sm:[&_li:not(:last-child)]:hidden", className)}
+    />
   )
 }

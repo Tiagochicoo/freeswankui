@@ -8,7 +8,7 @@ export default {
     {
       component: "PlanOptions",
       props: [
-        { name: "label", type: "string", description: "The accessible name, shown when the component has a visible label." },
+        { name: "label", type: "string", description: "Names the group for screen readers." },
         { name: "options", type: "PlanOption[]", description: "The choices to show." },
         { name: "value", type: "string", description: "The current value." },
         { name: "onValueChange", type: "(value: string) => void", description: "Called with the new value." },

@@ -20,6 +20,8 @@ export function Checkbox({ label, description, error, checked, indeterminate = f
     <label
       className={cn(
         "group/box flex cursor-pointer gap-2.5 text-[13px] leading-5 has-disabled:cursor-default has-disabled:opacity-50",
+        // A row is 20px high, so the area you can press reaches past it, behind the text and any link in it.
+        !card && "relative isolate before:absolute before:-inset-x-1 before:-inset-y-1.5 before:-z-10 pointer-coarse:before:-inset-y-2.5",
         card && "rounded-2xl bg-card p-3.5 shadow-xs ring-1 ring-border/70 transition-colors hover:bg-muted/40 has-checked:bg-muted/50 has-checked:ring-foreground/20 has-disabled:hover:bg-card",
         className
       )}

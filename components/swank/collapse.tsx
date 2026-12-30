@@ -44,7 +44,7 @@ export function Disclosure({ title, aside, defaultOpen = false, open: given, onO
           setOwn(!open)
           onOpenChange?.(!open)
         }}
-        className="group/d flex w-full cursor-pointer items-center gap-2 rounded-lg py-1.5 text-left focus-visible:outline-2 focus-visible:outline-ring"
+        className="group/d flex w-full cursor-pointer items-center gap-2 rounded-lg py-1.5 text-left pointer-coarse:py-2.5 focus-visible:outline-2 focus-visible:outline-ring"
       >
         <ChevronRight aria-hidden className={cn("size-3.5 shrink-0 text-muted-foreground transition-[rotate,color] duration-200 group-hover/d:text-foreground motion-reduce:transition-none", open && "rotate-90")} />
         <span className="min-w-0 flex-1">{title}</span>

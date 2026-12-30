@@ -11,7 +11,7 @@ import { Popover } from "@/components/swank/popover"
     {
       component: "Popover",
       props: [
-        { name: "label", type: "string", description: "The accessible name, shown when the component has a visible label." },
+        { name: "label", type: "string", description: "Names the panel for screen readers." },
         { name: "trigger", type: "React.ReactNode", description: "What the trigger button shows." },
         { name: "triggerProps", type: "SwankButtonProps", description: "Props for the trigger button." },
         { name: "placement", type: "Placement", description: "Which side it opens on, such as \"bottom-start\" or \"right-center\". It moves to another side when there is no room." },

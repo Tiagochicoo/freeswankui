@@ -15,7 +15,7 @@ const code: [string, string][][] = [
 export default function Demo() {
   const [file, setFile] = React.useState("total.ts")
   return (
-    <Resizable collapsible defaultSize={34} className="h-72 rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70">
+    <Resizable collapsible defaultSize={34} className="h-72 max-sm:h-112 rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70">
       <div className="p-1.5">
         <p className="px-2 pt-1.5 pb-2 text-xs text-muted-foreground">Files</p>
         <TreeView

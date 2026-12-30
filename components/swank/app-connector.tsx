@@ -55,7 +55,7 @@ export function AppConnector({
                   type="button"
                   aria-pressed={entry.id === picked}
                   onClick={() => setPicked(entry.id)}
-                  className="flex h-9 w-full items-center gap-2.5 rounded-lg px-2 text-left font-medium outline-none cursor-pointer transition-colors hover:bg-foreground/4 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground/7 [&_svg]:size-4 [&_svg]:text-muted-foreground aria-pressed:[&_svg]:text-foreground"
+                  className="flex h-9 w-full pointer-coarse:h-10 items-center gap-2.5 rounded-lg px-2 text-left font-medium outline-none cursor-pointer transition-colors hover:bg-foreground/4 focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground/7 [&_svg]:size-4 [&_svg]:text-muted-foreground aria-pressed:[&_svg]:text-foreground"
                 >
                   {entry.icon}
                   {entry.name}

@@ -65,10 +65,14 @@ export function MegaNavbar({
     <header
       ref={root}
       onKeyDown={(event) => {
-        if (event.key === "Escape") {
-          setOpen(undefined)
-          setMenu(false)
-        }
+        if (event.key !== "Escape" || (!open && !menu)) return
+        // Back to the button that opened it.
+        root.current?.querySelector<HTMLElement>(open ? "nav [aria-expanded=true]" : "[aria-expanded=true]")?.focus()
+        setOpen(undefined)
+        setMenu(false)
+      }}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(undefined)
       }}
       className={cn("relative z-20 w-full border-b border-border/70 bg-background/90 text-[13px] backdrop-blur", className)}
     >

@@ -15,7 +15,7 @@ export default function Demo() {
     <div className="w-full max-w-sm rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70">
       <div className="flex items-center justify-between gap-3">
         <SegmentedControl label="Period" options={["Day", "Week", "Month"]} value={value} onValueChange={setValue} />
-        <a href="#" className="rounded-sm text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
+        <a href="#" className="relative rounded-sm text-xs after:absolute after:-inset-x-2 after:-inset-y-3 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring">
           Full report
         </a>
       </div>

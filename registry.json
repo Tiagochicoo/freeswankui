@@ -471,6 +471,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/breadcrumb",
         "Tiagochicoo/freeswankui/button"
       ],
       "files": [
@@ -1799,7 +1800,7 @@
       "name": "site-footer",
       "type": "registry:block",
       "title": "Site Footer",
-      "description": "Page footer with link columns, a mail form, a status light and a theme switch.",
+      "description": "Page footer with link columns, room for a mail form, a status light and a theme switch.",
       "categories": [
         "Navigation"
       ],

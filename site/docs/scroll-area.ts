@@ -8,8 +8,8 @@ export default {
     {
       component: "ScrollArea",
       props: [
-        { name: "label", type: "string", description: "The accessible name, shown when the component has a visible label." },
-        { name: "orientation", type: '"vertical" | "horizontal"', default: '"vertical"', description: "" },
+        { name: "label", type: "string", description: "Names the area for screen readers. It can be focused, so the keyboard can scroll it." },
+        { name: "orientation", type: '"vertical" | "horizontal"', default: '"vertical"', description: "Which way it scrolls." },
       ],
     },
   ],

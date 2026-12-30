@@ -14,6 +14,8 @@ export type ResizableProps = {
   max?: number
   /** Dragging well below the minimum folds the first pane away. */
   collapsible?: boolean
+  /** Below this width in pixels, panes that sit side by side go one above the other. 0 never does. */
+  stackBelow?: number
   label?: string
   /** Called while it moves, with the size of the first pane in percent. */
   onSizeChange?: (size: number) => void
@@ -27,13 +29,22 @@ export function Resizable({
   min = 20,
   max = 80,
   collapsible,
+  stackBelow = 440,
   label = "Resize panes",
   onSizeChange,
   className,
 }: ResizableProps) {
   const root = React.useRef<HTMLDivElement>(null)
   const [size, resize] = React.useState(defaultSize)
-  const across = orientation === "horizontal"
+  const [narrow, setNarrow] = React.useState(false)
+  const across = orientation === "horizontal" && !narrow
+  React.useLayoutEffect(() => {
+    const measure = () => root.current?.offsetWidth && setNarrow(root.current.offsetWidth < stackBelow)
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(root.current!)
+    return () => observer.disconnect()
+  }, [stackBelow])
   const setSize = (value: number) => {
     resize(value)
     onSizeChange?.(value)
@@ -78,8 +89,8 @@ export function Resizable({
         className={cn(
           "group relative z-10 shrink-0 touch-none bg-border transition-colors duration-150 outline-none select-none after:absolute hover:bg-blue-500 focus-visible:bg-blue-500 active:bg-blue-500",
           across
-            ? "w-px cursor-col-resize after:inset-y-0 after:-left-2 after:w-4"
-            : "h-px cursor-row-resize after:inset-x-0 after:-top-2 after:h-4"
+            ? "w-px cursor-col-resize after:inset-y-0 after:-left-2 after:w-4 pointer-coarse:after:-left-4 pointer-coarse:after:w-8"
+            : "h-px cursor-row-resize after:inset-x-0 after:-top-2 after:h-4 pointer-coarse:after:-top-4 pointer-coarse:after:h-8"
         )}
       >
         <span

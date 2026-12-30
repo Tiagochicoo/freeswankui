@@ -58,7 +58,9 @@ export default {
     {
       component: "Breadcrumb",
       props: [
-        { name: "items", type: "string[]", description: "The path. The last one is the current page." },
+        { name: "items", type: "(string | Crumb)[]", description: "The path. The last one is the current page, and the only one shown on phones. Pass objects with an href to make links." },
+        { name: "onNavigate", type: "(item: Crumb) => void", description: "Called instead of following a link. Use it with a router." },
+        { name: "className", type: "string", description: "Extra classes for the outer element." },
       ],
     },
   ],

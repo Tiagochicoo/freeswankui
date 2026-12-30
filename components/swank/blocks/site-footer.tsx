@@ -15,6 +15,7 @@ export function SiteFooter({
   social,
   wordmark,
   className,
+  children,
 }: {
   brand: React.ReactNode
   text: string
@@ -24,6 +25,7 @@ export function SiteFooter({
   social?: { label: string; href: string; icon: React.ReactNode }[]
   /** Set very large along the bottom edge. */ wordmark?: string
   className?: string
+  /** Sits under the text, such as a form to sign up for mail. */ children?: React.ReactNode
 }) {
   return (
     <footer className={cn("w-full overflow-hidden border-t border-border/70 bg-background text-sm", className)}>
@@ -32,10 +34,11 @@ export function SiteFooter({
           <div>
             <span className="flex items-center gap-2 text-base font-semibold tracking-[-0.03em]">{brand}</span>
             <p className="mt-3 max-w-64 leading-6 text-muted-foreground">{text}</p>
+            {children && <div className="mt-5 max-w-72">{children}</div>}
             {status && (
               <a
                 href={status.href}
-                className="mt-5 inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-[13px] ring-1 ring-border transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                className="relative mt-5 inline-flex items-center after:absolute after:-inset-1 pointer-coarse:after:-inset-1.5 gap-2 rounded-full px-3 py-1.5 text-[13px] ring-1 ring-border transition-colors outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <span
                   className={cn(
@@ -56,7 +59,7 @@ export function SiteFooter({
                     <li key={link.label}>
                       <a
                         href={link.href}
-                        className="inline-flex items-center gap-2 rounded text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        className="relative inline-flex items-center gap-2 rounded text-muted-foreground transition-colors outline-none after:absolute after:-inset-x-2 after:-inset-y-1.5 pointer-coarse:after:-inset-y-2.5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         {link.label}
                         {link.tag && <Badge tone="blue">{link.tag}</Badge>}
@@ -76,7 +79,7 @@ export function SiteFooter({
                 key={item.label}
                 href={item.href}
                 aria-label={item.label}
-                className="flex size-9 items-center justify-center rounded-lg transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4.5"
+                className="relative flex size-9 pointer-coarse:after:absolute pointer-coarse:after:-inset-0.5 items-center justify-center rounded-lg transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4.5"
               >
                 {item.icon}
               </a>

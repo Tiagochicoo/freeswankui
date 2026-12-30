@@ -8,8 +8,8 @@ export default {
     {
       component: "UnderlineTabs",
       props: [
-        { name: "label", type: "string", description: "The accessible name, shown when the component has a visible label." },
-        { name: "tabs", type: "UnderlineTab<T>[]", description: "Required." },
+        { name: "label", type: "string", description: "Names the tabs for screen readers." },
+        { name: "tabs", type: "UnderlineTab<T>[]", description: "The tabs, in order." },
         { name: "value", type: "T", description: "The current value." },
         { name: "onValueChange", type: "(value: T) => void", description: "Called with the new value." },
         { name: "trailing", type: "React.ReactNode", description: "Sits at the end of the row." },

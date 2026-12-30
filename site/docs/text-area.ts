@@ -8,7 +8,7 @@ export default {
     {
       component: "TextArea",
       props: [
-        { name: "label", type: "string", description: "The accessible name, shown when the component has a visible label." },
+        { name: "label", type: "string", description: "The text above the field." },
         { name: "value", type: "string", description: "The current value." },
         { name: "onValueChange", type: "(value: string) => void", description: "Called with the new value." },
         { name: "hint", type: "string", description: "A short line under the control." },

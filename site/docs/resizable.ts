@@ -19,10 +19,16 @@ export default {
         { name: "min", type: "number", default: "20", description: "Smallest size of the first pane in percent." },
         { name: "max", type: "number", default: "80", description: "Largest size of the first pane in percent." },
         { name: "collapsible", type: "boolean", description: "Dragging well below the minimum folds the first pane away." },
+        { name: "stackBelow", type: "number", default: "440", description: "Narrower than this, in pixels, panes that sit side by side go one above the other. The divider keeps working. 0 never stacks." },
         { name: "label", type: "string", default: `"Resize panes"`, description: "Names the divider for screen readers." },
         { name: "onSizeChange", type: "(size: number) => void", description: "Called with the new size in percent." },
         { name: "className", type: "string", description: "Extra classes for the outer element." },
       ],
     },
+  ],
+  keyboard: [
+    { keys: "Arrow keys", action: "Move the divider by 5 percent." },
+    { keys: "Home, End", action: "Go to the smallest or the largest size." },
+    { keys: "Enter", action: "Folds the first pane away and back, if collapsible is set." },
   ],
 } satisfies Doc

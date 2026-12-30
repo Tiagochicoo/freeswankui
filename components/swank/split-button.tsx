@@ -24,7 +24,7 @@ export function SplitButton({
 }: SplitButtonProps) {
   return (
     <div role="group" className={cn("inline-flex items-center", className)}>
-      <SwankButton variant={variant} size={size} loading={loading} disabled={disabled} className="rounded-r-none focus-visible:z-10" {...props}>
+      <SwankButton variant={variant} size={size} loading={loading} disabled={disabled} className="rounded-r-none after:right-0 focus-visible:z-10 active:scale-100" {...props}>
         {children}
       </SwankButton>
       <DropdownMenu
@@ -37,7 +37,14 @@ export function SplitButton({
           size,
           disabled: disabled || loading,
           "aria-label": menuLabel,
-          className: cn("-ml-px rounded-l-none px-2", variant === "primary" && "ml-px"),
+          className: cn(
+            "-ml-px rounded-l-none px-2 after:left-0 focus-visible:z-10 active:scale-100 [&>svg]:transition-[rotate] [&>svg]:duration-200 [&:has(+:popover-open)>svg]:rotate-180 motion-reduce:[&>svg]:transition-none",
+            size === "lg" && "px-2.5",
+            // Filled halves need a seam. An outline already draws one.
+            variant === "primary" && "ml-px",
+            (variant === "secondary" || variant === "danger") && "ml-0.5",
+            variant === "ghost" && "ml-0"
+          ),
         }}
       />
     </div>
