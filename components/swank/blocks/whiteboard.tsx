@@ -113,8 +113,13 @@ export function Whiteboard({ label = "Whiteboard", defaultBoard = empty, onBoard
   const fit = React.useCallback((things: CanvasRect[], width: number, height: number) => {
     const bounds = boundsOf(things)
     if (!bounds || !width) return
-    const zoom = Math.max(0.3, Math.min(1, (width - 48) / bounds.width, (height - 150) / bounds.height))
-    setView({ zoom, x: (width - bounds.width * zoom) / 2 - bounds.x * zoom, y: (height - bounds.height * zoom) / 2 - bounds.y * zoom - 6 })
+    const zoom = Math.max(0.55, Math.min(1, (width - 48) / bounds.width, (height - 150) / bounds.height))
+    // A board too large for the screen starts at its top left corner.
+    setView({
+      zoom,
+      x: Math.max(16, (width - bounds.width * zoom) / 2) - bounds.x * zoom,
+      y: Math.max(64, (height - bounds.height * zoom) / 2 - 6) - bounds.y * zoom,
+    })
   }, [])
   const first = React.useRef(defaultBoard.things)
   React.useEffect(() => {

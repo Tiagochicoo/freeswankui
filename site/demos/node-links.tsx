@@ -37,7 +37,7 @@ export default function Demo() {
     { id: "2", from: "sort", fromPort: "yes", to: "reply", tone: "green" },
   ])
   return (
-    <Scene height={330}>
+    <Scene height={330} crop={{ x: 240, width: 424 }}>
       {(zoom) => (
         <>
       <CanvasGrid />

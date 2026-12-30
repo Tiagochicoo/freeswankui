@@ -16,7 +16,7 @@ export default function Demo() {
   const change = (id: string, next: Partial<(typeof start)[number]>) =>
     setFrames((old) => old.map((frame) => (frame.id === id ? { ...frame, ...next } : frame)))
   return (
-    <Scene>
+    <Scene crop={{ x: 336, width: 330 }}>
       {(zoom) => (
         <>
           <CanvasGrid />

@@ -29,7 +29,7 @@ export default function Demo() {
   const change = (id: string, next: Partial<(typeof start)[number]>) =>
     setNotes((old) => old.map((note) => (note.id === id ? { ...note, ...next } : note)))
   return (
-    <Scene>
+    <Scene crop={{ x: 16, width: 400 }}>
       <CanvasGrid />
       {notes.map(({ votes, ...note }) => (
         <StickyNote

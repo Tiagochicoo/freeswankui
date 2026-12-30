@@ -181,8 +181,10 @@ function PortButton({
         <span
           className={cn(
             "pointer-events-none absolute text-[11px] leading-4 whitespace-nowrap text-muted-foreground",
-            down ? (port.side === "out" ? "bottom-6" : "top-6") : port.side === "out" ? "right-6" : "left-6"
+            down ? (port.side === "out" ? "bottom-6" : "top-6") : port.side === "out" ? "right-6 origin-right" : "left-6 origin-left"
           )}
+          // The port grows when zoomed out, but its name keeps to the size of the card.
+          style={{ scale: 1 / size }}
         >
           {port.label}
         </span>

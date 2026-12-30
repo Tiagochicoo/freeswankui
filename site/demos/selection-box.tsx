@@ -17,7 +17,7 @@ export default function Demo() {
   const change = (id: string, next: object) => setPrints((old) => ({ ...old, [id]: { ...old[id], ...next } }))
   const { angle, x, y, width, height } = prints[selected]
   return (
-    <Scene>
+    <Scene crop={{ x: 160, width: 360 }}>
       {(zoom) => (
         <>
           <CanvasGrid />

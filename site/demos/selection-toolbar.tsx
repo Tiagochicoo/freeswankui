@@ -39,7 +39,7 @@ export default function Demo() {
   const current = things.find((thing) => thing.id === selected)
   const change = (id: string, next: Partial<Thing>) => setThings((old) => old.map((thing) => (thing.id === id ? { ...thing, ...next } : thing)))
   return (
-    <Scene>
+    <Scene crop={{ x: 132, width: 400 }}>
       {(zoom) => (
         <>
           <CanvasGrid variant="lines" />

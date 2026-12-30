@@ -16,7 +16,7 @@ export default function Demo() {
   const [items, setItems] = React.useState(start)
   const [selected, setSelected] = React.useState("ticket")
   return (
-    <Scene>
+    <Scene crop={{ x: 34, width: 538 }}>
       <CanvasGrid />
       {items.map(({ id, ...item }) => (
         <CanvasObject

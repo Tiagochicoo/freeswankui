@@ -28,7 +28,7 @@ export default function Demo() {
       return old.map((item) => (selected.includes(item.id) || item.id === id ? { ...item, x: item.x + x - from.x, y: item.y + y - from.y } : item))
     })
   return (
-    <Scene>
+    <Scene crop={{ x: 20, width: 472 }}>
       {(zoom) => (
         <>
           <CanvasGrid />

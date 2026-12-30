@@ -15,28 +15,33 @@ export type PhotoName = keyof typeof photos
 export function Scene({
   width = 672,
   height = 360,
+  crop,
   className,
   children,
 }: {
   width?: number
   height?: number
+  /** The part to show on phones, where the whole board would be too small. */
+  crop?: { x: number; width: number }
   className?: string
   children: React.ReactNode | ((zoom: number) => React.ReactNode)
 }) {
   const box = React.useRef<HTMLDivElement>(null)
-  const [zoom, setZoom] = React.useState(1)
+  const [space, setSpace] = React.useState(width)
+  const part = crop && space < 480 ? crop : { x: 0, width }
+  const zoom = space / part.width
   React.useEffect(() => {
-    const observer = new ResizeObserver(() => box.current?.clientWidth && setZoom(box.current.clientWidth / width))
+    const observer = new ResizeObserver(() => box.current?.clientWidth && setSpace(box.current.clientWidth))
     observer.observe(box.current!)
     return () => observer.disconnect()
-  }, [width])
+  }, [])
   return (
     <div
       ref={box}
       className={cn("relative mx-auto w-full overflow-hidden rounded-2xl bg-muted/50 ring-1 ring-border/70 dark:bg-muted/25", className)}
-      style={{ maxWidth: width, aspectRatio: `${width} / ${height}` }}
+      style={{ maxWidth: width, aspectRatio: `${part.width} / ${height}` }}
     >
-      <div className="absolute top-0 left-0 origin-top-left" style={{ width, height, transform: `scale(${zoom})` }}>
+      <div className="absolute top-0 left-0 origin-top-left" style={{ width, height, transform: `translateX(${-part.x * zoom}px) scale(${zoom})` }}>
         {typeof children === "function" ? children(zoom) : children}
       </div>
     </div>

@@ -20,7 +20,7 @@ export default function Demo() {
   const [items, setItems] = React.useState(start)
   const move = (id: Id) => (x: number, y: number) => setItems((old) => ({ ...old, [id]: { ...old[id], x, y } }))
   return (
-    <Scene height={346}>
+    <Scene height={346} crop={{ x: 212, width: 460 }}>
       <CanvasGrid />
       <CanvasArrow from={items.browse} to={items.hut} label="Tap" />
       <CanvasArrow from={items.hut} to={items.free} />

@@ -33,7 +33,7 @@ export default function Demo() {
   const change = (id: string, next: Partial<Shape>) => setShapes((old) => old.map((shape) => (shape.id === id ? { ...shape, ...next } : shape)))
   const find = (id: string) => shapes.find((shape) => shape.id === id)!
   return (
-    <Scene height={330}>
+    <Scene height={330} crop={{ x: 336, width: 336 }}>
       <CanvasGrid />
       {joins.map(([from, to, label]) => (
         <CanvasArrow key={from + to} from={find(from)} to={find(to)} label={label} />
