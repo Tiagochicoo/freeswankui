@@ -36,6 +36,7 @@ import { DropdownMenu, type MenuItem } from "@/components/swank/dropdown-menu"
 import { EmptyState } from "@/components/swank/empty-state"
 import { IconButton } from "@/components/swank/icon-button"
 import { SegmentedControl } from "@/components/swank/segmented-control"
+import { SideSheet } from "@/components/swank/side-sheet"
 import { TextField } from "@/components/swank/text-field"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { toast, Toaster } from "@/components/swank/toaster"
@@ -184,6 +185,9 @@ export function FileManager() {
   const [sort, setSort] = React.useState<{ by: SortBy; down: boolean }>({ by: "edited", down: false })
   const [picked, setPicked] = React.useState<string[]>(["poster"])
   const [renaming, setRenaming] = React.useState<{ id: string; name: string }>()
+  const [viewing, setViewing] = React.useState<string>()
+  const [sheet, setSheet] = React.useState(false)
+  const viewed = items.find((entry) => entry.id === viewing)
   const upload = React.useRef<HTMLInputElement>(null)
 
   const inBin = active === "Bin"
@@ -218,11 +222,18 @@ export function FileManager() {
     setPicked([])
     setQuery("")
   }
-  const open = (entry: Item) => (entry.kind === "folder" ? go(entry.id) : toast(`Opening ${entry.name}`))
+  const open = (entry: Item) => (entry.kind === "folder" ? go(entry.id) : setViewing(entry.id))
   const patch = (ids: string[], change: Partial<Item>) =>
     setItems((old) => old.map((entry) => (ids.includes(entry.id) ? { ...entry, ...change } : entry)))
-  const pick = (id: string, more: boolean) =>
+  /** Without room for the side panel, one tap opens the folder or the file's details. */
+  const pick = (id: string, more: boolean) => {
+    if (!more && !matchMedia("(min-width: 64rem)").matches) {
+      const entry = items.find((other) => other.id === id)!
+      if (entry.kind === "folder" && !entry.gone) return go(id)
+      setSheet(true)
+    }
     setPicked(more ? (picked.includes(id) ? picked.filter((entry) => entry !== id) : [...picked, id]) : [id])
+  }
   const bin = (ids: string[]) => {
     patch(ids, { gone: true })
     setPicked([])
@@ -289,6 +300,52 @@ export function FileManager() {
         {sort.by === by && <ArrowUp aria-hidden className={cn("size-3", sort.down && "rotate-180")} />}
       </button>
     </th>
+  )
+  const about = one && (
+    <>
+      <Peek file={one} className="aspect-4/3 w-full rounded-2xl" />
+      <div className="flex items-start gap-2">
+        <h2 className="min-w-0 flex-1 text-sm leading-5 font-medium break-words">{one.name}</h2>
+        <IconButton
+          small
+          label={one.star ? "Remove the star" : "Star it"}
+          pressed={!!one.star}
+          onClick={() => patch([one.id], { star: !one.star })}
+        >
+          <Star className={cn(one.star && "fill-amber-400 text-amber-400")} />
+        </IconButton>
+      </div>
+      <dl className="space-y-2">
+        {[
+          ["Kind", look[one.kind].label],
+          [one.kind === "folder" ? "Holds" : "Size", one.kind === "folder" ? count(inside(one.id)) : sizeOf(one.bytes)],
+          ["Changed", agoOf(one.edited)],
+          ["By", one.by],
+          ["In", items.find((entry) => entry.id === one.parent)?.name ?? "All files"],
+        ].map(([label, value]) => (
+          <div key={label} className="flex justify-between gap-4">
+            <dt className="text-muted-foreground">{label}</dt>
+            <dd className="truncate">{value}</dd>
+          </div>
+        ))}
+      </dl>
+      <div className="border-t border-border/70 pt-4">
+        <h3 className="mb-2.5 font-medium">Can open it</h3>
+        <ul className="space-y-2">
+          {[...new Set([one.by, "Ana Beck", "Leela Varma"])].map((name, i) => (
+            <li key={name} className="flex items-center gap-2">
+              <SwankAvatar name={name} className="size-6" />
+              <span className="flex-1">{name}</span>
+              <span className="text-xs text-muted-foreground">{i ? "Can edit" : "Owner"}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <SwankButton className="w-full" onClick={() => toast("Link copied", { tone: "success" })}>
+        <Link2 />
+        Copy link
+      </SwankButton>
+    </>
   )
   const sections: NavSection[] = [
     {
@@ -526,51 +583,22 @@ export function FileManager() {
             aria-label="About this file"
             className="hidden w-72 shrink-0 space-y-4 overflow-y-auto border-l border-border/70 p-4 text-[13px] lg:block"
           >
-            <Peek file={one} className="aspect-4/3 w-full rounded-2xl" />
-            <div className="flex items-start gap-2">
-              <h2 className="min-w-0 flex-1 text-sm leading-5 font-medium break-words">{one.name}</h2>
-              <IconButton
-                small
-                label={one.star ? "Remove the star" : "Star it"}
-                pressed={!!one.star}
-                onClick={() => patch([one.id], { star: !one.star })}
-              >
-                <Star className={cn(one.star && "fill-amber-400 text-amber-400")} />
-              </IconButton>
-            </div>
-            <dl className="space-y-2">
-              {[
-                ["Kind", look[one.kind].label],
-                [one.kind === "folder" ? "Holds" : "Size", one.kind === "folder" ? count(inside(one.id)) : sizeOf(one.bytes)],
-                ["Changed", agoOf(one.edited)],
-                ["By", one.by],
-                ["In", items.find((entry) => entry.id === one.parent)?.name ?? "All files"],
-              ].map(([label, value]) => (
-                <div key={label} className="flex justify-between gap-4">
-                  <dt className="text-muted-foreground">{label}</dt>
-                  <dd className="truncate">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="border-t border-border/70 pt-4">
-              <h3 className="mb-2.5 font-medium">Can open it</h3>
-              <ul className="space-y-2">
-                {[...new Set([one.by, "Ana Beck", "Leela Varma"])].map((name, i) => (
-                  <li key={name} className="flex items-center gap-2">
-                    <SwankAvatar name={name} className="size-6" />
-                    <span className="flex-1">{name}</span>
-                    <span className="text-xs text-muted-foreground">{i ? "Can edit" : "Owner"}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <SwankButton className="w-full" onClick={() => toast("Link copied", { tone: "success" })}>
-              <Link2 />
-              Copy link
-            </SwankButton>
+            {about}
           </aside>
         )}
       </div>
+      <SideSheet open={sheet && Boolean(one)} onOpenChange={setSheet} title="About this file">
+        <div className="space-y-4">{about}</div>
+      </SideSheet>
+      <Dialog
+        open={Boolean(viewed)}
+        onOpenChange={(isOpen) => !isOpen && setViewing(undefined)}
+        title={viewed?.name ?? "File"}
+        description={viewed && `${sizeOf(viewed.bytes)}, changed ${agoOf(viewed.edited).toLowerCase()} by ${viewed.by}`}
+        className="sm:max-w-3xl"
+      >
+        {viewed && <Peek file={viewed} className="aspect-video w-full rounded-xl" />}
+      </Dialog>
       <Dialog
         open={!!renaming}
         onOpenChange={(isOpen) => !isOpen && setRenaming(undefined)}

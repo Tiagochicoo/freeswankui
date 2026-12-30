@@ -237,18 +237,18 @@ export function IssueTracker() {
       }
     >
       {current ? (
-        <div className="mx-auto grid max-w-5xl gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_15rem]">
+        <div className="mx-auto grid max-w-5xl content-start gap-x-8 gap-y-3 p-5 sm:p-8 lg:grid-cols-[minmax(0,1fr)_15rem]">
+          <SwankButton variant="ghost" size="sm" className="-ml-2.5 justify-self-start lg:col-span-2" onClick={() => setOpen(undefined)}>
+            <ArrowLeft />
+            {active === "Board" ? "Board" : "All issues"}
+          </SwankButton>
           <article className="min-w-0">
-            <SwankButton variant="ghost" size="sm" className="-ml-2.5" onClick={() => setOpen(undefined)}>
-              <ArrowLeft />
-              All issues
-            </SwankButton>
             <textarea
               aria-label="Title"
               rows={1}
               value={current.title}
               onChange={(event) => patch(current.id, { title: event.target.value })}
-              className="mt-3 [field-sizing:content] w-full resize-none rounded-md bg-transparent text-2xl font-semibold tracking-[-0.03em] outline-none focus:ring-2 focus:ring-ring"
+              className="[field-sizing:content] w-full resize-none rounded-md bg-transparent text-2xl font-semibold tracking-[-0.03em] outline-none focus:ring-2 focus:ring-ring"
             />
             <textarea
               aria-label="Description"
@@ -295,7 +295,7 @@ export function IssueTracker() {
               />
             </section>
           </article>
-          <aside aria-label="Details" className="space-y-1 text-[13px] max-lg:order-first">
+          <aside aria-label="Details" className="text-[13px] max-lg:-order-1 max-lg:row-start-2 max-lg:flex max-lg:flex-wrap max-lg:gap-1.5 lg:space-y-1">
             <Detail label="Status">
               <StatusMenu value={current.status} onChange={(status) => patch(current.id, { status })} full />
             </Detail>
@@ -325,7 +325,7 @@ export function IssueTracker() {
                 onValueChange={(label) => patch(current.id, { label })}
               />
             </Detail>
-            <Detail label="Updated">
+            <Detail label="Updated" className="max-lg:hidden">
               <span className="px-3 text-muted-foreground">{current.when === "now" ? "Just now" : `${current.when} ago`}</span>
             </Detail>
           </aside>
@@ -477,10 +477,11 @@ export function IssueTracker() {
   )
 }
 
-function Detail({ label, children }: { label: string; children: React.ReactNode }) {
+/** A labelled row next to the issue. On a phone only the value is left, as a chip. */
+function Detail({ label, className, children }: { label: string; className?: string; children: React.ReactNode }) {
   return (
-    <div className="flex h-9 items-center justify-between">
-      <span className="text-muted-foreground">{label}</span>
+    <div className={cn("flex h-9 items-center justify-between max-lg:rounded-lg max-lg:ring-1 max-lg:ring-border", className)}>
+      <span className="text-muted-foreground max-lg:sr-only">{label}</span>
       {children}
     </div>
   )

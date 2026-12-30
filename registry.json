@@ -6588,7 +6588,7 @@
       "name": "audience-dashboard",
       "type": "registry:block",
       "title": "Audience Dashboard",
-      "description": "Audience health with a gauge, busy hours, growth and followers by country.",
+      "description": "Followers, reach, top posts, busy hours and countries, for every channel or just one.",
       "categories": [
         "Analytics"
       ],
@@ -6800,7 +6800,7 @@
       "name": "crypto-portfolio",
       "type": "registry:block",
       "title": "Crypto Portfolio",
-      "description": "A coin portfolio with its balance over time, holdings, a quick swap and a markets table.",
+      "description": "A coin portfolio with its value over time, a price chart per coin, a quick swap and recent activity.",
       "categories": [
         "Analytics"
       ],
@@ -6884,6 +6884,7 @@
         "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/side-sheet",
         "Tiagochicoo/freeswankui/text-field",
         "Tiagochicoo/freeswankui/theme-toggle",
         "Tiagochicoo/freeswankui/toaster"
