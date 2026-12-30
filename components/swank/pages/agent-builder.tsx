@@ -338,6 +338,44 @@ export function AgentBuilder() {
     />
   )
 
+  const card = (
+                  <AgentNode
+                    icon={<Croissant />}
+                    name={agent.name}
+                    handle="Yours since October"
+                    running={running}
+                    status={now ? `Step ${turn.done + 1} of ${work.length}` : running ? "Writing the plan" : on ? "Waiting for 20:30" : "Off"}
+                    description={agent.about}
+                    stats={[
+                      { label: "Runs", value: String(95 + turns.length) },
+                      { label: "Takes", value: "19 s" },
+                      { label: "Left over", value: "4%" },
+                    ]}
+                    onEdit={() => {
+                      setDraft(agent)
+                      setEditing(true)
+                    }}
+                  />
+  )
+  const resources = (group: Group, roomy = false) => (
+                    <ResourceGroup
+                      roomy={roomy}
+                      title={group.title}
+                      empty={group.empty}
+                      inUse={touched(group.id)}
+                      open={!closed.includes(group.id)}
+                      onOpenChange={(open) => setClosed(open ? closed.filter((id) => id !== group.id) : [...closed, group.id])}
+                      items={group.items.map((item) => stateOf(group, item))}
+                      onRemove={(id) => change(group.id, (old) => old.filter((item) => item.id !== id))}
+                      options={group.options.map((option) => ({
+                        label: option.label,
+                        icon: option.icon,
+                        disabled: group.items.some((item) => item.id === option.label),
+                        onSelect: () => change(group.id, (old) => [...old, { id: option.label, ...option }]),
+                      }))}
+                    />
+  )
+
   const sections: NavSection[] = [
     {
       items: [
@@ -486,7 +524,13 @@ export function AgentBuilder() {
           </div>
         </section>
         <section aria-label="How it is set up" className={cn("min-w-0 flex-1 p-2 lg:pl-0", chat && "max-lg:hidden", !chat && "lg:pl-2")}>
-          <div ref={stage} className="relative size-full overflow-hidden rounded-2xl bg-muted/35 ring-1 ring-border/70">
+          <div className="h-full space-y-3 overflow-y-auto overscroll-contain px-2 pt-2 pb-8 md:hidden">
+            {card}
+            {groups.map((group) => (
+              <React.Fragment key={group.id}>{resources(group, true)}</React.Fragment>
+            ))}
+          </div>
+          <div ref={stage} className="relative size-full overflow-hidden rounded-2xl max-md:hidden bg-muted/35 ring-1 ring-border/70">
             <InfiniteCanvas
               label="Setup"
               className="size-full"
@@ -522,23 +566,7 @@ export function AgentBuilder() {
                 }))}
               >
                 <div className="pointer-events-auto absolute" style={{ left: side + 56, top: middleY, width: middle }}>
-                  <AgentNode
-                    icon={<Croissant />}
-                    name={agent.name}
-                    handle="Yours since October"
-                    running={running}
-                    status={now ? `Step ${turn.done + 1} of ${work.length}` : running ? "Writing the plan" : on ? "Waiting for 20:30" : "Off"}
-                    description={agent.about}
-                    stats={[
-                      { label: "Runs", value: String(95 + turns.length) },
-                      { label: "Takes", value: "19 s" },
-                      { label: "Left over", value: "4%" },
-                    ]}
-                    onEdit={() => {
-                      setDraft(agent)
-                      setEditing(true)
-                    }}
-                  />
+                  {card}
                 </div>
                 {spots.map(({ group, x, y }) => (
                   <div
@@ -546,21 +574,7 @@ export function AgentBuilder() {
                     className="pointer-events-auto absolute transition-[top] duration-200 motion-reduce:transition-none"
                     style={{ left: x, top: y, width: side }}
                   >
-                    <ResourceGroup
-                      title={group.title}
-                      empty={group.empty}
-                      inUse={touched(group.id)}
-                      open={!closed.includes(group.id)}
-                      onOpenChange={(open) => setClosed(open ? closed.filter((id) => id !== group.id) : [...closed, group.id])}
-                      items={group.items.map((item) => stateOf(group, item))}
-                      onRemove={(id) => change(group.id, (old) => old.filter((item) => item.id !== id))}
-                      options={group.options.map((option) => ({
-                        label: option.label,
-                        icon: option.icon,
-                        disabled: group.items.some((item) => item.id === option.label),
-                        onSelect: () => change(group.id, (old) => [...old, { id: option.label, ...option }]),
-                      }))}
-                    />
+                    {resources(group)}
                   </div>
                 ))}
               </NodeLinks>

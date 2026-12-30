@@ -36,8 +36,10 @@ import { Badge, tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { EmptyState } from "@/components/swank/empty-state"
 import { FlowCanvas, type FlowEdge, type FlowNode } from "@/components/swank/flow-canvas"
+import { FlowList } from "@/components/swank/flow-list"
 import { IconButton } from "@/components/swank/icon-button"
-import { Popover } from "@/components/swank/popover"
+import { SegmentedControl } from "@/components/swank/segmented-control"
+import { SideSheet } from "@/components/swank/side-sheet"
 import { Spinner } from "@/components/swank/spinner"
 import { Switch } from "@/components/swank/switch"
 import { TextArea } from "@/components/swank/text-area"
@@ -166,6 +168,9 @@ export function WorkflowBuilder() {
   const [live, setLive] = React.useState(false)
   const [level, setLevel] = React.useState<number>()
   const [log, setLog] = React.useState(false)
+  // Phones get the steps as a list. The map is one press away.
+  const [phoneView, setPhoneView] = React.useState("List")
+  const [adding, setAdding] = React.useState<{ from?: string; to?: string }>()
   const levels = order(steps, edges)
   const current = steps.find((entry) => entry.id === selected)
   const running = level !== undefined && level < levels.length
@@ -192,9 +197,26 @@ export function WorkflowBuilder() {
     return at < level ? "done" : at === level ? "running" : "waiting"
   }
   const patch = (id: string, change: Partial<Step>) => setSteps((old) => old.map((entry) => (entry.id === id ? { ...entry, ...change } : entry)))
-  const add = (kind: StepKind, item: { type: string; detail: string }) => {
+  const between = (kind: StepKind, item: { type: string; detail: string }, from: Step, to: Step) => {
     const id = crypto.randomUUID()
-    const after = kind === "trigger" ? undefined : (current ?? steps.at(-1))
+    // Everything from the next step down makes room.
+    setSteps([
+      ...steps.map((entry) => (entry.y >= to.y ? { ...entry, y: entry.y + 124 } : entry)),
+      step(id, kind, item.type, item.type, item.detail, to.x, to.y),
+    ])
+    setEdges(
+      edges.flatMap((edge) => (edge.from === from.id && edge.to === to.id ? [{ ...edge, to: id }, { from: id, to: to.id, axis: "y" as const }] : [edge]))
+    )
+    setSelected(id)
+    setLevel(undefined)
+  }
+  const add = (kind: StepKind, item: { type: string; detail: string }) => {
+    const [from, to] = [steps.find((entry) => entry.id === adding?.from), steps.find((entry) => entry.id === adding?.to)]
+    setAdding(undefined)
+    setQuery("")
+    if (from && to && kind !== "trigger") return between(kind, item, from, to)
+    const id = crypto.randomUUID()
+    const after = kind === "trigger" ? undefined : (from ?? current ?? steps.at(-1))
     const y = after ? after.y + 124 : 24
     const taken = (x: number) => steps.some((entry) => Math.abs(entry.y - y) < 90 && Math.abs(entry.x - x) < 216)
     const start = after?.x ?? 40
@@ -233,12 +255,15 @@ export function WorkflowBuilder() {
                       type="button"
                       title={item.detail}
                       onClick={() => add(group.kind, item)}
-                      className="group flex h-8 w-full items-center gap-2 rounded-lg px-2 text-left text-[13px] outline-none hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group flex h-8 w-full items-center gap-2 rounded-lg px-2 text-left text-[13px] outline-none max-md:h-11 max-md:gap-3 hover:bg-foreground/5 focus-visible:ring-2 focus-visible:ring-ring"
                     >
-                      <span aria-hidden className={cn("flex size-5 items-center justify-center rounded-md", tones[kinds[group.kind].tone].soft)}>
+                      <span aria-hidden className={cn("flex size-5 items-center justify-center rounded-md max-md:size-7", tones[kinds[group.kind].tone].soft)}>
                         <item.icon className="size-3" />
                       </span>
-                      {item.type}
+                      <span className="min-w-0">
+                        {item.type}
+                        <span className="block truncate text-xs text-muted-foreground md:hidden">{item.detail}</span>
+                      </span>
                       <Plus
                         aria-hidden
                         className="ml-auto size-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100"
@@ -325,9 +350,36 @@ export function WorkflowBuilder() {
             </aside>
             <div className="flex min-w-0 flex-1 flex-col">
               <div className="relative min-h-0 flex-1">
+                <div className={cn("h-full overflow-y-auto overscroll-contain bg-muted/30 px-4 pt-14 pb-10 md:hidden", phoneView !== "List" && "hidden")}>
+                  <FlowList
+                    label="Steps"
+                    steps={steps}
+                    links={edges.map((edge) => ({
+                      ...edge,
+                      done: stateOf(edge.from) === "done" && ["done", "running"].includes(stateOf(edge.to) ?? ""),
+                      dashed: !steps.find((entry) => entry.id === edge.to)?.on,
+                    }))}
+                    nameOf={(entry) => entry.title}
+                    onAdd={(from, to) => setAdding({ from, to })}
+                    renderStep={(entry) => (
+                      <StepBox node={entry} state={stateOf(entry.id)} active={entry.id === selected} onSelect={() => setSelected(entry.id)} />
+                    )}
+                  />
+                </div>
+                <SegmentedControl
+                  label="Show the steps as"
+                  options={["List", "Map"]}
+                  value={phoneView}
+                  onValueChange={setPhoneView}
+                  className="absolute top-3 left-3 z-10 bg-muted md:hidden dark:bg-muted"
+                />
+                <SwankButton size="sm" className="absolute top-3 right-3 z-10 md:hidden" onClick={() => setAdding({})}>
+                  <Plus />
+                  Add step
+                </SwankButton>
                 <FlowCanvas
                   interactive
-                  className="h-full"
+                  className={cn("h-full", phoneView === "List" && "max-md:hidden")}
                   label="Workflow"
                   width={680}
                   height={Math.max(620, ...steps.map((entry) => entry.y + 120))}
@@ -346,19 +398,6 @@ export function WorkflowBuilder() {
                     <StepBox node={node} state={stateOf(node.id)} active={node.id === selected} onSelect={() => setSelected(node.id)} />
                   )}
                 />
-                <Popover
-                  label="Add a step"
-                  trigger={
-                    <>
-                      <Plus />
-                      Add step
-                    </>
-                  }
-                  triggerProps={{ className: "absolute top-3 left-3 md:hidden" }}
-                  className="max-h-96 w-60 overflow-y-auto p-2"
-                >
-                  {pick}
-                </Popover>
               </div>
               {log && (
                 <section aria-label="Test run" className="max-h-52 shrink-0 overflow-y-auto border-t border-border/70 bg-background text-[13px]">
@@ -381,7 +420,7 @@ export function WorkflowBuilder() {
                       <X />
                     </IconButton>
                   </header>
-                  <ul className="px-2 pb-2">
+                  <ul className={cn("px-2 pb-2", phoneView === "List" && "max-md:hidden")}>
                     {levels.flat().map((entry) => {
                       const state = stateOf(entry.id)
                       return (
@@ -420,7 +459,7 @@ export function WorkflowBuilder() {
             {current && (
               <aside
                 aria-label="Step settings"
-                className="absolute inset-y-0 right-0 z-30 flex w-72 flex-col border-l border-border/70 bg-background max-lg:top-13 max-lg:shadow-xl lg:static"
+                className="absolute inset-y-0 right-0 z-30 flex w-72 flex-col border-l max-sm:w-full max-sm:border-l-0 border-border/70 bg-background max-lg:shadow-xl lg:static"
               >
                 <header className="flex items-center gap-2.5 border-b border-border/70 p-4">
                   <span
@@ -496,6 +535,9 @@ export function WorkflowBuilder() {
           </div>
         </>
       )}
+      <SideSheet open={!!adding} onOpenChange={(open) => !open && setAdding(undefined)} side="bottom" title="Add a step">
+        {pick}
+      </SideSheet>
       <Toaster />
     </AppShell>
   )
@@ -523,7 +565,7 @@ function StepBox({ node, state, active, onSelect }: { node: Step; state?: RunSta
     <button
       type="button"
       aria-pressed={active}
-      onPointerDown={onSelect}
+      onPointerDown={(event) => event.pointerType === "mouse" && onSelect()}
       onClick={onSelect}
       className={cn(
         "block w-full cursor-[inherit] rounded-xl bg-card text-left shadow-sm ring-1 ring-border outline-none transition-shadow hover:shadow-md focus-visible:ring-2 focus-visible:ring-ring",

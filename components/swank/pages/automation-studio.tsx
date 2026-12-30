@@ -41,6 +41,7 @@ import { CanvasMinimap } from "@/components/swank/canvas-minimap"
 import { CanvasObject } from "@/components/swank/canvas-object"
 import { DropdownMenu } from "@/components/swank/dropdown-menu"
 import { EmptyState } from "@/components/swank/empty-state"
+import { FlowList } from "@/components/swank/flow-list"
 import { IconButton } from "@/components/swank/icon-button"
 import { IconRail } from "@/components/swank/icon-rail"
 import { type CanvasView, InfiniteCanvas, zoomAt } from "@/components/swank/infinite-canvas"
@@ -50,6 +51,7 @@ import { type LinkedNode, type NodeLink, NodeLinks } from "@/components/swank/no
 import { type OutputField, OutputFields } from "@/components/swank/output-fields"
 import { PromptEditor } from "@/components/swank/prompt-editor"
 import { SegmentedControl } from "@/components/swank/segmented-control"
+import { SideSheet } from "@/components/swank/side-sheet"
 import { Slider } from "@/components/swank/slider"
 import { SplitButton } from "@/components/swank/split-button"
 import { StatCard, StatGroup } from "@/components/swank/stat-card"
@@ -285,6 +287,9 @@ export function AutomationStudio() {
   const [future, setFuture] = React.useState<Doc[]>([])
   const [view, setView] = React.useState<CanvasView>({ x: 24, y: 60, zoom: 0.9 })
   const [screen, setScreen] = React.useState({ width: 800, height: 560 })
+  // Phones get the steps as a list. The map is one press away.
+  const [phoneView, setPhoneView] = React.useState("List")
+  const [adding, setAdding] = React.useState<{ from?: string; to?: string }>()
   const stage = React.useRef<HTMLDivElement>(null)
   const dragging = React.useRef(false)
 
@@ -320,9 +325,9 @@ export function AutomationStudio() {
     const observer = new ResizeObserver(() => stage.current && setScreen({ width: stage.current.clientWidth, height: stage.current.clientHeight }))
     observer.observe(stage.current!)
     return () => observer.disconnect()
-    // Only when the page opens and when another flow is picked.
+    // Only when the page opens, when another flow is picked and when a phone switches to the map.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flow])
+  }, [flow, phoneView])
 
   React.useEffect(() => {
     if (at === undefined) return
@@ -365,9 +370,33 @@ export function AutomationStudio() {
   }
   const patch = (id: string, change: Partial<Step>) =>
     commit({ ...doc, steps: doc.steps.map((entry) => (entry.id === id ? { ...entry, ...change } : entry)) })
+  /** Puts a step on the line between two others, and moves what follows out of the way. */
+  const between = (kind: StepKind, link: Join) => {
+    const id = crypto.randomUUID()
+    const to = doc.steps.find((entry) => entry.id === link.to)!
+    const from = doc.steps.find((entry) => entry.id === link.from)!
+    const across = link.axis === "x"
+    const rows: [string, string][] = thinks(kind) ? [["Prompt", "Not written yet"]] : [["Setup", "Not done yet"]]
+    const fresh = step(id, kind, kinds[kind].label, kinds[kind].hint, thinks(kind) ? 900 : 120, to.x, across ? from.y : to.y, rows)
+    const moved = doc.steps.map((entry) =>
+      across ? (entry.x >= to.x ? { ...entry, x: entry.x + 304 } : entry) : entry.y >= to.y ? { ...entry, y: entry.y + heightOf(fresh) + 45 } : entry
+    )
+    commit({
+      steps: [...moved, fresh],
+      links: doc.links.flatMap((entry) =>
+        entry.id === link.id ? [{ ...entry, to: id }, { id: crypto.randomUUID(), from: id, to: to.id, axis: link.axis }] : [entry]
+      ),
+    })
+    setSelected(id)
+    setPane("Settings")
+  }
   const add = (kind: StepKind, spot?: { x: number; y: number }) => {
     const id = crypto.randomUUID()
-    const after = spot ? undefined : (current ?? doc.steps.at(-1))
+    const link = doc.links.find((entry) => entry.from === adding?.from && entry.to === adding?.to)
+    const start = doc.steps.find((entry) => entry.id === adding?.from)
+    setAdding(undefined)
+    if (link) return between(kind, link)
+    const after = spot ? undefined : (start ?? current ?? doc.steps.at(-1))
     const taken = (x: number, y: number) => doc.steps.some((entry) => Math.abs(entry.x - x) < wide && Math.abs(entry.y - y) < 150)
     const y = after ? after.y + heightOf(after) + 45 : 0
     const x = after ? ([after.x, after.x + 304, after.x - 304, after.x + 608].find((value) => !taken(value, y)) ?? after.x + 30) : 0
@@ -647,9 +676,49 @@ export function AutomationStudio() {
               })
             }}
           >
+            <div className={cn("absolute inset-0 overflow-y-auto overscroll-contain px-4 pt-14 pb-20 md:hidden", phoneView !== "List" && "hidden")}>
+              <FlowList
+                label={`Steps of ${info.name}`}
+                steps={doc.steps}
+                links={doc.links.map((link) => {
+                  const line = drawn(link.axis).find((entry) => entry.id === link.id)
+                  return { ...link, dashed: line?.dashed, done: line?.tone === "blue" }
+                })}
+                nameOf={(entry) => entry.title}
+                onAdd={(from, to) => setAdding({ from, to })}
+                renderStep={(entry) => (
+                  <button
+                    type="button"
+                    aria-pressed={entry.id === selected}
+                    onClick={() => {
+                      setSelected(entry.id)
+                      setPane("Settings")
+                    }}
+                    className="block w-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <NodeCard
+                      icon={kinds[entry.kind].icon}
+                      tone={kinds[entry.kind].tone}
+                      title={entry.title}
+                      subtitle={entry.detail}
+                      status={statusOf(entry.id)}
+                      selected={entry.id === selected}
+                      skipped={!entry.on || (!running && !path.includes(entry))}
+                    />
+                  </button>
+                )}
+              />
+            </div>
+            <SegmentedControl
+              label="Show the steps as"
+              options={["List", "Map"]}
+              value={phoneView}
+              onValueChange={setPhoneView}
+              className="absolute top-3 right-3 z-10 bg-muted md:hidden dark:bg-muted"
+            />
             <InfiniteCanvas
               label={`Steps of ${info.name}`}
-              className="size-full"
+              className={cn("size-full", phoneView === "List" && "max-md:hidden")}
               items={[]}
               renderItem={() => null}
               onItemChange={() => {}}
@@ -734,21 +803,23 @@ export function AutomationStudio() {
               }))}
             />
             <div className="absolute bottom-3 left-33 flex items-center rounded-xl bg-popover p-1 shadow-md ring-1 ring-border max-sm:left-3">
-              <IconButton small label="Zoom out" onClick={() => zoomed(-0.1)}>
-                <Minus />
-              </IconButton>
-              <button
-                type="button"
-                aria-label="Fit everything"
-                onClick={() => fit()}
-                className="h-7 w-12 rounded-md text-xs font-medium tabular-nums outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                {Math.round(view.zoom * 100)}%
-              </button>
-              <IconButton small label="Zoom in" onClick={() => zoomed(0.1)}>
-                <Plus />
-              </IconButton>
-              <span aria-hidden className="mx-1 h-4 w-px bg-border" />
+              <span className={cn("flex items-center", phoneView === "List" && "max-md:hidden")}>
+                <IconButton small label="Zoom out" onClick={() => zoomed(-0.1)}>
+                  <Minus />
+                </IconButton>
+                <button
+                  type="button"
+                  aria-label="Fit everything"
+                  onClick={() => fit()}
+                  className="h-7 w-12 rounded-md text-xs font-medium tabular-nums outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {Math.round(view.zoom * 100)}%
+                </button>
+                <IconButton small label="Zoom in" onClick={() => zoomed(0.1)}>
+                  <Plus />
+                </IconButton>
+                <span aria-hidden className="mx-1 h-4 w-px bg-border" />
+              </span>
               <IconButton small label="Undo" disabled={!past.length} onClick={undo}>
                 <Undo2 />
               </IconButton>
@@ -756,7 +827,11 @@ export function AutomationStudio() {
                 <Redo2 />
               </IconButton>
             </div>
-            <div className="absolute right-3 bottom-3">
+            <SwankButton variant="primary" className="absolute right-3 bottom-3 md:hidden" onClick={() => setAdding({})}>
+              <Plus />
+              Add step
+            </SwankButton>
+            <div className="absolute right-3 bottom-3 max-md:hidden">
               <DropdownMenu
                 label="Add a step"
                 placement="top-end"
@@ -1145,6 +1220,9 @@ export function AutomationStudio() {
           </aside>
         )}
       </div>
+      <SideSheet open={!!adding} onOpenChange={(open) => !open && setAdding(undefined)} side="bottom" title="Add a step">
+        <StepPalette title="Kinds of step" groups={palette} onAdd={(entry) => add(entry.id as StepKind)} />
+      </SideSheet>
       <Toaster />
     </div>
   )

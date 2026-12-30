@@ -80,6 +80,7 @@
   "usage-outlook": { "title": "Usage Outlook", "description": "Weekly usage history followed by a projection with two confidence bands.", "category": "Charts" },
   "agent-mark": { "title": "Agent Mark", "description": "A small pixel face for an agent, drawn from its name, that moves while it works.", "category": "AI agents" },
   "flow-canvas": { "title": "Flow Canvas", "description": "Boxes joined by curved lines, with moving light, panning, zooming and dragging.", "category": "Canvas", "wide": true },
+  "flow-list": { "title": "Flow List", "description": "A flow as one column for phones, with branches, places where they meet, and a plus on every line.", "category": "Canvas" },
   "time-lanes": { "title": "Time Lanes", "description": "Base for schedules and traces. Pass rows, bars, links and ticks, and it draws them to scale.", "category": "Data display", "wide": true },
   "kanban-board": { "title": "Kanban Board", "description": "Columns of cards to drag, or to move with the keyboard.", "category": "Layout", "wide": true },
   "calendar": { "title": "Calendar", "description": "Event calendar with three zoom levels and a form for creating events.", "category": "Data display", "wide": true },

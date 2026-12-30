@@ -30,7 +30,7 @@ export function StepPalette({ title = "Steps", groups, onAdd, className }: StepP
       <div className="space-y-2.5">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="font-medium">{title}</h3>
-          <span className="text-xs text-muted-foreground">Click, or drag it in</span>
+          <span className="text-xs text-muted-foreground pointer-coarse:hidden">Click, or drag it in</span>
         </div>
         <label className={fieldClass}>
           <Search aria-hidden className="size-3.5 text-muted-foreground" />

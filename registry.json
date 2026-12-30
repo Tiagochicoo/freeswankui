@@ -4327,6 +4327,28 @@
       ]
     },
     {
+      "name": "flow-list",
+      "type": "registry:component",
+      "title": "Flow List",
+      "description": "A flow as one column for phones, with branches, places where they meet, and a plus on every line.",
+      "categories": [
+        "Canvas"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/flow-list.tsx",
+          "type": "registry:component",
+          "target": "components/swank/flow-list.tsx"
+        }
+      ]
+    },
+    {
       "name": "fluted-image",
       "type": "registry:component",
       "title": "Fluted Image",
@@ -6669,6 +6691,7 @@
         "Tiagochicoo/freeswankui/canvas-object",
         "Tiagochicoo/freeswankui/dropdown-menu",
         "Tiagochicoo/freeswankui/empty-state",
+        "Tiagochicoo/freeswankui/flow-list",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/icon-rail",
         "Tiagochicoo/freeswankui/infinite-canvas",
@@ -6678,6 +6701,7 @@
         "Tiagochicoo/freeswankui/output-fields",
         "Tiagochicoo/freeswankui/prompt-editor",
         "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/side-sheet",
         "Tiagochicoo/freeswankui/slider",
         "Tiagochicoo/freeswankui/split-button",
         "Tiagochicoo/freeswankui/stat-card",
@@ -7924,8 +7948,10 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/flow-canvas",
+        "Tiagochicoo/freeswankui/flow-list",
         "Tiagochicoo/freeswankui/icon-button",
-        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/side-sheet",
         "Tiagochicoo/freeswankui/spinner",
         "Tiagochicoo/freeswankui/switch",
         "Tiagochicoo/freeswankui/text-area",

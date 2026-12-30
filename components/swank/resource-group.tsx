@@ -27,6 +27,8 @@ export type ResourceGroupProps = {
   onRemove?: (id: string) => void
   /** Draws a dashed blue frame, for groups the current run touches. */
   inUse?: boolean
+  /** Taller rows with the remove button in view, for lists people touch. `resourceGroupHeight` does not count these. */
+  roomy?: boolean
   className?: string
 }
 /** The height it takes, for placing it on a canvas. */
@@ -41,23 +43,25 @@ export function ResourceGroup({
   options,
   onRemove,
   inUse,
+  roomy,
   className,
 }: ResourceGroupProps) {
   return (
     <section
       aria-label={title}
       className={cn(
-        "w-full rounded-2xl bg-muted/50 text-xs shadow-xs",
+        "w-full rounded-2xl bg-muted/50 shadow-xs",
+        roomy ? "text-[13px]" : "text-xs",
         inUse ? "outline-[1.5px] -outline-offset-1 outline-blue-500/60 outline-dashed" : "ring-1 ring-border",
         className
       )}
     >
-      <div className="flex h-[38px] items-center pr-1.5 pl-2">
+      <div className={cn("flex h-[38px] items-center pr-1.5 pl-2", roomy && "h-12")}>
         <button
           type="button"
           aria-expanded={open}
           onClick={() => onOpenChange(!open)}
-          className="flex h-7 min-w-0 flex-1 items-center gap-1.5 rounded-md px-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="flex h-full min-w-0 flex-1 items-center gap-1.5 rounded-md px-1 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
         >
           <ChevronRight
             aria-hidden
@@ -72,7 +76,7 @@ export function ResourceGroup({
             items={options}
             placement="bottom-end"
             trigger={<Plus />}
-            triggerProps={{ variant: "ghost", size: "icon-sm", className: "size-6", "aria-label": `Add to ${title.toLowerCase()}` }}
+            triggerProps={{ variant: "ghost", size: "icon-sm", className: roomy ? "size-9" : "size-6", "aria-label": `Add to ${title.toLowerCase()}` }}
           />
         )}
       </div>
@@ -84,6 +88,7 @@ export function ResourceGroup({
                 key={item.id}
                 className={cn(
                   "group relative flex h-[30px] items-center gap-2 rounded-[10px] bg-card px-2 ring-1 ring-border/70 transition-colors",
+                  roomy && "h-11 gap-2.5 pr-1 pl-3",
                   item.state === "running" && "bg-blue-500/8 ring-blue-500/60",
                   item.state === "unused" && "text-muted-foreground"
                 )}
@@ -101,7 +106,7 @@ export function ResourceGroup({
                   item.state === "done" && (
                     <Check
                       aria-label="Used"
-                      className={cn("size-3.5", tones.green.text, onRemove && "group-focus-within:hidden group-hover:hidden")}
+                      className={cn("size-3.5", tones.green.text, onRemove && !roomy && "group-focus-within:hidden group-hover:hidden")}
                     />
                   )
                 )}
@@ -110,7 +115,12 @@ export function ResourceGroup({
                     type="button"
                     aria-label={`Remove ${item.label}`}
                     onClick={() => onRemove(item.id)}
-                    className="absolute right-1.5 flex size-5 items-center justify-center rounded bg-card opacity-0 outline-none group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+                    className={cn(
+                      "flex items-center justify-center bg-card outline-none hover:bg-muted focus-visible:ring-2 focus-visible:ring-ring",
+                      roomy
+                        ? "size-9 shrink-0 rounded-lg text-muted-foreground"
+                        : "absolute right-1.5 size-5 rounded opacity-0 group-hover:opacity-100 focus-visible:opacity-100 pointer-coarse:opacity-100"
+                    )}
                   >
                     <X className="size-3" />
                   </button>
