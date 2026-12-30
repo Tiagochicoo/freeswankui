@@ -65,7 +65,7 @@ npx shadcn@latest add Tiagochicoo/freeswankui/audit-log
 
 ### AI Agent Chat
 
-A chat with a live work log, a question the agent asks mid-task, and streamed answers.
+Talk to an assistant, see each step it takes, and answer its questions along the way.
 
 | Light | Dark |
 | --- | --- |

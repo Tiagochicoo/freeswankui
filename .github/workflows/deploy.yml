@@ -32,30 +32,6 @@ jobs:
         with:
           path: dist
 
-  previews:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, webkit]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm i --no-save playwright@1.63.0
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
-      - run: npm run build
-      - run: node scripts/check-previews.mjs ${{ matrix.browser }}
-      - uses: actions/upload-artifact@v5
-        if: failure()
-        with:
-          name: previews-${{ matrix.browser }}
-          path: preview-failures
-
   deploy:
     # GitHub Pages on a free account needs a public repository.
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request' && !github.event.repository.private

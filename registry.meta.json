@@ -1,7 +1,7 @@
 {
   "finance-overview": { "title": "Finance Overview", "description": "A bookkeeping dashboard with cash figures, a cash flow chart, transactions, month close and an assistant panel.", "category": "Analytics" },
   "audit-log": { "title": "Audit Log", "description": "Searchable activity history with filters, sorting, selection, paging and CSV export.", "category": "Tables" },
-  "agent-chat": { "title": "AI Agent Chat", "description": "A chat with a live work log, a question the agent asks mid-task, and streamed answers.", "category": "AI chat" },
+  "agent-chat": { "title": "AI Agent Chat", "description": "Talk to an assistant, see each step it takes, and answer its questions along the way.", "category": "AI chat" },
   "app-shell": { "title": "App Shell", "description": "Sidebar with sections and nested items, top bar, optional right panel, and a drawer on small screens.", "category": "Layout", "wide": true },
   "data-table": { "title": "Data Table", "description": "Sorting, selection and paging for any row type.", "category": "Data display", "wide": true },
   "bar-chart": { "title": "Bar Chart", "description": "Paired bars with tooltips and no chart library.", "category": "Charts" },
