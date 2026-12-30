@@ -1,40 +1,14 @@
 name: Check previews
 
+# Runs only when someone starts it from the Actions tab. A push builds and deploys, nothing else.
 on:
-  push:
-    branches: [master]
-  pull_request:
   workflow_dispatch:
 
 permissions:
   contents: read
 
-# Apart from the deploy, so a slow check never holds up a new version.
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  queue: max
-
 jobs:
-  latest:
-    # A newer push replaces this one, so an outdated run ends here without an error.
-    runs-on: ubuntu-latest
-    outputs:
-      run: ${{ steps.tip.outputs.run }}
-    steps:
-      - id: tip
-        env:
-          TIP_URL: ${{ github.server_url }}/${{ github.repository }}
-        run: |
-          run=true
-          if [ "$GITHUB_REF" = refs/heads/master ]; then
-            tip=$(git ls-remote "$TIP_URL" refs/heads/master | cut -f1)
-            if [ -n "$tip" ] && [ "$tip" != "$GITHUB_SHA" ]; then run=false; echo "::notice::Skipped, because $tip is newer"; fi
-          fi
-          echo "run=$run" >> "$GITHUB_OUTPUT"
-
   previews:
-    needs: latest
-    if: needs.latest.outputs.run == 'true'
     runs-on: ubuntu-latest
     # Installing a browser can take over ten minutes on a slow day.
     timeout-minutes: 30
