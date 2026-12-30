@@ -144,7 +144,7 @@ export function PromptComposer({
               aria-label={stops ? "Stop" : "Send"}
               disabled={!stops && !ready}
               onClick={stops ? onStop : undefined}
-              className="relative ml-1 rounded-full transition-[background-color,color,scale,box-shadow] duration-200 disabled:bg-foreground/8 disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none disabled:inset-shadow-none"
+              className="relative ml-1 rounded-full transition-[background-color,color,scale,box-shadow] duration-200 disabled:bg-foreground/8 disabled:text-muted-foreground disabled:opacity-100 disabled:shadow-none disabled:inset-shadow-none disabled:bg-none dark:disabled:inset-shadow-none"
             >
               <ArrowUp strokeWidth={2.5} className={cn(icon, "size-4!", stops && "scale-50 opacity-0")} />
               <Square className={cn(icon, "size-3! fill-current", !stops && "scale-50 opacity-0")} />

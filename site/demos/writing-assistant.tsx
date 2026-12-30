@@ -5,6 +5,7 @@ export default function Demo() {
     <WritingAssistant
       className="max-w-md"
       title="What are we writing?"
+      description="Pick a start, or say it in your own words."
       suggestions={["Thank a customer", "Say no kindly", "Shorten my text"]}
       onAsk={(text) =>
         new Promise((done) =>

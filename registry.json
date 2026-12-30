@@ -2081,7 +2081,9 @@
       "categories": [
         "AI chat"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/collapse"
@@ -10570,8 +10572,8 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/agent-mark",
-        "Tiagochicoo/freeswankui/button",
-        "Tiagochicoo/freeswankui/elapsed-time"
+        "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/icon-button"
       ],
       "files": [
         {
@@ -10752,6 +10754,7 @@
         "utils",
         "Tiagochicoo/freeswankui/chat-message",
         "Tiagochicoo/freeswankui/elapsed-time",
+        "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/prompt-composer",
         "Tiagochicoo/freeswankui/response-stream",
         "Tiagochicoo/freeswankui/shimmer-text"

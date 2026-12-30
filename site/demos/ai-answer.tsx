@@ -3,7 +3,7 @@ import { AIAnswer } from "@/components/swank/ai-answer"
 export default function Demo() {
   return (
     <AIAnswer
-      className="max-w-lg"
+      className="max-w-xl"
       question="Why does sourdough need a long rise?"
       text="Wild yeast works slowly, so the dough needs hours to fill with gas. [1] The same time lets bacteria make the acids that give the bread its flavor. [2] A cold night in the fridge slows the yeast more than the bacteria, which makes the taste stronger. [2] [3]"
       sources={[

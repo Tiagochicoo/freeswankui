@@ -1,68 +1,114 @@
 "use client"
 
 import * as React from "react"
-import { Sparkles } from "lucide-react"
+import { Sparkles, SquarePen } from "lucide-react"
 
 import { ChatMessage } from "@/components/swank/chat-message"
 import { useSteps } from "@/components/swank/elapsed-time"
+import { IconButton } from "@/components/swank/icon-button"
 import { PromptComposer } from "@/components/swank/prompt-composer"
 import { StreamedText } from "@/components/swank/response-stream"
 import { ShimmerText } from "@/components/swank/shimmer-text"
 import { cn } from "@/lib/utils"
 
-export type WritingAssistantProps = {
+export type WritingAssistantProps = Omit<React.ComponentProps<"section">, "children" | "title"> & {
   title: string
+  /** A quiet line under the title. */ description?: string
   suggestions: string[]
   /** Returns the reply to show. */ onAsk: (text: string) => string | Promise<string>
-  className?: string
+  placeholder?: string
 }
-type Turn = { from: "user" | "assistant"; text: string }
+type Turn = { from: "user" | "assistant"; text: string; failed?: boolean }
 
-export function WritingAssistant({ title, suggestions, onAsk, className }: WritingAssistantProps) {
+export function WritingAssistant({ title, description, suggestions, onAsk, placeholder = "Tell me what to write", className, ...props }: WritingAssistantProps) {
   const [turns, setTurns] = React.useState<Turn[]>([])
   const [waiting, setWaiting] = React.useState(false)
-  const end = React.useRef<HTMLDivElement>(null)
+  const box = React.useRef<HTMLDivElement>(null)
+  const follow = React.useRef(true)
+  const run = React.useRef(0)
   const last = turns.at(-1)
-  const total = last?.from === "assistant" ? last.text.split(/(?<=\s)/).length : 0
-  const [words, restart] = useSteps(total, 40)
+  const total = last?.from === "assistant" ? (last.text.match(/\S+\s*|^\s+/g)?.length ?? 0) : 0
+  const [words, restart] = useSteps(total, 35)
+  const writing = words < total
+  // Follows the newest words, until someone scrolls up to read.
   React.useEffect(() => {
-    end.current?.scrollTo({ top: end.current.scrollHeight })
-  }, [turns, words])
+    if (follow.current) box.current?.scrollTo({ top: box.current.scrollHeight })
+  }, [turns, words, waiting])
   const ask = async (text: string) => {
+    const id = ++run.current
+    follow.current = true
     setTurns((old) => [...old, { from: "user", text }])
     setWaiting(true)
-    const reply = await onAsk(text)
+    let reply: Turn
+    try {
+      reply = { from: "assistant", text: await onAsk(text) }
+    } catch {
+      reply = { from: "assistant", text: "That did not work. Please try again.", failed: true }
+    }
+    if (id !== run.current) return
     restart()
-    setTurns((old) => [...old, { from: "assistant", text: reply }])
+    setTurns((old) => [...old, reply])
     setWaiting(false)
+  }
+  const stop = () => {
+    run.current++
+    setWaiting(false)
+    if (writing && last) setTurns([...turns.slice(0, -1), { ...last, text: (last.text.match(/\S+\s*|^\s+/g) ?? []).slice(0, words).join("").trimEnd() }])
   }
   return (
     <section
       aria-label={title}
       className={cn(
-        "relative isolate flex h-96 w-full flex-col overflow-hidden rounded-3xl bg-card p-3 text-[13px] shadow-sm ring-1 ring-border/70",
+        "relative isolate flex h-96 w-full flex-col overflow-hidden rounded-[2rem] bg-card p-2 text-[13px] shadow-[0_1px_2px_rgb(0_0_0/0.05),0_20px_48px_-20px_rgb(0_0_0/0.18)] ring-1 ring-border",
         className
       )}
+      {...props}
     >
       <div
         aria-hidden
         className={cn(
-          "absolute inset-x-0 -top-24 -z-10 mx-auto h-56 w-4/5 rounded-full bg-linear-to-r from-blue-400/40 via-violet-400/40 to-pink-400/40 blur-3xl transition-opacity duration-700 dark:from-blue-500/25 dark:via-violet-500/25 dark:to-pink-500/25",
-          turns.length && !waiting && "opacity-50"
+          "absolute inset-0 -z-10 bg-[radial-gradient(60%_70%_at_20%_0%,rgb(96_165_250/0.30),transparent),radial-gradient(60%_80%_at_55%_-10%,rgb(167_139_250/0.38),transparent),radial-gradient(50%_60%_at_95%_0%,rgb(244_114_182/0.26),transparent)] transition-opacity duration-700 motion-reduce:transition-none dark:opacity-60",
+          turns.length > 0 && !waiting && "opacity-35 dark:opacity-25"
         )}
       />
-      <div ref={end} className="min-h-0 flex-1 overflow-y-auto p-1">
+      {turns.length > 0 && (
+        <IconButton
+          label="Start over"
+          className="absolute top-3 right-3 z-10 bg-card/70 backdrop-blur"
+          onClick={() => {
+            run.current++
+            setWaiting(false)
+            setTurns([])
+          }}
+        >
+          <SquarePen />
+        </IconButton>
+      )}
+      <div
+        ref={box}
+        tabIndex={turns.length ? 0 : undefined}
+        role={turns.length ? "log" : undefined}
+        aria-label={turns.length ? "Conversation" : undefined}
+        onScroll={(event) => {
+          const { scrollTop, scrollHeight, clientHeight } = event.currentTarget
+          follow.current = scrollHeight - scrollTop - clientHeight < 24
+        }}
+        className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-3xl px-3 outline-none [scrollbar-width:thin] focus-visible:ring-2 focus-visible:ring-ring"
+      >
         {turns.length === 0 ? (
-          <div className="flex h-full flex-col items-center justify-center text-center">
-            <Sparkles aria-hidden className="size-6 text-violet-600 dark:text-violet-400" />
-            <h3 className="mt-3 text-base font-semibold">{title}</h3>
-            <div className="mt-4 flex flex-wrap justify-center gap-1.5">
+          <div className="flex min-h-full flex-col items-center justify-center py-4 text-center">
+            <span className="flex size-11 items-center justify-center rounded-2xl bg-card/80 text-violet-600 shadow-[0_1px_2px_rgb(0_0_0/0.06),0_8px_20px_-8px_rgb(124_58_237/0.45)] ring-1 ring-foreground/6 dark:text-violet-400">
+              <Sparkles aria-hidden className="size-5" />
+            </span>
+            <h3 className="mt-4 text-lg leading-6 font-semibold tracking-[-0.02em] text-balance">{title}</h3>
+            {description && <p className="mt-1 text-muted-foreground">{description}</p>}
+            <div className="mt-5 flex flex-wrap justify-center gap-2">
               {suggestions.map((item) => (
                 <button
                   key={item}
                   type="button"
                   onClick={() => void ask(item)}
-                  className="h-7 rounded-full bg-background/70 px-3 ring-1 ring-border outline-none hover:bg-background focus-visible:ring-2 focus-visible:ring-ring"
+                  className="h-8 rounded-full bg-card/80 px-3.5 font-medium shadow-xs ring-1 ring-foreground/10 transition-[background-color,scale] outline-none hover:bg-card focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.97]"
                 >
                   {item}
                 </button>
@@ -70,17 +116,24 @@ export function WritingAssistant({ title, suggestions, onAsk, className }: Writi
             </div>
           </div>
         ) : (
-          <div className="space-y-4 py-2">
-            {turns.map((turn, i) => (
-              <ChatMessage key={i} from={turn.from}>
-                {turn.from === "assistant" && i === turns.length - 1 ? <StreamedText text={turn.text} words={words} /> : turn.text}
-              </ChatMessage>
-            ))}
-            {waiting && <ShimmerText className="text-muted-foreground">Writing</ShimmerText>}
+          <div className="space-y-4 pt-12 pb-4">
+            {turns.map((turn, i) => {
+              const live = i === turns.length - 1 && turn.from === "assistant"
+              return (
+                <ChatMessage key={i} from={turn.from} copyText={turn.failed || (live && writing) ? undefined : turn.from === "assistant" ? turn.text : undefined}>
+                  {live ? <StreamedText text={turn.text} words={words} caret={writing} className={cn(turn.failed && "text-red-700 dark:text-red-400")} /> : turn.from === "assistant" ? <p>{turn.text}</p> : turn.text}
+                </ChatMessage>
+              )
+            })}
+            {waiting && (
+              <p role="status" className="text-sm">
+                <ShimmerText className="text-muted-foreground">Writing</ShimmerText>
+              </p>
+            )}
           </div>
         )}
       </div>
-      <PromptComposer placeholder="Tell me what to write" busy={waiting} onSend={(text) => void ask(text)} />
+      <PromptComposer placeholder={placeholder} busy={waiting || writing} onStop={stop} onSend={(text) => void ask(text)} />
     </section>
   )
 }

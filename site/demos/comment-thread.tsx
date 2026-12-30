@@ -25,6 +25,7 @@ export default function Demo() {
   return (
     <CommentThread
       className="max-w-md"
+      people={["Mina Okoye", "Finch", "Tom Reed", "Julia Stone", "Nib"]}
       comments={comments}
       onReply={(body) => setComments([...comments, { id: String(comments.length + 1), author: "Mina Okoye", time: "now", body }])}
     />
