@@ -1,25 +1,33 @@
 // Writes registry.json from the component files. Pass --check to fail when it is out of date.
-import { readFileSync, readdirSync, writeFileSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs"
 
 const repo = "Tiagochicoo/freeswankui"
 const meta = JSON.parse(readFileSync("registry.meta.json", "utf8"))
-const files = [
-  ...readdirSync("components/swank").filter((f) => f.endsWith(".tsx")).map((f) => `components/swank/${f}`),
-  ...readdirSync("components/swank/pages").map((f) => `components/swank/pages/${f}`),
-].sort()
+const folders = { component: "components/swank", block: "components/swank/blocks", page: "components/swank/pages" }
+const categories = {
+  component: ["AI agents", "AI chat", "Inputs", "Data display", "Charts", "Navigation", "Feedback", "Cards", "Buttons", "Layout", "Marketing"],
+  page: ["Analytics", "Tables", "Workflows", "Projects", "Calendars", "Inbox", "AI chat", "AI agents", "Settings", "Profiles", "Logins", "Onboarding"],
+}
+categories.block = categories.component
 
-const items = files.map((path) => {
+const files = Object.entries(folders)
+  .flatMap(([kind, folder]) => (existsSync(folder) ? readdirSync(folder) : []).filter((f) => f.endsWith(".tsx")).map((f) => ({ kind, path: `${folder}/${f}` })))
+  .sort((a, b) => (a.path < b.path ? -1 : 1))
+
+const items = files.map(({ kind, path }) => {
   const name = path.split("/").pop().replace(".tsx", "")
   const info = meta[name]
   if (!info) throw new Error(`Add "${name}" to registry.meta.json`)
+  if (!categories[kind].includes(info.category)) throw new Error(`"${name}" needs one of these categories: ${categories[kind].join(", ")}`)
+  if (kind !== "page" && !existsSync(`site/demos/${name}.tsx`)) throw new Error(`Add a demo at site/demos/${name}.tsx`)
   const source = readFileSync(path, "utf8")
   const imports = [...source.matchAll(/from "([^"]+)"/g)].map((m) => m[1])
-  const page = path.includes("/pages/")
   return {
     name,
-    type: page ? "registry:block" : "registry:component",
+    type: kind === "component" ? "registry:component" : "registry:block",
     title: info.title,
     description: info.description,
+    categories: [info.category],
     dependencies: imports.includes("lucide-react") ? ["lucide-react"] : [],
     registryDependencies: [
       "utils",
@@ -29,7 +37,9 @@ const items = files.map((path) => {
   }
 })
 
-for (const name of Object.keys(meta)) if (!items.some((item) => item.name === name)) throw new Error(`No file for "${name}"`)
+const names = new Set(items.map((item) => item.name))
+if (names.size !== items.length) throw new Error("Two files share a name")
+for (const name of Object.keys(meta)) if (!names.has(name)) throw new Error(`No file for "${name}"`)
 
 const output = JSON.stringify(
   { $schema: "https://ui.shadcn.com/schema/registry.json", name: "freeswankui", homepage: "https://tiagochicoo.github.io/freeswankui/", items },

@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, Copy, Moon, Sun } from "lucide-react"
 import { SwankButton } from "@/components/swank/button"
 import { SegmentedControl } from "@/components/swank/segmented-control"
 import meta from "@/registry.meta.json"
-import { demos, pages } from "./demos"
+import { demos, pages } from "./catalog"
 import "./index.css"
 
 const repo = "Tiagochicoo/freeswankui"
@@ -146,7 +146,7 @@ function Site() {
               <article key={name} id={name} className={name === "app-shell" || name === "data-table" ? "min-w-0 md:col-span-2" : "min-w-0"}>
                 <h3 className="text-sm font-semibold">{info[name].title}</h3>
                 <p className="mt-0.5 text-[13px] text-muted-foreground">{info[name].description}</p>
-                <div className="my-3 flex min-h-72 items-center justify-center rounded-xl bg-background p-6 ring-1 ring-border/70"><Demo /></div>
+                <div className="my-3 flex min-h-72 items-center justify-center rounded-xl bg-background p-6 ring-1 ring-border/70"><React.Suspense><Demo /></React.Suspense></div>
                 <Install name={name} />
                 <Code name={name} page={false} />
               </article>
@@ -167,7 +167,7 @@ function App() {
     return () => removeEventListener("hashchange", update)
   }, [])
   const Page = pages[hash.match(/^#\/preview\/([\w-]+)/)?.[1] ?? ""]
-  return Page ? <Page /> : <Site />
+  return Page ? <React.Suspense><Page /></React.Suspense> : <Site />
 }
 
 createRoot(document.getElementById("root")!).render(<App />)

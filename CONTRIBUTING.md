@@ -7,10 +7,15 @@ npm run dev
 
 ## Add a component
 
-1. Create `components/swank/<name>.tsx`. A full page goes in `components/swank/pages/`.
-2. Add its title and description to `registry.meta.json`.
-3. Add a demo to `site/demos.tsx`.
+1. Write the code:
+   - a component goes in `components/swank/<name>.tsx`
+   - a section-sized block goes in `components/swank/blocks/<name>.tsx`
+   - a full page goes in `components/swank/pages/<name>.tsx` and exports a component named after the file, so `audit-log.tsx` exports `AuditLog`
+2. Add its title, description and category to `registry.meta.json`. Add `"wide": true` if its demo needs more than about 480px.
+3. For components and blocks, add a demo with a default export at `site/demos/<name>.tsx`.
 4. Run `npm run registry` to update `registry.json`, then `npm run build`.
+
+The demo site picks up new items on its own.
 
 ## Rules
 

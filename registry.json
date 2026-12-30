@@ -8,6 +8,9 @@
       "type": "registry:component",
       "title": "Agent Steps",
       "description": "An agent's work log, with running and finished steps and its sources.",
+      "categories": [
+        "AI agents"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -27,6 +30,9 @@
       "type": "registry:component",
       "title": "App Shell",
       "description": "Sidebar with sections and nested items, top bar, optional right panel, and a drawer on small screens.",
+      "categories": [
+        "Layout"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -48,6 +54,9 @@
       "type": "registry:component",
       "title": "Avatar",
       "description": "A photo or initials, alone or stacked.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils"
@@ -65,6 +74,9 @@
       "type": "registry:component",
       "title": "Bar Chart",
       "description": "Paired bars with tooltips and no chart library.",
+      "categories": [
+        "Charts"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils"
@@ -82,6 +94,9 @@
       "type": "registry:component",
       "title": "Button",
       "description": "Four variants and four sizes.",
+      "categories": [
+        "Buttons"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils"
@@ -99,6 +114,9 @@
       "type": "registry:component",
       "title": "Chat Message",
       "description": "User and assistant messages with a copy button.",
+      "categories": [
+        "AI chat"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -119,6 +137,9 @@
       "type": "registry:component",
       "title": "Choice Card",
       "description": "A question with numbered options, answered by click or number key.",
+      "categories": [
+        "AI agents"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils",
@@ -137,6 +158,9 @@
       "type": "registry:component",
       "title": "Data Table",
       "description": "Sorting, selection and paging for any row type.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -158,6 +182,9 @@
       "type": "registry:component",
       "title": "Menu Select",
       "description": "A compact dropdown select with full keyboard support.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -178,6 +205,9 @@
       "type": "registry:block",
       "title": "AI Agent Chat",
       "description": "A chat with a live work log, a question the agent asks mid-task, and streamed answers.",
+      "categories": [
+        "AI chat"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -205,6 +235,9 @@
       "type": "registry:block",
       "title": "Audit Log",
       "description": "Searchable activity history with filters, sorting, selection, paging and CSV export.",
+      "categories": [
+        "Tables"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -231,6 +264,9 @@
       "type": "registry:block",
       "title": "Finance Overview",
       "description": "A bookkeeping dashboard with cash figures, a cash flow chart, transactions, month close and an assistant panel.",
+      "categories": [
+        "Analytics"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -263,6 +299,9 @@
       "type": "registry:component",
       "title": "Panel",
       "description": "A hairline card with a header and an action.",
+      "categories": [
+        "Cards"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils"
@@ -280,6 +319,9 @@
       "type": "registry:component",
       "title": "Prompt Composer",
       "description": "A message box that grows, with tools and a send or stop button.",
+      "categories": [
+        "AI chat"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -300,6 +342,9 @@
       "type": "registry:component",
       "title": "Segmented Control",
       "description": "A small switch between a few options.",
+      "categories": [
+        "Inputs"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils"
@@ -317,6 +362,9 @@
       "type": "registry:component",
       "title": "Sparkline",
       "description": "A tiny trend line.",
+      "categories": [
+        "Charts"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils"
@@ -334,6 +382,9 @@
       "type": "registry:component",
       "title": "Stat Card",
       "description": "A figure with its change and a sparkline, alone or in a group.",
+      "categories": [
+        "Cards"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -354,6 +405,9 @@
       "type": "registry:component",
       "title": "Status Pill",
       "description": "A status with a dot or a tint, in five tones.",
+      "categories": [
+        "Data display"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils"
@@ -371,6 +425,9 @@
       "type": "registry:component",
       "title": "Theme Toggle",
       "description": "Switches between light and dark.",
+      "categories": [
+        "Buttons"
+      ],
       "dependencies": [
         "lucide-react"
       ],
@@ -391,6 +448,9 @@
       "type": "registry:component",
       "title": "Tick Progress",
       "description": "A progress bar made of fine ticks.",
+      "categories": [
+        "Feedback"
+      ],
       "dependencies": [],
       "registryDependencies": [
         "utils"
