@@ -4,6 +4,28 @@
   "homepage": "https://tiagochicoo.github.io/freeswankui/",
   "items": [
     {
+      "name": "action-link",
+      "type": "registry:component",
+      "title": "Action Link",
+      "description": "A link that looks like a large button, filled or quiet, with an arrow that nudges forward on hover.",
+      "categories": [
+        "Buttons"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/action-link.tsx",
+          "type": "registry:component",
+          "target": "components/swank/action-link.tsx"
+        }
+      ]
+    },
+    {
       "name": "activity-heatmap",
       "type": "registry:component",
       "title": "Activity Heatmap",
@@ -1399,6 +1421,320 @@
       ]
     },
     {
+      "name": "contact-split",
+      "type": "registry:block",
+      "title": "Contact Split",
+      "description": "Contact form with checked fields beside addresses, opening hours and a picture.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/contact-split.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/contact-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cta-panel",
+      "type": "registry:block",
+      "title": "CTA Panel",
+      "description": "Closing call to action on artwork or a plain card, with two links and a line of small print.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/cta-panel.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/cta-panel.tsx"
+        }
+      ]
+    },
+    {
+      "name": "faq-columns",
+      "type": "registry:block",
+      "title": "FAQ Columns",
+      "description": "Questions beside a heading and a contact card. One answer is open at a time and search narrows the list.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/faq-columns.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/faq-columns.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-list-grid",
+      "type": "registry:block",
+      "title": "Feature List Grid",
+      "description": "Compact grid of icons, titles and one sentence each, divided by fine lines.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/feature-list-grid.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/feature-list-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-mosaic",
+      "type": "registry:block",
+      "title": "Feature Mosaic",
+      "description": "Uneven grid of feature cards that can each hold a small live picture. Cards span one or two columns.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/feature-mosaic.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/feature-mosaic.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-rows",
+      "type": "registry:block",
+      "title": "Feature Rows",
+      "description": "Alternating rows of picture and text, each with a short checklist and a link.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/feature-rows.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/feature-rows.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feature-switcher",
+      "type": "registry:block",
+      "title": "Feature Switcher",
+      "description": "List of features beside a large picture. The list plays through by itself and pauses once someone takes over.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/feature-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/feature-switcher.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-collage",
+      "type": "registry:block",
+      "title": "Hero Collage",
+      "description": "Large headline over a fan of pictures that lift on hover, with one action and three key figures.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/hero-collage.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/hero-collage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-split",
+      "type": "registry:block",
+      "title": "Hero Split",
+      "description": "Opening section with text beside a picture, a short email form and a line of proof with faces and stars.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/hero-split.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/hero-split.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hero-spotlight",
+      "type": "registry:block",
+      "title": "Hero Spotlight",
+      "description": "Centered opening section with an announcement link, two actions and a product window that fades into the page.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/hero-spotlight.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/hero-spotlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "journal-grid",
+      "type": "registry:block",
+      "title": "Journal Grid",
+      "description": "Article previews with one large lead story, topic filters and reading times.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/journal-grid.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/journal-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "logo-strip",
+      "type": "registry:block",
+      "title": "Logo Strip",
+      "description": "Row of customer names that drifts past or stands in a grid, with a short line above.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/marquee"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/logo-strip.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/logo-strip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mega-navbar",
+      "type": "registry:block",
+      "title": "Mega Navbar",
+      "description": "Site header with wide dropdown panels, a highlighted link and a full menu on phones.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/mega-navbar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/mega-navbar.tsx"
+        }
+      ]
+    },
+    {
+      "name": "newsletter-card",
+      "type": "registry:block",
+      "title": "Newsletter Card",
+      "description": "Email signup with a sample issue at the side, topic choices and a clear thank you.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/newsletter-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/newsletter-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "node-editor",
       "type": "registry:block",
       "title": "Node Editor",
@@ -1427,6 +1763,233 @@
           "path": "components/swank/blocks/node-editor.tsx",
           "type": "registry:component",
           "target": "components/swank/blocks/node-editor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "partner-orbit",
+      "type": "registry:block",
+      "title": "Partner Orbit",
+      "description": "Integrations shown as tiles on slow rings around your own mark, with text and a link beside them.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/section-heading"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/partner-orbit.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/partner-orbit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-matrix",
+      "type": "registry:block",
+      "title": "Pricing Matrix",
+      "description": "Full comparison table of plans with a sticky header, grouped rows and marks for what is included.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/action-link"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/pricing-matrix.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/pricing-matrix.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pricing-plans",
+      "type": "registry:block",
+      "title": "Pricing Plans",
+      "description": "Plan cards with a monthly or yearly switch, a highlighted choice and prices that roll to their new value.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/reaction-bar",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/pricing-plans.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/pricing-plans.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote-spotlight",
+      "type": "registry:block",
+      "title": "Quote Spotlight",
+      "description": "One large customer quote at a time beside a portrait panel, with arrows, dots and a result figure.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/quote-spotlight.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/quote-spotlight.tsx"
+        }
+      ]
+    },
+    {
+      "name": "quote-wall",
+      "type": "registry:block",
+      "title": "Quote Wall",
+      "description": "Columns of customer quotes at different lengths, with a button that reveals the rest.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/quote-wall.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/quote-wall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "release-notes",
+      "type": "registry:block",
+      "title": "Release Notes",
+      "description": "Changelog with versions on a side rail, tags for new, better and fixed, and a filter.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/release-notes.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/release-notes.tsx"
+        }
+      ]
+    },
+    {
+      "name": "site-footer",
+      "type": "registry:block",
+      "title": "Site Footer",
+      "description": "Page footer with link columns, a mail form, a status light and a theme switch.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/theme-toggle"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/site-footer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/site-footer.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stats-band",
+      "type": "registry:block",
+      "title": "Stats Band",
+      "description": "Key figures that count up when they come into view, on a dark panel or in plain columns.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/stats-band.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/stats-band.tsx"
+        }
+      ]
+    },
+    {
+      "name": "steps-path",
+      "type": "registry:block",
+      "title": "Steps Path",
+      "description": "How it works in three or four numbered steps on a line that fills up while the page scrolls.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/steps-path.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/steps-path.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-gallery",
+      "type": "registry:block",
+      "title": "Team Gallery",
+      "description": "Team section with drawn portraits, roles and a line about each person that shows on hover or focus.",
+      "categories": [
+        "Marketing"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/cover-art"
+      ],
+      "files": [
+        {
+          "path": "components/swank/blocks/team-gallery.tsx",
+          "type": "registry:component",
+          "target": "components/swank/blocks/team-gallery.tsx"
         }
       ]
     },
@@ -2777,6 +3340,26 @@
           "path": "components/swank/cost-waterfall.tsx",
           "type": "registry:component",
           "target": "components/swank/cost-waterfall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "cover-art",
+      "type": "registry:component",
+      "title": "Cover Art",
+      "description": "Drawn artwork to use where a photo would go. Six scenes in any palette, crisp at every size.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cover-art.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cover-art.tsx"
         }
       ]
     },
@@ -7612,6 +8195,26 @@
       ]
     },
     {
+      "name": "product-art",
+      "type": "registry:component",
+      "title": "Product Art",
+      "description": "Shaded drawings of eight everyday products in any color, for store layouts before the real photos arrive.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/product-art.tsx",
+          "type": "registry:component",
+          "target": "components/swank/product-art.tsx"
+        }
+      ]
+    },
+    {
       "name": "profile-menu",
       "type": "registry:component",
       "title": "Profile Menu",
@@ -8543,6 +9146,26 @@
           "path": "components/swank/scrub-field.tsx",
           "type": "registry:component",
           "target": "components/swank/scrub-field.tsx"
+        }
+      ]
+    },
+    {
+      "name": "section-heading",
+      "type": "registry:component",
+      "title": "Section Heading",
+      "description": "Title, lead text and optional label for a page section, centered or at the side.",
+      "categories": [
+        "Layout"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/section-heading.tsx",
+          "type": "registry:component",
+          "target": "components/swank/section-heading.tsx"
         }
       ]
     },
