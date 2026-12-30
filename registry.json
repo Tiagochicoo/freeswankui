@@ -349,6 +349,28 @@
       ]
     },
     {
+      "name": "browser-frame",
+      "type": "registry:component",
+      "title": "Browser Frame",
+      "description": "A browser window around a screenshot or a live piece of your app.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/browser-frame.tsx",
+          "type": "registry:component",
+          "target": "components/swank/browser-frame.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",
@@ -415,6 +437,26 @@
           "path": "components/swank/canvas-stage.tsx",
           "type": "registry:component",
           "target": "components/swank/canvas-stage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:component",
+      "title": "Card Stack",
+      "description": "A pile of cards. Send the top one to the back with a click, a swipe or the arrow keys.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/card-stack.tsx",
+          "type": "registry:component",
+          "target": "components/swank/card-stack.tsx"
         }
       ]
     },
@@ -1212,6 +1254,26 @@
       ]
     },
     {
+      "name": "dock",
+      "type": "registry:component",
+      "title": "Dock",
+      "description": "A row of icons that swell as the pointer comes near, with labels.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/dock.tsx",
+          "type": "registry:component",
+          "target": "components/swank/dock.tsx"
+        }
+      ]
+    },
+    {
       "name": "domino-text",
       "type": "registry:component",
       "title": "Domino Text",
@@ -1471,6 +1533,28 @@
       ]
     },
     {
+      "name": "expand-card",
+      "type": "registry:component",
+      "title": "Expand Card",
+      "description": "A card that grows into a full view and shrinks back to where it was.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/expand-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/expand-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "experiment-card",
       "type": "registry:component",
       "title": "Experiment Card",
@@ -1491,6 +1575,26 @@
           "path": "components/swank/experiment-card.tsx",
           "type": "registry:component",
           "target": "components/swank/experiment-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "fan-cards",
+      "type": "registry:component",
+      "title": "Fan Cards",
+      "description": "A closed hand of cards that spreads open on hover or focus.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/fan-cards.tsx",
+          "type": "registry:component",
+          "target": "components/swank/fan-cards.tsx"
         }
       ]
     },
@@ -1687,6 +1791,26 @@
       ]
     },
     {
+      "name": "glow-border",
+      "type": "registry:component",
+      "title": "Glow Border",
+      "description": "A frame with a light that runs around its edge.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/glow-border.tsx",
+          "type": "registry:component",
+          "target": "components/swank/glow-border.tsx"
+        }
+      ]
+    },
+    {
       "name": "glyph-fire",
       "type": "registry:component",
       "title": "Glyph Fire",
@@ -1834,6 +1958,26 @@
       ]
     },
     {
+      "name": "gyro-rings",
+      "type": "registry:component",
+      "title": "Gyro Rings",
+      "description": "Nested metal rings that turn like a gyroscope.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/gyro-rings.tsx",
+          "type": "registry:component",
+          "target": "components/swank/gyro-rings.tsx"
+        }
+      ]
+    },
+    {
       "name": "halftone-drift",
       "type": "registry:component",
       "title": "Halftone Drift",
@@ -1914,6 +2058,26 @@
           "path": "components/swank/hover-card.tsx",
           "type": "registry:component",
           "target": "components/swank/hover-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hub-flow",
+      "type": "registry:component",
+      "title": "Hub Flow",
+      "description": "Apps joined to a center, with pulses running along the lines.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/hub-flow.tsx",
+          "type": "registry:component",
+          "target": "components/swank/hub-flow.tsx"
         }
       ]
     },
@@ -2099,6 +2263,27 @@
       ]
     },
     {
+      "name": "keycaps",
+      "type": "registry:component",
+      "title": "Keycaps",
+      "description": "Chunky keys that spell a word and press themselves in turn.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/keycaps.tsx",
+          "type": "registry:component",
+          "target": "components/swank/keycaps.tsx"
+        }
+      ]
+    },
+    {
       "name": "kpi-chart",
       "type": "registry:component",
       "title": "KPI Chart",
@@ -2279,6 +2464,26 @@
           "path": "components/swank/live-cursor.tsx",
           "type": "registry:component",
           "target": "components/swank/live-cursor.tsx"
+        }
+      ]
+    },
+    {
+      "name": "live-feed",
+      "type": "registry:component",
+      "title": "Live Feed",
+      "description": "A short list where new rows spring in and old ones make room.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/live-feed.tsx",
+          "type": "registry:component",
+          "target": "components/swank/live-feed.tsx"
         }
       ]
     },
@@ -3395,6 +3600,47 @@
       ]
     },
     {
+      "name": "phone-frame",
+      "type": "registry:component",
+      "title": "Phone Frame",
+      "description": "A phone around a screenshot or a live screen, turned in space.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/phone-frame.tsx",
+          "type": "registry:component",
+          "target": "components/swank/phone-frame.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pin-board",
+      "type": "registry:component",
+      "title": "Pin Board",
+      "description": "A board of pins that push out a word, and sink under the pointer.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pin-board.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pin-board.tsx"
+        }
+      ]
+    },
+    {
       "name": "pinwheel",
       "type": "registry:component",
       "title": "Pinwheel",
@@ -3726,6 +3972,26 @@
       ]
     },
     {
+      "name": "receipt-printer",
+      "type": "registry:component",
+      "title": "Receipt Printer",
+      "description": "A small printer that feeds out a receipt. Pull it down to tear it off.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/receipt-printer.tsx",
+          "type": "registry:component",
+          "target": "components/swank/receipt-printer.tsx"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:component",
       "title": "Resizable",
@@ -3945,6 +4211,26 @@
       ]
     },
     {
+      "name": "scratch-card",
+      "type": "registry:component",
+      "title": "Scratch Card",
+      "description": "A foil you rub away to see what is under it.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/scratch-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/scratch-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "scroll-area",
       "type": "registry:component",
       "title": "Scroll Area",
@@ -3961,6 +4247,26 @@
           "path": "components/swank/scroll-area.tsx",
           "type": "registry:component",
           "target": "components/swank/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-stack",
+      "type": "registry:component",
+      "title": "Scroll Stack",
+      "description": "Sections that pin to the top and pile up as you scroll.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/scroll-stack.tsx",
+          "type": "registry:component",
+          "target": "components/swank/scroll-stack.tsx"
         }
       ]
     },
@@ -4132,6 +4438,26 @@
           "path": "components/swank/shimmer-text.tsx",
           "type": "registry:component",
           "target": "components/swank/shimmer-text.tsx"
+        }
+      ]
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:component",
+      "title": "Signature Pad",
+      "description": "A place to sign with a mouse, finger or pen, with ink that thins as you speed up.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/signature-pad.tsx",
+          "type": "registry:component",
+          "target": "components/swank/signature-pad.tsx"
         }
       ]
     },
@@ -4683,6 +5009,29 @@
       ]
     },
     {
+      "name": "terminal-replay",
+      "type": "registry:component",
+      "title": "Terminal Replay",
+      "description": "A terminal that types out a session, line by line.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/letters"
+      ],
+      "files": [
+        {
+          "path": "components/swank/terminal-replay.tsx",
+          "type": "registry:component",
+          "target": "components/swank/terminal-replay.tsx"
+        }
+      ]
+    },
+    {
       "name": "text-area",
       "type": "registry:component",
       "title": "Text Area",
@@ -4840,6 +5189,26 @@
           "path": "components/swank/tick-progress.tsx",
           "type": "registry:component",
           "target": "components/swank/tick-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tilt-card",
+      "type": "registry:component",
+      "title": "Tilt Card",
+      "description": "A card that leans toward the pointer, with layers that lift and a moving shine.",
+      "categories": [
+        "Cards"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tilt-card.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tilt-card.tsx"
         }
       ]
     },
@@ -5072,6 +5441,26 @@
       ]
     },
     {
+      "name": "tumble-box",
+      "type": "registry:component",
+      "title": "Tumble Box",
+      "description": "Tags or pictures that fall in, pile up and can be thrown around.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tumble-box.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tumble-box.tsx"
+        }
+      ]
+    },
+    {
       "name": "twinkle-grid",
       "type": "registry:component",
       "title": "Twinkle Grid",
@@ -5136,6 +5525,27 @@
       ]
     },
     {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice Orb",
+      "description": "A glowing orb for a voice assistant that shows if it is idle, listening, thinking or speaking.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shader-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/voice-orb.tsx",
+          "type": "registry:component",
+          "target": "components/swank/voice-orb.tsx"
+        }
+      ]
+    },
+    {
       "name": "voice-session",
       "type": "registry:component",
       "title": "Voice Session",
@@ -5161,6 +5571,28 @@
       ]
     },
     {
+      "name": "wave-player",
+      "type": "registry:component",
+      "title": "Wave Player",
+      "description": "An audio player with a waveform you can click, drag or move with the arrow keys.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/wave-player.tsx",
+          "type": "registry:component",
+          "target": "components/swank/wave-player.tsx"
+        }
+      ]
+    },
+    {
       "name": "whirlpool",
       "type": "registry:component",
       "title": "Whirlpool",
@@ -5178,6 +5610,27 @@
           "path": "components/swank/whirlpool.tsx",
           "type": "registry:component",
           "target": "components/swank/whirlpool.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wire-shape",
+      "type": "registry:component",
+      "title": "Wire Shape",
+      "description": "A turning wireframe you can drag to spin.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage"
+      ],
+      "files": [
+        {
+          "path": "components/swank/wire-shape.tsx",
+          "type": "registry:component",
+          "target": "components/swank/wire-shape.tsx"
         }
       ]
     },
