@@ -19,8 +19,8 @@ export function Checkbox({ label, description, error, checked, indeterminate = f
   return (
     <label
       className={cn(
-        "flex cursor-pointer gap-2.5 text-[13px] leading-5 has-disabled:cursor-default has-disabled:opacity-50",
-        card && "rounded-2xl bg-card p-3.5 shadow-xs ring-1 ring-border/70 transition-colors hover:bg-muted/40 has-checked:bg-muted/60",
+        "group/box flex cursor-pointer gap-2.5 text-[13px] leading-5 has-disabled:cursor-default has-disabled:opacity-50",
+        card && "rounded-2xl bg-card p-3.5 shadow-xs ring-1 ring-border/70 transition-colors hover:bg-muted/40 has-checked:bg-muted/50 has-checked:ring-foreground/20 has-disabled:hover:bg-card",
         className
       )}
     >
@@ -33,7 +33,7 @@ export function Checkbox({ label, description, error, checked, indeterminate = f
             if (node) node.indeterminate = indeterminate
           }}
           onChange={(event) => onCheckedChange(event.target.checked)}
-          className="peer size-4 cursor-[inherit] appearance-none rounded-[5px] bg-background shadow-xs ring-1 ring-foreground/25 outline-none transition-colors ring-inset checked:bg-primary checked:ring-primary indeterminate:bg-primary indeterminate:ring-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:ring-red-500 dark:not-checked:not-indeterminate:bg-input/30"
+          className="peer size-4 cursor-[inherit] appearance-none rounded-[5px] bg-background shadow-[inset_0_1px_2px_rgb(0_0_0/0.07)] ring-1 ring-foreground/28 transition-[background-color,box-shadow] duration-150 ring-inset checked:bg-primary checked:shadow-[0_1px_2px_rgb(0_0_0/0.2)] checked:ring-primary indeterminate:bg-primary indeterminate:ring-primary group-hover/box:not-checked:not-indeterminate:not-disabled:ring-foreground/45 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring aria-invalid:not-checked:ring-red-500 motion-reduce:transition-none dark:not-checked:not-indeterminate:bg-input/30"
           {...props}
         />
         <svg

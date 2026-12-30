@@ -29,12 +29,12 @@ export function Switch({ label, description, checked, onCheckedChange, row, clas
           role="switch"
           checked={checked}
           onChange={(event) => onCheckedChange(event.target.checked)}
-          className="peer h-5 w-8.5 cursor-[inherit] appearance-none rounded-full bg-foreground/20 outline-none transition-colors checked:bg-blue-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:checked:bg-blue-500"
+          className="peer h-5 w-8.5 cursor-[inherit] appearance-none rounded-full bg-foreground/18 inset-shadow-[0_1px_2px_rgb(0_0_0/0.14)] transition-colors duration-200 group-hover:not-checked:not-disabled:bg-foreground/26 checked:bg-blue-600 dark:bg-white/18 dark:group-hover:not-checked:not-disabled:bg-white/25 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring dark:checked:bg-blue-500"
           {...props}
         />
         <span
           aria-hidden
-          className="pointer-events-none absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white shadow-sm transition-all duration-200 group-active:w-5 peer-checked:left-[calc(100%-2px)] peer-checked:-translate-x-full motion-reduce:transition-none"
+          className="pointer-events-none absolute top-0.5 left-0.5 h-4 w-4 rounded-full bg-white bg-linear-to-b from-white to-neutral-100 shadow-[0_0_0_0.5px_rgb(0_0_0/0.08),0_1px_1px_rgb(0_0_0/0.12),0_2px_4px_rgb(0_0_0/0.18)] transition-all duration-250 ease-[cubic-bezier(0.3,1.25,0.5,1)] peer-enabled:group-active:w-5 peer-checked:left-[calc(100%-2px)] peer-checked:-translate-x-full motion-reduce:transition-none"
         />
       </span>
       {label && (

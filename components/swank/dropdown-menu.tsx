@@ -5,7 +5,7 @@ import { Check, ChevronRight } from "lucide-react"
 
 import { SwankButton, type SwankButtonProps } from "@/components/swank/button"
 import { Kbd } from "@/components/swank/kbd"
-import { floating, type Placement } from "@/components/swank/popover"
+import { aim, floating, openWithArrows, type Placement } from "@/components/swank/popover"
 import { cn } from "@/lib/utils"
 
 export type MenuItem =
@@ -44,6 +44,17 @@ export function MenuList({
   style?: React.CSSProperties
 }) {
   const typed = React.useRef({ text: "", at: 0 })
+  const wait = React.useRef<ReturnType<typeof setTimeout>>(undefined)
+  React.useEffect(() => () => clearTimeout(wait.current), [])
+  /** Resting on a row opens its submenu and closes the one next to it. */
+  const rest = (row: HTMLElement) => {
+    clearTimeout(wait.current)
+    wait.current = setTimeout(() => {
+      const own = row.hasAttribute("popovertarget") ? (row.nextElementSibling as HTMLElement) : null
+      row.parentElement?.querySelectorAll<HTMLElement>(":scope > [role=menu]:popover-open").forEach((menu) => menu !== own && menu.hidePopover())
+      if (own && !own.matches(":popover-open")) own.showPopover({ source: row })
+    }, 140)
+  }
   const rows = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>(":scope > [role^=menuitem]:not([aria-disabled=true])")]
   return (
     <div
@@ -55,10 +66,23 @@ export function MenuList({
       aria-label={label}
       style={style}
       onToggle={(event) => {
-        if (event.newState === "open" && event.target === event.currentTarget) event.currentTarget.focus()
+        if (event.target !== event.currentTarget) return
+        if (event.newState !== "open") {
+          // Closing a submenu drops focus, so hand it back to the row that opened it.
+          const row = event.currentTarget.previousElementSibling
+          const lost = document.activeElement === document.body || event.currentTarget.contains(document.activeElement)
+          if (lost && row?.matches("[role^=menuitem]")) (row as HTMLElement).focus({ preventScroll: true })
+          return
+        }
+        aim(event.currentTarget)
+        // From the keyboard the first row is ready to press. With a pointer nothing is marked yet.
+        const keyboard = document.activeElement?.matches(":focus-visible")
+        ;(keyboard ? rows(event.currentTarget)[0] : event.currentTarget)?.focus({ preventScroll: true })
       }}
+      onPointerEnter={() => clearTimeout(wait.current)}
       onKeyDown={(event) => {
         event.stopPropagation()
+        if (event.key === "Tab") return onClose()
         const all = rows(event.currentTarget)
         const at = all.indexOf(document.activeElement as HTMLElement)
         const moves: Record<string, number> = {
@@ -77,10 +101,10 @@ export function MenuList({
         } else return
         event.preventDefault()
       }}
-      className={cn(floating(placement), "min-w-48 p-1", className)}
+      className={cn(floating(placement), "min-w-48 p-1 leading-5 select-none", className)}
     >
       {items.map((item, i) => {
-        if (item === "separator") return <div key={i} role="separator" className="mx-1 my-1 h-px bg-border" />
+        if (item === "separator") return <div key={i} role="separator" className="-mx-1 my-1 h-px bg-foreground/8" />
         const sub = `${id}-${i}`
         return (
           <React.Fragment key={item.label}>
@@ -92,22 +116,26 @@ export function MenuList({
               aria-haspopup={item.items ? "menu" : undefined}
               tabIndex={-1}
               popoverTarget={item.items ? sub : undefined}
-              onPointerMove={(event) => event.currentTarget !== document.activeElement && event.currentTarget.focus({ preventScroll: true })}
+              onPointerEnter={(event) => event.pointerType === "mouse" && rest(event.currentTarget)}
+              onPointerMove={(event) => {
+                const row = event.currentTarget
+                if (row !== document.activeElement && !row.matches(":has(+ :popover-open)")) row.focus({ preventScroll: true })
+              }}
               onClick={() => {
                 if (item.disabled || item.items) return
                 item.onSelect?.()
                 onClose()
               }}
               className={cn(
-                "flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left whitespace-nowrap outline-none focus:bg-accent focus:text-accent-foreground aria-disabled:pointer-events-none aria-disabled:opacity-45 [&_svg]:size-3.5 [&_svg]:shrink-0",
-                item.danger && "text-red-700 focus:bg-red-500/10 focus:text-red-700 dark:text-red-400 dark:focus:text-red-400"
+                "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-left whitespace-nowrap outline-none focus:bg-accent focus:text-accent-foreground active:bg-foreground/9 aria-disabled:pointer-events-none aria-disabled:opacity-45 pointer-coarse:h-10 [&:has(+:popover-open)]:bg-accent [&_svg]:size-3.5 [&_svg]:shrink-0 [&>svg:first-child]:text-muted-foreground",
+                item.danger && "text-red-700 focus:bg-red-500/10 focus:text-red-700 [&>svg:first-child]:text-current dark:text-red-400 dark:focus:text-red-400"
               )}
             >
               {item.icon}
-              <span className="flex-1">{item.label}</span>
-              {item.checked && <Check aria-hidden />}
-              {item.keys && <Kbd keys={item.keys} className="bg-transparent px-0" />}
-              {item.items && <ChevronRight aria-hidden className="text-muted-foreground" />}
+              <span className="flex-1 truncate">{item.label}</span>
+              {item.checked && <Check aria-hidden strokeWidth={2.5} />}
+              {item.keys && <Kbd keys={item.keys} className="ml-4 bg-transparent px-0 tracking-wide" />}
+              {item.items && <ChevronRight aria-hidden className="-mr-0.5 ml-4 text-muted-foreground" />}
             </button>
             {item.items && <MenuList id={sub} label={item.label} items={item.items} onClose={onClose} placement="right-start" />}
           </React.Fragment>
@@ -132,7 +160,7 @@ export function DropdownMenu({ label, items, trigger, triggerProps, placement, c
   const menu = React.useRef<HTMLDivElement>(null)
   return (
     <>
-      <SwankButton aria-haspopup="menu" popoverTarget={id} {...triggerProps}>
+      <SwankButton aria-haspopup="menu" popoverTarget={id} onKeyDown={openWithArrows} {...triggerProps}>
         {trigger}
       </SwankButton>
       <MenuList

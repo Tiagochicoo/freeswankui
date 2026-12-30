@@ -50,7 +50,7 @@ export function Tooltip({ label, keys, placement = "top-center", children }: Too
         role="tooltip"
         className={cn(
           floating(placement),
-          "pointer-events-none rounded-lg bg-neutral-900 px-2 py-1 text-xs font-medium text-white ring-0 dark:bg-neutral-100 dark:text-neutral-900"
+          "pointer-events-none max-w-64 rounded-lg bg-neutral-900 px-2 py-1 text-xs leading-4 font-medium text-pretty text-white shadow-[0_4px_12px_-2px_rgb(0_0_0/0.28)] ring-0 inset-shadow-[0_1px_0_rgb(255_255_255/0.12)] dark:bg-neutral-100 dark:text-neutral-900 dark:shadow-[0_4px_12px_-2px_rgb(0_0_0/0.6)]"
         )}
       >
         {label}

@@ -41,7 +41,7 @@ export function HoverCard({ card, children, placement = "bottom-start", href = "
       >
         {children}
       </a>
-      <span ref={panel} id={id} popover="manual" className={cn(floating(placement), "w-64 p-4", className)}>
+      <span ref={panel} id={id} popover="manual" className={cn(floating(placement), "w-64 p-4 text-left leading-5 font-normal", className)}>
         {card}
       </span>
     </span>

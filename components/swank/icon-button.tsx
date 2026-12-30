@@ -19,7 +19,7 @@ export function IconButton({ label, keys, pressed, small, variant = "ghost", cla
         size={small ? "icon-sm" : "icon"}
         aria-label={label}
         aria-pressed={pressed}
-        className={cn(pressed && "bg-muted text-foreground", className)}
+        className={cn(pressed && variant === "ghost" && "bg-foreground/8 text-foreground dark:bg-white/12", className)}
         {...props}
       />
     </Tooltip>

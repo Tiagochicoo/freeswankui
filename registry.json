@@ -1559,12 +1559,11 @@
       "categories": [
         "Buttons"
       ],
-      "dependencies": [
-        "lucide-react"
-      ],
+      "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/shimmer-text"
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
         {
@@ -5206,7 +5205,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/button"
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/popover"
       ],
       "files": [
         {
@@ -8440,6 +8440,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/popover"
       ],
       "files": [
@@ -9880,6 +9881,7 @@
       "registryDependencies": [
         "utils",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/popover",
         "Tiagochicoo/freeswankui/spinner"
       ],
       "files": [
