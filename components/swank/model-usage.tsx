@@ -35,18 +35,26 @@ export function ModelUsage({ usage, className }: { usage: ProviderUsage[]; class
                   <span className="font-medium">{item.provider}</span>
                   <span className="text-muted-foreground tabular-nums">{show(sum(item))}</span>
                 </p>
-                <div className="flex h-6 gap-0.5" onMouseLeave={() => setOver(undefined)}>
+                <div className="flex h-5 gap-0.5 rounded-md bg-foreground/5" onMouseLeave={() => setOver(undefined)}>
                   {item.models.map((model, i) => (
                     <span
                       key={model.name}
                       onMouseEnter={() => setOver(`${model.name}: ${show(model[unit])}`)}
                       title={model.name}
-                      className={cn("rounded-[4px] transition-[width] duration-500 hover:brightness-110", tones[tone].solid)}
+                      className={cn("rounded-[5px] transition-[width] duration-500 hover:brightness-110 motion-reduce:transition-none", tones[tone].solid)}
                       style={{ width: `${(model[unit] / max) * 100}%`, opacity: 1 - i * 0.28 }}
                     />
                   ))}
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">{item.models.map((model) => model.name).join(", ")}</p>
+                <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  {item.models.map((model, i) => (
+                    <li key={model.name} className="flex items-center gap-1.5">
+                      <span aria-hidden className={cn("size-2 rounded-[3px]", tones[tone].solid)} style={{ opacity: 1 - i * 0.28 }} />
+                      {model.name}
+                      <span className="text-foreground tabular-nums">{show(model[unit])}</span>
+                    </li>
+                  ))}
+                </ul>
               </li>
             )
           })}

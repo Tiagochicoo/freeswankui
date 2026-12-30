@@ -34,24 +34,22 @@ export function EvidenceLine({
     .join("")
   return (
     <figure className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
-      <figcaption className="mb-2 flex items-center justify-between gap-3">
+      <figcaption className="mb-3 flex items-center justify-between gap-3">
         <span className="font-semibold">{question}</span>
         <Badge tone={now > 0.15 ? "green" : now < -0.15 ? "red" : "gray"}>
           {shown < sources.length ? "Leaning " : ""}
           {now > 0.15 ? "yes" : now < -0.15 ? "no" : "unsure"}, {Math.round(50 + Math.abs(now) * 50)}% sure
         </Badge>
       </figcaption>
+      <div className="relative overflow-hidden rounded-xl">
+      <span aria-hidden className="absolute top-2 left-2.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-400">Yes</span>
+      <span aria-hidden className="absolute bottom-2 left-2.5 text-[11px] font-medium text-red-700 dark:text-red-400">No</span>
       <svg role="img" aria-label="Belief after each source" viewBox={`0 0 ${w} ${h}`} className="w-full" onMouseLeave={() => setOver(undefined)}>
         <rect x="0" y="0" width={w} height={h / 2} className="fill-emerald-500/5" />
         <rect x="0" y={h / 2} width={w} height={h / 2} className="fill-red-500/5" />
         <line x1="0" x2={w} y1={h / 2} y2={h / 2} className="stroke-border" strokeDasharray="4 4" />
-        <text x="6" y="14" className="fill-muted-foreground text-[10px]">
-          Yes
-        </text>
-        <text x="6" y={h - 6} className="fill-muted-foreground text-[10px]">
-          No
-        </text>
-        <path d={path} fill="none" strokeWidth="2.5" className={now >= 0 ? tones.green.stroke : tones.red.stroke} />
+        {shown > 0 && <path d={`${path}V${h / 2}H${x(0)}Z`} className={now >= 0 ? "fill-emerald-500/12" : "fill-red-500/12"} />}
+        <path d={path} fill="none" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" className={now >= 0 ? tones.green.stroke : tones.red.stroke} />
         {sources.slice(0, shown).map((source, i) => (
           <circle
             key={source.title}
@@ -64,13 +62,14 @@ export function EvidenceLine({
           />
         ))}
       </svg>
-      <ol className="mt-3 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+      </div>
+      <ol className="mt-3 grid gap-x-6 gap-y-0.5 sm:grid-cols-2">
         {sources.map((source, i) => (
           <li
             key={source.title}
             onMouseEnter={() => setOver(i)}
             onMouseLeave={() => setOver(undefined)}
-            className={cn("flex items-center gap-2 rounded-md px-1 py-0.5 transition-opacity", i >= shown && "opacity-35", over === i && "bg-muted")}
+            className={cn("flex items-center gap-2 rounded-md px-1.5 py-1 transition-[opacity,background-color]", i >= shown && "opacity-55", over === i && "bg-muted")}
           >
             <span className="w-4 text-xs text-muted-foreground tabular-nums">{i + 1}</span>
             <span className="min-w-0 flex-1 truncate">{source.title}</span>

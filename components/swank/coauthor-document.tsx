@@ -34,9 +34,9 @@ export function CoauthorDocument({
     onAnswer?.(id, accept)
   }
   return (
-    <article className={cn("w-full rounded-2xl bg-card p-6 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
+    <article className={cn("w-full rounded-2xl bg-card p-7 max-sm:p-5 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <h3 className="mb-4 text-lg font-semibold tracking-[-0.02em]">{title}</h3>
-      <div className="space-y-4">
+      <div className="space-y-5">
         {blocks.map((block) => {
           const edit = block.edit
           const done = edit && typed >= edit.text.length
@@ -47,13 +47,13 @@ export function CoauthorDocument({
                 {edit && open ? (
                   <>
                     <del className="text-muted-foreground">{block.text}</del>{" "}
-                    <ins className={cn("rounded-sm no-underline", tones.green.soft)}>{edit.text.slice(0, typed)}</ins>
+                    <ins className={cn("rounded-sm box-decoration-clone py-0.5 no-underline", tones.green.soft)}>{edit.text.slice(0, typed)}</ins>
                     {!done && (
                       <span className="relative">
                         <span aria-hidden className={cn("ml-px inline-block h-4.5 w-0.5 translate-y-1 bg-current", agentHue(edit.agent).className)} />
                         <span
                           className={cn(
-                            "absolute top-5 left-0 z-10 rounded-md bg-current px-1.5 text-[11px] whitespace-nowrap",
+                            "absolute -top-5 left-0 z-10 rounded-md rounded-bl-none bg-current px-1.5 text-[11px] leading-4.5 font-medium whitespace-nowrap shadow-sm",
                             agentHue(edit.agent).className
                           )}
                         >

@@ -10,7 +10,7 @@ const list: Finding[] = [
 ]
 export default function Demo() {
   const [tick] = useSteps(100000, 800)
-  const at = tick % 18
+  const at = (tick + 7) % 18
   return (
     <AgentFindings
       className="w-full max-w-sm"

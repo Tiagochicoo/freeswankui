@@ -68,6 +68,7 @@ export function AgentFindings({
               </button>
             </li>
           ))}
+        {findings.length === 0 && <li className="flex h-full items-center justify-center pb-3 text-muted-foreground">Nothing found so far</li>}
       </ul>
     </Card>
   )

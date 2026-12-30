@@ -9,24 +9,30 @@ export type SourceField = { name: string; value?: string; type: string; /** The 
 
 export function SourceMap({ text, fields, className }: { text: string; fields: SourceField[]; className?: string }) {
   const root = React.useRef<HTMLDivElement>(null)
-  const [lines, setLines] = React.useState<{ name: string; d: string }[]>([])
+  const [lines, setLines] = React.useState<{ name: string; d: string; x: number; y: number }[]>([])
   const [over, setOver] = React.useState<string>()
   React.useLayoutEffect(() => {
     const draw = () => {
       const base = root.current!.getBoundingClientRect()
+      const edge = root.current!.querySelector("p")!.getBoundingClientRect().right - base.left
+      // Lines run below the words, one lane for each mark on a row, and turn at the edge of the page.
+      const lanes = new Map<number, number>()
       setLines(
         fields.flatMap((field) => {
           const a = root.current!.querySelector(`[data-from="${field.name}"]`)?.getClientRects()
           const b = root.current!.querySelector(`[data-field="${field.name}"]`)?.getBoundingClientRect()
           if (!a?.length || !b || b.left < a[a.length - 1].right) return []
           const last = a[a.length - 1]
+          const row = Math.round(last.bottom)
+          const lane = lanes.get(row) ?? 0
+          lanes.set(row, lane + 1)
           const [x1, y1, x2, y2] = [
-            last.right - base.left + 1,
-            last.top + last.height / 2 - base.top,
+            last.left - base.left + 2,
+            last.bottom - base.top + 1 + lane * 3,
             b.left - base.left,
             b.top + b.height / 2 - base.top,
           ]
-          return [{ name: field.name, d: `M${x1} ${y1}C${(x1 + x2) / 2} ${y1} ${(x1 + x2) / 2} ${y2} ${x2} ${y2}` }]
+          return [{ name: field.name, d: `M${x1} ${y1}H${edge}C${(edge + x2) / 2} ${y1} ${(edge + x2) / 2} ${y2} ${x2} ${y2}`, x: x2, y: y2 }]
         })
       )
     }
@@ -98,8 +104,11 @@ export function SourceMap({ text, fields, className }: { text: string; fields: S
             fill="none"
             strokeWidth="1.5"
             className={cn("transition-opacity", tones.blue.stroke)}
-            opacity={!over ? 0.45 : over === line.name ? 1 : 0.1}
+            opacity={!over ? 0.6 : over === line.name ? 1 : 0.1}
           />
+        ))}
+        {lines.map((line) => (
+          <circle key={line.name} cx={line.x - 1} cy={line.y} r="3" className="fill-blue-600 transition-opacity dark:fill-blue-500" opacity={!over || over === line.name ? 1 : 0.2} />
         ))}
       </svg>
     </div>

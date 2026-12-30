@@ -5,6 +5,7 @@ import * as React from "react"
 import { tones } from "@/components/swank/badge"
 import { Card } from "@/components/swank/card"
 import { SegmentedControl } from "@/components/swank/segmented-control"
+import { Slider } from "@/components/swank/slider"
 import { cn } from "@/lib/utils"
 
 export type LocalModel = { name: string; /** Billions of parameters. */ size: number }
@@ -22,20 +23,8 @@ export function ModelFit({ models, memory, className }: { models: LocalModel[]; 
       description={`${models.filter((model) => need(model) <= ram).length} of ${models.length} fit in ${ram} GB`}
       action={<SegmentedControl label="Packing" options={["4-bit", "8-bit", "16-bit"]} value={bits} onValueChange={setBits} />}
     >
-      <label className="mb-4 flex items-center gap-3">
-        <span className="text-muted-foreground">Memory</span>
-        <input
-          type="range"
-          min="8"
-          max="128"
-          step="8"
-          value={ram}
-          onChange={(event) => setRam(Number(event.target.value))}
-          className="flex-1 accent-blue-600"
-        />
-        <span className="w-12 text-right tabular-nums">{ram} GB</span>
-      </label>
-      <ul className="space-y-2.5">
+      <Slider className="mb-5" label="Memory" value={ram} onValueChange={setRam} min={8} max={128} step={8} format={(value) => `${value} GB`} />
+      <ul className="space-y-3">
         {models.map((model) => {
           const gb = need(model)
           const state = gb <= ram * 0.8 ? "green" : gb <= ram ? "amber" : "red"
@@ -49,12 +38,12 @@ export function ModelFit({ models, memory, className }: { models: LocalModel[]; 
                   {gb} GB, {{ green: "fits", amber: "tight", red: "too big" }[state]}
                 </span>
               </p>
-              <div className="relative h-1.5 rounded-full bg-foreground/8">
+              <div className="relative h-2 rounded-full bg-foreground/8">
                 <div
                   className={cn("h-full rounded-full transition-[width,background-color] duration-400", tones[state].solid)}
                   style={{ width: `${Math.min(100, (gb / max) * 100)}%` }}
                 />
-                <span aria-hidden className="absolute -inset-y-1 w-px bg-foreground/60" style={{ left: `${(ram / max) * 100}%` }} />
+                <span aria-hidden className="absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-foreground ring-2 ring-card transition-[left] duration-400 motion-reduce:transition-none" style={{ left: `${(ram / max) * 100}%` }} />
               </div>
             </li>
           )

@@ -31,6 +31,10 @@ export function WaitingTime({
   const waits = lanes.flatMap((lane) => lane.waits.map((wait) => ({ ...wait, agent: lane.agent })))
   const total = waits.reduce((sum, wait) => sum + (wait.end ?? now) - wait.start, 0)
   const open = waits.filter((wait) => wait.end === undefined)
+  // Round times: the smallest step that leaves room for the labels.
+  const step = [15, 30, 60, 120, 180, 240].find((minutes) => (end - start) / minutes <= 6) ?? 360
+  const first = Math.ceil(start / step) * step
+  const ticks = Array.from({ length: Math.floor((end - first) / step) + 1 }, (_, i) => first + i * step)
   return (
     <div className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <p className="mb-3">
@@ -47,6 +51,7 @@ export function WaitingTime({
         now={now}
         labelWidth={90}
         laneHeight={38}
+        ticks={ticks}
         formatTick={formatTick}
         lanes={lanes.map((lane) => ({
           id: lane.agent,

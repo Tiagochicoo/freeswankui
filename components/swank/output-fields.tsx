@@ -31,7 +31,7 @@ export function OutputFields({
   }
   return (
     <section aria-label={title} className={cn("w-full text-[13px]", className)}>
-      <div className="mb-1.5 flex h-7 items-center justify-between">
+      <div className="mb-1.5 flex h-8 items-center justify-between">
         <h3 className="font-medium">{title}</h3>
         <SwankButton variant="ghost" size="icon-sm" aria-label="Add a field" onClick={add}>
           <Plus />
@@ -41,7 +41,7 @@ export function OutputFields({
         {fields.map((field) => (
           <li
             key={field.id}
-            className="flex h-9 items-center gap-1 rounded-xl bg-card pr-1 pl-3 shadow-xs ring-1 ring-border/80 focus-within:ring-2 focus-within:ring-ring"
+            className="flex h-10 items-center gap-1 rounded-xl bg-card pr-1 pl-3 shadow-xs ring-1 ring-border/80 focus-within:ring-2 focus-within:ring-ring"
           >
             <input
               aria-label="Field name"
@@ -54,21 +54,21 @@ export function OutputFields({
               label={`Type of ${field.name || "this field"}`}
               items={fieldKinds.map((kind) => ({ label: kind, checked: kind === field.kind, onSelect: () => patch(field.id, { kind }) }))}
               trigger={field.kind}
-              triggerProps={{ variant: "ghost", size: "sm", className: "h-6 rounded-md bg-muted px-1.5 text-xs font-normal" }}
+              triggerProps={{ variant: "ghost", size: "sm", className: "h-7 rounded-md bg-muted px-2 text-xs font-normal" }}
             />
             <button
               type="button"
               aria-pressed={field.required}
               aria-label={`${field.name || "This field"} is required`}
               onClick={() => patch(field.id, { required: !field.required })}
-              className="h-6 w-15 rounded-md text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+              className="h-8 w-16 rounded-md text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
             >
               {field.required ? "required" : "optional"}
             </button>
             <SwankButton
               variant="ghost"
               size="icon-sm"
-              className="size-6"
+              className="size-8"
               aria-label={`Remove ${field.name || "this field"}`}
               onClick={() => onFieldsChange(fields.filter((entry) => entry.id !== field.id))}
             >

@@ -27,7 +27,7 @@ export function RunSubway({ lines, columns = 8, rows = 3, className }: { lines: 
         role="img"
         aria-label={`Lines: ${lines.map((line) => line.agent).join(", ")}`}
         viewBox={`0 0 ${columns * w} ${rows * h + 10}`}
-        className="w-full min-w-140"
+        className="w-full min-w-160"
       >
         {lines.map((line) => (
           <path
@@ -56,7 +56,7 @@ export function RunSubway({ lines, columns = 8, rows = 3, className }: { lines: 
                     station.done && !station.change && "fill-foreground"
                   )}
                 />
-                <text x={x} y={station.above ? y - 15 : y + 23} textAnchor="middle" className="fill-foreground text-[11px]">
+                <text x={x} y={station.above ? y - 17 : y + 25} textAnchor="middle" className="fill-foreground text-[12px]">
                   {station.label}
                 </text>
               </g>
@@ -77,7 +77,7 @@ export function RunSubway({ lines, columns = 8, rows = 3, className }: { lines: 
             )
         )}
       </svg>
-      <ul className="flex flex-wrap gap-4 px-2 pb-1 text-xs">
+      <ul className="flex flex-wrap gap-4 px-2 pb-1 max-sm:sticky max-sm:left-0 text-xs">
         {lines.map((line) => (
           <li key={line.agent} className="flex items-center gap-1.5">
             <span aria-hidden className={cn("h-1.5 w-4 rounded-full", tones[line.tone].solid)} />

@@ -10,7 +10,7 @@ export default function Demo() {
         { name: "Brook", size: 8 },
         { name: "Drift", size: 24 },
         { name: "Summit", size: 49 },
-        { name: "Atlas", size: 70 },
+        { name: "Ridge", size: 70 },
       ]}
     />
   )

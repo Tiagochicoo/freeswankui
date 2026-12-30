@@ -32,18 +32,18 @@ export function RunTransit({ agent, from, to, progress, left, status = "On the w
       <div
         role="progressbar"
         aria-label={`${agent}, ${left}`}
-        aria-valuenow={Math.round(progress * 100)}
+        aria-valuenow={Math.round(Math.min(1, progress) * 100)}
         className="relative mt-7 mb-1 h-1.5 rounded-full bg-foreground/10"
       >
         <div
           className="h-full rounded-full bg-blue-600 transition-[width] duration-700 ease-linear dark:bg-blue-500"
-          style={{ width: `${Math.min(1, progress) * 100}%` }}
+          style={{ width: `calc(16px + ${Math.min(1, progress)} * (100% - 32px))` }}
         />
         <span
-          className="absolute top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-xl bg-card shadow-md ring-1 ring-border transition-[left] duration-700 ease-linear"
-          style={{ left: `calc(${Math.min(1, progress)} * (100% - 32px))` }}
+          className="absolute top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-xl bg-card shadow-[0_1px_2px_rgb(0_0_0/0.10),0_6px_14px_-4px_rgb(0_0_0/0.22)] ring-1 ring-border transition-[left] duration-700 ease-linear"
+          style={{ left: `calc(${Math.min(1, progress)} * (100% - 36px))` }}
         >
-          <AgentMark name={agent} working={!done} />
+          <AgentMark name={agent} working={!done} className="size-5" />
         </span>
       </div>
       <p className="mt-5 flex justify-between text-muted-foreground">

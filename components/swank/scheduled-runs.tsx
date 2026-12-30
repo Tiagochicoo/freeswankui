@@ -51,7 +51,7 @@ export function ScheduledRuns({
   }
   return (
     <div className={cn("w-full text-[13px]", className)}>
-      <div className="grid gap-2" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))` }}>
+      <div className="-m-1 grid snap-x gap-2 overflow-x-auto p-1 [scrollbar-width:none]" style={{ gridTemplateColumns: `repeat(${days.length}, minmax(7.5rem, 1fr))` }}>
         {days.map((day, d) => (
           <div key={day}>
             <h3 className="mb-2 text-center text-xs font-medium text-muted-foreground">{day}</h3>
@@ -60,7 +60,7 @@ export function ScheduledRuns({
                 <ul
                   key={s}
                   aria-label={`${day}, session ${s + 1}`}
-                  className="flex h-32 flex-col gap-1 rounded-xl bg-muted/60 p-1"
+                  className="flex h-34 flex-col gap-1 rounded-2xl bg-muted/50 p-1 ring-1 ring-border/50"
                   onMouseLeave={() => setOver(undefined)}
                 >
                   {slot.parts.map((part) => (
@@ -70,16 +70,20 @@ export function ScheduledRuns({
                       title={`${part.task.title}, ${part.size} units`}
                       style={{ flexGrow: part.size, flexBasis: 0 }}
                       className={cn(
-                        "min-h-5 overflow-hidden rounded-lg px-2 py-1 text-xs font-medium transition-opacity",
+                        "min-h-6 overflow-hidden rounded-xl px-2.5 py-1.5 text-xs leading-4 font-medium transition-opacity",
                         tones[part.task.tone ?? order[tasks.indexOf(part.task) % 5]].soft,
-                        over && over !== part.task.id && "opacity-35"
+                        over && over !== part.task.id && "opacity-40"
                       )}
                     >
-                      <span className="block truncate">{part.task.title}</span>
-                      {part.part && <span className="opacity-70">Part {part.part}</span>}
+                      <span className={part.size >= limit * 0.4 ? "line-clamp-2 text-balance" : "block truncate"}>{part.task.title}</span>
+                      {part.part && <span className="mt-0.5 block font-normal opacity-85">Part {part.part}</span>}
                     </li>
                   ))}
-                  {slot.free > 0 && <li style={{ flexGrow: slot.free, flexBasis: 0 }} aria-label={`${slot.free} units free`} />}
+                  {slot.free > 0 && (
+                    <li style={{ flexGrow: slot.free, flexBasis: 0 }} className="flex items-center justify-center overflow-hidden text-xs text-muted-foreground tabular-nums">
+                      {slot.free === limit ? "Free" : slot.free >= limit * 0.2 && `${slot.free} free`}
+                    </li>
+                  )}
                 </ul>
               ))}
             </div>

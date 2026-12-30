@@ -83,11 +83,11 @@ export function RunWindow({ agent, value: [start, end], onValueChange, now, clas
             style={{ left: `calc(${((kind === "start" ? start : end) / 24) * 100}% - ${kind === "start" ? 0 : 12}px)` }}
             className="absolute inset-y-1 flex w-3 cursor-ew-resize touch-none items-center justify-center rounded outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
-            <span className="h-4 w-0.5 rounded-full bg-blue-600 dark:bg-blue-400" />
+            <span aria-hidden className="h-4 w-[3px] rounded-full bg-blue-600 before:absolute before:-inset-x-2 before:inset-y-0 dark:bg-blue-400" />
           </button>
         ))}
         {now !== undefined && (
-          <span aria-hidden className="pointer-events-none absolute -inset-y-1 w-px bg-red-500" style={{ left: `${(now / 24) * 100}%` }} />
+          <span aria-hidden className="pointer-events-none absolute -inset-y-1 w-0.5 -translate-x-1/2 rounded-full bg-red-500 ring-2 ring-card before:absolute before:-top-1 before:left-1/2 before:size-2 before:-translate-x-1/2 before:rounded-full before:bg-red-500" style={{ left: `${(now / 24) * 100}%` }} />
         )}
       </div>
       <div aria-hidden className="mt-1.5 flex justify-between text-[11px] text-muted-foreground tabular-nums">

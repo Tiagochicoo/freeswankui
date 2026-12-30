@@ -25,14 +25,14 @@ export function AgentLoop({
   const x = (i: number) => i * cell + cell / 2
   return (
     <div className={cn("w-full overflow-x-auto text-[13px]", className)}>
-      <div className="relative mx-auto" style={{ width, height: 100 + 34 + returns.length * 26 }}>
+      <div className="relative mx-auto" style={{ width, height: 112 + returns.length * 28 }}>
         {steps.map((step, i) => (
           <div
             key={step.label}
             className={cn(
               "absolute top-0.5 h-24 rounded-2xl bg-card p-3 shadow-xs ring-1 ring-border/70",
               step.state === "working" && "ring-2 ring-blue-500",
-              step.state === "waiting" && "opacity-55"
+              step.state === "waiting" && "opacity-65"
             )}
             style={{ left: i * cell + 8, width: cell - 16 }}
           >
@@ -52,11 +52,13 @@ export function AgentLoop({
           role="img"
           aria-label={returns.map((item) => `${steps[item.from].label} went back to ${steps[item.to].label} ${item.count} times`).join(", ")}
           width={width}
-          height={34 + returns.length * 26}
+          height={12 + returns.length * 28}
           className="absolute top-[100px] left-0 overflow-visible"
         >
           {returns.map((item, i) => {
-            const [a, b, y] = [x(item.from) - 10 - i * 5, x(item.to) + 10 + i * 5, 24 + i * 26]
+            // Trips to the same step land side by side.
+            const lands = returns.slice(0, i).filter((other) => other.to === item.to).length
+            const [a, b, y] = [x(item.from), x(item.to) - 8 + lands * 22, 24 + i * 28]
             return (
               <g
                 key={i}
@@ -68,10 +70,11 @@ export function AgentLoop({
                   d={`M${a} 0V${y - 10}Q${a} ${y} ${a - 10} ${y}H${b + 10}Q${b} ${y} ${b} ${y - 10}V3`}
                   fill="none"
                   strokeWidth="1.5"
+                  strokeLinecap="round"
                   className={tones.amber.stroke}
                 />
-                <path d={`M${b - 4} 6L${b} 1L${b + 4} 6`} fill="none" strokeWidth="1.5" className={tones.amber.stroke} />
-                <rect x={(a + b) / 2 - 46} y={y - 9} width="92" height="18" rx="9" className="fill-background stroke-border" />
+                <path d={`M${b - 4} 6L${b} 1L${b + 4} 6`} fill="none" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className={tones.amber.stroke} />
+                <rect x={(a + b) / 2 - 46} y={y - 10} width="92" height="20" rx="10" className="fill-card stroke-border" />
                 <text x={(a + b) / 2} y={y + 4} textAnchor="middle" className="fill-foreground text-[11px]">
                   {item.count}x {item.why}
                 </text>

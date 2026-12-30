@@ -42,9 +42,10 @@ export function RateLimitPlanner({ runs, onRunsChange, limit, className }: RateL
     button.addEventListener("pointermove", onMove)
     button.addEventListener("lostpointercapture", () => button.removeEventListener("pointermove", onMove), { once: true })
   }
+  const time = (hour: number) => `${Math.floor(hour)}:${hour % 1 ? "30" : "00"}`
   return (
     <div className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
-      <div className="mb-3 flex items-center justify-between">
+      <div className="mb-3 flex items-center justify-between gap-3">
         <p>
           <span className="font-semibold tabular-nums">Peak {peak}</span>{" "}
           <span className={peak > limit ? tones.red.text : "text-muted-foreground"}>
@@ -59,7 +60,7 @@ export function RateLimitPlanner({ runs, onRunsChange, limit, className }: RateL
       <div className="pl-16">
         <div className="relative flex h-24 items-end gap-px">
           {slots.map((value, i) => (
-            <span key={i} className="flex h-full flex-1 flex-col justify-end">
+            <span key={i} className="flex h-full flex-1 flex-col justify-end overflow-hidden rounded-t-[3px]">
               <span className="bg-red-500/80 transition-[height] duration-300" style={{ height: `${(Math.max(0, value - limit) / max) * 100}%` }} />
               <span className="bg-blue-500/70 transition-[height] duration-300" style={{ height: `${(Math.min(value, limit) / max) * 100}%` }} />
             </span>
@@ -77,7 +78,7 @@ export function RateLimitPlanner({ runs, onRunsChange, limit, className }: RateL
             <div ref={track} className="relative h-full flex-1">
               <button
                 type="button"
-                aria-label={`${run.agent}, starts at ${run.start}:00. Use the arrow keys to move.`}
+                aria-label={`${run.agent}, starts at ${time(run.start)}. Use the arrow keys to move.`}
                 onPointerDown={drag(run)}
                 onKeyDown={(event) => {
                   const by = { ArrowLeft: -0.5, ArrowRight: 0.5 }[event.key]
@@ -88,11 +89,12 @@ export function RateLimitPlanner({ runs, onRunsChange, limit, className }: RateL
                 }}
                 style={{ left: `${(run.start / 24) * 100}%`, width: `${(run.hours / 24) * 100}%` }}
                 className={cn(
-                  "absolute inset-y-1.5 cursor-grab touch-none truncate rounded-md px-1.5 text-left text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
+                  "absolute inset-y-1 cursor-grab touch-none @container truncate rounded-lg px-1.5 shadow-xs ring-1 ring-blue-500/25 transition-shadow ring-inset hover:ring-blue-500/60 text-left text-xs font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring active:cursor-grabbing",
                   tones.blue.soft
                 )}
               >
-                {run.load}/min
+                {run.load}
+                <span className="hidden @[3.25rem]:inline">/min</span>
               </button>
             </div>
           </li>

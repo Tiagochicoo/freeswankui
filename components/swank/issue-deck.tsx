@@ -33,10 +33,10 @@ export function IssueDeck({ issues, onAssign, className }: { issues: DeckIssue[]
             <article
               key={issue.id}
               inert={depth !== 0}
-              className="absolute inset-x-0 top-0 flex h-40 flex-col rounded-2xl bg-card p-4 shadow-sm ring-1 ring-border/70 transition-[translate,scale,opacity] duration-350 ease-out motion-reduce:transition-none"
+              className="absolute inset-x-0 top-0 flex h-40 flex-col rounded-2xl bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.05),0_10px_24px_-12px_rgb(0_0_0/0.16)] ring-1 ring-border transition-[translate,scale,opacity] duration-350 ease-out motion-reduce:transition-none"
               style={{
                 zIndex: issues.length - depth,
-                translate: `0 ${Math.min(depth, 3) * 8}px`,
+                translate: `0 ${Math.min(depth, 3) * 9}px`,
                 scale: `${1 - Math.min(depth, 3) * 0.045}`,
                 opacity: depth < 3 ? 1 : 0,
               }}
@@ -51,7 +51,7 @@ export function IssueDeck({ issues, onAssign, className }: { issues: DeckIssue[]
                   </span>
                 )}
               </div>
-              <h3 className="mt-2 line-clamp-2 flex-1 text-sm font-semibold">{issue.title}</h3>
+              <h3 className="mt-2.5 line-clamp-2 flex-1 text-[15px] leading-5.5 font-semibold tracking-[-0.01em] text-balance">{issue.title}</h3>
               <div className="flex items-center gap-3 text-muted-foreground">
                 <span className="flex items-center gap-1.5">
                   <Users aria-hidden className="size-3.5" />

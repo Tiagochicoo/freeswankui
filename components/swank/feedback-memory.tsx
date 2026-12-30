@@ -26,7 +26,7 @@ export function FeedbackMemory({
       {rules
         .toSorted((a, b) => Number(b.state === "new") - Number(a.state === "new"))
         .map((rule) => (
-          <div key={rule.id} className="rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border/70">
+          <div key={rule.id} className={cn("rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border", rule.state === "new" && "ring-blue-500/40")}>
             <ul className="space-y-1.5">
               {rule.from.map((note) => (
                 <li key={note.text} className="flex items-start gap-2 text-muted-foreground">
@@ -39,7 +39,7 @@ export function FeedbackMemory({
               <CornerDownRight aria-hidden className="mt-0.5 ml-0.5 size-4 shrink-0 text-blue-600 dark:text-blue-400" />
               <p className="flex-1 leading-5 font-medium">{rule.rule}</p>
               {rule.state === "kept" && (
-                <IconButton small label="Forget this rule" onClick={() => onForget(rule.id)}>
+                <IconButton small label="Forget this rule" className="-my-1 -mr-1" onClick={() => onForget(rule.id)}>
                   <X />
                 </IconButton>
               )}

@@ -6222,7 +6222,8 @@
         "utils",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/card",
-        "Tiagochicoo/freeswankui/segmented-control"
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/slider"
       ],
       "files": [
         {

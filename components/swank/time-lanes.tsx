@@ -93,7 +93,7 @@ export function TimeLanes({
     <div role="group" aria-label={label} className={cn("w-full text-xs", className)}>
       <div ref={track} aria-hidden className="relative mb-2 h-5 text-[11px] text-muted-foreground tabular-nums" style={{ marginLeft: labelWidth }}>
         {marks.map((mark) => {
-          const near = showNow && width > 0 && Math.abs(px(mark) - px(now)) < 46
+          const near = showNow && width > 0 && Math.abs(px(mark) - (at(mark) > 97 ? 16 : at(mark) < 3 ? -16 : 0) - px(now)) < 40
           return (
             <span
               key={mark}

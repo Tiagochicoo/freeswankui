@@ -64,7 +64,7 @@ export function AgentConsensus({
           <span
             key={answer}
             className={cn(
-              "absolute right-0 flex h-9 w-[32%] -translate-y-1/2 items-center justify-between rounded-xl px-3 transition-colors",
+              "absolute right-0 flex h-9 w-[32%] -translate-y-1/2 items-center justify-between gap-2 rounded-xl px-3 transition-colors max-sm:px-2",
               answer === best ? tones.blue.soft : "bg-muted"
             )}
             style={{ top: ay(i) }}

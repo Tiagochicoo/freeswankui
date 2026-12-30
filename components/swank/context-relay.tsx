@@ -33,7 +33,7 @@ export function ContextRelay({
             <li
               className={cn(
                 "min-w-48 flex-1 rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border/70 transition-opacity duration-500",
-                !started && "opacity-45"
+                !started && "opacity-65"
               )}
             >
               <div className="flex items-center gap-2">
@@ -70,11 +70,11 @@ export function ContextRelay({
             {leg.note && (
               <li
                 className={cn(
-                  "flex w-32 shrink-0 flex-col items-center justify-center gap-2 text-center text-xs transition-opacity duration-500 max-sm:w-full",
-                  !full && "opacity-0"
+                  "flex shrink-0 flex-col items-center justify-center gap-2 text-center text-xs transition-[width] duration-500 ease-out motion-reduce:transition-none max-sm:w-full!",
+                  full ? "w-32" : "w-6"
                 )}
               >
-                <span className="rounded-lg bg-amber-500/12 px-2.5 py-1.5 leading-4.5 text-amber-900 dark:text-amber-200">{leg.note}</span>
+                {full && <span className="w-32 rounded-lg bg-amber-500/12 px-2.5 py-1.5 leading-4.5 text-balance text-amber-900 transition-opacity delay-200 duration-300 starting:opacity-0 dark:text-amber-200">{leg.note}</span>}
                 <MoveRight aria-hidden className="size-4 text-muted-foreground max-sm:rotate-90" />
               </li>
             )}

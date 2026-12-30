@@ -74,15 +74,21 @@ export function CommentsPanel({
             ))}
           </ul>
         )}
-        <div className="flex items-center gap-2 rounded-xl bg-muted/60 pr-1 pl-3">
-          <input
+        <div className="flex items-end gap-2 rounded-xl bg-muted/60 p-1 pl-3 transition-shadow focus-within:ring-2 focus-within:ring-ring/40">
+          <textarea
+            rows={1}
             aria-label="Add a comment"
             placeholder={commands.length ? "Comment, or type / for commands" : "Add a comment"}
             value={text}
             onChange={(event) => setText(event.target.value)}
-            className="h-9 min-w-0 flex-1 bg-transparent outline-none placeholder:text-muted-foreground"
+            onKeyDown={(event) => {
+              if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return
+              event.preventDefault()
+              event.currentTarget.form?.requestSubmit()
+            }}
+            className="field-sizing-content max-h-32 min-h-8 min-w-0 flex-1 resize-none bg-transparent py-1.5 leading-5 outline-none placeholder:text-muted-foreground"
           />
-          <SwankButton type="submit" size="icon-sm" variant="primary" aria-label="Send" disabled={!text.trim()}>
+          <SwankButton type="submit" size="icon-sm" variant="primary" aria-label="Send" disabled={!text.trim()} className="disabled:bg-none dark:disabled:inset-shadow-none">
             <ArrowUp />
           </SwankButton>
         </div>

@@ -46,7 +46,7 @@ export function MemoryPanel({ memories, onChange, enabled = true, onEnabledChang
               type="button"
               aria-pressed={group === name}
               onClick={() => setGroup(name)}
-              className="h-6 shrink-0 rounded-full px-2.5 text-xs ring-1 ring-border outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground aria-pressed:text-background"
+              className="h-7 shrink-0 rounded-full px-3 text-xs font-medium transition-colors hover:not-aria-pressed:bg-muted ring-1 ring-border outline-none ring-inset focus-visible:ring-2 focus-visible:ring-ring aria-pressed:bg-foreground aria-pressed:text-background"
             >
               {name}
             </button>
@@ -76,7 +76,7 @@ export function MemoryPanel({ memories, onChange, enabled = true, onEnabledChang
                     {memory.paused && <Badge className="ml-2">Paused</Badge>}
                   </span>
                 )}
-                <span className="flex opacity-0 group-focus-within:opacity-100 group-hover:opacity-100">
+                <span className="flex opacity-0 group-focus-within:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100">
                   <IconButton small label="Edit" onClick={() => setEditing(memory)}>
                     <Pencil />
                   </IconButton>

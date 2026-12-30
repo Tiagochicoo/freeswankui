@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import { Hand, Lock, Zap } from "lucide-react"
 
 import { Card } from "@/components/swank/card"
@@ -24,42 +25,63 @@ export function AutonomyDial({
   onValueChange: (value: number) => void
   className?: string
 }) {
-  const angle = -60 + value * 60
+  const reach = 120
+  const angle = (value - 1) * reach
+  const free = value === stops.length - 1
+  const turn = (event: React.PointerEvent<HTMLElement>) => {
+    const box = event.currentTarget.getBoundingClientRect()
+    const x = event.clientX - box.left - box.width / 2
+    const y = event.clientY - box.top - 88
+    if (Math.hypot(x, y) < 10) return
+    const to = (Math.atan2(x, -y) * 180) / Math.PI
+    const next = Math.max(0, Math.min(2, Math.round(to / reach) + 1))
+    // Straight down is between both ends, so it stays where it is.
+    if (Math.abs(to) < 165 && next !== value) onValueChange(next)
+  }
   const alone = (action: DialAction) => !action.locked && value >= action.from
-  const row = 34
+  const row = 28
   const sorted = [...actions.filter(alone), ...actions.filter((action) => !alone(action))]
   const split = actions.filter(alone).length
   return (
     <Card className={className}>
       <div role="radiogroup" aria-label="Freedom" className="flex flex-col items-center">
-        <div className="relative h-24 w-48">
-          <svg aria-hidden viewBox="0 0 192 96" className="absolute inset-0">
-            <path d="M28.500 57A78 78 0 0 1 163.500 57" fill="none" strokeWidth="8" strokeLinecap="round" className="stroke-foreground/10" />
-            {[-60, 0, 60].map((deg) => (
-              <circle
-                key={deg}
-                cx={96 + 78 * Math.sin((deg * Math.PI) / 180)}
-                cy={96 - 78 * Math.cos((deg * Math.PI) / 180)}
-                r="3"
-                className="fill-foreground/35"
-              />
-            ))}
-            <g
-              style={{ rotate: `${angle}deg`, transformOrigin: "96px 96px" }}
-              className="transition-[rotate] duration-400 ease-[cubic-bezier(.3,1.4,.5,1)] motion-reduce:transition-none"
-            >
-              <rect x="94" y="30" width="4" height="58" rx="2" className={value === 2 ? "fill-amber-500" : "fill-blue-600 dark:fill-blue-500"} />
-              <circle
-                cx="96"
-                cy="18"
-                r="8"
-                className={cn("stroke-card", value === 2 ? "fill-amber-500" : "fill-blue-600 dark:fill-blue-500")}
-                strokeWidth="3"
-              />
-            </g>
+        <div
+          aria-hidden
+          onPointerDown={(event) => {
+            event.currentTarget.setPointerCapture(event.pointerId)
+            turn(event)
+          }}
+          onPointerMove={(event) => event.currentTarget.hasPointerCapture(event.pointerId) && turn(event)}
+          className="relative h-40 w-56 cursor-grab touch-none select-none active:cursor-grabbing"
+        >
+          <svg viewBox="0 0 224 160" className="absolute inset-0">
+            {Array.from({ length: 25 }, (_, i) => {
+              const at = -reach + (i * reach * 2) / 24
+              const big = i % 12 === 0
+              return (
+                <path
+                  key={i}
+                  d={`M112 ${big ? 8 : 12}V20`}
+                  strokeWidth={big ? 3 : 2}
+                  strokeLinecap="round"
+                  transform={`rotate(${at} 112 88)`}
+                  className={cn("transition-[stroke] duration-300", at <= angle + 0.1 ? (free ? "stroke-amber-500" : "stroke-blue-600 dark:stroke-blue-500") : "stroke-foreground/18")}
+                  style={{ transitionDelay: `${Math.abs(i - 12) * 8}ms` }}
+                />
+              )
+            })}
           </svg>
+          {/* The rim, the knob with light from above, and the mark that turns. */}
+          <span className="absolute top-[34px] left-[58px] size-[108px] rounded-full bg-linear-to-b from-neutral-300 to-neutral-100 shadow-[0_1px_0_rgb(255_255_255/0.8)] dark:from-black dark:to-neutral-800 dark:shadow-[0_1px_0_rgb(255_255_255/0.08)]" />
+          <span className="absolute top-[38px] left-[62px] size-[100px] rounded-full bg-linear-to-b from-white to-neutral-200 shadow-[0_1px_2px_rgb(0_0_0/0.25),0_12px_20px_-6px_rgb(0_0_0/0.30),inset_0_1px_0_#fff,inset_0_-2px_4px_rgb(0_0_0/0.08)] dark:from-neutral-600 dark:to-neutral-800 dark:shadow-[0_1px_2px_rgb(0_0_0/0.6),0_14px_24px_-6px_rgb(0_0_0/0.8),inset_0_1px_0_rgb(255_255_255/0.22)]" />
+          <span
+            style={{ rotate: `${angle}deg` }}
+            className="absolute top-[46px] left-[70px] size-[84px] rounded-full bg-linear-to-b from-neutral-200 to-white transition-[rotate] duration-500 ease-[cubic-bezier(.3,1.5,.5,1)] motion-reduce:transition-none dark:from-neutral-800 dark:to-neutral-700"
+          >
+            <span className={cn("absolute top-2 left-1/2 h-5 w-1.5 -translate-x-1/2 rounded-full transition-colors duration-300", free ? "bg-amber-500" : "bg-blue-600 dark:bg-blue-500")} />
+          </span>
         </div>
-        <div className="mt-2 flex gap-1">
+        <div className="flex gap-0.5 rounded-lg bg-muted/70 p-0.5">
           {stops.map((stop, i) => (
             <button
               key={stop}
@@ -75,14 +97,14 @@ export function AutonomyDial({
                   ;(event.currentTarget.parentElement!.children[i + by] as HTMLElement).focus()
                 }
               }}
-              className="h-7 rounded-lg px-3 text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-checked:bg-muted aria-checked:font-medium aria-checked:text-foreground"
+              className="h-7 rounded-[7px] px-3 text-muted-foreground transition-[color,background-color] outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-checked:bg-card aria-checked:font-medium aria-checked:text-foreground aria-checked:shadow-xs aria-checked:ring-1 aria-checked:ring-border"
             >
               {stop}
             </button>
           ))}
         </div>
       </div>
-      <div className="relative mt-4" style={{ height: actions.length * row + 56 }}>
+      <div className="relative mt-5" style={{ height: actions.length * row + 54 }}>
         <h4 className="absolute top-0 text-xs font-medium text-muted-foreground">Runs by itself</h4>
         <h4 className="absolute text-xs font-medium text-muted-foreground transition-[top] duration-400" style={{ top: split * row + 32 }}>
           Asks you first

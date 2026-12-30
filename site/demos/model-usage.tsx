@@ -6,14 +6,14 @@ export default function Demo() {
       className="w-full max-w-md"
       usage={[
         {
-          provider: "Northwind AI",
+          provider: "Tidemark AI",
           models: [
             { name: "Deep", Tokens: 41e6, Cost: 610, Requests: 8200 },
             { name: "Balanced", Tokens: 62e6, Cost: 310, Requests: 31000 },
           ],
         },
         {
-          provider: "Lumen",
+          provider: "Willow Labs",
           models: [
             { name: "Spark", Tokens: 88e6, Cost: 92, Requests: 64000 },
             { name: "Beam", Tokens: 14e6, Cost: 140, Requests: 2900 },
