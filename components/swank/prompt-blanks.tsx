@@ -54,7 +54,7 @@ export function PromptBlanks({ templates, onUse, className }: { templates: Promp
                 placeholder={name}
                 value={values[key(name)] ?? ""}
                 onChange={(event) => setValues({ ...values, [key(name)]: event.target.value })}
-                className="mx-0.5 field-sizing-content h-6.5 max-w-full min-w-12 rounded-md bg-blue-500/10 px-1.5 text-blue-700 outline-none placeholder:text-blue-700/60 focus:ring-2 focus:ring-blue-500 dark:text-blue-300 dark:placeholder:text-blue-300/60"
+                className="mx-0.5 field-sizing-content h-6.5 max-w-full min-w-12 rounded-md bg-blue-500/10 px-1.5 text-blue-700 outline-none placeholder:text-blue-700/90 focus:ring-2 focus:ring-blue-500 dark:text-blue-300 dark:placeholder:text-blue-300/80"
               />
             )
           })}

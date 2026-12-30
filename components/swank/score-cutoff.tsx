@@ -45,14 +45,14 @@ export function ScoreCutoff({
               key={chunk.id}
               className={cn(
                 "absolute inset-x-0 flex h-[52px] items-center gap-3 rounded-xl px-3 ring-1 ring-border/70 transition-[translate,opacity] duration-450 ease-out ring-inset motion-reduce:transition-none",
-                !read && "opacity-50"
+                !read && "opacity-70"
               )}
               style={{ translate: `0 ${at * row + (read ? 0 : 28)}px` }}
             >
               <span className="w-3 text-xs text-muted-foreground tabular-nums">{at + 1}</span>
               <div className="min-w-0 flex-1">
-                <p className="truncate">{chunk.text}</p>
-                <p className="text-xs text-muted-foreground">{chunk.source}</p>
+                <p className="line-clamp-2 leading-4">{chunk.text}</p>
+                <p className="truncate text-xs leading-4 text-muted-foreground">{chunk.source}</p>
               </div>
               {by === "Reranked" && moved !== 0 && (
                 <span className={cn("flex items-center text-xs tabular-nums", tones[moved > 0 ? "green" : "red"].text)}>

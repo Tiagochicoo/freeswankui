@@ -21,12 +21,12 @@ export function VerdictPipeline({ stages, className }: { stages: VerdictStage[];
   const live = stages.find((stage) => stage.state === "running") ?? stages.findLast((stage) => stage.state !== "waiting") ?? stages[0]
   const open = stages.find((stage) => stage.id === picked) ?? live
   return (
-    <div className={cn("w-full rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70", className)}>
-      <ol className="flex gap-0 overflow-x-auto p-4">
+    <div className={cn("@container w-full rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70", className)}>
+      <ol className="flex gap-0 overflow-x-auto px-2 py-4 @xl:px-4">
         {stages.map((stage, i) => {
           const passed = stage.state === "done"
           return (
-            <li key={stage.id} className="flex min-w-28 flex-1 flex-col items-center">
+            <li key={stage.id} className="flex min-w-14 flex-1 @xl:min-w-28 flex-col items-center">
               <div className="flex w-full items-center">
                 <span
                   aria-hidden
@@ -41,7 +41,7 @@ export function VerdictPipeline({ stages, className }: { stages: VerdictStage[];
                   aria-pressed={open.id === stage.id}
                   onClick={() => setPicked(stage.id)}
                   className={cn(
-                    "relative mx-2 flex size-11 shrink-0 items-center justify-center rounded-2xl ring-1 transition-[background-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4.5",
+                    "relative mx-1 flex size-10 @xl:mx-2 @xl:size-11 shrink-0 items-center justify-center rounded-2xl ring-1 transition-[background-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-ring [&_svg]:size-4.5",
                     passed
                       ? "bg-blue-600 text-white ring-blue-600 dark:bg-blue-500 dark:ring-blue-500"
                       : stage.state === "running"
@@ -62,18 +62,18 @@ export function VerdictPipeline({ stages, className }: { stages: VerdictStage[];
                   )}
                 />
               </div>
-              <span className={cn("mt-2.5 text-center font-medium", stage.state === "waiting" && "text-muted-foreground")}>{stage.title}</span>
+              <span className={cn("mt-2.5 px-0.5 text-center text-[11px] leading-4 font-medium @xl:text-[13px]", stage.state === "waiting" && "text-muted-foreground")}>{stage.title}</span>
             </li>
           )
         })}
       </ol>
-      <dl key={open.id} className="grid border-t border-border/70 transition-opacity duration-300 sm:grid-cols-3 starting:opacity-0">
+      <dl key={open.id} className="grid border-t border-border/70 transition-opacity duration-300 @xl:grid-cols-3 starting:opacity-0">
         {[
           ["Received", open.received],
           ["Decided", open.state === "running" ? "Thinking" : open.decided],
           ["Passed on", open.state === "done" ? open.passed : "Nothing yet"],
         ].map(([label, text], i) => (
-          <div key={label} className="border-border/70 p-4 max-sm:border-t max-sm:first:border-t-0 sm:border-l sm:first:border-l-0">
+          <div key={label} className="border-border/70 border-t p-4 first:border-t-0 @xl:border-t-0 @xl:border-l @xl:first:border-l-0">
             <dt className="flex justify-between text-xs text-muted-foreground">
               {label}
               {i === 1 && open.sure !== undefined && open.state === "done" && (

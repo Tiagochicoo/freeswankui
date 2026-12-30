@@ -4,7 +4,7 @@ export default function Demo() {
   return (
     <CacheHits
       className="max-w-4xl"
-      saved="$214 this week"
+      saved="$214"
       sources={[
         { label: "Website chat", requests: 4200, hits: 0.71 },
         { label: "Phone app", requests: 2600, hits: 0.58 },

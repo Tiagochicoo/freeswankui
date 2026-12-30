@@ -15,7 +15,8 @@ export default {
     {
       component: "RunFileBrowser",
       props: [
-        { name: "folders", type: "{ agent: string; files: FinderFile[] }[]", description: "One folder for each agent. A file holds what was sent and what came back. failed adds a red dot, icon is drawn on the sheet." },
+        { name: "folders", type: "{ agent: string; files: FinderFile[] }[]", description: "One folder for each agent. A file holds what was sent and what came back. failed marks it in red, icon is drawn on the sheet." },
+        { name: "defaultView", type: `"list" | "icons"`, default: `"list"`, description: "How the files show at first. A button in the header switches between both." },
         { name: "className", type: "string", description: "Extra classes for the outer box." },
       ],
     },

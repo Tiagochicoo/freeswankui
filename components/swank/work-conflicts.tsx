@@ -91,7 +91,7 @@ export function WorkConflicts({
             <div
               className={cn(
                 "flex h-10.5 items-center gap-2.5 rounded-xl bg-card px-3 shadow-xs ring-1 ring-border/70 transition-opacity",
-                picked && !list.find((item) => item.id === picked)?.agents.includes(agent.name) && "opacity-60"
+                picked && !list.find((item) => item.id === picked)?.agents.includes(agent.name) && "opacity-70"
               )}
             >
               <AgentMark name={agent.name} />

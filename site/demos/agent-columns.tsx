@@ -10,7 +10,7 @@ export default function Demo() {
           task: "Compare flour suppliers",
           state: "Working",
           helpers: [
-            { name: "Fern", text: "Read 14 price lists", done: true },
+            { name: "Robin", text: "Read 14 price lists", done: true },
             { name: "Moss", text: "Calling two mills" },
             { name: "Wren", text: "Checking reviews" },
           ],
@@ -21,7 +21,7 @@ export default function Demo() {
           state: "Needs you",
           helpers: [
             { name: "Echo", text: "Drafted 12 dishes", done: true },
-            { name: "Pip", text: "Priced every dish", done: true },
+            { name: "Dot", text: "Priced every dish", done: true },
             { name: "Sage", text: "Is the pesto nut free?" },
           ],
         },

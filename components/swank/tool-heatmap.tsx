@@ -19,7 +19,7 @@ export function ToolHeatmap({ tools, title = "Tool calls today", className }: { 
       <ul className="mt-4 space-y-2.5" onMouseLeave={() => setOver(undefined)}>
         {tools.map((tool, i) => (
           <li key={tool.tool} className="flex items-center gap-3">
-            <span className="w-20 truncate">{tool.tool}</span>
+            <span className="w-20 shrink-0 truncate">{tool.tool}</span>
             <span role="img" aria-label={`${tool.calls.reduce((a, b) => a + b, 0)} calls`} className="flex flex-1 justify-between">
               {tool.calls.map((count, day) => (
                 <span
@@ -27,10 +27,10 @@ export function ToolHeatmap({ tools, title = "Tool calls today", className }: { 
                   onMouseEnter={() =>
                     setOver(`${tool.tool}: ${count} calls ${day === tool.calls.length - 1 ? "today" : `${tool.calls.length - 1 - day} days ago`}`)
                   }
-                  className="flex size-3 items-center justify-center"
+                  className="flex h-3 max-w-3 min-w-0 flex-1 items-center justify-center"
                 >
                   <span
-                    className={cn("rounded-full", count ? tones[tool.tone ?? order[i % 5]].solid : "bg-foreground/12")}
+                    className={cn("shrink-0 rounded-full", count ? tones[tool.tone ?? order[i % 5]].solid : "bg-foreground/12")}
                     style={{
                       width: count ? 5 + (count / max) * 7 : 3,
                       height: count ? 5 + (count / max) * 7 : 3,

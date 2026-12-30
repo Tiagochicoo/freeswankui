@@ -24,7 +24,7 @@ export default function Demo() {
         ))}
       </ul>
       <p className="mt-4 flex flex-wrap items-center justify-center gap-3" aria-label="More faces">
-        {["Echo", "Sage", "Fern", "Moss", "Wren", "Cole", "Pip", "Juno", "Otto"].map((name) => (
+        {["Echo", "Sage", "Robin", "Moss", "Wren", "Cole", "Pip", "Juno", "Otto"].map((name) => (
           <AgentMark key={name} name={name} />
         ))}
       </p>

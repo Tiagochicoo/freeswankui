@@ -89,7 +89,7 @@ export function Treemap({ label, items, format = fullNumber, selected, onSelect,
           const body = wide > 44 && tall > 26 && (
             <>
               <span className={cn("block w-full truncate leading-tight font-medium", wide > 130 && tall > 100 && "text-sm")}>{item.label}</span>
-              {tall > 46 && <span className="mt-0.5 block w-full truncate text-xs tabular-nums opacity-85">{item.detail ?? format(item.value)}</span>}
+              {tall > 54 && <span className="mt-0.5 block w-full truncate text-xs tabular-nums opacity-85">{item.detail ?? format(item.value)}</span>}
               {renderTile?.(item)}
               {wide > 90 && tall > 84 && (
                 <span
@@ -106,7 +106,7 @@ export function Treemap({ label, items, format = fullNumber, selected, onSelect,
           )
           const tile = cn(
             "absolute inset-[1.5px] flex flex-col items-start overflow-hidden rounded-lg text-left transition-shadow",
-            wide > 60 ? "p-2.5" : "p-1.5",
+            wide > 60 && tall > 54 ? "p-2.5" : "px-2 py-1",
             tones[item.tone ?? order[i % order.length]].soft,
             selected === item.id
               ? "shadow-[inset_0_0_0_2px_currentColor]"

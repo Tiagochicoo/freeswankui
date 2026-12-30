@@ -9,32 +9,39 @@ import { cn } from "@/lib/utils"
 export type DialAction = {
   id: string
   label: string
-  /** Lowest stop at which it runs by itself, 0 to 2. */ from: number
+  /** Lowest stop at which it runs by itself, counted from 0. */ from: number
   /** Always asks. */ locked?: boolean
 }
-const stops = ["Careful", "Balanced", "Free"]
 
 export function TrustKnob({
   actions,
   value,
   onValueChange,
+  stops = ["Careful", "Balanced", "Free"],
+  labels,
   className,
 }: {
   actions: DialAction[]
-  /** 0, 1 or 2. */ value: number
+  /** Position of the current stop, counted from 0. */ value: number
   onValueChange: (value: number) => void
+  /** Names of the stops, from least to most freedom. Two or more. */ stops?: string[]
+  /** The words around the knob. */ labels?: { dial?: string; alone?: string; asks?: string }
   className?: string
 }) {
   const reach = 120
-  const angle = (value - 1) * reach
-  const free = value === stops.length - 1
+  const last = stops.length - 1
+  const angle = (value / last) * reach * 2 - reach
+  const free = value === last
+  // Every stop gets a long tick, with the same number of short ones between them.
+  const between = Math.max(2, Math.round(24 / last))
+  const ticks = last * between
   const turn = (event: React.PointerEvent<HTMLElement>) => {
     const box = event.currentTarget.getBoundingClientRect()
     const x = event.clientX - box.left - box.width / 2
     const y = event.clientY - box.top - 88
     if (Math.hypot(x, y) < 10) return
     const to = (Math.atan2(x, -y) * 180) / Math.PI
-    const next = Math.max(0, Math.min(2, Math.round(to / reach) + 1))
+    const next = Math.max(0, Math.min(last, Math.round(((to + reach) / (reach * 2)) * last)))
     // Straight down is between both ends, so it stays where it is.
     if (Math.abs(to) < 165 && next !== value) onValueChange(next)
   }
@@ -44,7 +51,7 @@ export function TrustKnob({
   const split = actions.filter(alone).length
   return (
     <Card className={className}>
-      <div role="radiogroup" aria-label="Freedom" className="flex flex-col items-center">
+      <div role="radiogroup" aria-label={labels?.dial ?? "Freedom"} className="flex flex-col items-center">
         <div
           aria-hidden
           onPointerDown={(event) => {
@@ -55,9 +62,9 @@ export function TrustKnob({
           className="relative h-40 w-56 cursor-grab touch-none select-none active:cursor-grabbing"
         >
           <svg viewBox="0 0 224 160" className="absolute inset-0">
-            {Array.from({ length: 25 }, (_, i) => {
-              const at = -reach + (i * reach * 2) / 24
-              const big = i % 12 === 0
+            {Array.from({ length: ticks + 1 }, (_, i) => {
+              const at = -reach + (i * reach * 2) / ticks
+              const big = i % between === 0
               return (
                 <path
                   key={i}
@@ -66,7 +73,7 @@ export function TrustKnob({
                   strokeLinecap="round"
                   transform={`rotate(${at} 112 88)`}
                   className={cn("transition-[stroke] duration-300", at <= angle + 0.1 ? (free ? "stroke-amber-500" : "stroke-blue-600 dark:stroke-blue-500") : "stroke-foreground/18")}
-                  style={{ transitionDelay: `${Math.abs(i - 12) * 8}ms` }}
+                  style={{ transitionDelay: `${Math.abs(i - ticks / 2) * 8}ms` }}
                 />
               )
             })}
@@ -81,7 +88,7 @@ export function TrustKnob({
             <span className={cn("absolute top-2 left-1/2 h-5 w-1.5 -translate-x-1/2 rounded-full transition-colors duration-300", free ? "bg-amber-500" : "bg-blue-600 dark:bg-blue-500")} />
           </span>
         </div>
-        <div className="flex gap-0.5 rounded-lg bg-muted/70 p-0.5">
+        <div className="flex max-w-full gap-0.5 rounded-lg bg-muted/70 p-0.5">
           {stops.map((stop, i) => (
             <button
               key={stop}
@@ -97,7 +104,10 @@ export function TrustKnob({
                   ;(event.currentTarget.parentElement!.children[i + by] as HTMLElement).focus()
                 }
               }}
-              className="h-7 rounded-[7px] px-3 text-muted-foreground transition-[color,background-color] outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-checked:bg-card aria-checked:font-medium aria-checked:text-foreground aria-checked:shadow-xs aria-checked:ring-1 aria-checked:ring-border"
+              className={cn(
+                stops.length > 3 ? "px-2 text-xs" : "px-3",
+                "h-7 min-w-0 cursor-pointer truncate rounded-[7px] text-muted-foreground transition-[color,background-color] outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring aria-checked:bg-card aria-checked:font-medium aria-checked:text-foreground aria-checked:shadow-xs aria-checked:ring-1 aria-checked:ring-border"
+              )}
             >
               {stop}
             </button>
@@ -105,9 +115,9 @@ export function TrustKnob({
         </div>
       </div>
       <div className="relative mt-5" style={{ height: actions.length * row + 54 }}>
-        <h4 className="absolute top-0 text-xs font-medium text-muted-foreground">Runs by itself</h4>
+        <h4 className="absolute top-0 text-xs font-medium text-muted-foreground">{labels?.alone ?? "Runs by itself"}</h4>
         <h4 className="absolute text-xs font-medium text-muted-foreground transition-[top] duration-400" style={{ top: split * row + 32 }}>
-          Asks you first
+          {labels?.asks ?? "Asks you first"}
         </h4>
         {actions.map((action) => {
           const i = sorted.indexOf(action)

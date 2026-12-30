@@ -12,13 +12,18 @@ export default {
     { id: "delete", label: "Delete anything", from: 2, locked: true },
   ]}
 />`,
+  examples: [
+    { file: "stops", title: "Your own stops", description: "Name as many stops as you need, and change the words under the list." },
+  ],
   api: [
     {
       component: "TrustKnob",
       props: [
-        { name: "value", type: "number", description: "Where the knob stands: 0 careful, 1 balanced, 2 free." },
+        { name: "value", type: "number", description: "Which stop the knob is on. The first is 0." },
         { name: "onValueChange", type: "(value: number) => void", description: "Called when the knob is dragged or a stop is picked." },
         { name: "actions", type: "DialAction[]", description: "What the agent can do. from is the lowest stop where it runs without asking. locked always asks." },
+        { name: "stops", type: "string[]", default: `["Careful", "Balanced", "Free"]`, description: "The names of the stops, from the least freedom to the most." },
+        { name: "labels", type: "{ dial?: string; alone?: string; asks?: string }", description: "The words around the knob: its name, and what an action says when it runs alone or asks first." },
         { name: "className", type: "string", description: "Extra classes for the outer box." },
       ],
     },

@@ -16,8 +16,8 @@ export default function Demo() {
       <AgentCluster
         lead="Penny"
         members={[
-          { name: "Fern", job: "Match payments" },
-          { name: "Moss", job: "File the report" },
+          { name: "Cole", job: "Match payments" },
+          { name: "Wren", job: "File the report" },
         ]}
       />
     </div>

@@ -42,7 +42,7 @@ export function FunctionCall({
             <span className="text-muted-foreground">{call.icon ?? <Wrench />}</span>
             <code className="shrink-0 text-xs font-medium">{call.tool}</code>
             <span className="truncate text-muted-foreground">
-              {call.state === "running" ? <ShimmerText>{call.summary}</ShimmerText> : call.summary}
+              {call.state === "running" ? <ShimmerText className="block truncate">{call.summary}</ShimmerText> : call.summary}
             </span>
           </span>
         }

@@ -42,7 +42,7 @@ export default function Demo() {
         },
         {
           id: "4",
-          agent: "Fern",
+          agent: "Cole",
           title: "Three poster ideas",
           kind: "Images",
           body: (

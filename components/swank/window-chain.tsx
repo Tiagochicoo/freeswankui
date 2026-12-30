@@ -33,7 +33,7 @@ export function WindowChain({
             <li
               className={cn(
                 "min-w-48 flex-1 rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border/70 transition-opacity duration-500",
-                !started && "opacity-65"
+                !started && "opacity-75"
               )}
             >
               <div className="flex items-center gap-2">

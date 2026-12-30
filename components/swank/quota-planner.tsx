@@ -47,8 +47,8 @@ export function QuotaPlanner({ runs, onRunsChange, limit, className }: QuotaPlan
     <div className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <div className="mb-3 flex items-center justify-between gap-3">
         <p>
-          <span className="font-semibold tabular-nums">Peak {peak}</span>{" "}
-          <span className={peak > limit ? tones.red.text : "text-muted-foreground"}>
+          <span className="font-semibold tabular-nums">Peak {peak}</span>
+          <span className={cn("ml-2", peak > limit ? tones.red.text : "text-muted-foreground")}>
             {peak > limit ? `${peak - limit} over the limit of ${limit}` : `under the limit of ${limit}`}
           </span>
         </p>

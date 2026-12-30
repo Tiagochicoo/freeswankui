@@ -51,7 +51,7 @@ export function SignOffDesk({
     <section
       aria-label="Reviews"
       className={cn(
-        "grid w-full overflow-hidden rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70 sm:h-96 sm:grid-cols-[250px_1fr]",
+        "grid w-full grid-cols-[minmax(0,1fr)] overflow-hidden rounded-2xl bg-card text-[13px] shadow-xs ring-1 ring-border/70 sm:h-96 sm:grid-cols-[250px_minmax(0,1fr)]",
         className
       )}
     >
@@ -72,7 +72,7 @@ export function SignOffDesk({
               className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left outline-none hover:bg-foreground/4 focus-visible:ring-2 focus-visible:ring-ring aria-selected:bg-card aria-selected:shadow-xs aria-selected:ring-1 aria-selected:ring-border/70"
             >
               <AgentMark name={other.agent} />
-              <span className={cn("min-w-0 flex-1", other.id in done && "opacity-50")}>
+              <span className={cn("min-w-0 flex-1", other.id in done && "opacity-70")}>
                 <span className="block truncate font-medium">{other.title}</span>
                 <span className="block truncate text-xs text-muted-foreground">{other.kind}</span>
               </span>
@@ -104,7 +104,7 @@ export function SignOffDesk({
               </p>
             ))}
           </div>
-          <div className="flex items-center gap-2 border-t border-border/70 p-3">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border/70 p-3">
             {item.id in done ? (
               <>
                 <span className="flex-1 px-1 text-muted-foreground">{done[item.id] ? "Approved" : "Sent back"}</span>
@@ -128,7 +128,7 @@ export function SignOffDesk({
                   placeholder="Add a note"
                   value={note}
                   onChange={(event) => setNote(event.target.value)}
-                  className="h-8 min-w-0 flex-1 rounded-lg bg-background px-2.5 ring-1 ring-border outline-none focus:ring-2 focus:ring-ring dark:bg-input/30"
+                  className="h-8 min-w-0 flex-1 rounded-lg bg-background max-sm:h-9 max-sm:basis-full max-sm:text-base px-2.5 ring-1 ring-border outline-none focus:ring-2 focus:ring-ring dark:bg-input/30"
                 />
                 <SwankButton onClick={() => review(false)}>Send back</SwankButton>
                 <SwankButton variant="primary" onClick={() => review(true)}>

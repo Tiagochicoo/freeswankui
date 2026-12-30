@@ -86,7 +86,7 @@ export function ResearchDesk({ question, sources, sections, speed = 900, startAt
                   <SwankAvatar shape="square" name={source.site} className="size-5 text-[8px]" />
                   <span className="min-w-0">
                     <span className="block truncate leading-4 font-medium">{source.title}</span>
-                    <span className="block text-[11px] text-muted-foreground">{source.site}</span>
+                    <span className="block text-[11px] leading-4 text-muted-foreground">{source.site}</span>
                   </span>
                 </div>
               )}

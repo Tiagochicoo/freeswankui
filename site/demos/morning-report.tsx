@@ -12,6 +12,8 @@ export default function Demo() {
         { id: "3", agent: "Penny", title: "The bank import stopped at row 40", column: "Failed", action: "Retry" },
         { id: "4", agent: "Finch", title: "Found three cheaper flour mills", column: "Done" },
         { id: "5", agent: "Tally", title: "Matched 88 payments", column: "Done" },
+        { id: "6", agent: "Nib", title: "Answered 14 customers", column: "Done" },
+        { id: "7", agent: "Baton", title: "Moved two deliveries to Friday", column: "Done" },
       ]}
     />
   )

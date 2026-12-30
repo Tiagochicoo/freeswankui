@@ -32,21 +32,21 @@ export function DeadlineChain({
   const slack = (task: PathTask) =>
     Math.min(total, ...tasks.filter((other) => other.after?.includes(task.id)).map((other) => start.get(other.id)!)) - end(task)
   return (
-    <div className={cn("w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
+    <div className={cn("@container w-full rounded-2xl bg-card p-4 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <p className="mb-4 flex items-baseline gap-2">
         <span className="text-lg font-semibold tracking-[-0.02em] tabular-nums">{total} min</span>
         <span className="text-muted-foreground">until everything is finished</span>
       </p>
-      <ul className="space-y-2">
+      <ul className="space-y-3 @lg:space-y-2">
         {tasks.map((task) => {
           const hot = main.has(task.id)
           return (
-            <li key={task.id} className="grid grid-cols-[130px_1fr_64px] items-center gap-3 sm:grid-cols-[190px_1fr_64px]">
+            <li key={task.id} className="grid grid-cols-[minmax(0,1fr)_64px] items-center gap-x-3 gap-y-1 @lg:grid-cols-[170px_1fr_64px]">
               <span className="flex min-w-0 items-center gap-2">
                 <AgentMark name={task.agent} />
                 <span className={cn("truncate", hot && "font-medium")}>{task.title}</span>
               </span>
-              <span className="relative h-7 rounded-lg bg-muted/50">
+              <span className="relative order-last col-span-2 h-6 rounded-lg bg-muted/50 @lg:order-none @lg:col-span-1 @lg:h-7">
                 {slack(task) > 0 && (
                   <span
                     aria-hidden
@@ -56,7 +56,7 @@ export function DeadlineChain({
                 )}
                 <span
                   className={cn(
-                    "absolute inset-y-0 flex items-center overflow-hidden rounded-lg px-2 text-xs font-medium tabular-nums transition-[left,width,background-color] duration-400 motion-reduce:transition-none",
+                    "absolute inset-y-0 flex items-center overflow-hidden rounded-lg px-1.5 text-xs @lg:px-2 font-medium tabular-nums transition-[left,width,background-color] duration-400 motion-reduce:transition-none",
                     hot ? "bg-blue-600 text-white dark:bg-blue-500" : "bg-foreground/12"
                   )}
                   style={{ left: `${(start.get(task.id)! / total) * 100}%`, width: `${(task.time / total) * 100}%` }}

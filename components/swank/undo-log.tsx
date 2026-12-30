@@ -38,13 +38,13 @@ export function UndoLog({ entries, onUndo, className }: { entries: LedgerEntry[]
             <li
               key={entry.id}
               className={cn(
-                "-mx-2 flex min-h-11 items-center gap-3 rounded-lg px-2 transition-colors",
+                "-mx-2 flex min-h-11 items-center py-1 gap-3 rounded-lg px-2 transition-colors",
                 marked.includes(entry.id) && (entry.final ? "bg-amber-500/12" : "bg-red-500/8")
               )}
             >
               <time className="w-9 text-xs text-muted-foreground tabular-nums">{entry.time}</time>
               <span className="min-w-0 flex-1">
-                <span className={cn("block truncate", gone && "text-muted-foreground line-through")}>{entry.text}</span>
+                <span className={cn("block", gone && "text-muted-foreground line-through")}>{entry.text}</span>
                 <span className="block text-xs text-muted-foreground">
                   {entry.system}
                   {entry.final && ", cannot be undone"}

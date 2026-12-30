@@ -44,7 +44,7 @@ export function SolutionRace({
             className={cn(
               "flex flex-col rounded-2xl bg-card p-4 shadow-xs ring-1 ring-border/70 transition-[opacity,box-shadow]",
               kept === item.id && "ring-2 ring-emerald-600 dark:ring-emerald-500",
-              closed && "opacity-45"
+              closed && "opacity-70"
             )}
           >
             <div className="flex items-center justify-between">

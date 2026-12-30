@@ -58,7 +58,7 @@ export function BatonPass({
                   )}
                 />
               )}
-              <AgentMark tile name={runner.agent} working={i === at} className={cn("transition-opacity", i > at && "opacity-45")} />
+              <AgentMark tile name={runner.agent} working={i === at} className={cn("transition-opacity", i > at && "opacity-60")} />
               <span className={cn("mt-2 font-medium", i > at && "text-muted-foreground")}>{runner.agent}</span>
               <span className="text-xs text-muted-foreground">{runner.job}</span>
             </li>
@@ -67,7 +67,7 @@ export function BatonPass({
       </div>
       <ul className="mt-5 space-y-2 border-t border-border/70 pt-4">
         {runners.map((runner, i) => (
-          <li key={runner.agent} className={cn("flex items-center gap-2 transition-opacity duration-500", i >= at && "opacity-30")}>
+          <li key={runner.agent} className={cn("flex items-center gap-2 transition-opacity duration-500", i >= at && "text-muted-foreground")}>
             {i < at ? (
               <Check aria-label="Added" className="size-3.5 text-emerald-600 dark:text-emerald-400" />
             ) : (

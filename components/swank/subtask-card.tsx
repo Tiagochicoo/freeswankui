@@ -36,7 +36,7 @@ export function SubtaskCard({
         className="flex w-full items-center gap-3 rounded-2xl p-4 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold">{title}</span>
+          <span className="block font-semibold">{title}</span>
           <span className="block truncate text-muted-foreground">
             {current ? (
               <ShimmerText>

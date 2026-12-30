@@ -34,7 +34,7 @@ export function CoauthorDocument({
     onAnswer?.(id, accept)
   }
   return (
-    <article className={cn("w-full rounded-2xl bg-card p-7 max-sm:p-5 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
+    <article className={cn("@container w-full rounded-2xl bg-card p-7 max-sm:p-5 text-[13px] shadow-xs ring-1 ring-border/70", className)}>
       <h3 className="mb-4 text-lg font-semibold tracking-[-0.02em]">{title}</h3>
       <div className="space-y-5">
         {blocks.map((block) => {
@@ -42,24 +42,24 @@ export function CoauthorDocument({
           const done = edit && typed >= edit.text.length
           const open = edit && !(block.id in answers)
           return (
-            <div key={block.id} className="grid gap-x-6 gap-y-2 sm:grid-cols-[1fr_200px]">
+            <div key={block.id} className="grid gap-x-6 gap-y-2 @xl:grid-cols-[1fr_200px]">
               <p className="text-sm leading-6">
                 {edit && open ? (
                   <>
                     <del className="text-muted-foreground">{block.text}</del>{" "}
                     <ins className={cn("rounded-sm box-decoration-clone py-0.5 no-underline", tones.green.soft)}>{edit.text.slice(0, typed)}</ins>
                     {!done && (
-                      <span className="relative">
-                        <span aria-hidden className={cn("ml-px inline-block h-4.5 w-0.5 translate-y-1 bg-current", agentHue(edit.agent).className)} />
-                        <span
-                          className={cn(
-                            "absolute -top-5 left-0 z-10 rounded-md rounded-bl-none bg-current px-1.5 text-[11px] leading-4.5 font-medium whitespace-nowrap shadow-sm",
-                            agentHue(edit.agent).className
-                          )}
-                        >
-                          <span className="text-white dark:text-black">{edit.agent}</span>
+                      <>
+                        {/* The name follows the cursor in the line itself, so it never covers other words. */}
+                        <span className={cn("inline-flex translate-y-1 items-stretch whitespace-nowrap", agentHue(edit.agent).className)}>
+                          <span aria-hidden className="ml-px w-0.5 bg-current" />
+                          <span className="rounded-r-md bg-current px-1.5 text-[11px] leading-4.5 font-medium">
+                            <span className="text-white dark:text-black">{edit.agent}</span>
+                          </span>
                         </span>
-                      </span>
+                        {/* Holds the place of the words to come, so the page stays still. */}
+                        <span className="invisible">{edit.text.slice(typed)}</span>
+                      </>
                     )}
                   </>
                 ) : edit && answers[block.id] ? (
@@ -68,9 +68,9 @@ export function CoauthorDocument({
                   block.text
                 )}
               </p>
-              <div className="space-y-2">
+              <div className="space-y-2 empty:hidden @xl:empty:block">
                 {open && done && (
-                  <div className="flex items-center gap-1.5 transition-opacity duration-300 starting:opacity-0">
+                  <div className="flex items-center gap-1.5 rounded-xl bg-muted/60 py-1.5 pr-1.5 pl-2.5 transition-opacity duration-300 starting:opacity-0">
                     <AgentMark name={edit.agent} />
                     <span className="flex-1 truncate">{edit.agent}</span>
                     <SwankButton size="sm" variant="ghost" onClick={() => answer(block.id, false)}>

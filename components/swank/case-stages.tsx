@@ -43,7 +43,7 @@ export function CaseStages({
                     "rounded-xl bg-card p-2.5 ring-1 ring-border/70",
                     task.state === "active" && "ring-2 ring-blue-500",
                     task.state === "optional" && "border border-dashed border-foreground/30 bg-transparent ring-0",
-                    task.state === "locked" && "opacity-55"
+                    task.state === "locked" && "opacity-75"
                   )}
                 >
                   <p className="flex items-center gap-2 font-medium">

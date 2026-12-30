@@ -47,7 +47,7 @@ export function OutageCard({
       >
         <AgentMark tile name={agent} />
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-semibold">{title}</span>
+          <span className="block font-semibold">{title}</span>
           <span className={cn("block", fixed ? tones.green.text : tones.red.text)}>
             {fixed ? "Rolled back, runs are working" : `${errors.at(-1)}% of runs fail`}
           </span>

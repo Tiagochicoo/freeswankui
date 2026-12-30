@@ -44,11 +44,11 @@ export function SavePoints({ checkpoints, active, onRewind, className }: SavePoi
               <SwankButton
                 size="sm"
                 variant="ghost"
-                className="opacity-0 group-hover:opacity-100 focus-visible:opacity-100"
+                className="opacity-0 max-sm:w-7 max-sm:px-0 max-sm:opacity-100 pointer-coarse:opacity-100 group-hover:opacity-100 focus-visible:opacity-100"
                 onClick={() => onRewind(point.id)}
               >
                 <Undo2 />
-                Go back
+                <span className="max-sm:sr-only">Go back</span>
               </SwankButton>
             )}
             <time className="w-10 text-right text-xs text-muted-foreground tabular-nums">{point.time}</time>

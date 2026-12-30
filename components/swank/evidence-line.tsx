@@ -69,7 +69,7 @@ export function EvidenceLine({
             key={source.title}
             onMouseEnter={() => setOver(i)}
             onMouseLeave={() => setOver(undefined)}
-            className={cn("flex items-center gap-2 rounded-md px-1.5 py-1 transition-[opacity,background-color]", i >= shown && "opacity-55", over === i && "bg-muted")}
+            className={cn("flex items-center gap-2 rounded-md px-1.5 py-1 transition-[opacity,background-color]", i >= shown && "opacity-75", over === i && "bg-muted")}
           >
             <span className="w-4 text-xs text-muted-foreground tabular-nums">{i + 1}</span>
             <span className="min-w-0 flex-1 truncate">{source.title}</span>
