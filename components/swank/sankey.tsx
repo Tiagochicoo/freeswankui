@@ -33,9 +33,9 @@ export function Sankey({ label, nodes, links, height = 260, format = fullNumber,
   const [over, setOver] = React.useState<{ node: string } | { band: number; x: number; y: number }>()
   const columns = Math.max(0, ...nodes.map((node) => node.column)) + 1
   // It fills its parent, and scrolls sideways once the names would no longer fit.
-  const width = Math.max(columns * 84 + (columns - 1) * 22, Math.min(1100, (room || 762) - 2))
+  const width = Math.max(columns * 80 + (columns - 1) * 14, Math.min(1100, (room || 762) - 2))
   const slim = width < columns * 170
-  const box = Math.max(84, Math.min(170, width / columns / (slim ? 1.3 : 1.7)))
+  const box = Math.max(80, Math.min(170, width / columns / (slim ? 1.3 : 1.7)))
   const gap = 12
   const minimum = slim ? 46 : 34
   const flow = (node: string) => {
