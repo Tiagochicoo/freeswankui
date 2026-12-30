@@ -6426,6 +6426,7 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/dialog",
         "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/infinite-canvas",
         "Tiagochicoo/freeswankui/node-links",
@@ -6465,9 +6466,11 @@
         "Tiagochicoo/freeswankui/app-shell",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/chat-message",
+        "Tiagochicoo/freeswankui/dropdown-menu",
         "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/prompt-composer",
-        "Tiagochicoo/freeswankui/theme-toggle"
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
       ],
       "files": [
         {
@@ -6564,6 +6567,7 @@
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/theme-toggle"
@@ -6643,6 +6647,7 @@
         "Tiagochicoo/freeswankui/avatar",
         "Tiagochicoo/freeswankui/badge",
         "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/theme-toggle",
         "Tiagochicoo/freeswankui/toaster"
       ],
@@ -6673,6 +6678,7 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/checkbox",
         "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/segmented-control",
         "Tiagochicoo/freeswankui/text-area",
@@ -6707,6 +6713,7 @@
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/checkbox",
         "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/icon-button",
         "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/text-field",
@@ -6839,14 +6846,19 @@
         "Tiagochicoo/freeswankui/bar-chart",
         "Tiagochicoo/freeswankui/button",
         "Tiagochicoo/freeswankui/chat-message",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/empty-state",
         "Tiagochicoo/freeswankui/menu-select",
         "Tiagochicoo/freeswankui/panel",
         "Tiagochicoo/freeswankui/prompt-composer",
         "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/select",
         "Tiagochicoo/freeswankui/stat-card",
         "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/text-field",
         "Tiagochicoo/freeswankui/theme-toggle",
-        "Tiagochicoo/freeswankui/tick-progress"
+        "Tiagochicoo/freeswankui/tick-progress",
+        "Tiagochicoo/freeswankui/toaster"
       ],
       "files": [
         {

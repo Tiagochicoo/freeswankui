@@ -9,6 +9,7 @@ import { Badge, type Tone, tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { Checkbox } from "@/components/swank/checkbox"
 import { Dialog } from "@/components/swank/dialog"
+import { EmptyState } from "@/components/swank/empty-state"
 import { IconButton } from "@/components/swank/icon-button"
 import { MenuSelect } from "@/components/swank/menu-select"
 import { TextField } from "@/components/swank/text-field"
@@ -182,16 +183,26 @@ export function ClinicDay() {
         </>
       }
     >
-      <div className="flex h-full min-h-0">
+      {active !== "Today" && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<CalendarDays />}
+            title={`${active} goes here`}
+            description="This screen shows the day. Put your own page behind this link."
+            action={<SwankButton onClick={() => setActive("Today")}>Back to today</SwankButton>}
+          />
+        </div>
+      )}
+      <div className={cn("flex h-full min-h-0", active !== "Today" && "hidden")}>
         <div ref={scroller} className="relative min-w-0 flex-1 overflow-auto">
-          <div style={{ minWidth: 56 + shownVets.length * 148 }}>
+          <div style={{ minWidth: 56 + shownVets.length * 156 }}>
             <div className="sticky top-0 z-20 flex border-b border-border/70 bg-background">
               <span className="sticky left-0 w-14 shrink-0 bg-background" />
               {shownVets.map((vet) => {
                 const own = list.filter((entry) => entry.vet === vet.id)
                 return (
                   <div key={vet.id} className="flex h-15 min-w-0 flex-1 items-center gap-2.5 border-l border-border/60 px-3 text-[13px]">
-                    <SwankAvatar name={vet.name} className="size-7" />
+                    <SwankAvatar name={vet.name} className="size-7 max-sm:hidden" />
                     <div className="min-w-0">
                       <p className="truncate font-medium">{vet.name}</p>
                       <p className="truncate text-xs text-muted-foreground">{vet.role}</p>
@@ -267,7 +278,7 @@ export function ClinicDay() {
                         className={cn(
                           "absolute flex flex-col overflow-hidden rounded-xl bg-card px-2.5 text-left text-xs shadow-xs ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           entry.long < 30 ? "justify-center" : "pt-1.5",
-                          entry.state === "done" && "opacity-55",
+                          entry.state === "done" && "opacity-70",
                           entry.state === "inside" && "ring-2 ring-blue-500/70",
                           moving && "z-10 cursor-grabbing opacity-100 shadow-xl",
                           bad && "ring-2 ring-red-500"

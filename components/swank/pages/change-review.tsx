@@ -10,6 +10,7 @@ import { SwankButton } from "@/components/swank/button"
 import { Checkbox } from "@/components/swank/checkbox"
 import { Dialog } from "@/components/swank/dialog"
 
+import { EmptyState } from "@/components/swank/empty-state"
 import { IconButton } from "@/components/swank/icon-button"
 import { SegmentedControl } from "@/components/swank/segmented-control"
 import { TextArea } from "@/components/swank/text-area"
@@ -310,7 +311,17 @@ export function ChangeReview() {
         </>
       }
     >
-      <div className="h-full overflow-y-auto">
+      {active !== "For you" && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<Inbox />}
+            title={`${active} goes here`}
+            description="This screen shows one change. Put your own page behind this link."
+            action={<SwankButton onClick={() => setActive("For you")}>Back to the change</SwankButton>}
+          />
+        </div>
+      )}
+      <div className={cn("h-full overflow-y-auto", active !== "For you" && "hidden")}>
         <div className="px-5 pt-6 md:px-8">
           <h1 className="text-xl font-semibold tracking-tight">Stop the tide hand from jumping at midnight</h1>
           <div className="mt-2 mb-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-[13px] text-muted-foreground">

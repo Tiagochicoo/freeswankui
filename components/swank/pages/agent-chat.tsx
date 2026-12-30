@@ -11,9 +11,11 @@ import { AgentSteps, type AgentStep } from "@/components/swank/agent-steps"
 import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/swank/app-shell"
 import { SwankButton } from "@/components/swank/button"
 import { ChatMessage } from "@/components/swank/chat-message"
+import { DropdownMenu } from "@/components/swank/dropdown-menu"
 import { MenuSelect } from "@/components/swank/menu-select"
-import { PromptComposer } from "@/components/swank/prompt-composer"
+import { ComposerFile, PromptComposer } from "@/components/swank/prompt-composer"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
+import { toast, Toaster } from "@/components/swank/toaster"
 
 const launch = "Plan the shared folders launch"
 const chats = [launch, "Summarize support tickets", "Rewrite the welcome email", "Compare hosting costs"]
@@ -37,7 +39,7 @@ const replySteps: AgentStep[] = [
 ]
 const intro = "Shared folders is the request your customers bring up most, and small teams ask for it more than anyone. I have enough for a launch plan, but the message depends on who we write for."
 
-type Turn = { id: number; text: string; reply: string; completed: number; words: number; stopped?: boolean }
+type Turn = { id: number; text: string; files: string[]; reply: string; completed: number; words: number; stopped?: boolean }
 
 const agents = [
   { value: "Planner", icon: <Compass />, description: "Turns goals into steps" },
@@ -52,7 +54,19 @@ export function AgentChat() {
   const [web, setWeb] = React.useState(true)
   const [turns, setTurns] = React.useState<Turn[]>([])
   const [running, setRunning] = React.useState(false)
+  const [files, setFiles] = React.useState<string[]>([])
+  const [memory, setMemory] = React.useState(true)
+  const picker = React.useRef<HTMLInputElement>(null)
   const bottom = React.useRef<HTMLDivElement>(null)
+  const attach = (list: Iterable<File>) => setFiles((old) => [...new Set([...old, ...[...list].map((file) => file.name)])])
+  const share = async () => {
+    try {
+      await navigator.clipboard.writeText(location.href)
+      toast("Link copied", { description: "Anyone in your team can open this chat.", tone: "success" })
+    } catch {
+      toast("The link was not copied", { description: "Your browser blocked it. Copy the address instead.", tone: "error" })
+    }
+  }
 
   const last = turns.at(-1)
   const progress = last ? last.completed + last.words : 0
@@ -90,6 +104,7 @@ export function AgentChat() {
   }
   const openChat = (label: string) => {
     setActive(label)
+    setFiles([])
     setTurns([])
     setRunning(false)
   }
@@ -97,7 +112,8 @@ export function AgentChat() {
   const send = (text: string) => {
     if (running) return
     const reply = `Got it. I will build the plan around “${text}” and keep it to three parts: a short announcement, a two-minute walkthrough and a follow-up to everyone who asked for it. This is a demo reply, so connect your own model to get a real one.`
-    setTurns([...turns, { id: turns.length, text, reply, completed: 0, words: 0 }])
+    setFiles([])
+    setTurns([...turns, { id: turns.length, text, files, reply, completed: 0, words: 0 }])
     setRunning(true)
   }
 
@@ -110,9 +126,12 @@ export function AgentChat() {
       busy={running}
       onStop={stop}
       onSend={send}
+      onFiles={attach}
+      attachments={files.length > 0 && files.map((name) => <ComposerFile key={name} name={name} onRemove={() => setFiles(files.filter((file) => file !== name))} />)}
       tools={
         <>
-          <SwankButton variant="ghost" size="icon" aria-label="Attach a file"><Paperclip /></SwankButton>
+          <input ref={picker} type="file" multiple hidden onChange={(event) => { attach(event.target.files ?? []); event.target.value = "" }} />
+          <SwankButton variant="ghost" size="icon" aria-label="Attach a file" onClick={() => picker.current?.click()}><Paperclip /></SwankButton>
           <SwankButton variant="ghost" aria-pressed={web} onClick={() => setWeb(!web)} className="aria-pressed:bg-blue-500/10 aria-pressed:text-blue-700 max-sm:hidden dark:aria-pressed:text-blue-300"><Globe />Search</SwankButton>
         </>
       }
@@ -123,11 +142,16 @@ export function AgentChat() {
 
   return (
     <AppShell
-      sidebar={<AppSidebar workspace={{ name: "Lantern", mark: <Compass />, tint: "bg-indigo-600" }} sections={sections} active={active} onSelect={openChat} user={{ name: "Mina Okoye", detail: "mina@example.com", action: <SwankButton variant="ghost" size="icon-sm" aria-label="Settings"><Settings /></SwankButton> }} />}
+      sidebar={<AppSidebar workspace={{ name: "Lantern", mark: <Compass />, tint: "bg-indigo-600" }} sections={sections} active={active} onSelect={openChat} user={{ name: "Mina Okoye", detail: "mina@example.com", action: (
+        <DropdownMenu label="Settings" placement="top-end" trigger={<Settings />} triggerProps={{ variant: "ghost", size: "icon-sm", "aria-label": "Settings" }} items={[
+          { label: "Search the web", icon: <Globe />, checked: web, onSelect: () => setWeb(!web) },
+          { label: "Remember past chats", icon: <Lightbulb />, checked: memory, onSelect: () => setMemory(!memory) },
+        ]} />
+      ) }} />}
       title={<Breadcrumb items={["Chats", active]} />}
       actions={
         <>
-          <SwankButton size="sm"><Share />Share</SwankButton>
+          <SwankButton size="sm" onClick={share}><Share />Share</SwankButton>
           <ThemeToggle />
         </>
       }
@@ -168,7 +192,7 @@ export function AgentChat() {
               const live = running && turn === last
               return (
                 <React.Fragment key={turn.id}>
-                  <ChatMessage from="user">{turn.text}</ChatMessage>
+                  <ChatMessage from="user">{turn.text}{turn.files.length > 0 && <span className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground"><Paperclip aria-hidden className="size-3 shrink-0" />{turn.files.join(", ")}</span>}</ChatMessage>
                   <ChatMessage from="assistant" name={agent} avatar={mark} copyText={live || turn.words === 0 ? undefined : turn.reply.split(" ").slice(0, turn.words).join(" ")} actions={!live && <Feedback onRetry={() => retry(turn)} />}>
                     <AgentSteps steps={replySteps} completed={turn.completed} stopped={turn.stopped} summary="Worked for 2s" />
                     {turn.words > 0 && <p>{turn.reply.split(" ").slice(0, turn.words).join(" ")}</p>}
@@ -185,6 +209,7 @@ export function AgentChat() {
           <div ref={bottom} />
         </div>
       )}
+      <Toaster />
     </AppShell>
   )
 }

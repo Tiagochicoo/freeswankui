@@ -191,7 +191,7 @@ export function FlowMonitor() {
           user={{ name: "Idris Kaplan", detail: "Grower" }}
         />
       }
-      title={<h1 className="text-sm font-medium">Health</h1>}
+      title={<h1 className="text-sm font-medium">{active}</h1>}
       actions={
         <>
           <span className="text-[13px] text-muted-foreground tabular-nums max-sm:hidden">Checked {fresh} s ago</span>
@@ -200,7 +200,17 @@ export function FlowMonitor() {
         </>
       }
     >
-      <div className="h-full overflow-y-auto">
+      {active !== "Health" && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<HeartPulse />}
+            title={`${active} goes here`}
+            description="This screen shows how the flows are doing. Put your own page behind this link."
+            action={<SwankButton onClick={() => setActive("Health")}>Back to health</SwankButton>}
+          />
+        </div>
+      )}
+      <div className={cn("h-full overflow-y-auto", active !== "Health" && "hidden")}>
         <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 md:px-8">
           <div className="flex items-center gap-4">
             <span

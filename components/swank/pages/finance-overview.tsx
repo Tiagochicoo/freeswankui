@@ -38,14 +38,19 @@ import { AvatarStack } from "@/components/swank/avatar"
 import { BarChart } from "@/components/swank/bar-chart"
 import { SwankButton } from "@/components/swank/button"
 import { ChatMessage } from "@/components/swank/chat-message"
+import { Dialog } from "@/components/swank/dialog"
+import { EmptyState } from "@/components/swank/empty-state"
 import { MenuSelect } from "@/components/swank/menu-select"
 import { Panel, PanelHeader } from "@/components/swank/panel"
-import { PromptComposer } from "@/components/swank/prompt-composer"
+import { ComposerFile, PromptComposer } from "@/components/swank/prompt-composer"
 import { SegmentedControl } from "@/components/swank/segmented-control"
+import { Select } from "@/components/swank/select"
 import { StatCard, StatGroup } from "@/components/swank/stat-card"
 import { Badge } from "@/components/swank/badge"
+import { TextField } from "@/components/swank/text-field"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { TickProgress } from "@/components/swank/tick-progress"
+import { toast, Toaster } from "@/components/swank/toaster"
 import { cn } from "@/lib/utils"
 
 const sections: NavSection[] = [
@@ -93,7 +98,7 @@ const months = [
 
 type Transaction = { name: string; date: string; category: string; amount: number; icon: LucideIcon }
 
-const transactions: Transaction[] = [
+const firstTransactions: Transaction[] = [
   { name: "Card sales", date: "Dec 28", category: "Shop", amount: 5318.4, icon: CreditCard },
   { name: "Northfield Mill", date: "Dec 27", category: "Ingredients", amount: -1846.2, icon: Wheat },
   { name: "Oven repair", date: "Dec 26", category: "Equipment", amount: -640, icon: Wrench },
@@ -105,6 +110,13 @@ const transactions: Transaction[] = [
 const questions = [
   { transaction: "Oven repair", title: "Add the oven repair receipt", detail: "$640.00 on the business card", icon: Receipt },
   { transaction: "City Power", title: "Categorize City Power", detail: "$418.75, probably Utilities", icon: Plug },
+]
+
+const categories: Record<string, LucideIcon> = { Shop: CreditCard, Ingredients: Wheat, Equipment: Wrench, Events: PartyPopper, Utilities: Plug }
+const plans = [
+  { name: "Free", price: "$0", detail: "300 transactions a month, one person" },
+  { name: "Counter", price: "$19", detail: "3,000 transactions, five people, receipt scanning" },
+  { name: "Chain", price: "$49", detail: "No limits, several shops, an accountant seat" },
 ]
 
 const ranges = ["3M", "6M", "1Y"] as const
@@ -130,6 +142,27 @@ export function FinanceOverview() {
   const [filter, setFilter] = React.useState<"all" | "review">("all")
   const [answered, setAnswered] = React.useState<string[]>([])
   const [assistant, setAssistant] = React.useState(true)
+  const [transactions, setTransactions] = React.useState(firstTransactions)
+  const [entry, setEntry] = React.useState<{ name: string; amount: string; kind: "Money in" | "Money out"; category: string }>()
+  const [plan, setPlan] = React.useState("Free")
+  const [choosing, setChoosing] = React.useState<string>()
+  const amount = Number(entry?.amount.replace(/[$,\s]/g, ""))
+  const badAmount = Boolean(entry?.amount) && !(amount > 0)
+  const booked = 214 + transactions.length - firstTransactions.length
+  const save = () => {
+    if (!entry?.name.trim() || !(amount > 0)) return
+    const fresh: Transaction = {
+      name: entry.name.trim(),
+      date: "Today",
+      category: entry.category,
+      amount: entry.kind === "Money in" ? amount : -amount,
+      icon: categories[entry.category],
+    }
+    setTransactions([fresh, ...transactions])
+    setFilter("all")
+    setEntry(undefined)
+    toast(`${fresh.name} is booked`, { tone: "success", action: { label: "Undo", onClick: () => setTransactions(transactions) } })
+  }
   const [sheet, setSheet] = React.useState(false)
 
   const open = questions.filter((q) => !answered.includes(q.transaction))
@@ -157,7 +190,7 @@ export function FinanceOverview() {
     <AppShell
       sidebar={
         <AppSidebar
-          workspace={{ name: "Rye Street Bakery", mark: <Croissant />, plan: "Free", tint: "bg-orange-600" }}
+          workspace={{ name: "Rye Street Bakery", mark: <Croissant />, plan, tint: "bg-orange-600" }}
           sections={sections}
           active={active}
           onSelect={setActive}
@@ -166,21 +199,21 @@ export function FinanceOverview() {
             <Panel className="p-3">
               <div className="flex items-baseline justify-between text-[13px]">
                 <span className="font-medium">Transactions</span>
-                <span className="text-xs text-muted-foreground tabular-nums">214 of 300</span>
+                <span className="text-xs text-muted-foreground tabular-nums">{booked} of {plan === "Free" ? "300" : plan === "Counter" ? "3,000" : "any"}</span>
               </div>
-              <TickProgress value={71} label="Transactions used this month" ticks={30} className="my-2.5 h-3" />
-              <SwankButton size="sm" variant="secondary" className="w-full">
+              <TickProgress value={Math.round((booked / (plan === "Free" ? 300 : 3000)) * 100)} label="Transactions used this month" ticks={30} className="my-2.5 h-3" />
+              <SwankButton size="sm" variant="secondary" className="w-full" onClick={() => setChoosing(plan)}>
                 See plans
               </SwankButton>
             </Panel>
           }
         />
       }
-      title={<Breadcrumb items={["Rye Street Bakery", "Overview"]} />}
+      title={<Breadcrumb items={["Rye Street Bakery", active]} />}
       actions={
         <>
           <AvatarStack names={["Carla Pinto", "Marco Silva", "Leela Varma", "Tom Reed"]} max={2} className="mr-1 max-sm:hidden" />
-          <SwankButton>
+          <SwankButton onClick={() => setEntry({ name: "", amount: "", kind: "Money out", category: "Ingredients" })}>
             <Plus />
             New entry
           </SwankButton>
@@ -197,7 +230,7 @@ export function FinanceOverview() {
               <Sparkles />
             </SwankButton>
           )}
-          <ThemeToggle />
+          <ThemeToggle className="max-sm:hidden" />
         </>
       }
       asideLabel="Assistant"
@@ -205,7 +238,17 @@ export function FinanceOverview() {
       onAsideOpenChange={setSheet}
       aside={assistant && <Assistant answered={answered} onToggle={toggle} onClose={() => setAssistant(false)} />}
     >
-      <div className="mx-auto max-w-5xl space-y-4 p-4 sm:p-6">
+      {active !== "Overview" && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<House />}
+            title={`${active} goes here`}
+            description="This screen shows the overview. Put your own page behind this link."
+            action={<SwankButton onClick={() => setActive("Overview")}>Back to the overview</SwankButton>}
+          />
+        </div>
+      )}
+      <div className={cn("mx-auto max-w-5xl space-y-4 p-4 sm:p-6", active !== "Overview" && "hidden")}>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <h1 className="text-[22px] leading-7 font-medium tracking-[-0.03em]">Good morning, Carla</h1>
@@ -281,7 +324,7 @@ export function FinanceOverview() {
           <Panel className="md:col-span-3">
             <PanelHeader
               title="Latest transactions"
-              description="214 booked in December"
+              description={`${booked} booked in December`}
               action={
                 <SegmentedControl
                   label="Show"
@@ -303,7 +346,7 @@ export function FinanceOverview() {
             />
             <ul className="divide-y divide-border/70 border-t border-border/70">
               {rows.map((t) => (
-                <li key={t.name} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/40">
+                <li key={t.name + t.date} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/40">
                   <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground">
                     <t.icon className="size-3.5" />
                   </span>
@@ -320,7 +363,20 @@ export function FinanceOverview() {
                     </div>
                     <div className="flex items-center justify-end gap-1.5 text-xs text-muted-foreground">
                       <span aria-hidden className={cn("size-1.5 rounded-full", needsReview(t.name) ? "bg-amber-500" : "bg-emerald-500")} />
-                      {needsReview(t.name) ? "Needs review" : "Booked"}
+                      {needsReview(t.name) ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            toggle(t.name)
+                            toast(`${t.name} is sorted`, { tone: "success", action: { label: "Undo", onClick: () => setAnswered(answered) } })
+                          }}
+                          className="relative rounded font-medium text-amber-800 underline decoration-amber-600/40 underline-offset-3 outline-none after:absolute after:-inset-2 hover:decoration-current focus-visible:ring-2 focus-visible:ring-ring dark:text-amber-400"
+                        >
+                          Review
+                        </button>
+                      ) : (
+                        "Booked"
+                      )}
                     </div>
                   </div>
                 </li>
@@ -374,27 +430,114 @@ export function FinanceOverview() {
           </Panel>
         </div>
       </div>
+      <Dialog
+        open={Boolean(entry)}
+        onOpenChange={(value) => !value && setEntry(undefined)}
+        title="New entry"
+        footer={
+          <>
+            <SwankButton onClick={() => setEntry(undefined)}>Cancel</SwankButton>
+            <SwankButton variant="primary" disabled={!entry?.name.trim() || !(amount > 0)} onClick={save}>
+              Book it
+            </SwankButton>
+          </>
+        }
+      >
+        {entry && (
+          <div className="space-y-4">
+            <SegmentedControl
+              label="Direction"
+              options={["Money out", "Money in"]}
+              value={entry.kind}
+              onValueChange={(kind) => setEntry({ ...entry, kind })}
+              className="flex w-full [&>label]:flex-1"
+            />
+            <TextField label="Who or what" value={entry.name} onValueChange={(name) => setEntry({ ...entry, name })} />
+            <TextField
+              label="Amount"
+              prefix="$"
+              inputMode="decimal"
+              value={entry.amount}
+              onValueChange={(value) => setEntry({ ...entry, amount: value })}
+              error={badAmount ? "Write a number above 0." : undefined}
+            />
+            <Select
+              label="Category"
+              value={entry.category}
+              onValueChange={(category) => setEntry({ ...entry, category })}
+              options={Object.entries(categories).map(([name, Icon]) => ({ value: name, label: name, icon: <Icon /> }))}
+            />
+          </div>
+        )}
+      </Dialog>
+      <Dialog
+        open={choosing !== undefined}
+        onOpenChange={(value) => !value && setChoosing(undefined)}
+        title="Plans"
+        description="Change or stop whenever you like."
+        footer={
+          <>
+            <SwankButton onClick={() => setChoosing(undefined)}>Cancel</SwankButton>
+            <SwankButton
+              variant="primary"
+              disabled={choosing === plan}
+              onClick={() => {
+                setPlan(choosing!)
+                setChoosing(undefined)
+                toast(`You are on ${choosing} now`, { tone: "success" })
+              }}
+            >
+              {choosing === plan ? "Your plan" : `Switch to ${choosing}`}
+            </SwankButton>
+          </>
+        }
+      >
+        <div role="radiogroup" aria-label="Plan" className="space-y-2">
+          {plans.map((item) => (
+            <label
+              key={item.name}
+              className="flex cursor-pointer items-center gap-4 rounded-xl p-3.5 ring-1 ring-border transition-shadow hover:bg-muted/40 has-checked:ring-2 has-checked:ring-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-ring"
+            >
+              <input type="radio" name="plan" className="sr-only" checked={choosing === item.name} onChange={() => setChoosing(item.name)} />
+              <span className="min-w-0 flex-1">
+                <span className="block font-medium">{item.name}</span>
+                <span className="block text-muted-foreground">{item.detail}</span>
+              </span>
+              <span className="text-right">
+                <span className="block text-base font-semibold tabular-nums">{item.price}</span>
+                <span className="block text-xs text-muted-foreground">a month</span>
+              </span>
+            </label>
+          ))}
+        </div>
+      </Dialog>
+      <Toaster />
     </AppShell>
   )
 }
 
-function Assistant({ answered, onToggle, onClose }: { answered: string[]; onToggle: (transaction: string) => void; onClose: () => void }) {
+function Assistant({ answered, onToggle, onClose }: { answered: string[]; onToggle: (transaction: string) => void; onClose?: () => void }) {
   const [messages, setMessages] = React.useState<string[]>([])
+  const [files, setFiles] = React.useState<string[]>([])
+  const picker = React.useRef<HTMLInputElement>(null)
+  const attach = (list: Iterable<File>) => setFiles((old) => [...new Set([...old, ...[...list].map((file) => file.name)])])
   const [vote, setVote] = React.useState<"up" | "down">()
   return (
     <div className="flex h-full flex-col">
-      <div className="flex h-13 shrink-0 items-center gap-2.5 border-b border-border/70 pr-2.5 pl-4">
-        <span aria-hidden className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white">
-          <Sparkles className="size-3.5" />
-        </span>
-        <div className="mr-auto leading-4">
-          <div className="text-[13px] font-medium">Ask your books</div>
-          <div className="text-xs text-muted-foreground">Synced 2 min ago</div>
+      {onClose && (
+        <div className="flex h-13 shrink-0 items-center gap-2.5 border-b border-border/70 pr-2.5 pl-4">
+          <span aria-hidden className="flex size-7 items-center justify-center rounded-lg bg-blue-600 text-white">
+            <Sparkles className="size-3.5" />
+          </span>
+          <div className="mr-auto leading-4">
+            <div className="text-[13px] font-medium">Ask your books</div>
+            <div className="text-xs text-muted-foreground">Synced 2 min ago</div>
+          </div>
+          <SwankButton variant="ghost" size="icon-sm" aria-label="Close the assistant" onClick={onClose}>
+            <X />
+          </SwankButton>
         </div>
-        <SwankButton variant="ghost" size="icon-sm" aria-label="Close the assistant" onClick={onClose}>
-          <X />
-        </SwankButton>
-      </div>
+      )}
       <div className="min-h-0 flex-1 space-y-5 overflow-y-auto p-4">
         <ChatMessage from="user" className="text-[13px] leading-5">
           What is left before I can close December?
@@ -493,11 +636,30 @@ function Assistant({ answered, onToggle, onClose }: { answered: string[]; onTogg
         )}
         <PromptComposer
           placeholder="Ask a question"
-          onSend={(text) => setMessages([...messages, text])}
+          onSend={(text) => {
+            setMessages([...messages, files.length ? `${text} (${files.join(", ")})` : text])
+            setFiles([])
+          }}
+          onFiles={attach}
+          attachments={
+            files.length > 0 && files.map((name) => <ComposerFile key={name} name={name} onRemove={() => setFiles(files.filter((file) => file !== name))} />)
+          }
           tools={
-            <SwankButton variant="ghost" size="icon" aria-label="Attach a file">
-              <Paperclip />
-            </SwankButton>
+            <>
+              <input
+                ref={picker}
+                type="file"
+                multiple
+                hidden
+                onChange={(event) => {
+                  attach(event.target.files ?? [])
+                  event.target.value = ""
+                }}
+              />
+              <SwankButton variant="ghost" size="icon" aria-label="Attach a file" onClick={() => picker.current?.click()}>
+                <Paperclip />
+              </SwankButton>
+            </>
           }
         />
         <p className="pt-2 text-center text-[11px] text-muted-foreground">Answers can be wrong. Check them before you file.</p>

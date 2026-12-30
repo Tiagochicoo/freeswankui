@@ -530,7 +530,7 @@ export function DesignSpace() {
               <section className="pb-4">
                 {label("Fill")}
                 <div className="space-y-3 px-3">
-                  <div className="flex flex-wrap gap-1.5">
+                  <div className="flex justify-between gap-1">
                     {colors.map((color) => (
                       <button
                         key={color.value}
@@ -538,7 +538,7 @@ export function DesignSpace() {
                         aria-label={color.name}
                         aria-pressed={current.fill === color.value}
                         onClick={() => change(current.id, { fill: color.value })}
-                        className="size-6 rounded-md ring-1 ring-foreground/15 outline-none ring-inset focus-visible:outline-2 focus-visible:outline-ring aria-pressed:outline-2 aria-pressed:outline-offset-1 aria-pressed:outline-blue-500"
+                        className="size-5.5 rounded-md ring-1 ring-foreground/15 outline-none ring-inset focus-visible:outline-2 focus-visible:outline-ring aria-pressed:outline-2 aria-pressed:outline-offset-1 aria-pressed:outline-blue-500"
                         style={{ background: color.value }}
                       />
                     ))}

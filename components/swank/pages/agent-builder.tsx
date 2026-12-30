@@ -45,6 +45,7 @@ import { tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
 import { Dialog } from "@/components/swank/dialog"
 import { DropdownMenu } from "@/components/swank/dropdown-menu"
+import { EmptyState } from "@/components/swank/empty-state"
 import { IconButton } from "@/components/swank/icon-button"
 import { type CanvasView, InfiniteCanvas, zoomAt } from "@/components/swank/infinite-canvas"
 import { NodeLinks } from "@/components/swank/node-links"
@@ -391,7 +392,17 @@ export function AgentBuilder() {
         </>
       }
     >
-      <div className="flex h-full min-h-0">
+      {active !== "Bake planner" && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<Croissant />}
+            title={`${active} goes here`}
+            description="This screen shows one agent. Put your own page behind this link."
+            action={<SwankButton onClick={() => setActive("Bake planner")}>Back to the bake planner</SwankButton>}
+          />
+        </div>
+      )}
+      <div className={cn("flex h-full min-h-0", active !== "Bake planner" && "hidden")}>
         <section aria-label="Conversation" className={cn("flex w-full shrink-0 flex-col lg:w-[25rem] xl:w-[27rem]", !chat && "hidden")}>
           <div ref={log} className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pt-4 pb-6">
             {turns.map((entry) => {

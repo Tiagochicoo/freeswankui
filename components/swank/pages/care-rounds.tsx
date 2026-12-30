@@ -7,6 +7,7 @@ import { AppShell, AppSidebar, type NavSection } from "@/components/swank/app-sh
 import { SwankAvatar } from "@/components/swank/avatar"
 import { Badge, type Tone, tones } from "@/components/swank/badge"
 import { SwankButton } from "@/components/swank/button"
+import { EmptyState } from "@/components/swank/empty-state"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
 import { toast, Toaster } from "@/components/swank/toaster"
 import { cn } from "@/lib/utils"
@@ -84,6 +85,18 @@ export function CareRounds() {
   const [picked, setPicked] = React.useState("n")
   const [over, setOver] = React.useState<string>()
   const current = rounds.find((entry) => entry.id === picked)
+  const lanes = React.useRef<HTMLElement>(null)
+  const details = React.useRef<HTMLElement>(null)
+  // Opens with the current hour in view.
+  React.useEffect(() => {
+    const box = lanes.current!
+    box.scrollLeft = ((now - 75 - first) / (last - first)) * box.scrollWidth
+  }, [])
+  /** On a phone the details sit under the rounds, so go there. */
+  const pick = (id: string) => {
+    setPicked(id)
+    if (matchMedia("(max-width: 63.99rem)").matches) requestAnimationFrame(() => details.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }))
+  }
   const open = rounds.filter((entry) => !entry.nurse)
   const ofNurse = (id: string) => rounds.filter((entry) => entry.nurse === id).toSorted((a, b) => a.start - b.start)
 
@@ -188,7 +201,17 @@ export function CareRounds() {
         </>
       }
     >
-      <div className="flex h-full min-h-0 max-lg:flex-col max-lg:overflow-y-auto">
+      {active !== "Today" && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<CalendarDays />}
+            title={`${active} goes here`}
+            description="This screen shows the rounds. Put your own page behind this link."
+            action={<SwankButton onClick={() => setActive("Today")}>Back to today</SwankButton>}
+          />
+        </div>
+      )}
+      <div className={cn("flex h-full min-h-0 max-lg:flex-col max-lg:overflow-y-auto", active !== "Today" && "hidden")}>
         <div className="min-w-0 flex-1 lg:overflow-y-auto">
           <section
             aria-label="Open visits"
@@ -216,7 +239,7 @@ export function CareRounds() {
                     draggable
                     onDragStart={(event) => event.dataTransfer.setData("text/plain", visit.id)}
                     aria-pressed={visit.id === picked}
-                    onClick={() => setPicked(visit.id)}
+                    onClick={() => pick(visit.id)}
                     className="w-full cursor-grab rounded-2xl bg-card p-3 text-left text-[13px] shadow-xs ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:ring-2 aria-pressed:ring-blue-500"
                   >
                     <span className="flex items-center gap-2">
@@ -242,14 +265,23 @@ export function CareRounds() {
               )}
             </ul>
           </section>
-          <section aria-label="Rounds" className="overflow-x-auto">
-            <div className="min-w-[76rem]">
-              <div aria-hidden className="ml-44 flex h-9 border-l border-border/60 text-[11px] text-muted-foreground tabular-nums">
-                {Array.from({ length: (last - first) / 60 }, (_, i) => (
-                  <span key={i} className="flex flex-1 items-center border-r border-border/40 pl-1.5">
-                    {clock(first + i * 60)}
+          <section ref={lanes} aria-label="Rounds" className="overflow-x-auto">
+            <div className="min-w-[88rem] sm:min-w-[98rem]">
+              <div aria-hidden className="flex">
+                <span className="sticky left-0 z-20 w-16 shrink-0 bg-background shadow-[1px_0_0_var(--border)] sm:w-44" />
+                <div className="relative flex h-9 flex-1 border-l border-border/60 text-[11px] text-muted-foreground tabular-nums">
+                  <span
+                    className="absolute top-1/2 z-10 -translate-1/2 rounded-md bg-red-600 px-1.5 leading-4.5 font-medium text-white"
+                    style={{ left: share(now) }}
+                  >
+                    {clock(now)}
                   </span>
-                ))}
+                  {Array.from({ length: (last - first) / 60 }, (_, i) => (
+                    <span key={i} className="flex flex-1 items-center border-r border-border/40 pl-1.5">
+                      {clock(first + i * 60)}
+                    </span>
+                  ))}
+                </div>
               </div>
               {nurses.map((nurse) => {
                 const list = ofNurse(nurse.id)
@@ -257,11 +289,14 @@ export function CareRounds() {
                 const trial = current && !current.nurse ? fit(nurse, current) : undefined
                 return (
                   <div key={nurse.id} className="flex border-t border-border/60">
-                    <div className="sticky left-0 z-20 flex w-44 shrink-0 items-center gap-2.5 bg-background px-4 text-[13px]">
+                    <div className="sticky left-0 z-20 flex w-16 shrink-0 items-center gap-2.5 bg-background text-[13px] shadow-[1px_0_0_var(--border)] max-sm:flex-col max-sm:justify-center max-sm:gap-1 max-sm:px-1 max-sm:text-center sm:w-44 sm:px-4">
                       <SwankAvatar name={nurse.name} className={cn("size-8", nurse.away && "opacity-50 grayscale")} />
-                      <div className="min-w-0">
-                        <p className="truncate font-medium">{nurse.name}</p>
-                        <p className="truncate text-xs text-muted-foreground">
+                      <div className="min-w-0 max-sm:text-[11px]">
+                        <p className="truncate font-medium">
+                          {nurse.name.split(" ")[0]}
+                          <span className="max-sm:hidden"> {nurse.name.split(" ").slice(1).join(" ")}</span>
+                        </p>
+                        <p className="truncate text-xs text-muted-foreground max-sm:hidden">
                           {nurse.away ? "Away" : `${Math.round((busy / (nurse.to - nurse.from)) * 100)}% booked`}
                         </p>
                       </div>
@@ -324,21 +359,23 @@ export function CareRounds() {
                           onDragStart={(event) => event.dataTransfer.setData("text/plain", visit.id)}
                           aria-pressed={visit.id === picked}
                           aria-label={`${visit.who}, ${visit.what}, ${clock(visit.start)}${visit.done ? ", done" : ""}`}
-                          onClick={() => setPicked(visit.id)}
+                          onClick={() => pick(visit.id)}
                           className={cn(
-                            "absolute inset-y-2.5 overflow-hidden rounded-xl bg-card text-left text-xs shadow-xs ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:z-10 aria-pressed:ring-2 aria-pressed:ring-foreground",
-                            visit.done && "opacity-55"
+                            "absolute inset-y-2.5 z-[1] overflow-hidden rounded-xl bg-card text-left text-xs shadow-xs ring-1 ring-border outline-none focus-visible:ring-2 focus-visible:ring-ring aria-pressed:z-10 aria-pressed:ring-2 aria-pressed:ring-foreground",
+                            visit.done && "shadow-none"
                           )}
                           style={{ left: share(visit.start), width: `calc(${(visit.long / (last - first)) * 100}% - 2px)` }}
                         >
-                          <span className={cn("flex size-full flex-col justify-center px-1.5", tones[areaTone[visit.area]].soft)}>
-                            {visit.done && <Check aria-hidden className="absolute right-1.5 bottom-1.5 size-3" />}
-                            <span className="line-clamp-2 leading-4 font-medium">{visit.who}</span>
-                            <span className="mt-0.5 line-clamp-2 leading-4 opacity-75">{visit.what}</span>
+                          <span className={cn("flex size-full flex-col justify-center px-2", visit.done ? "bg-foreground/5 text-muted-foreground" : tones[areaTone[visit.area]].soft)}>
+                            <span className="line-clamp-2 leading-4 font-medium">
+                              {visit.who}
+                              {visit.done && <Check aria-hidden className="ml-1 inline size-3 align-[-1px]" />}
+                            </span>
+                            <span className="mt-0.5 line-clamp-2 leading-4">{visit.what}</span>
                           </span>
                         </button>
                       ))}
-                      <span aria-hidden className="pointer-events-none absolute inset-y-0 z-10 w-px bg-red-500" style={{ left: share(now) }} />
+                      <span aria-hidden className="pointer-events-none absolute inset-y-0 w-px bg-red-500" style={{ left: share(now) }} />
                     </div>
                   </div>
                 )
@@ -347,7 +384,7 @@ export function CareRounds() {
           </section>
         </div>
         {current && (
-          <aside aria-label="Visit" className="w-full shrink-0 overflow-y-auto border-border/70 p-5 text-[13px] max-lg:border-t lg:w-80 lg:border-l">
+          <aside ref={details} aria-label="Visit" className="w-full shrink-0 overflow-y-auto border-border/70 p-5 text-[13px] max-lg:border-t lg:w-80 lg:border-l">
             <div className="flex items-start gap-3">
               <div className="min-w-0 flex-1">
                 <h2 className="text-base font-semibold">{current.who}</h2>
@@ -397,7 +434,7 @@ export function CareRounds() {
                   {fits.map(({ nurse, problem, drives, knows }, i) => (
                     <li
                       key={nurse.id}
-                      className={cn("flex items-center gap-3 rounded-2xl p-2.5 ring-1 ring-border/70", problem ? "opacity-55" : "bg-card shadow-xs")}
+                      className={cn("flex items-center gap-3 rounded-2xl p-2.5 ring-1 ring-border/70", problem ? "bg-muted/40 text-muted-foreground" : "bg-card shadow-xs")}
                     >
                       <SwankAvatar name={nurse.name} className="size-8" />
                       <div className="min-w-0 flex-1">

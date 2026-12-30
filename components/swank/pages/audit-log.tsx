@@ -24,6 +24,7 @@ import { AppShell, AppSidebar, Breadcrumb, type NavSection } from "@/components/
 import { SwankAvatar } from "@/components/swank/avatar"
 import { SwankButton } from "@/components/swank/button"
 import { DataTable, type Column } from "@/components/swank/data-table"
+import { EmptyState } from "@/components/swank/empty-state"
 import { MenuSelect } from "@/components/swank/menu-select"
 import { Badge, type BadgeTone } from "@/components/swank/badge"
 import { ThemeToggle } from "@/components/swank/theme-toggle"
@@ -104,7 +105,7 @@ const columns = (open: (subject: string) => void): Column<Entry>[] => [
     header: "What happened",
     sortValue: (e) => e.subject,
     cell: (e) => (
-      <span className="flex items-center gap-1.5">
+      <span className="flex items-center gap-1.5 max-sm:flex-wrap max-sm:gap-y-1 max-sm:py-2.5 max-sm:whitespace-normal">
         <button
           type="button"
           onClick={() => open(e.subject)}
@@ -116,11 +117,15 @@ const columns = (open: (subject: string) => void): Column<Entry>[] => [
         <Badge appearance="outline" tone={e.tone}>
           {e.status}
         </Badge>
+        <span className="basis-full text-xs text-muted-foreground tabular-nums sm:hidden">
+          {e.author}, {day.format(e.at)} {time.format(e.at)}
+        </span>
       </span>
     ),
   },
   {
     id: "author",
+    className: "max-sm:hidden",
     header: "Who",
     sortValue: (e) => e.author,
     cell: (e) => (
@@ -131,7 +136,7 @@ const columns = (open: (subject: string) => void): Column<Entry>[] => [
     ),
   },
   {
-    id: "time",
+    id: "time", className: "max-sm:hidden",
     header: "Time (UTC)",
     sortValue: (e) => e.at.getTime(),
     cell: (e) => (
@@ -259,8 +264,18 @@ export function AuditLog() {
       title={<Breadcrumb items={tab === log ? ["System", log] : ["System", log, tab]} />}
       actions={<ThemeToggle />}
     >
-      <div className="mx-auto max-w-6xl p-4 sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-3">
+      {active !== "Audit log" && (
+        <div className="flex h-full items-center justify-center">
+          <EmptyState
+            icon={<History />}
+            title={`${active} goes here`}
+            description="This screen shows the audit log. Put your own page behind this link."
+            action={<SwankButton onClick={() => setActive("Audit log")}>Back to the log</SwankButton>}
+          />
+        </div>
+      )}
+      <div className={cn("mx-auto max-w-6xl p-4 sm:p-6", active !== "Audit log" && "hidden")}>
+        <div className="flex items-start justify-between gap-3">
           <div>
             <h1 className="text-[22px] leading-7 font-medium tracking-[-0.03em]">{tab}</h1>
             <p className="mt-0.5 text-[13px] text-muted-foreground">
@@ -269,10 +284,11 @@ export function AuditLog() {
           </div>
           <SwankButton onClick={() => downloadCsv(picked.length ? picked : rows)}>
             <Download />
-            {picked.length ? `Download ${picked.length}` : "Download CSV"}
+            {picked.length ? `Download ${picked.length}` : <span>Download<span className="max-sm:sr-only"> CSV</span></span>}
           </SwankButton>
         </div>
         <div className="my-4 flex flex-wrap items-center gap-2">
+          <div className="flex gap-2 max-sm:-mx-4 max-sm:overflow-x-auto max-sm:px-4 max-sm:py-px max-sm:[scrollbar-width:none]">
           <MenuSelect
             label="Kind"
             icon={<Activity className="text-muted-foreground" />}
@@ -294,6 +310,7 @@ export function AuditLog() {
             value={span}
             onValueChange={filter(setSpan)}
           />
+          </div>
           <label className="flex h-8 w-full items-center gap-2 rounded-lg bg-background px-2.5 shadow-xs ring-1 ring-border ring-inset focus-within:ring-2 focus-within:ring-ring focus-within:ring-inset sm:ml-auto sm:w-64 dark:bg-input/30">
             <Search aria-hidden className="size-3.5 text-muted-foreground" />
             <input

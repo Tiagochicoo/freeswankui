@@ -86,7 +86,7 @@ export function FirstSteps() {
           Humming
           <ThemeToggle className="ml-auto" />
         </div>
-        <div className="mx-auto w-full max-w-md flex-1 py-10 lg:pt-20">
+        <div className="mx-auto w-full max-w-md py-10 max-lg:flex-1 lg:mt-[12dvh]">
           <ol aria-label="Steps" className="mb-8 flex gap-1.5">
             {steps.map((label, i) => (
               <li key={label} aria-current={i === step ? "step" : undefined} className="flex-1">
