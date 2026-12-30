@@ -5398,6 +5398,46 @@
       ]
     },
     {
+      "name": "agent-builder",
+      "type": "registry:block",
+      "title": "Agent Builder",
+      "description": "Chat with an agent on the left and watch it work on the right, where its schedule, tools, memory and helpers can all be changed.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-node",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/attached-notice",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/infinite-canvas",
+        "Tiagochicoo/freeswankui/node-links",
+        "Tiagochicoo/freeswankui/prompt-composer",
+        "Tiagochicoo/freeswankui/resource-group",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/agent-builder.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/agent-builder.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-chat",
       "type": "registry:block",
       "title": "AI Agent Chat",
@@ -5512,6 +5552,57 @@
           "path": "components/swank/pages/audit-log.tsx",
           "type": "registry:component",
           "target": "components/swank/pages/audit-log.tsx"
+        }
+      ]
+    },
+    {
+      "name": "automation-studio",
+      "type": "registry:block",
+      "title": "Automation Studio",
+      "description": "Build a flow from steps on a canvas, write the prompt for each one, test it, and see where every run spent its time.",
+      "categories": [
+        "Workflows"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/bar-chart",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/canvas-minimap",
+        "Tiagochicoo/freeswankui/canvas-object",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/empty-state",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/icon-rail",
+        "Tiagochicoo/freeswankui/infinite-canvas",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/node-card",
+        "Tiagochicoo/freeswankui/node-links",
+        "Tiagochicoo/freeswankui/output-fields",
+        "Tiagochicoo/freeswankui/prompt-editor",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/slider",
+        "Tiagochicoo/freeswankui/split-button",
+        "Tiagochicoo/freeswankui/stat-card",
+        "Tiagochicoo/freeswankui/status-pill",
+        "Tiagochicoo/freeswankui/step-palette",
+        "Tiagochicoo/freeswankui/sticky-note",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/time-lanes",
+        "Tiagochicoo/freeswankui/toaster",
+        "Tiagochicoo/freeswankui/underline-tabs"
+      ],
+      "files": [
+        {
+          "path": "components/swank/pages/automation-studio.tsx",
+          "type": "registry:component",
+          "target": "components/swank/pages/automation-studio.tsx"
         }
       ]
     },

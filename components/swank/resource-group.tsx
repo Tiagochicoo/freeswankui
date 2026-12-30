@@ -72,7 +72,7 @@ export function ResourceGroup({
             items={options}
             placement="bottom-end"
             trigger={<Plus />}
-            triggerProps={{ variant: "ghost", size: "icon-sm", className: "size-6" }}
+            triggerProps={{ variant: "ghost", size: "icon-sm", className: "size-6", "aria-label": `Add to ${title.toLowerCase()}` }}
           />
         )}
       </div>
@@ -83,7 +83,7 @@ export function ResourceGroup({
               <li
                 key={item.id}
                 className={cn(
-                  "group flex h-[30px] items-center gap-2 rounded-[10px] bg-card px-2 ring-1 ring-border/70 transition-colors",
+                  "group relative flex h-[30px] items-center gap-2 rounded-[10px] bg-card px-2 ring-1 ring-border/70 transition-colors",
                   item.state === "running" && "bg-blue-500/8 ring-blue-500/60",
                   item.state === "unused" && "text-muted-foreground"
                 )}
@@ -110,7 +110,7 @@ export function ResourceGroup({
                     type="button"
                     aria-label={`Remove ${item.label}`}
                     onClick={() => onRemove(item.id)}
-                    className="flex size-5 shrink-0 items-center justify-center rounded opacity-0 outline-none group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
+                    className="absolute right-1.5 flex size-5 items-center justify-center rounded bg-card opacity-0 outline-none group-hover:opacity-100 hover:bg-muted focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <X className="size-3" />
                   </button>

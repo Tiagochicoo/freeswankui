@@ -414,5 +414,7 @@
   "output-fields": { "title": "Output Fields", "description": "List the fields a step has to return, with a name, a type and whether each one is required.", "category": "AI agents" },
   "resource-group": { "title": "Resource Group", "description": "A folding group of the things an agent can use. Rows show what is in use now, what is done and what was not needed.", "category": "AI agents" },
   "agent-node": { "title": "Agent Node", "description": "The card for one agent on a canvas: what it is for, whether it is running, and how its runs have gone.", "category": "AI agents" },
-  "attached-notice": { "title": "Attached Notice", "description": "A quiet message tucked behind the top edge of a card or a composer.", "category": "Feedback" }
+  "attached-notice": { "title": "Attached Notice", "description": "A quiet message tucked behind the top edge of a card or a composer.", "category": "Feedback" },
+  "automation-studio": { "title": "Automation Studio", "description": "Build a flow from steps on a canvas, write the prompt for each one, test it, and see where every run spent its time.", "category": "Workflows" },
+  "agent-builder": { "title": "Agent Builder", "description": "Chat with an agent on the left and watch it work on the right, where its schedule, tools, memory and helpers can all be changed.", "category": "AI agents" }
 }
