@@ -17,6 +17,6 @@ vec4 draw(vec2 uv, vec2 p) {
 }`
 
 /** Rolling shapes drawn with an old school ordered dither. */
-export function DitherDunes({ colors = ["#1d4ed8", "#60a5fa", "#dbeafe"], ...props }: BackdropProps) {
-  return <ShaderCanvas fragment={fragment} colors={colors} {...props} />
+export function DitherDunes({ colors = ["#2563eb", "#60a5fa", "#dbeafe"], ...props }: BackdropProps) {
+  return <ShaderCanvas fragment={fragment} maxPixels={1_600_000} colors={colors} {...props} />
 }

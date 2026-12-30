@@ -1,15 +1,19 @@
 import { CanvasStage, type BackdropProps, type Draw } from "@/components/swank/canvas-stage"
 
 /** A shaded, turning planet typed out in characters. */
-export function GlyphPlanet({ colors = ["#71717a", "#f59e0b", "#fb7185"], speed = 1, className }: BackdropProps) {
+export function GlyphPlanet({ colors = ["#94a3b8", "#10b981", "#3b82f6"], speed = 1, className }: BackdropProps) {
   const create = (): Draw => {
-    const shades = ".,:-=+*oO#%@"
-    return ({ ctx, width, height, time, pointer }) => {
-      const [w, h] = [7.5, 11]
-      const radius = Math.min(width, height) * 0.43
-      const sun = pointer.over ? [(pointer.x - width / 2) / radius, (pointer.y - height / 2) / radius, 0.7] : [Math.cos(time * speed * 0.25) * 0.9, -0.5, 0.7]
-      const long = Math.hypot(...sun)
-      ctx.font = "11px ui-monospace, monospace"
+    const shades = " .,:;-=+*oO#%@"
+    const sun = { x: -0.6, y: -0.55 }
+    return ({ ctx, width, height, time, delta, pointer, still }) => {
+      const [w, h] = [7, 11]
+      const radius = Math.min(width, height) * 0.46
+      const goal = pointer.over ? { x: (pointer.x - width / 2) / radius, y: (pointer.y - height / 2) / radius } : { x: -0.75 + 0.5 * Math.sin(time * speed * 0.12), y: -0.55 }
+      const ease = still ? 1 : Math.min(1, delta * 4)
+      sun.x += (goal.x - sun.x) * ease
+      sun.y += (goal.y - sun.y) * ease
+      const long = Math.hypot(sun.x, sun.y, 0.75)
+      ctx.font = "600 11px ui-monospace, monospace"
       ctx.textAlign = "center"
       for (let y = -radius; y <= radius; y += h) {
         for (let x = -radius; x <= radius; x += w) {
@@ -17,13 +21,16 @@ export function GlyphPlanet({ colors = ["#71717a", "#f59e0b", "#fb7185"], speed 
           const rest = 1 - u * u - v * v
           if (rest < 0) continue
           const z = Math.sqrt(rest)
-          const around = Math.atan2(u, z) + time * speed * 0.3
-          const band = 0.5 + 0.5 * Math.sin(v * 13 + Math.sin(around * 3 + v * 5) * 0.9)
-          const light = Math.max(0.04, (u * sun[0] + v * sun[1] + z * sun[2]) / long)
-          const shade = light * (0.55 + band * 0.45)
-          ctx.fillStyle = colors[band > 0.72 ? 1 : band < 0.2 ? 2 : 0]
-          ctx.globalAlpha = 0.2 + shade * 0.8
-          ctx.fillText(shades[Math.min(11, Math.floor(shade * 12))], width / 2 + x, height / 2 + y + 4)
+          const around = Math.atan2(u, z) + time * speed * 0.18
+          // Land and sea come from a few waves that wrap around the ball.
+          const land = Math.sin(around * 2 + Math.sin(v * 4) * 1.4) + Math.sin(around * 3 - v * 5.2 + 1) * 0.7 + Math.sin(v * 9 + around * 5) * 0.3
+          const light = Math.max(0, (u * sun.x + v * sun.y + z * 0.75) / long)
+          const rim = (1 - z) ** 3 * light
+          const shade = light ** 1.15 * (land > 0.25 ? 1 : 0.5) + rim * 0.5
+          const ice = Math.abs(v) > 0.86 + Math.sin(around * 4) * 0.03
+          ctx.fillStyle = colors[ice ? 0 : land > 0.25 ? 1 : 2]
+          ctx.globalAlpha = 0.14 + Math.min(1, shade * 1.15) * 0.86
+          ctx.fillText(shades[Math.min(13, 1 + Math.floor(shade * 13))], width / 2 + x, height / 2 + y + 4)
         }
       }
     }

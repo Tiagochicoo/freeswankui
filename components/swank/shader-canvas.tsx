@@ -24,12 +24,21 @@ float fbm(vec2 p) {
 }
 mat2 turn(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
 vec3 ramp(float t) { t = clamp(t, 0., 1.); return t < .5 ? mix(uA, uB, t * 2.) : mix(uB, uC, t * 2. - 1.); }
-// A see-through color. On dark it glows toward white where it is strong, on light it deepens like ink.
+// Light with no paper behind it. On dark it adds up like a lamp and burns toward white, on light it soaks in like ink.
 vec4 glow(vec3 color, float amount) {
-  float a = 1. - exp(-max(amount, 0.));
-  float core = smoothstep(.65, 1., a);
-  color = uDark > .5 ? mix(color, vec3(1), core * .8) : pow(color, vec3(1. + core * 1.8));
-  return vec4(color * a, a);
+  amount = max(amount, 0.);
+  if (uDark > .5) {
+    float top = max(max(color.r, max(color.g, color.b)), .01);
+    // Dim light keeps its hue, so pale colors do not fade out through grey.
+    vec3 light = 1. - exp(-(color * pow(color / top, vec3(1.3)) + .03) * amount * 1.3);
+    return vec4(light, max(light.r, max(light.g, light.b)));
+  }
+  // Pale colors would vanish on white, so they keep their hue and gain depth.
+  vec3 soak = 1. - color;
+  soak *= max(1., .52 / max(max(soak.r, max(soak.g, soak.b)), .03));
+  vec3 paper = exp(-soak * amount);
+  float least = min(paper.r, min(paper.g, paper.b));
+  return vec4(paper - least, 1. - least);
 }
 // A picture that covers the box. Pass uImageA with uRatioA, or uImageB with uRatioB.
 uniform sampler2D uImageA, uImageB;
@@ -47,7 +56,9 @@ void main() {
   vec2 uv = gl_FragCoord.xy / uSize;
   vec2 p = (gl_FragCoord.xy * 2. - uSize) / min(uSize.x, uSize.y);
   vec4 color = draw(uv, p);
-  gl_FragColor = color + (hash(gl_FragCoord.xy) - .5) / 255. * color.a;
+  // Grain finer than one step of color, so long fades show no bands. The alpha gets its own, or white paper would cancel it.
+  vec2 grain = hash2(gl_FragCoord.xy) + hash2(gl_FragCoord.xy + 41.3) - 1.;
+  gl_FragColor = clamp(color + vec4(grain.xxx, grain.y) / 255. * smoothstep(0., .01, color.a), 0., 1.);
 }
 `
 

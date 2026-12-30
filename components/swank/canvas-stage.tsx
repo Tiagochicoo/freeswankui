@@ -11,8 +11,8 @@ export type Frame = {
   time: number
   /** Seconds since the last frame, never more than 0.05. */
   delta: number
-  /** In CSS pixels from the top left. `over` is false when the pointer is outside, `down` while it is pressed. */
-  pointer: { x: number; y: number; over: boolean; down: boolean }
+  /** In CSS pixels from the top left. `over` is false when the pointer is outside, `down` while it is pressed, `touch` for a finger. */
+  pointer: { x: number; y: number; over: boolean; down: boolean; touch: boolean }
   /** True when the text color around the canvas is light. */
   dark: boolean
   /** The inherited text color. */
@@ -37,10 +37,10 @@ export const rand = (n: number) => {
   return x - Math.floor(x)
 }
 
-/** Where the pointer is. With `idle`, a point that strolls around while the pointer is away. Null when there is none. */
+/** Where the mouse or pen is. With `idle`, a point that strolls around while it is away. Null when there is none, and for a finger. */
 export function wander({ pointer, width, height, time, still }: Frame, idle: boolean) {
   if (still) return null
-  if (pointer.over) return { x: pointer.x, y: pointer.y }
+  if (pointer.over && !pointer.touch) return { x: pointer.x, y: pointer.y }
   return idle ? { x: width * (0.5 + 0.36 * Math.cos(time * 1.3)), y: height * (0.5 + 0.3 * Math.sin(time * 2.1)) } : null
 }
 
@@ -68,6 +68,53 @@ export function toRgb(color: string): [number, number, number] {
   return [r / 255, g / 255, b / 255]
 }
 
+const dots = new Map<string, HTMLCanvasElement>()
+/** A soft round glow in one color, to stamp with drawImage. Much cheaper than a gradient for every spark. */
+export function softDot(color: string) {
+  let dot = dots.get(color)
+  if (dot) return dot
+  dot = Object.assign(document.createElement("canvas"), { width: 64, height: 64 })
+  const ctx = dot.getContext("2d")
+  const [r, g, b] = toRgb(color).map((part) => Math.round(part * 255))
+  if (ctx) {
+    const fill = ctx.createRadialGradient(32, 32, 0, 32, 32, 32)
+    // Eased by hand, since a plain two stop fade shows a hard rim.
+    for (const [stop, alpha] of [[0, 1], [0.15, 0.72], [0.35, 0.32], [0.6, 0.1], [0.8, 0.025], [1, 0]]) fill.addColorStop(stop, `rgb(${r} ${g} ${b} / ${alpha})`)
+    ctx.fillStyle = fill
+    ctx.fillRect(0, 0, 64, 64)
+  }
+  dots.set(color, dot)
+  return dot
+}
+
+/** Calls `step` on every frame while the element is on screen, on the shared loop. Not at all under reduced motion. Returns a stop function. */
+export function whileSeen(node: Element, step: (time: number, delta: number) => void) {
+  const motion = matchMedia("(prefers-reduced-motion: reduce)")
+  let [time, last, visible] = [0, 0, false]
+  const run = (now: number) => {
+    const delta = last ? Math.min((now - last) / 1000, 0.05) : 0
+    last = now
+    time += delta
+    step(time, delta)
+  }
+  const update = () => {
+    running.delete(run)
+    last = 0
+    if (visible && !motion.matches) start(run)
+  }
+  const views = new IntersectionObserver((entries) => {
+    visible = entries[entries.length - 1].isIntersecting
+    update()
+  })
+  views.observe(node)
+  motion.addEventListener("change", update)
+  return () => {
+    running.delete(run)
+    views.disconnect()
+    motion.removeEventListener("change", update)
+  }
+}
+
 /**
  * A canvas that fills its box and calls `draw` on every frame. All canvases share one loop, stop off screen,
  * and draw a single frame under reduced motion. `create` runs once per mount and returns the draw function.
@@ -93,7 +140,7 @@ export function CanvasStage({
     const ctx = canvas.getContext("2d")
     if (!ctx) return
     const motion = matchMedia("(prefers-reduced-motion: reduce)")
-    const pointer = { x: 0, y: 0, over: false, down: false }
+    const pointer = { x: 0, y: 0, over: false, down: false, touch: false }
     let draw = make.current()
     let time = 0
     let last = 0
@@ -143,6 +190,7 @@ export function CanvasStage({
       pointer.x = ((event.clientX - box.left) / (box.width || 1)) * width
       pointer.y = ((event.clientY - box.top) / (box.height || 1)) * height
       pointer.over = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= width && pointer.y <= height
+      pointer.touch = event.pointerType === "touch"
       if (event.type === "pointerdown") pointer.down = pointer.over
       if (event.type === "pointerup" || event.type === "pointercancel") {
         pointer.down = false
