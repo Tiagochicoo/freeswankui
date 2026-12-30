@@ -16,7 +16,7 @@ function Installation() {
     <Article sections={[{ id: "setup", title: "Set up shadcn/ui" }, { id: "add", title: "Add a page" }, { id: "use", title: "Use it" }, { id: "update", title: "Update later" }]}>
       <PageTitle title="Installation">Add FreeSwankUI to a React project with Tailwind CSS v4.</PageTitle>
       <Section id="setup" title="Set up shadcn/ui">
-        <p>Skip this if your project already has a <Mono>components.json</Mono> file.</p>
+        <p>You can move on if there is already a <Mono>components.json</Mono> file.</p>
         <CodeBlock plain code="npx shadcn@latest init" />
       </Section>
       <Section id="add" title="Add a page">
