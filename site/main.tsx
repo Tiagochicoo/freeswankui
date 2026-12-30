@@ -15,6 +15,8 @@ const Guide = React.lazy(async () => {
   const { guides } = await import("./guides")
   return { default: ({ name }: { name: string }) => React.createElement(guides[name].Guide) }
 })
+const LiveStarter = React.lazy(() => import("./live").then((m) => ({ default: m.LiveStarter })))
+const Starter = React.lazy(() => import("./starter").then((m) => ({ default: m.Starter })))
 const Detail = React.lazy(() => import("./detail").then((m) => ({ default: m.Detail })))
 
 const Studio = React.lazy(() => import("./studio/studio").then((m) => ({ default: m.Studio })))
@@ -27,14 +29,18 @@ function Screen() {
   const [section, name] = path
   const guide = section === "docs" ? guideTitles[name] : undefined
   const item = find(name ?? "")
+  const starter = section === "starters" && name === "saas-starter"
 
   React.useEffect(() => {
-    const page = item?.title ?? guide ?? (section === "components" ? "Components" : section === "studio" ? "Theme studio" : undefined)
+    // The starter app names its own pages.
+    if (section === "live") return
+    const page = item?.title ?? guide ?? (starter ? "SaaS starter" : undefined) ?? (section === "components" ? "Components" : section === "studio" ? "Theme studio" : undefined)
     document.title = page ? `${page} · FreeSwankUI` : "FreeSwankUI: free shadcn pages and components"
-  }, [item, guide, section])
+  }, [item, guide, section, starter])
 
   if (section === "preview" && name === "studio-kit") return <Kit />
   if (section === "studio") return <Studio params={params} />
+  if (section === "live" && name === "saas-starter") return <LiveStarter path={path.slice(2)} params={params} />
   if (section === "preview" && item) {
     const Page = pages[item.name]
     if (Page) return <Page />
@@ -44,6 +50,7 @@ function Screen() {
   }
   const content =
     guide ? <Guide key={name} name={name} />
+    : starter ? <Starter />
     : section === "components" && !name ? <Browse params={params} />
     : section === "components" && item ? <Detail key={item.name} item={item} />
     : null

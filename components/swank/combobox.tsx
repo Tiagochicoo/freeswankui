@@ -4,7 +4,7 @@ import * as React from "react"
 import { Check, ChevronsUpDown, Plus, X } from "lucide-react"
 
 import { fieldClass, FormField } from "@/components/swank/form-field"
-import { floating } from "@/components/swank/popover"
+import { floating, openFrom } from "@/components/swank/popover"
 import { cn } from "@/lib/utils"
 
 export type ComboboxOption = { value: string; label: string; detail?: string; group?: string }
@@ -50,7 +50,7 @@ export function Combobox({ label, options, value, onValueChange, multiple, onCre
   const count = found.length + Number(creatable)
 
   React.useEffect(() => {
-    if (open) list.current?.showPopover({ source: input.current!.parentElement! })
+    if (open) openFrom(list.current, input.current!.parentElement!)
     else list.current?.hidePopover()
   }, [open])
 

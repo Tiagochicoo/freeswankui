@@ -14,6 +14,8 @@ export type NavItem = {
   badge?: React.ReactNode
   /** Puts the icon in a small colored tile. Pass a background class, such as "bg-violet-500". */
   tint?: string
+  /** Makes the row a link, so it can open in a new tab. */
+  href?: string
   items?: NavItem[]
 }
 
@@ -88,12 +90,13 @@ function SidebarItem({ item, active, onSelect }: { item: NavItem; active: string
   const [open, setOpen] = React.useState(() => Boolean(item.items?.some((child) => child.label === active)))
   const current = item.label === active
   const Icon = item.icon
+  const link = item.href !== undefined && !item.items
+  const Row = link ? "a" : "button"
   return (
     <li>
-      <button
-        type="button"
+      <Row
+        {...(link ? { href: item.href } : { type: "button" as const, "aria-expanded": item.items ? open : undefined })}
         aria-current={current ? "page" : undefined}
-        aria-expanded={item.items ? open : undefined}
         onClick={() => (item.items ? setOpen(!open) : onSelect?.(item.label))}
         className={cn(
           "flex h-8 w-full cursor-pointer items-center gap-2.5 rounded-lg px-2 text-left text-[13px] text-foreground/75 pointer-coarse:h-10 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
@@ -112,7 +115,7 @@ function SidebarItem({ item, active, onSelect }: { item: NavItem; active: string
         <span className="truncate">{item.label}</span>
         {item.badge !== undefined && <span className="ml-auto text-xs font-normal text-muted-foreground tabular-nums">{item.badge}</span>}
         {item.items && <ChevronRight aria-hidden className={cn("ml-auto size-3.5 text-muted-foreground transition-[rotate]", open && "rotate-90")} />}
-      </button>
+      </Row>
       {item.items && open && (
         <ul className="my-px ml-4 space-y-px border-l border-border pl-2">
           {item.items.map((child) => (
@@ -207,8 +210,9 @@ export function AppShell({
         aria-label="Navigation"
         onClick={(event) => {
           const target = event.target as HTMLElement
-          const leaf = target.closest("button")
-          if (target === drawer.current || (leaf && !leaf.hasAttribute("aria-expanded"))) drawer.current?.close()
+          const leaf = target.closest("a, button")
+          // Rows that open a list, and buttons that open a menu, leave the drawer as it is.
+          if (target === drawer.current || (leaf && !leaf.matches("[aria-expanded], [aria-haspopup]"))) drawer.current?.close()
         }}
         className="m-0 h-dvh max-h-none w-fit max-w-[85vw] -translate-x-full overflow-hidden bg-sidebar shadow-[0_0_40px_rgb(0_0_0/0.25)] transition-[translate,overlay,display] transition-discrete duration-250 ease-[cubic-bezier(0.25,1,0.4,1)] backdrop:bg-black/0 backdrop:transition-[background-color,overlay,display] backdrop:duration-250 backdrop:transition-discrete open:translate-x-0 open:backdrop:bg-black/40 motion-reduce:transition-none lg:hidden starting:open:-translate-x-full starting:open:backdrop:bg-black/0"
       >

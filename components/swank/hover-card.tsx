@@ -2,7 +2,7 @@
 
 import * as React from "react"
 
-import { floating, type Placement } from "@/components/swank/popover"
+import { floating, openFrom, type Placement } from "@/components/swank/popover"
 import { cn } from "@/lib/utils"
 
 export type HoverCardProps = {
@@ -23,7 +23,7 @@ export function HoverCard({ card, children, placement = "bottom-start", href = "
     clearTimeout(timer.current)
     timer.current = setTimeout(action, wait)
   }
-  const show = (wait: number) => later(() => panel.current?.showPopover({ source: link.current! }), wait)
+  const show = (wait: number) => later(() => openFrom(panel.current, link.current!), wait)
   const hide = (wait = 200) => later(() => panel.current?.hidePopover(), wait)
   return (
     <span

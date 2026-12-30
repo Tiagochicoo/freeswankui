@@ -43,6 +43,41 @@ const items = files.map(({ kind, path }) => {
 
 // Points at Tailwind's blue. The shadcn CLI leaves these alone when a theme has already set them.
 items.push(brandColors, ...presets.map(({ id, name, about, theme }) => toRegistryItem(theme, { name: `theme-${id}`, title: `${name} theme`, description: about })))
+// A starter app is one item with all its screens, and one more for each framework with the routes.
+const walk = (folder) => readdirSync(folder, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(`${folder}/${entry.name}`) : [`${folder}/${entry.name}`])).sort()
+const starters = JSON.parse(readFileSync("starters/starters.json", "utf8"))
+for (const { name, title, description, folders: core, frameworks } of starters) {
+  const paths = core.flatMap(walk)
+  const imports = [...new Set(paths.flatMap((path) => [...readFileSync(path, "utf8").matchAll(/from "([^"]+)"/g)].map((m) => m[1])))].sort()
+  const known = new Set(items.map((item) => item.name))
+  const parts = imports.filter((i) => i.startsWith("@/components/swank/")).map((i) => i.split("/").pop())
+  for (const part of parts) if (!known.has(part)) throw new Error(`"${name}" uses "${part}", which is not in the registry`)
+  const file = (path, target = path) => ({ path, type: path.endsWith(".ts") ? "registry:lib" : "registry:component", target })
+  items.push({
+    name,
+    type: "registry:block",
+    title,
+    description,
+    categories: ["Starters"],
+    dependencies: ["lucide-react"],
+    registryDependencies: ["utils", `${repo}/${brandColors.name}`, ...parts.map((part) => `${repo}/${part}`)],
+    files: paths.map((path) => file(path)),
+  })
+  for (const [framework, info] of Object.entries(frameworks)) {
+    const folder = `${info.folder}/`
+    items.push({
+      name: `${name}-${framework}`,
+      type: "registry:block",
+      title: `${title} for ${info.title}`,
+      description: info.description,
+      categories: ["Starters"],
+      dependencies: [],
+      registryDependencies: [`${repo}/${name}`],
+      files: walk(info.folder).map((path) => ({ ...file(path, path.replace(folder, "")), ...(info.page && path.includes("/app/") && { type: "registry:page" }) })),
+      docs: info.docs,
+    })
+  }
+}
 
 const names = new Set(items.map((item) => item.name))
 if (names.size !== items.length) throw new Error("Two files share a name")

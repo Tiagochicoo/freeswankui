@@ -49,7 +49,7 @@ export function SegmentedControl<T extends string>({ label, options, value, onVa
         return (
           <label
             key={item.value}
-            className="relative flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-medium whitespace-nowrap text-muted-foreground transition-colors select-none hover:text-foreground has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring has-disabled:pointer-events-none has-disabled:opacity-45 before:absolute before:inset-x-0 before:-inset-y-0.5 pointer-coarse:before:-inset-y-1.5 [&_svg]:size-3.5"
+            className="relative flex h-7 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2.5 text-xs font-medium whitespace-nowrap text-foreground/65 transition-colors select-none hover:text-foreground has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-ring has-disabled:pointer-events-none has-disabled:opacity-45 before:absolute before:inset-x-0 before:-inset-y-0.5 pointer-coarse:before:-inset-y-1.5 [&_svg]:size-3.5"
           >
             <input
               type="radio"

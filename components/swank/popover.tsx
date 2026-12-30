@@ -46,6 +46,11 @@ export function aim(panel: HTMLElement) {
   panel.style.transformOrigin = `${x}px ${y}px`
 }
 
+/** Opens a panel next to an element. TypeScript 5 does not know the `source` option of showPopover yet, so it is typed here. */
+export function openFrom(panel: HTMLElement | null, source: HTMLElement) {
+  ;(panel?.showPopover as ((options: { source: HTMLElement }) => void) | undefined)?.call(panel, { source })
+}
+
 /** Opens a menu or a list from its button with the up and down keys too. */
 export const openWithArrows = (event: React.KeyboardEvent<HTMLButtonElement>) => {
   if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return

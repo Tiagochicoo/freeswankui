@@ -24,6 +24,7 @@ const guides = [
   { title: "Installation", href: "#/docs/installation" },
   { title: "Theming", href: "#/docs/theming" },
   { title: "Theme studio", href: "#/studio" },
+  { title: "SaaS starter app", href: "#/starters/saas-starter" },
   { title: "All components", href: "#/components" },
 ]
 

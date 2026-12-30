@@ -41,7 +41,7 @@ export function CallBooker({
   const [state, setState] = React.useState<"open" | "busy" | "done">("open")
   const time = (value: number) => `${String(Math.floor(value / 60)).padStart(2, "0")}:${String(value % 60).padStart(2, "0")}`
   const long = days[day].date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })
-  const free = days[day].slots.filter((slot, i, all) => length <= 30 || all.includes(slot + 30))
+  const free = days[day].slots.filter((slot, _, all) => length <= 30 || all.includes(slot + 30))
   const chosen = at !== undefined && free.includes(at) ? at : undefined
   return (
     <section className={cn("mx-auto w-full max-w-5xl px-5 py-14 text-sm", className)}>

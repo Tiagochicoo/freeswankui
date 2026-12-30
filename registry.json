@@ -13865,6 +13865,360 @@
       "css": {
         "@import \"@fontsource-variable/jetbrains-mono\"": {}
       }
+    },
+    {
+      "name": "saas-starter",
+      "type": "registry:block",
+      "title": "SaaS starter",
+      "description": "A connected product with a landing page, sign-in, onboarding, a dashboard, projects, a team, settings and billing. Sample data only.",
+      "categories": [
+        "Starters"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/action-link",
+        "Tiagochicoo/freeswankui/app-shell",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/bar-chart",
+        "Tiagochicoo/freeswankui/cta-panel",
+        "Tiagochicoo/freeswankui/faq-columns",
+        "Tiagochicoo/freeswankui/pricing-plans",
+        "Tiagochicoo/freeswankui/site-footer",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/command-menu",
+        "Tiagochicoo/freeswankui/cover-art",
+        "Tiagochicoo/freeswankui/data-table",
+        "Tiagochicoo/freeswankui/date-picker",
+        "Tiagochicoo/freeswankui/dialog",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/empty-state",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/line-chart",
+        "Tiagochicoo/freeswankui/menu-select",
+        "Tiagochicoo/freeswankui/notice-bar",
+        "Tiagochicoo/freeswankui/number-input",
+        "Tiagochicoo/freeswankui/panel",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/section-heading",
+        "Tiagochicoo/freeswankui/segmented-control",
+        "Tiagochicoo/freeswankui/select",
+        "Tiagochicoo/freeswankui/skeleton",
+        "Tiagochicoo/freeswankui/stat-card",
+        "Tiagochicoo/freeswankui/switch",
+        "Tiagochicoo/freeswankui/tag-input",
+        "Tiagochicoo/freeswankui/text-area",
+        "Tiagochicoo/freeswankui/text-field",
+        "Tiagochicoo/freeswankui/theme-toggle",
+        "Tiagochicoo/freeswankui/toaster",
+        "Tiagochicoo/freeswankui/underline-tabs"
+      ],
+      "files": [
+        {
+          "path": "components/saas/act.ts",
+          "type": "registry:lib",
+          "target": "components/saas/act.ts"
+        },
+        {
+          "path": "components/saas/app-frame.tsx",
+          "type": "registry:component",
+          "target": "components/saas/app-frame.tsx"
+        },
+        {
+          "path": "components/saas/auth-pages.tsx",
+          "type": "registry:component",
+          "target": "components/saas/auth-pages.tsx"
+        },
+        {
+          "path": "components/saas/billing.tsx",
+          "type": "registry:component",
+          "target": "components/saas/billing.tsx"
+        },
+        {
+          "path": "components/saas/brand.tsx",
+          "type": "registry:component",
+          "target": "components/saas/brand.tsx"
+        },
+        {
+          "path": "components/saas/checkout.tsx",
+          "type": "registry:component",
+          "target": "components/saas/checkout.tsx"
+        },
+        {
+          "path": "components/saas/dashboard.tsx",
+          "type": "registry:component",
+          "target": "components/saas/dashboard.tsx"
+        },
+        {
+          "path": "components/saas/invoice.tsx",
+          "type": "registry:component",
+          "target": "components/saas/invoice.tsx"
+        },
+        {
+          "path": "components/saas/landing.tsx",
+          "type": "registry:component",
+          "target": "components/saas/landing.tsx"
+        },
+        {
+          "path": "components/saas/legal.tsx",
+          "type": "registry:component",
+          "target": "components/saas/legal.tsx"
+        },
+        {
+          "path": "components/saas/nav.tsx",
+          "type": "registry:component",
+          "target": "components/saas/nav.tsx"
+        },
+        {
+          "path": "components/saas/onboarding.tsx",
+          "type": "registry:component",
+          "target": "components/saas/onboarding.tsx"
+        },
+        {
+          "path": "components/saas/pricing.tsx",
+          "type": "registry:component",
+          "target": "components/saas/pricing.tsx"
+        },
+        {
+          "path": "components/saas/project-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/saas/project-dialog.tsx"
+        },
+        {
+          "path": "components/saas/project-parts.tsx",
+          "type": "registry:component",
+          "target": "components/saas/project-parts.tsx"
+        },
+        {
+          "path": "components/saas/project.tsx",
+          "type": "registry:component",
+          "target": "components/saas/project.tsx"
+        },
+        {
+          "path": "components/saas/projects.tsx",
+          "type": "registry:component",
+          "target": "components/saas/projects.tsx"
+        },
+        {
+          "path": "components/saas/saas-app.tsx",
+          "type": "registry:component",
+          "target": "components/saas/saas-app.tsx"
+        },
+        {
+          "path": "components/saas/sample-menu.tsx",
+          "type": "registry:component",
+          "target": "components/saas/sample-menu.tsx"
+        },
+        {
+          "path": "components/saas/settings.tsx",
+          "type": "registry:component",
+          "target": "components/saas/settings.tsx"
+        },
+        {
+          "path": "components/saas/site-frame.tsx",
+          "type": "registry:component",
+          "target": "components/saas/site-frame.tsx"
+        },
+        {
+          "path": "components/saas/states.tsx",
+          "type": "registry:component",
+          "target": "components/saas/states.tsx"
+        },
+        {
+          "path": "components/saas/team.tsx",
+          "type": "registry:component",
+          "target": "components/saas/team.tsx"
+        },
+        {
+          "path": "lib/saas/api.ts",
+          "type": "registry:lib",
+          "target": "lib/saas/api.ts"
+        },
+        {
+          "path": "lib/saas/auth.ts",
+          "type": "registry:lib",
+          "target": "lib/saas/auth.ts"
+        },
+        {
+          "path": "lib/saas/config.ts",
+          "type": "registry:lib",
+          "target": "lib/saas/config.ts"
+        },
+        {
+          "path": "lib/saas/format.ts",
+          "type": "registry:lib",
+          "target": "lib/saas/format.ts"
+        },
+        {
+          "path": "lib/saas/sample-data.ts",
+          "type": "registry:lib",
+          "target": "lib/saas/sample-data.ts"
+        },
+        {
+          "path": "lib/saas/types.ts",
+          "type": "registry:lib",
+          "target": "lib/saas/types.ts"
+        },
+        {
+          "path": "lib/saas/use-data.ts",
+          "type": "registry:lib",
+          "target": "lib/saas/use-data.ts"
+        }
+      ]
+    },
+    {
+      "name": "saas-starter-next",
+      "type": "registry:block",
+      "title": "SaaS starter for Next.js",
+      "description": "The SaaS starter with all its routes for the Next.js App Router. Sample data only.",
+      "categories": [
+        "Starters"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "Tiagochicoo/freeswankui/saas-starter"
+      ],
+      "files": [
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/checkout/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/checkout/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/dashboard/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/dashboard/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/error.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/error.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/layout.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/layout.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/projects/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/projects/[id]/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/projects/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/projects/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/settings/[section]/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/settings/[section]/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/settings/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/settings/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/(app)/team/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/(app)/team/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/forgot-password/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/forgot-password/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/invoices/[id]/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/invoices/[id]/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/layout.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/layout.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/onboarding/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/onboarding/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/pricing/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/pricing/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/privacy/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/privacy/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/reset-password/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/reset-password/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/sign-in/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/sign-in/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/sign-up/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/sign-up/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/(saas)/terms/page.tsx",
+          "type": "registry:page",
+          "target": "app/(saas)/terms/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/not-found.tsx",
+          "type": "registry:page",
+          "target": "app/not-found.tsx"
+        },
+        {
+          "path": "starters/saas/next/app/page.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "starters/saas/next/components/saas/next-nav.tsx",
+          "type": "registry:component",
+          "target": "components/saas/next-nav.tsx"
+        }
+      ],
+      "docs": "Run your dev server and open the start page. The data and the sign-in are samples: connect your own in lib/saas/api.ts and lib/saas/auth.ts, and check every session on your server before you show real data."
+    },
+    {
+      "name": "saas-starter-vite",
+      "type": "registry:block",
+      "title": "SaaS starter for Vite",
+      "description": "The SaaS starter as your App.tsx, with a small router built in. Sample data only.",
+      "categories": [
+        "Starters"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "Tiagochicoo/freeswankui/saas-starter"
+      ],
+      "files": [
+        {
+          "path": "starters/saas/vite/src/App.tsx",
+          "type": "registry:component",
+          "target": "src/App.tsx"
+        }
+      ],
+      "docs": "Run your dev server and open the start page. The data and the sign-in are samples: connect your own in lib/saas/api.ts and lib/saas/auth.ts, and check every session on your server before you show real data."
     }
   ]
 }

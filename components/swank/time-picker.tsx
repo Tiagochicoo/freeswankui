@@ -4,7 +4,7 @@ import * as React from "react"
 import { Check, Clock } from "lucide-react"
 
 import { fieldClass, FormField } from "@/components/swank/form-field"
-import { floating } from "@/components/swank/popover"
+import { floating, openFrom } from "@/components/swank/popover"
 import { cn } from "@/lib/utils"
 
 /** Reads loose text such as "930", "9:30 pm" or "21.30" as minutes from midnight. */
@@ -55,7 +55,7 @@ export function TimePicker({ label, value, onValueChange, step = 30, min = 0, ma
 
   React.useEffect(() => {
     if (!open) return list.current?.hidePopover()
-    list.current?.showPopover({ source: input.current!.parentElement! })
+    openFrom(list.current, input.current!.parentElement!)
     const row = list.current?.children[near] as HTMLElement | undefined
     if (row && list.current) list.current.scrollTop = row.offsetTop - 96
   }, [open, near])

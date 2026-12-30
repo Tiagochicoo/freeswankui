@@ -5,7 +5,7 @@ import { Check, ChevronRight } from "lucide-react"
 
 import { SwankButton, type SwankButtonProps } from "@/components/swank/button"
 import { Kbd } from "@/components/swank/kbd"
-import { aim, floating, openWithArrows, type Placement } from "@/components/swank/popover"
+import { aim, floating, openFrom, openWithArrows, type Placement } from "@/components/swank/popover"
 import { cn } from "@/lib/utils"
 
 export type MenuItem =
@@ -52,7 +52,7 @@ export function MenuList({
     wait.current = setTimeout(() => {
       const own = row.hasAttribute("popovertarget") ? (row.nextElementSibling as HTMLElement) : null
       row.parentElement?.querySelectorAll<HTMLElement>(":scope > [role=menu]:popover-open").forEach((menu) => menu !== own && menu.hidePopover())
-      if (own && !own.matches(":popover-open")) own.showPopover({ source: row })
+      if (own && !own.matches(":popover-open")) openFrom(own, row)
     }, 140)
   }
   const rows = (root: HTMLElement) => [...root.querySelectorAll<HTMLElement>(":scope > [role^=menuitem]:not([aria-disabled=true])")]

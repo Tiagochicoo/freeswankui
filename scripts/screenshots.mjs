@@ -30,6 +30,10 @@ await Promise.all(
     await page.getByRole("heading", { name: "Usage" }).waitFor()
     await page.waitForTimeout(600)
     await page.screenshot({ path: `docs/item-${theme}.png` })
+    await page.goto(`${url}?p=starter#/live/saas-starter/dashboard?demo=1&bare=1&theme=${theme}`)
+    await page.getByRole("heading", { name: "Hello, Ana" }).waitFor()
+    await page.waitForTimeout(1500)
+    await page.screenshot({ path: `docs/saas-starter-${theme}.png` })
     for (const name of components) {
       // The app shell shows its sidebar from 1024px.
       await page.setViewportSize(name === "app-shell" ? { width: 1080, height: 400 } : { width: 810, height: 432 })

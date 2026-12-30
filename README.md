@@ -51,6 +51,23 @@ There are ten themes to start from, and each one installs by name:
 npx shadcn@latest add --yes Tiagochicoo/freeswankui/theme-clay
 ```
 
+## Starter app
+
+A whole product that already works together: landing page, pricing, sign-in, setup steps, dashboard, projects, team, settings, checkout and invoices. **[Click through it](https://tiagochicoo.github.io/freeswankui/#/live/saas-starter)** or **[read how it works](https://tiagochicoo.github.io/freeswankui/#/starters/saas-starter)**.
+
+| Light | Dark |
+| --- | --- |
+| ![The starter app, light](docs/saas-starter-light.png) | ![The starter app, dark](docs/saas-starter-dark.png) |
+
+In a new project with shadcn/ui, pick the one for your framework:
+
+```bash
+npx shadcn@latest add Tiagochicoo/freeswankui/saas-starter-next
+npx shadcn@latest add Tiagochicoo/freeswankui/saas-starter-vite
+```
+
+It is a front end with sample data. The sample sign-in is not real security, and no payment is made. You connect your own in `lib/saas/auth.ts` and `lib/saas/api.ts`.
+
 ## Pages
 
 ### Finance Overview

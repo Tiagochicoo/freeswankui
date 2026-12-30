@@ -1,0 +1,26 @@
+[
+  {
+    "name": "saas-starter",
+    "title": "SaaS starter",
+    "description": "A connected product with a landing page, sign-in, onboarding, a dashboard, projects, a team, settings and billing. Sample data only.",
+    "folders": [
+      "components/saas",
+      "lib/saas"
+    ],
+    "frameworks": {
+      "next": {
+        "title": "Next.js",
+        "folder": "starters/saas/next",
+        "page": true,
+        "description": "The SaaS starter with all its routes for the Next.js App Router. Sample data only.",
+        "docs": "Run your dev server and open the start page. The data and the sign-in are samples: connect your own in lib/saas/api.ts and lib/saas/auth.ts, and check every session on your server before you show real data."
+      },
+      "vite": {
+        "title": "Vite",
+        "folder": "starters/saas/vite",
+        "description": "The SaaS starter as your App.tsx, with a small router built in. Sample data only.",
+        "docs": "Run your dev server and open the start page. The data and the sign-in are samples: connect your own in lib/saas/api.ts and lib/saas/auth.ts, and check every session on your server before you show real data."
+      }
+    }
+  }
+]

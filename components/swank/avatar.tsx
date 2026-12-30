@@ -85,7 +85,7 @@ export function AvatarStack({ names, max = 3, size = "size-6", className }: Avat
           role="img"
           aria-label={`${extra} more`}
           className={cn(
-            "relative inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground tabular-nums ring-2 ring-card [container-type:size]",
+            "relative inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-foreground/70 tabular-nums ring-2 ring-card [container-type:size]",
             size
           )}
         >

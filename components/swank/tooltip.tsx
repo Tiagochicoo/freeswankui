@@ -3,7 +3,7 @@
 import * as React from "react"
 
 import { Kbd } from "@/components/swank/kbd"
-import { floating, type Placement } from "@/components/swank/popover"
+import { floating, openFrom, type Placement } from "@/components/swank/popover"
 import { cn } from "@/lib/utils"
 
 export type TooltipProps = {
@@ -24,7 +24,7 @@ export function Tooltip({ label, keys, placement = "top-center", children }: Too
   React.useEffect(() => () => clearTimeout(timer.current), [])
   const show = (source: HTMLElement, wait: number) => {
     clearTimeout(timer.current)
-    timer.current = setTimeout(() => tip.current?.showPopover({ source }), wait)
+    timer.current = setTimeout(() => openFrom(tip.current, source), wait)
   }
   const hide = () => {
     clearTimeout(timer.current)

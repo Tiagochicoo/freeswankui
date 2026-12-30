@@ -34,6 +34,10 @@ Commit, then run `npm run check` before you push. It runs what the deploy runs, 
 
 Add it to `presets` in `site/studio/theme.ts` and run `npm run registry`. It appears in the studio, and installs as `theme-<id>`.
 
+## Change a starter app
+
+A starter is a set of connected pages. The screens are in `components/saas` and `lib/saas`, and know nothing about a framework: they get their addresses from `Nav`. The routes for each framework are in `starters/`. `starters/starters.json` lists them, and `npm run registry` turns each into an item to install. Before you publish a change, install it in a new Next.js and a new Vite project and run a production build in both. The site is stricter in some ways and looser in others, so it does not find everything.
+
 ## Update the README images
 
 ```bash
