@@ -75,7 +75,7 @@ export function SpanViewer({ spans, unit = "s", className }: { spans: TraceSpan[
                           event.stopPropagation()
                           setClosed(open ? [...closed, span.id] : closed.filter((id) => id !== span.id))
                         }}
-                        className="-ml-1 rounded p-0.5 outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                        className="relative -ml-1 rounded p-0.5 outline-none after:absolute after:-inset-2 focus-visible:ring-2 focus-visible:ring-ring"
                       >
                         <ChevronRight className={cn("size-3 transition-[rotate]", open && "rotate-90")} />
                       </button>
