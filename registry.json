@@ -15,7 +15,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/shimmer-text"
       ],
       "files": [
         {
@@ -53,7 +54,7 @@
       "name": "avatar",
       "type": "registry:component",
       "title": "Avatar",
-      "description": "A photo or initials, alone or stacked.",
+      "description": "A photo or initials on a soft color, with a status dot, a square shape and stacks.",
       "categories": [
         "Data display"
       ],
@@ -136,13 +137,16 @@
       "name": "button",
       "type": "registry:component",
       "title": "Button",
-      "description": "Four variants and four sizes.",
+      "description": "Five variants, five sizes and a loading state that keeps the label readable.",
       "categories": [
         "Buttons"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
-        "utils"
+        "utils",
+        "Tiagochicoo/freeswankui/shimmer-text"
       ],
       "files": [
         {
@@ -176,7 +180,7 @@
       "name": "chat-message",
       "type": "registry:component",
       "title": "Chat Message",
-      "description": "User and assistant messages with a copy button.",
+      "description": "User and assistant messages with a name, a copy button and your own actions.",
       "categories": [
         "AI chat"
       ],
@@ -219,14 +223,15 @@
       "name": "choice-card",
       "type": "registry:component",
       "title": "Choice Card",
-      "description": "A question with numbered options, answered by click or number key.",
+      "description": "A question with numbered options and a row for your own words, answered by click or number key.",
       "categories": [
         "AI agents"
       ],
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "Tiagochicoo/freeswankui/button"
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/status-pill"
       ],
       "files": [
         {
@@ -861,7 +866,7 @@
       "name": "panel",
       "type": "registry:component",
       "title": "Panel",
-      "description": "A hairline card with a header and an action.",
+      "description": "A card with a header, an action and a footer.",
       "categories": [
         "Cards"
       ],
@@ -946,7 +951,7 @@
       "name": "prompt-composer",
       "type": "registry:component",
       "title": "Prompt Composer",
-      "description": "A message box that grows, with tools and a send or stop button.",
+      "description": "A message box that grows, with tools, attachments, a tray and a send or stop button.",
       "categories": [
         "AI chat"
       ],
@@ -1116,6 +1121,26 @@
       ]
     },
     {
+      "name": "shimmer-text",
+      "type": "registry:component",
+      "title": "Shimmer Text",
+      "description": "Text with a soft light passing through it, for work in progress.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/shimmer-text.tsx",
+          "type": "registry:component",
+          "target": "components/swank/shimmer-text.tsx"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
@@ -1139,7 +1164,7 @@
       "name": "sparkline",
       "type": "registry:component",
       "title": "Sparkline",
-      "description": "A tiny trend line.",
+      "description": "A tiny trend line that ends in a dot.",
       "categories": [
         "Charts"
       ],
@@ -1202,7 +1227,7 @@
       "name": "status-pill",
       "type": "registry:component",
       "title": "Status Pill",
-      "description": "A status with a dot or a tint, in five tones.",
+      "description": "A status with a dot, a tint or an icon, in six tones, with a live pulse.",
       "categories": [
         "Data display"
       ],

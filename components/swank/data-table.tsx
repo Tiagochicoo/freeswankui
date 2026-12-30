@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, ChevronsUpDown } from "lucide-react"
+import { ArrowDown, ArrowUp, Check, ChevronLeft, ChevronRight, ChevronsUpDown, Minus } from "lucide-react"
 
 import { SwankButton } from "@/components/swank/button"
 import { MenuSelect } from "@/components/swank/menu-select"
@@ -13,6 +13,10 @@ export type Column<Row> = {
   cell: (row: Row) => React.ReactNode
   /** Add this to make the column sortable. */
   sortValue?: (row: Row) => string | number
+  /** Shown before the header text. */
+  icon?: React.ReactNode
+  /** Numbers read best at the end. */
+  align?: "start" | "end"
   className?: string
 }
 
@@ -25,6 +29,10 @@ export type DataTableProps<Row> = {
   noun?: string
   selected: ReadonlySet<string>
   onSelectedChange: (selected: Set<string>) => void
+  /** Rows per page to start with. */
+  defaultPageSize?: (typeof pageSizes)[number]
+  /** Shown when there are no rows. */
+  empty?: React.ReactNode
   className?: string
 }
 
@@ -40,10 +48,12 @@ export function DataTable<Row>({
   noun = "rows",
   selected,
   onSelectedChange,
+  defaultPageSize = "15",
+  empty = "Nothing matches these filters.",
   className,
 }: DataTableProps<Row>) {
   const [sort, setSort] = React.useState<{ id: string; desc: boolean } | null>(null)
-  const [size, setSize] = React.useState<(typeof pageSizes)[number]>("15")
+  const [size, setSize] = React.useState<(typeof pageSizes)[number]>(defaultPageSize)
   const [wantedPage, setPage] = React.useState(0)
 
   const sorted = React.useMemo(() => {
@@ -76,11 +86,11 @@ export function DataTable<Row>({
 
   return (
     <div className={className}>
-      <div className="overflow-x-auto rounded-xl bg-card ring-1 ring-border/70">
+      <div className="overflow-x-auto rounded-2xl bg-card shadow-xs ring-1 ring-border/70">
         <table aria-label={label} className="w-full border-collapse text-left text-[13px]">
           <thead>
-            <tr className="border-b border-border/70 bg-muted/50 text-xs text-muted-foreground">
-              <th scope="col" className="w-10 pl-3">
+            <tr className="border-b border-border/70 bg-muted/50 text-muted-foreground">
+              <th scope="col" className="w-10 pl-4">
                 <Checkbox
                   label="Select all on this page"
                   checked={allChecked}
@@ -92,18 +102,26 @@ export function DataTable<Row>({
                 const direction = sort?.id === column.id ? (sort.desc ? "descending" : "ascending") : undefined
                 const Icon = direction ? (sort?.desc ? ArrowDown : ArrowUp) : ChevronsUpDown
                 return (
-                  <th key={column.id} scope="col" aria-sort={direction} className={cn("h-9 px-3 font-medium whitespace-nowrap", column.className)}>
+                  <th
+                    key={column.id}
+                    scope="col"
+                    aria-sort={direction}
+                    className={cn("h-10 px-3 font-normal whitespace-nowrap", column.align === "end" && "text-right", column.className)}
+                  >
                     {column.sortValue ? (
                       <button
                         type="button"
                         onClick={() => setSort({ id: column.id, desc: direction === "ascending" })}
-                        className="-mx-1 inline-flex items-center gap-1 rounded px-1 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+                        className={cn(
+                          "group -mx-1 inline-flex items-center gap-1.5 rounded px-1 outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+                          direction && "text-foreground"
+                        )}
                       >
-                        {column.header}
-                        <Icon aria-hidden className="size-3" />
+                        <Heading column={column} />
+                        <Icon aria-hidden className={cn("size-3", !direction && "opacity-50 group-hover:opacity-100")} />
                       </button>
                     ) : (
-                      column.header
+                      <Heading column={column} />
                     )}
                   </th>
                 )
@@ -116,11 +134,11 @@ export function DataTable<Row>({
               const checked = selected.has(id)
               return (
                 <tr key={id} className={cn("border-b border-border/70 transition-colors last:border-0 hover:bg-muted/40", checked && "bg-muted/60")}>
-                  <td className="w-10 pl-3">
+                  <td className="w-10 pl-4">
                     <Checkbox label={`Select ${getRowLabel(row)}`} checked={checked} onChange={(value) => setChecked([row], value)} />
                   </td>
                   {columns.map((column) => (
-                    <td key={column.id} className={cn("h-10 px-3 whitespace-nowrap", column.className)}>
+                    <td key={column.id} className={cn("h-10 px-3 whitespace-nowrap", column.align === "end" && "text-right tabular-nums", column.className)}>
                       {column.cell(row)}
                     </td>
                   ))}
@@ -130,7 +148,7 @@ export function DataTable<Row>({
             {visible.length === 0 && (
               <tr>
                 <td colSpan={columns.length + 1} className="h-32 text-center text-muted-foreground">
-                  Nothing matches these filters.
+                  {empty}
                 </td>
               </tr>
             )}
@@ -139,36 +157,47 @@ export function DataTable<Row>({
       </div>
       <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-[13px] text-muted-foreground">
         <p aria-live="polite" className="tabular-nums">
-          {selected.size > 0
-            ? `${selected.size} selected`
-            : `Viewing ${rows.length ? start + 1 : 0} to ${start + visible.length} of ${rows.length} ${noun}`}
+          {selected.size > 0 ? `${selected.size} selected` : `Viewing ${rows.length ? start + 1 : 0} to ${start + visible.length} of ${rows.length} ${noun}`}
         </p>
         <div className="flex items-center gap-3">
-          <nav aria-label="Pages" className="flex items-center gap-0.5">
-            <SwankButton variant="ghost" size="icon-sm" aria-label="Previous page" disabled={page === 0} onClick={() => setPage(page - 1)}>
-              <ChevronLeft />
-            </SwankButton>
-            {pages.map((n) => (
-              <SwankButton
-                key={n}
-                size="icon-sm"
-                variant={n === page ? "outline" : "ghost"}
-                aria-label={`Page ${n + 1}`}
-                aria-current={n === page ? "page" : undefined}
-                onClick={() => setPage(n)}
-                className="text-xs tabular-nums"
-              >
-                {n + 1}
+          {pageCount > 1 && (
+            <nav aria-label="Pages" className="flex items-center gap-1">
+              <SwankButton variant="ghost" size="icon-sm" aria-label="Previous page" disabled={page === 0} onClick={() => setPage(page - 1)}>
+                <ChevronLeft />
               </SwankButton>
-            ))}
-            <SwankButton variant="ghost" size="icon-sm" aria-label="Next page" disabled={page === pageCount - 1} onClick={() => setPage(page + 1)}>
-              <ChevronRight />
-            </SwankButton>
-          </nav>
-          <MenuSelect label="Items per page" options={pageSizes} value={size} onValueChange={setSize} align="end" side="top" className="max-sm:hidden" />
+              {pages.map((n) => (
+                <SwankButton
+                  key={n}
+                  size="icon-sm"
+                  variant={n === page ? "outline" : "ghost"}
+                  aria-label={`Page ${n + 1}`}
+                  aria-current={n === page ? "page" : undefined}
+                  onClick={() => setPage(n)}
+                  className="text-xs tabular-nums"
+                >
+                  {n + 1}
+                </SwankButton>
+              ))}
+              <SwankButton variant="ghost" size="icon-sm" aria-label="Next page" disabled={page === pageCount - 1} onClick={() => setPage(page + 1)}>
+                <ChevronRight />
+              </SwankButton>
+            </nav>
+          )}
+          {rows.length > Number(pageSizes[0]) && (
+            <MenuSelect label="Items per page" options={pageSizes} value={size} onValueChange={setSize} align="end" side="top" className="max-sm:hidden" />
+          )}
         </div>
       </div>
     </div>
+  )
+}
+
+function Heading<Row>({ column }: { column: Column<Row> }) {
+  return (
+    <span className="inline-flex items-center gap-1.5 [&_svg]:size-3.5">
+      {column.icon}
+      {column.header}
+    </span>
   )
 }
 
@@ -184,15 +213,27 @@ function Checkbox({
   onChange: (checked: boolean) => void
 }) {
   return (
-    <input
-      type="checkbox"
-      aria-label={label}
-      checked={checked}
-      ref={(node) => {
-        if (node) node.indeterminate = indeterminate
-      }}
-      onChange={(event) => onChange(event.target.checked)}
-      className="block size-4 cursor-pointer rounded accent-primary outline-none focus-visible:ring-2 focus-visible:ring-ring"
-    />
+    <span className="relative flex size-4">
+      <input
+        type="checkbox"
+        aria-label={label}
+        checked={checked}
+        ref={(node) => {
+          if (node) node.indeterminate = indeterminate
+        }}
+        onChange={(event) => onChange(event.target.checked)}
+        className="peer size-4 cursor-pointer appearance-none rounded-[5px] border border-foreground/20 bg-background transition-colors outline-none checked:border-primary checked:bg-primary indeterminate:border-primary indeterminate:bg-primary hover:border-foreground/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 focus-visible:ring-offset-background dark:bg-input/30"
+      />
+      <Check
+        aria-hidden
+        strokeWidth={3}
+        className="pointer-events-none absolute inset-0 m-auto size-3 text-primary-foreground opacity-0 peer-checked:opacity-100 peer-indeterminate:opacity-0"
+      />
+      <Minus
+        aria-hidden
+        strokeWidth={3}
+        className="pointer-events-none absolute inset-0 m-auto size-3 text-primary-foreground opacity-0 peer-indeterminate:opacity-100"
+      />
+    </span>
   )
 }

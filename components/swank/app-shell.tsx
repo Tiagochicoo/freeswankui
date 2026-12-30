@@ -11,18 +11,20 @@ export type NavItem = {
   label: string
   icon?: LucideIcon
   badge?: React.ReactNode
+  /** Puts the icon in a small colored tile. Pass a background class, such as "bg-violet-500". */
+  tint?: string
   items?: NavItem[]
 }
 
 export type NavSection = { label?: string; items: NavItem[] }
 
 export type AppSidebarProps = {
-  workspace: { name: string; mark: React.ReactNode; plan?: string }
+  workspace: { name: string; mark: React.ReactNode; plan?: string; tint?: string }
   sections: NavSection[]
   active: string
   onSelect?: (label: string) => void
   onSearch?: () => void
-  user?: { name: string; detail?: string }
+  user?: { name: string; detail?: string; action?: React.ReactNode }
   footer?: React.ReactNode
   className?: string
 }
@@ -31,11 +33,21 @@ export function AppSidebar({ workspace, sections, active, onSelect, onSearch, us
   return (
     <div className={cn("flex h-full w-60 flex-col bg-sidebar text-sidebar-foreground", className)}>
       <div className="flex h-13 shrink-0 items-center gap-2 px-4">
-        <span aria-hidden className="flex size-6 items-center justify-center rounded-md bg-foreground text-background [&_svg]:size-3.5">
+        <span
+          aria-hidden
+          className={cn(
+            "flex size-6 shrink-0 items-center justify-center rounded-[7px] [&_svg]:size-3.5",
+            workspace.tint ? cn("text-white", workspace.tint) : "bg-foreground text-background"
+          )}
+        >
           {workspace.mark}
         </span>
-        <span className="truncate text-[13px] font-semibold">{workspace.name}</span>
-        {workspace.plan && <span className="rounded bg-foreground/8 px-1 text-[10px] font-medium text-muted-foreground uppercase">{workspace.plan}</span>}
+        <span className="truncate text-[13px] font-medium">{workspace.name}</span>
+        {workspace.plan && (
+          <span className="rounded-[5px] px-1 text-[10px] leading-4 font-medium tracking-wide ring-1 ring-border text-muted-foreground uppercase">
+            {workspace.plan}
+          </span>
+        )}
         {onSearch && (
           <SwankButton variant="ghost" size="icon-sm" aria-label="Search" onClick={onSearch} className="ml-auto">
             <Search />
@@ -54,7 +66,7 @@ export function AppSidebar({ workspace, sections, active, onSelect, onSearch, us
           </div>
         ))}
       </nav>
-      {footer && <div className="shrink-0 px-3 pb-2">{footer}</div>}
+      {footer && <div className="shrink-0 px-3 pb-3">{footer}</div>}
       {user && (
         <div className="flex shrink-0 items-center gap-2.5 border-t border-border/70 px-4 py-3">
           <SwankAvatar name={user.name} />
@@ -62,6 +74,7 @@ export function AppSidebar({ workspace, sections, active, onSelect, onSearch, us
             <div className="truncate text-[13px] font-medium">{user.name}</div>
             {user.detail && <div className="truncate text-xs text-muted-foreground">{user.detail}</div>}
           </div>
+          {user.action && <div className="ml-auto">{user.action}</div>}
         </div>
       )}
     </div>
@@ -81,10 +94,18 @@ function SidebarItem({ item, active, onSelect }: { item: NavItem; active: string
         onClick={() => (item.items ? setOpen(!open) : onSelect?.(item.label))}
         className={cn(
           "flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] text-foreground/75 outline-none transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-          current && "bg-foreground/7 font-medium text-foreground"
+          current &&
+            "bg-foreground/7 font-medium text-foreground group-data-[variant=inset]/shell:bg-background group-data-[variant=inset]/shell:shadow-xs group-data-[variant=inset]/shell:ring-1 group-data-[variant=inset]/shell:ring-border/70 dark:group-data-[variant=inset]/shell:bg-input/50"
         )}
       >
-        {Icon && <Icon aria-hidden className="size-4 shrink-0 text-muted-foreground" />}
+        {Icon &&
+          (item.tint ? (
+            <span aria-hidden className={cn("flex size-4 shrink-0 items-center justify-center rounded-[5px] text-white", item.tint)}>
+              <Icon className="size-2.5" strokeWidth={2.5} />
+            </span>
+          ) : (
+            <Icon aria-hidden className={cn("size-4 shrink-0", current ? "text-foreground" : "text-muted-foreground")} />
+          ))}
         <span className="truncate">{item.label}</span>
         {item.badge !== undefined && <span className="ml-auto text-xs font-normal text-muted-foreground tabular-nums">{item.badge}</span>}
         {item.items && <ChevronRight aria-hidden className={cn("ml-auto size-3.5 text-muted-foreground transition-[rotate]", open && "rotate-90")} />}
@@ -107,21 +128,29 @@ export type AppShellProps = {
   actions?: React.ReactNode
   /** A right-hand panel, shown from the xl breakpoint. */
   aside?: React.ReactNode
+  /** "inset" lifts the content onto a rounded card over the sidebar color. */
+  variant?: "flush" | "inset"
+  /** Sits above the card in the inset variant, such as a row of tabs. */
+  top?: React.ReactNode
   children: React.ReactNode
   className?: string
 }
 
 /** Sidebar, top bar and content. The sidebar becomes a drawer below the lg breakpoint. */
-export function AppShell({ sidebar, title, actions, aside, children, className }: AppShellProps) {
+export function AppShell({ sidebar, title, actions, aside, variant = "flush", top, children, className }: AppShellProps) {
   const drawer = React.useRef<HTMLDialogElement>(null)
   const [collapsed, setCollapsed] = React.useState(false)
   const toggle = () => {
     if (window.matchMedia("(min-width: 64rem)").matches) setCollapsed(!collapsed)
     else drawer.current?.showModal()
   }
+  const inset = variant === "inset"
   return (
-    <div className={cn("flex h-dvh overflow-hidden bg-background text-sm text-foreground", className)}>
-      {!collapsed && <aside className="hidden shrink-0 border-r border-border/70 lg:block">{sidebar}</aside>}
+    <div
+      data-variant={variant}
+      className={cn("group/shell flex h-dvh overflow-hidden text-sm text-foreground", inset ? "bg-sidebar" : "bg-background", className)}
+    >
+      {!collapsed && <aside className={cn("hidden shrink-0 lg:block", !inset && "border-r border-border/70")}>{sidebar}</aside>}
       <dialog
         ref={drawer}
         aria-label="Navigation"
@@ -134,17 +163,22 @@ export function AppShell({ sidebar, title, actions, aside, children, className }
       >
         {sidebar}
       </dialog>
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-13 shrink-0 items-center gap-2 border-b border-border/70 px-3 sm:px-4">
-          <SwankButton variant="ghost" size="icon-sm" aria-label="Toggle sidebar" onClick={toggle}>
-            <PanelLeft />
-          </SwankButton>
-          <div className="min-w-0 flex-1 truncate text-[13px]">{title}</div>
-          <div className="flex shrink-0 items-center gap-1.5">{actions}</div>
-        </header>
-        <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
+      <div className={cn("flex min-w-0 flex-1 flex-col", inset && "lg:p-2", inset && !collapsed && "lg:pl-0")}>
+        {inset && top && <div className="flex shrink-0 max-lg:px-3 max-lg:pt-2 lg:pb-2">{top}</div>}
+        <div className={cn("flex min-h-0 flex-1 bg-background", inset && "overflow-hidden lg:rounded-2xl lg:shadow-xs lg:ring-1 lg:ring-border/70")}>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <header className="flex h-13 shrink-0 items-center gap-2 border-b border-border/70 px-3 sm:px-4">
+              <SwankButton variant="ghost" size="icon-sm" aria-label="Toggle sidebar" onClick={toggle}>
+                <PanelLeft />
+              </SwankButton>
+              <div className="min-w-0 flex-1 truncate text-[13px]">{title}</div>
+              <div className="flex shrink-0 items-center gap-1.5">{actions}</div>
+            </header>
+            <main className="min-h-0 flex-1 overflow-y-auto">{children}</main>
+          </div>
+          {aside && <aside className="hidden w-80 shrink-0 border-l border-border/70 xl:block">{aside}</aside>}
+        </div>
       </div>
-      {aside && <aside className="hidden w-80 shrink-0 border-l border-border/70 xl:block">{aside}</aside>}
     </div>
   )
 }
@@ -156,7 +190,11 @@ export function Breadcrumb({ items }: { items: string[] }) {
         {items.map((item, i) => {
           const last = i === items.length - 1
           return (
-            <li key={item} aria-current={last ? "page" : undefined} className={cn("flex items-center gap-1.5", last ? "truncate font-medium" : "text-muted-foreground max-sm:hidden")}>
+            <li
+              key={item}
+              aria-current={last ? "page" : undefined}
+              className={cn("flex items-center gap-1.5", last ? "truncate font-medium" : "text-muted-foreground max-sm:hidden")}
+            >
               {item}
               {!last && <ChevronRight aria-hidden className="size-3" />}
             </li>

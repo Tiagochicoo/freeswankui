@@ -26,7 +26,7 @@ export function StatCard({ label, value, change, comparison, invert, trend, clas
         <span className="truncate text-[13px] text-muted-foreground">{label}</span>
         {trend && <Sparkline values={trend} />}
       </div>
-      <div className="mt-2 text-2xl font-semibold tracking-[-0.02em] tabular-nums">
+      <div className="mt-2 text-[26px] leading-8 font-medium tracking-[-0.03em] tabular-nums">
         {whole}
         {cents && <span className="text-muted-foreground/70">{cents}</span>}
       </div>
@@ -54,7 +54,7 @@ export function StatGroup({ className, ...props }: React.ComponentProps<"div">) 
   return (
     <div
       className={cn(
-        "grid divide-y divide-border/70 rounded-xl bg-card ring-1 ring-border/70 sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0",
+        "grid divide-y divide-border/70 rounded-2xl bg-card shadow-xs ring-1 ring-border/70 sm:auto-cols-fr sm:grid-flow-col sm:divide-x sm:divide-y-0",
         className
       )}
       {...props}

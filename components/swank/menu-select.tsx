@@ -6,10 +6,12 @@ import { Check, ChevronDown } from "lucide-react"
 import { SwankButton } from "@/components/swank/button"
 import { cn } from "@/lib/utils"
 
+export type MenuOption<T extends string> = { value: T; label?: string; icon?: React.ReactNode; description?: string }
+
 export type MenuSelectProps<T extends string> = {
   label: string
   icon?: React.ReactNode
-  options: readonly T[]
+  options: readonly (T | MenuOption<T>)[]
   value: T
   onValueChange: (value: T) => void
   align?: "start" | "end"
@@ -22,7 +24,7 @@ export type MenuSelectProps<T extends string> = {
 export function MenuSelect<T extends string>({
   label,
   icon,
-  options,
+  options: given,
   value,
   onValueChange,
   align = "start",
@@ -30,6 +32,8 @@ export function MenuSelect<T extends string>({
   variant = "outline",
   className,
 }: MenuSelectProps<T>) {
+  const options = given.map((option): MenuOption<T> => (typeof option === "string" ? { value: option } : option))
+  const current = options.find((option) => option.value === value)
   const id = React.useId()
   const root = React.useRef<HTMLDivElement>(null)
   const trigger = React.useRef<HTMLButtonElement>(null)
@@ -48,7 +52,7 @@ export function MenuSelect<T extends string>({
   }, [open])
 
   const show = () => {
-    setCursor(Math.max(0, options.indexOf(value)))
+    setCursor(Math.max(0, options.findIndex((option) => option.value === value)))
     setOpen(true)
   }
   const hide = () => {
@@ -69,7 +73,7 @@ export function MenuSelect<T extends string>({
       End: last,
     }
     if (event.key in moves) setCursor(moves[event.key])
-    else if (event.key === "Enter" || event.key === " ") choose(options[cursor])
+    else if (event.key === "Enter" || event.key === " ") choose(options[cursor].value)
     else if (event.key === "Escape") hide()
     else if (event.key === "Tab") return setOpen(false)
     else return
@@ -83,7 +87,7 @@ export function MenuSelect<T extends string>({
         variant={variant}
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`${label}: ${value}`}
+        aria-label={`${label}: ${current?.label ?? value}`}
         onClick={() => (open ? setOpen(false) : show())}
         onKeyDown={(event) => {
           if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return
@@ -91,9 +95,9 @@ export function MenuSelect<T extends string>({
           show()
         }}
       >
-        {icon}
-        {value}
-        <ChevronDown aria-hidden className="text-muted-foreground" />
+        {icon ?? current?.icon}
+        {current?.label ?? value}
+        <ChevronDown aria-hidden className={cn("text-muted-foreground transition-[rotate] duration-200 motion-reduce:transition-none", open && "rotate-180")} />
       </SwankButton>
       {open && (
         <ul
@@ -104,23 +108,27 @@ export function MenuSelect<T extends string>({
           aria-activedescendant={`${id}-${cursor}`}
           onKeyDown={onKeyDown}
           className={cn(
-            "absolute z-30 max-h-64 min-w-44 overflow-auto rounded-lg bg-popover p-1 text-[13px] text-popover-foreground shadow-lg ring-1 ring-border outline-none",
-            align === "end" ? "right-0" : "left-0",
+            "absolute z-30 max-h-64 min-w-44 overflow-auto rounded-xl bg-popover p-1 text-[13px] text-popover-foreground shadow-lg ring-1 ring-border outline-none transition-[opacity,scale] duration-150 ease-out motion-safe:starting:scale-96 motion-safe:starting:opacity-0",
+            align === "end" ? "right-0 origin-right" : "left-0 origin-left",
             side === "top" ? "bottom-full mb-1" : "top-full mt-1"
           )}
         >
           {options.map((option, i) => (
             <li
-              key={option}
+              key={option.value}
               id={`${id}-${i}`}
               role="option"
-              aria-selected={option === value}
+              aria-selected={option.value === value}
               onPointerMove={() => setCursor(i)}
-              onClick={() => choose(option)}
-              className={cn("flex h-8 cursor-pointer items-center justify-between gap-4 rounded-md px-2 whitespace-nowrap", i === cursor && "bg-accent text-accent-foreground")}
+              onClick={() => choose(option.value)}
+              className={cn("flex min-h-8 cursor-pointer items-center gap-2.5 rounded-lg px-2 py-1.5 whitespace-nowrap [&_svg]:size-3.5 [&_svg]:shrink-0", i === cursor && "bg-accent text-accent-foreground")}
             >
-              {option}
-              {option === value && <Check aria-hidden className="size-3.5" />}
+              {option.icon}
+              <span>
+                <span className="block">{option.label ?? option.value}</span>
+                {option.description && <span className="block text-xs text-muted-foreground">{option.description}</span>}
+              </span>
+              <Check aria-hidden className={cn("ml-auto", option.value !== value && "invisible")} />
             </li>
           ))}
         </ul>

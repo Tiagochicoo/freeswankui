@@ -3,13 +3,15 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const palette = [
-  "from-amber-300 to-orange-500",
-  "from-sky-300 to-blue-600",
-  "from-emerald-300 to-teal-600",
-  "from-fuchsia-300 to-purple-600",
-  "from-rose-300 to-red-500",
-  "from-indigo-300 to-indigo-600",
+  "bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300",
+  "bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300",
+  "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300",
+  "bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300",
+  "bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300",
+  "bg-teal-100 text-teal-800 dark:bg-teal-950 dark:text-teal-300",
 ]
+
+const statuses = { online: "bg-emerald-500", away: "bg-amber-500", busy: "bg-red-500", offline: "bg-neutral-400 dark:bg-neutral-500" }
 
 function colorFor(name: string) {
   let sum = 0
@@ -20,35 +22,57 @@ function colorFor(name: string) {
 export type SwankAvatarProps = React.ComponentProps<"span"> & {
   name: string
   src?: string
+  /** "square" suits workspaces and teams. */
+  shape?: "circle" | "square"
+  status?: keyof typeof statuses
 }
 
-/** A photo when `src` is set, otherwise initials on a gradient picked from the name. */
-export function SwankAvatar({ name, src, className, ...props }: SwankAvatarProps) {
-  const initials = name.split(" ").map((part) => part[0]).slice(0, 2).join("")
+/** A photo when `src` is set, otherwise initials on a soft color picked from the name. Set the size with a class, such as `size-10`. */
+export function SwankAvatar({ name, src, shape = "circle", status, className, ...props }: SwankAvatarProps) {
+  const initials = name.trim().split(/\s+/).map((part) => part[0]).slice(0, shape === "square" ? 1 : 2).join("")
   return (
     <span
       role="img"
-      aria-label={name}
+      aria-label={status ? `${name}, ${status}` : name}
       className={cn(
-        "inline-flex size-6 shrink-0 items-center justify-center overflow-hidden rounded-full bg-linear-to-br text-[9px] font-semibold text-black/75 select-none",
+        "relative inline-flex size-6 shrink-0 items-center justify-center font-semibold select-none [container-type:size]",
+        shape === "circle" ? "rounded-full" : "rounded-[28%]",
         colorFor(name),
         className
       )}
       {...props}
     >
-      {src ? <img src={src} alt="" className="size-full object-cover" /> : initials}
+      {src ? <img src={src} alt="" className="size-full rounded-[inherit] object-cover" /> : <span className="text-[36cqw] leading-none">{initials}</span>}
+      {status && <span className={cn("absolute -right-px -bottom-px size-[30cqw] min-h-2 min-w-2 rounded-full ring-2 ring-background", statuses[status])} />}
     </span>
   )
 }
 
-export function AvatarStack({ names, max = 3, className }: { names: string[]; max?: number; className?: string }) {
+export type AvatarStackProps = {
+  names: string[]
+  max?: number
+  /** Size of each avatar, as a class. */
+  size?: string
+  className?: string
+}
+
+/** Overlapping avatars that end in a count of the rest. */
+export function AvatarStack({ names, max = 3, size = "size-6", className }: AvatarStackProps) {
   const extra = names.length - max
   return (
-    <div className={cn("flex items-center -space-x-1.5", className)}>
+    <div className={cn("flex items-center -space-x-1", className)}>
       {names.slice(0, max).map((name) => (
-        <SwankAvatar key={name} name={name} className="ring-2 ring-background" />
+        <SwankAvatar key={name} name={name} className={cn("ring-2 ring-background", size)} />
       ))}
-      {extra > 0 && <span className="pl-3 text-xs font-medium text-muted-foreground tabular-nums">+{extra}</span>}
+      {extra > 0 && (
+        <span
+          role="img"
+          aria-label={`${extra} more`}
+          className={cn("relative inline-flex shrink-0 items-center justify-center rounded-full bg-muted font-medium text-muted-foreground tabular-nums ring-2 ring-background [container-type:size]", size)}
+        >
+          <span className="text-[38cqw] leading-none">+{extra}</span>
+        </span>
+      )}
     </div>
   )
 }

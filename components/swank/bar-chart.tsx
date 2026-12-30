@@ -15,23 +15,27 @@ export type BarChartProps = {
   className?: string
 }
 
-function niceMax(value: number) {
-  const power = 10 ** Math.floor(Math.log10(value || 1))
-  return ([1, 1.5, 2, 3, 4, 5, 7.5, 10].find((n) => n * power >= value) ?? 10) * power
+/** Round axis values from the top down to 0, in at most four steps. */
+function scale(value: number) {
+  const rough = (value || 1) / 4
+  const power = 10 ** Math.floor(Math.log10(rough))
+  const step = ([1, 2, 2.5, 5, 10].find((n) => n * power >= rough) ?? 10) * power
+  const count = Math.max(1, Math.ceil((value || 1) / step))
+  return Array.from({ length: count + 1 }, (_, i) => (count - i) * step)
 }
 
 /** Paired bars. The last period is highlighted until another one is hovered. */
 export function BarChart({ data, title, primaryLabel, secondaryLabel, format = String, className }: BarChartProps) {
   const [hovered, setHovered] = React.useState<number | null>(null)
-  const max = niceMax(Math.max(...data.flatMap((d) => [d.primary, d.secondary ?? 0])))
+  const ticks = scale(Math.max(0, ...data.flatMap((d) => [d.primary, d.secondary ?? 0])))
+  const max = ticks[0]
   const active = hovered ?? data.length - 1
-  const ticks = [max, (max * 2) / 3, max / 3, 0]
   return (
     <figure className={cn("w-full", className)}>
       <div aria-hidden className="relative flex h-56 gap-3">
         <div className="relative w-11 shrink-0 text-[11px] text-muted-foreground tabular-nums">
           {ticks.map((tick, i) => (
-            <span key={tick} className="absolute left-0 -translate-y-1/2" style={{ top: `calc((100% - 24px) * ${i / 3})` }}>
+            <span key={tick} className="absolute left-0 -translate-y-1/2" style={{ top: `calc((100% - 24px) * ${i / (ticks.length - 1)})` }}>
               {format(tick)}
             </span>
           ))}
@@ -40,8 +44,8 @@ export function BarChart({ data, title, primaryLabel, secondaryLabel, format = S
           {ticks.map((tick, i) => (
             <span
               key={tick}
-              className={cn("absolute inset-x-0 border-t border-border/70", i < 3 && "border-dashed")}
-              style={{ top: `calc((100% - 24px) * ${i / 3})` }}
+              className={cn("absolute inset-x-0 border-t border-border/70", i < ticks.length - 1 && "border-dashed")}
+              style={{ top: `calc((100% - 24px) * ${i / (ticks.length - 1)})` }}
             />
           ))}
           {data.map((d, i) => (
@@ -49,17 +53,20 @@ export function BarChart({ data, title, primaryLabel, secondaryLabel, format = S
               <div className="flex min-h-0 flex-1 items-end justify-center gap-0.5 px-[12%]">
                 <div
                   className={cn(
-                    "max-w-5 flex-1 rounded-t-[4px] transition-colors duration-200",
+                    "max-w-5 flex-1 origin-bottom rounded-t-[4px] transition-[scale] duration-500 ease-out motion-safe:starting:scale-y-0",
                     i === active
                       ? "bg-blue-600 dark:bg-blue-500"
-                      : "bg-linear-to-t from-blue-200/60 to-blue-400/80 dark:from-blue-900/50 dark:to-blue-700"
+                      : "shadow-[inset_0_2px_0_var(--color-blue-500)] bg-linear-to-t from-blue-500/8 to-blue-500/45 dark:from-blue-500/10 dark:to-blue-500/50"
                   )}
-                  style={{ height: `${(d.primary / max) * 100}%` }}
+                  style={{ height: `${(d.primary / max) * 100}%`, transitionDelay: `${i * 25}ms` }}
                 />
                 {d.secondary !== undefined && (
                   <div
-                    className={cn("max-w-5 flex-1 rounded-t-[4px] transition-colors duration-200", i === active ? "bg-foreground/30" : "bg-foreground/10")}
-                    style={{ height: `${(d.secondary / max) * 100}%` }}
+                    className={cn(
+                      "max-w-5 flex-1 origin-bottom rounded-t-[4px] bg-linear-to-t transition-[scale] duration-500 ease-out motion-safe:starting:scale-y-0",
+                      i === active ? "from-foreground/15 to-foreground/30" : "from-foreground/4 to-foreground/14"
+                    )}
+                    style={{ height: `${(d.secondary / max) * 100}%`, transitionDelay: `${i * 25 + 40}ms` }}
                   />
                 )}
               </div>
