@@ -133,6 +133,26 @@
       ]
     },
     {
+      "name": "checkbox",
+      "type": "registry:component",
+      "title": "Checkbox",
+      "description": "A checkbox with a label, a second line, a partly checked state and a card look.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/checkbox.tsx",
+          "type": "registry:component",
+          "target": "components/swank/checkbox.tsx"
+        }
+      ]
+    },
+    {
       "name": "choice-card",
       "type": "registry:component",
       "title": "Choice Card",
@@ -150,6 +170,52 @@
           "path": "components/swank/choice-card.tsx",
           "type": "registry:component",
           "target": "components/swank/choice-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Color Picker",
+      "description": "A swatch button that opens a color card with saturation, hue, a hex field and presets.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/color-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/color-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:component",
+      "title": "Combobox",
+      "description": "Pick one or many from a searchable, grouped list, and create what is missing.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/combobox.tsx",
+          "type": "registry:component",
+          "target": "components/swank/combobox.tsx"
         }
       ]
     },
@@ -178,6 +244,126 @@
       ]
     },
     {
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date Picker",
+      "description": "Pick one day from a small calendar, with limits and full keyboard control.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/month-grid",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/date-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "date-range-picker",
+      "type": "registry:component",
+      "title": "Date Range Picker",
+      "description": "Presets and two calendars with a hover preview and a comparison period.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/month-grid",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/date-range-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/date-range-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "dropzone",
+      "type": "registry:component",
+      "title": "Dropzone",
+      "description": "Drop files in and watch them upload, with progress, errors and retry.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/dropzone.tsx",
+          "type": "registry:component",
+          "target": "components/swank/dropzone.tsx"
+        }
+      ]
+    },
+    {
+      "name": "filter-menu",
+      "type": "registry:component",
+      "title": "Filter Menu",
+      "description": "Grouped filters in a menu, with removable chips and Clear all.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/checkbox",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/filter-menu.tsx",
+          "type": "registry:component",
+          "target": "components/swank/filter-menu.tsx"
+        }
+      ]
+    },
+    {
+      "name": "form-field",
+      "type": "registry:component",
+      "title": "Form Field",
+      "description": "The frame around any control, with its label, hint, error and count wired up.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/form-field.tsx",
+          "type": "registry:component",
+          "target": "components/swank/form-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "menu-select",
       "type": "registry:component",
       "title": "Menu Select",
@@ -197,6 +383,75 @@
           "path": "components/swank/menu-select.tsx",
           "type": "registry:component",
           "target": "components/swank/menu-select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "month-grid",
+      "type": "registry:component",
+      "title": "Month Grid",
+      "description": "One month of days with keyboard control, limits and range shading.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/month-grid.tsx",
+          "type": "registry:component",
+          "target": "components/swank/month-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "number-input",
+      "type": "registry:component",
+      "title": "Number Input",
+      "description": "A number field with buttons that repeat while held, limits, a step and a unit.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/form-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/number-input.tsx",
+          "type": "registry:component",
+          "target": "components/swank/number-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:component",
+      "title": "OTP Input",
+      "description": "A one-time code field with paste, autofill, an error shake and a verified state.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/otp-input.tsx",
+          "type": "registry:component",
+          "target": "components/swank/otp-input.tsx"
         }
       ]
     },
@@ -315,6 +570,27 @@
       ]
     },
     {
+      "name": "popover",
+      "type": "registry:component",
+      "title": "Popover",
+      "description": "A floating card attached to its trigger that flips to stay on screen.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/popover.tsx",
+          "type": "registry:component",
+          "target": "components/swank/popover.tsx"
+        }
+      ]
+    },
+    {
       "name": "prompt-composer",
       "type": "registry:component",
       "title": "Prompt Composer",
@@ -338,6 +614,28 @@
       ]
     },
     {
+      "name": "rating",
+      "type": "registry:component",
+      "title": "Rating",
+      "description": "Stars to set or show, with halves, or a thumbs up and down.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/rating.tsx",
+          "type": "registry:component",
+          "target": "components/swank/rating.tsx"
+        }
+      ]
+    },
+    {
       "name": "segmented-control",
       "type": "registry:component",
       "title": "Segmented Control",
@@ -354,6 +652,30 @@
           "path": "components/swank/segmented-control.tsx",
           "type": "registry:component",
           "target": "components/swank/segmented-control.tsx"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:component",
+      "title": "Select",
+      "description": "A labelled select with icons, a second line per option and type-ahead.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/select.tsx",
+          "type": "registry:component",
+          "target": "components/swank/select.tsx"
         }
       ]
     },
@@ -421,6 +743,120 @@
       ]
     },
     {
+      "name": "stepper-form",
+      "type": "registry:component",
+      "title": "Stepper Form",
+      "description": "A multi-step form with checks on each step and a finished state.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/stepper-form.tsx",
+          "type": "registry:component",
+          "target": "components/swank/stepper-form.tsx"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:component",
+      "title": "Switch",
+      "description": "An on or off control for settings that apply right away.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/switch.tsx",
+          "type": "registry:component",
+          "target": "components/swank/switch.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag Input",
+      "description": "Several values in one field as chips, with pasting, checks and duplicate handling.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/form-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/tag-input.tsx",
+          "type": "registry:component",
+          "target": "components/swank/tag-input.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-area",
+      "type": "registry:component",
+      "title": "Text Area",
+      "description": "A text box that grows with its text, with a character count and Cmd or Ctrl Enter to send.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/form-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/text-area.tsx",
+          "type": "registry:component",
+          "target": "components/swank/text-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "text-field",
+      "type": "registry:component",
+      "title": "Text Field",
+      "description": "A text input with a label, hint, error, prefix, suffix, clear, copy and show-password buttons.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/form-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/text-field.tsx",
+          "type": "registry:component",
+          "target": "components/swank/text-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "theme-toggle",
       "type": "registry:component",
       "title": "Theme Toggle",
@@ -460,6 +896,50 @@
           "path": "components/swank/tick-progress.tsx",
           "type": "registry:component",
           "target": "components/swank/tick-progress.tsx"
+        }
+      ]
+    },
+    {
+      "name": "time-picker",
+      "type": "registry:component",
+      "title": "Time Picker",
+      "description": "A time you type or pick, that understands 930, 9:30 pm and 21.30.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/time-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/time-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "type": "registry:component",
+      "title": "Toggle Group",
+      "description": "A row of toggle buttons, one or many at once, with arrow keys.",
+      "categories": [
+        "Buttons"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/toggle-group.tsx",
+          "type": "registry:component",
+          "target": "components/swank/toggle-group.tsx"
         }
       ]
     }
