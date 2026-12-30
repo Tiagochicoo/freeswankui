@@ -1318,6 +1318,31 @@
       ]
     },
     {
+      "name": "baton-pass",
+      "type": "registry:component",
+      "title": "Baton Pass",
+      "description": "Row of agents where the active one carries the task. Finished work collects below as the task moves along.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/status-pill"
+      ],
+      "files": [
+        {
+          "path": "components/swank/baton-pass.tsx",
+          "type": "registry:component",
+          "target": "components/swank/baton-pass.tsx"
+        }
+      ]
+    },
+    {
       "name": "beam-core",
       "type": "registry:component",
       "title": "Beam Core",
@@ -1882,6 +1907,31 @@
       ]
     },
     {
+      "name": "cause-finder",
+      "type": "registry:component",
+      "title": "Cause Finder",
+      "description": "Nested questions that lead from a symptom to its cause. Ruled-out causes are struck through and the culprit is marked.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/card",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/cause-finder.tsx",
+          "type": "registry:component",
+          "target": "components/swank/cause-finder.tsx"
+        }
+      ]
+    },
+    {
       "name": "cell-wall",
       "type": "registry:component",
       "title": "Cell Wall",
@@ -2039,6 +2089,30 @@
       ]
     },
     {
+      "name": "clash-radar",
+      "type": "registry:component",
+      "title": "Clash Radar",
+      "description": "Radar of files that several agents are touching. The nearer to the center, the sooner two edits will collide.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/clash-radar.tsx",
+          "type": "registry:component",
+          "target": "components/swank/clash-radar.tsx"
+        }
+      ]
+    },
+    {
       "name": "coauthor-document",
       "type": "registry:component",
       "title": "Coauthor Document",
@@ -2082,6 +2156,32 @@
           "path": "components/swank/code-block.tsx",
           "type": "registry:component",
           "target": "components/swank/code-block.tsx"
+        }
+      ]
+    },
+    {
+      "name": "code-tiles",
+      "type": "registry:component",
+      "title": "Code Tiles",
+      "description": "Codebase as tiles sized by lines, colored by how much agents changed. Open a folder to see its files.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/treemap"
+      ],
+      "files": [
+        {
+          "path": "components/swank/code-tiles.tsx",
+          "type": "registry:component",
+          "target": "components/swank/code-tiles.tsx"
         }
       ]
     },
@@ -2795,6 +2895,30 @@
       ]
     },
     {
+      "name": "data-trail",
+      "type": "registry:component",
+      "title": "Data Trail",
+      "description": "Follows a piece of private data from where it entered to every place it reached, and marks where it was cleaned or leaked.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/flow-canvas"
+      ],
+      "files": [
+        {
+          "path": "components/swank/data-trail.tsx",
+          "type": "registry:component",
+          "target": "components/swank/data-trail.tsx"
+        }
+      ]
+    },
+    {
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",
@@ -3142,6 +3266,31 @@
       ]
     },
     {
+      "name": "draft-refiner",
+      "type": "registry:component",
+      "title": "Draft Refiner",
+      "description": "An agent grades its own draft and rewrites it until the score passes. Step through the rounds to see each critique.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/card"
+      ],
+      "files": [
+        {
+          "path": "components/swank/draft-refiner.tsx",
+          "type": "registry:component",
+          "target": "components/swank/draft-refiner.tsx"
+        }
+      ]
+    },
+    {
       "name": "drift-wall",
       "type": "registry:component",
       "title": "Drift Wall",
@@ -3353,6 +3502,30 @@
           "path": "components/swank/endless-grid.tsx",
           "type": "registry:component",
           "target": "components/swank/endless-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "estimate-check",
+      "type": "registry:component",
+      "title": "Estimate Check",
+      "description": "Estimates next to real durations for every step, with skipped and unplanned steps marked and the total difference.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/estimate-check.tsx",
+          "type": "registry:component",
+          "target": "components/swank/estimate-check.tsx"
         }
       ]
     },
@@ -4096,6 +4269,29 @@
           "path": "components/swank/handoff-request.tsx",
           "type": "registry:component",
           "target": "components/swank/handoff-request.tsx"
+        }
+      ]
+    },
+    {
+      "name": "handover-lanes",
+      "type": "registry:component",
+      "title": "Handover Lanes",
+      "description": "Who held a job and for how long, including the idle gaps between two owners. Point at a stretch for its note.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/handover-lanes.tsx",
+          "type": "registry:component",
+          "target": "components/swank/handover-lanes.tsx"
         }
       ]
     },
@@ -7814,6 +8010,30 @@
       ]
     },
     {
+      "name": "risk-grid",
+      "type": "registry:component",
+      "title": "Risk Grid",
+      "description": "Risk grid of likelihood against damage. Select a threat to read the defense, then mark it as handled.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/risk-grid.tsx",
+          "type": "registry:component",
+          "target": "components/swank/risk-grid.tsx"
+        }
+      ]
+    },
+    {
       "name": "rounded-pie",
       "type": "registry:component",
       "title": "Rounded Pie",
@@ -8428,6 +8648,30 @@
       ]
     },
     {
+      "name": "sign-off-desk",
+      "type": "registry:component",
+      "title": "Sign Off Desk",
+      "description": "Work from every agent waiting for your approval in one place, with a preview, notes and next and previous keys.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/sign-off-desk.tsx",
+          "type": "registry:component",
+          "target": "components/swank/sign-off-desk.tsx"
+        }
+      ]
+    },
+    {
       "name": "signature-pad",
       "type": "registry:component",
       "title": "Signature Pad",
@@ -8987,6 +9231,32 @@
           "path": "components/swank/status-pill.tsx",
           "type": "registry:component",
           "target": "components/swank/status-pill.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-builder",
+      "type": "registry:component",
+      "title": "Step Builder",
+      "description": "Vertical automation editor. Insert a step between any two, switch steps off, reorder with arrows and test the whole run.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/dropdown-menu",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/step-builder.tsx",
+          "type": "registry:component",
+          "target": "components/swank/step-builder.tsx"
         }
       ]
     },
@@ -10085,6 +10355,50 @@
           "path": "components/swank/usage-meter.tsx",
           "type": "registry:component",
           "target": "components/swank/usage-meter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "verdict-pipeline",
+      "type": "registry:component",
+      "title": "Verdict Pipeline",
+      "description": "Route from raw input to final verdict in stages. Select a stage to read what it received, decided and passed on.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/verdict-pipeline.tsx",
+          "type": "registry:component",
+          "target": "components/swank/verdict-pipeline.tsx"
+        }
+      ]
+    },
+    {
+      "name": "version-scrubber",
+      "type": "registry:component",
+      "title": "Version Scrubber",
+      "description": "Drag through the history of a file. The text shows what was added and removed at the version under the handle.",
+      "categories": [
+        "AI agents"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/agent-mark"
+      ],
+      "files": [
+        {
+          "path": "components/swank/version-scrubber.tsx",
+          "type": "registry:component",
+          "target": "components/swank/version-scrubber.tsx"
         }
       ]
     },

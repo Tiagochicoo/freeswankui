@@ -4,7 +4,7 @@ export default function Demo() {
   return (
     <HandoffRequest
       className="w-full max-w-sm"
-      agent="Relay"
+      agent="Baton"
       customer="Yusuf Demir"
       reason="waiting 4 min"
       summary="Yusuf's piano arrives Saturday, but the building bans deliveries on weekends."

@@ -438,5 +438,18 @@
   "night-sign-in": { "title": "Night Sign In", "description": "Sign in with a code or a password, make an account, or ask for a new password, beside a small train crossing the hills at night.", "category": "Logins" },
   "first-steps": { "title": "First Steps", "description": "Set up a new space in four short steps, with a preview on the side that changes with every answer.", "category": "Onboarding" },
   "space-settings": { "title": "Space Settings", "description": "Settings for a shared space: its details, how it looks with a live sample, who may do what, which alerts go where, and the plan.", "category": "Settings" },
-  "maker-profile": { "title": "Maker Profile", "description": "A public page for someone who makes things by hand: their work, their story, what buyers say, and a way to ask for something new.", "category": "Profiles" }
+  "maker-profile": { "title": "Maker Profile", "description": "A public page for someone who makes things by hand: their work, their story, what buyers say, and a way to ask for something new.", "category": "Profiles" },
+  "verdict-pipeline": { "title": "Verdict Pipeline", "description": "Route from raw input to final verdict in stages. Select a stage to read what it received, decided and passed on.", "category": "AI agents", "wide": true },
+  "baton-pass": { "title": "Baton Pass", "description": "Row of agents where the active one carries the task. Finished work collects below as the task moves along.", "category": "AI agents" },
+  "handover-lanes": { "title": "Handover Lanes", "description": "Who held a job and for how long, including the idle gaps between two owners. Point at a stretch for its note.", "category": "AI agents", "wide": true },
+  "clash-radar": { "title": "Clash Radar", "description": "Radar of files that several agents are touching. The nearer to the center, the sooner two edits will collide.", "category": "AI agents" },
+  "draft-refiner": { "title": "Draft Refiner", "description": "An agent grades its own draft and rewrites it until the score passes. Step through the rounds to see each critique.", "category": "AI agents" },
+  "data-trail": { "title": "Data Trail", "description": "Follows a piece of private data from where it entered to every place it reached, and marks where it was cleaned or leaked.", "category": "AI agents", "wide": true },
+  "step-builder": { "title": "Step Builder", "description": "Vertical automation editor. Insert a step between any two, switch steps off, reorder with arrows and test the whole run.", "category": "AI agents" },
+  "version-scrubber": { "title": "Version Scrubber", "description": "Drag through the history of a file. The text shows what was added and removed at the version under the handle.", "category": "AI agents", "wide": true },
+  "estimate-check": { "title": "Estimate Check", "description": "Estimates next to real durations for every step, with skipped and unplanned steps marked and the total difference.", "category": "AI agents", "wide": true },
+  "code-tiles": { "title": "Code Tiles", "description": "Codebase as tiles sized by lines, colored by how much agents changed. Open a folder to see its files.", "category": "AI agents", "wide": true },
+  "sign-off-desk": { "title": "Sign Off Desk", "description": "Work from every agent waiting for your approval in one place, with a preview, notes and next and previous keys.", "category": "AI agents", "wide": true },
+  "cause-finder": { "title": "Cause Finder", "description": "Nested questions that lead from a symptom to its cause. Ruled-out causes are struck through and the culprit is marked.", "category": "AI agents" },
+  "risk-grid": { "title": "Risk Grid", "description": "Risk grid of likelihood against damage. Select a threat to read the defense, then mark it as handled.", "category": "AI agents", "wide": true }
 }
