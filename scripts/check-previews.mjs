@@ -6,9 +6,10 @@ import playwright from "playwright"
 import { preview } from "vite"
 
 const [engine = "chromium", ...only] = process.argv.slice(2)
-const server = await preview({ preview: { port: 4178, strictPort: true } })
+const server = await preview({ preview: { port: Number(process.env.PORT ?? 4178), strictPort: true } })
 const browser = await playwright[engine].launch()
 const failures = []
+const [shard, shards] = (process.env.SHARD ?? "1/1").split("/").map(Number)
 /** Pages per theme. */
 const workers = Number(process.env.WORKERS ?? 2)
 
@@ -57,12 +58,12 @@ async function run(theme, part) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: theme })
   let errors = []
   page.on("pageerror", (error) => errors.push(error.message))
-  await page.goto("http://localhost:4178/#/docs/theming")
+  await page.goto(`http://localhost:${process.env.PORT ?? 4178}/#/docs/theming`)
   const links = page.locator("aside a[data-preview]")
   await links.first().waitFor()
   const names = await links.evaluateAll((all) => all.map((link) => link.dataset.preview))
   for (const [i, name] of names.entries()) {
-    if (i % workers !== part || (only.length && !only.includes(name))) continue
+    if (i % shards !== shard - 1 || Math.floor(i / shards) % workers !== part || (only.length && !only.includes(name))) continue
     let problem
     let image
     // Some effects start empty, so a preview gets three looks before it counts as blank.
@@ -81,7 +82,9 @@ async function run(theme, part) {
       if (!problem) break
     }
     if (!problem) continue
-    failures.push(`${name} (${theme}): ${problem}`)
+    const failure = `${name} (${theme}): ${problem}`
+    failures.push(failure)
+    console.log(process.env.GITHUB_ACTIONS ? `::error title=${engine} preview::${failure}` : failure)
     mkdirSync("preview-failures", { recursive: true })
     if (image) writeFileSync(`preview-failures/${name}-${theme}.png`, image)
   }
@@ -93,6 +96,5 @@ const parts = Array.from({ length: workers }, (_, part) => part)
 const [count] = await Promise.all(["light", "dark"].flatMap((theme) => parts.map((part) => run(theme, part))))
 await browser.close()
 await server.close()
-for (const failure of failures.sort()) console.log(process.env.GITHUB_ACTIONS ? `::error title=${engine} preview::${failure}` : failure)
-console.log(`${count} previews in ${engine}, ${failures.length} problems`)
+console.log(`${count} items on the site, shard ${shard}/${shards}, ${engine}: ${failures.length} problems`)
 process.exit(failures.length ? 1 : 0)

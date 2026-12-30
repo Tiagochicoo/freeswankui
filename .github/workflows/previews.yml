@@ -21,6 +21,7 @@ jobs:
       fail-fast: false
       matrix:
         browser: [chromium, webkit]
+        shard: [1, 2, 3, 4]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -32,8 +33,10 @@ jobs:
       - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - run: node scripts/check-previews.mjs ${{ matrix.browser }}
+        env:
+          SHARD: ${{ matrix.shard }}/4
       - uses: actions/upload-artifact@v5
         if: failure()
         with:
-          name: previews-${{ matrix.browser }}
+          name: previews-${{ matrix.browser }}-${{ matrix.shard }}
           path: preview-failures
