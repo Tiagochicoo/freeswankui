@@ -570,5 +570,15 @@
   "zone-planner": { "title": "Time zone planner", "description": "Lines up the day in several cities, and shows which hours suit everyone.", "category": "Inputs", "wide": true },
   "habit-week": { "title": "Habit week", "description": "A week of habits to tick off, with a goal for each and the streak so far.", "category": "Sport and fitness" },
   "budget-pots": { "title": "Budget pots", "description": "Money set aside for each purpose, what is left in it, and a quick way to move some across.", "category": "Finance" },
-  "quick-poll": { "title": "Quick poll", "description": "One question, one press to vote, and the result grows right inside the answers.", "category": "Feedback" }
+  "quick-poll": { "title": "Quick poll", "description": "One question, one press to vote, and the result grows right inside the answers.", "category": "Feedback" },
+  "mind-sphere": { "title": "Mind sphere", "description": "A turning ball of dots for an assistant, with its own movement for listening, thinking, searching, writing and done.", "category": "AI chat" },
+  "turn-guide": { "title": "Turn guide", "description": "Turn by turn directions on a tilted map that follows the road, with the next turn and the time of arrival.", "category": "Travel and hotels" },
+  "radial-menu": { "title": "Radial menu", "description": "A round menu that opens around the pointer on a right click or a long press, so every action is equally close.", "category": "Navigation" },
+  "question-queue": { "title": "Question queue", "description": "The questions an assistant is working through, each with its answer and sources once it is done.", "category": "AI chat" },
+  "combination-lock": { "title": "Combination lock", "description": "A padlock with number dials to drag, for puzzles, games and hidden offers.", "category": "Inputs" },
+  "wheel-picker": { "title": "Wheel picker", "description": "Columns that spin like a wheel and settle on a value, for times, sizes and other short lists.", "category": "Inputs" },
+  "radar-chart": { "title": "Radar chart", "description": "Compares things on several scores at once, as shapes on a web.", "category": "Charts" },
+  "radial-bars": { "title": "Radial bars", "description": "Rings that fill up, one for each goal or group, with the numbers beside them.", "category": "Charts" },
+  "progress-button": { "title": "Progress button", "description": "A button that fills up while it works, then says how it went.", "category": "Buttons" },
+  "scroll-trace": { "title": "Scroll trace", "description": "A line beside a story that fills as you scroll and lights up each part you reach.", "category": "Motion", "wide": true }
 }

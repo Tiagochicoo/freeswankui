@@ -3153,6 +3153,26 @@
       ]
     },
     {
+      "name": "combination-lock",
+      "type": "registry:component",
+      "title": "Combination lock",
+      "description": "A padlock with number dials to drag, for puzzles, games and hidden offers.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/combination-lock.tsx",
+          "type": "registry:component",
+          "target": "components/swank/combination-lock.tsx"
+        }
+      ]
+    },
+    {
       "name": "combobox",
       "type": "registry:component",
       "title": "Combobox",
@@ -6674,6 +6694,28 @@
       ]
     },
     {
+      "name": "mind-sphere",
+      "type": "registry:component",
+      "title": "Mind sphere",
+      "description": "A turning ball of dots for an assistant, with its own movement for listening, thinking, searching, writing and done.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/canvas-stage",
+        "Tiagochicoo/freeswankui/shimmer-text"
+      ],
+      "files": [
+        {
+          "path": "components/swank/mind-sphere.tsx",
+          "type": "registry:component",
+          "target": "components/swank/mind-sphere.tsx"
+        }
+      ]
+    },
+    {
       "name": "mist-text",
       "type": "registry:component",
       "title": "Mist Text",
@@ -9323,6 +9365,30 @@
       ]
     },
     {
+      "name": "progress-button",
+      "type": "registry:component",
+      "title": "Progress button",
+      "description": "A button that fills up while it works, then says how it went.",
+      "categories": [
+        "Buttons"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/progress-button.tsx",
+          "type": "registry:component",
+          "target": "components/swank/progress-button.tsx"
+        }
+      ]
+    },
+    {
       "name": "progress-ring",
       "type": "registry:component",
       "title": "Progress Ring",
@@ -9588,6 +9654,35 @@
       ]
     },
     {
+      "name": "question-queue",
+      "type": "registry:component",
+      "title": "Question queue",
+      "description": "The questions an assistant is working through, each with its answer and sources once it is done.",
+      "categories": [
+        "AI chat"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/shimmer-text",
+        "Tiagochicoo/freeswankui/spinner"
+      ],
+      "files": [
+        {
+          "path": "components/swank/question-queue.tsx",
+          "type": "registry:component",
+          "target": "components/swank/question-queue.tsx"
+        }
+      ]
+    },
+    {
       "name": "quick-calls",
       "type": "registry:component",
       "title": "Quick Calls",
@@ -9686,6 +9781,71 @@
           "path": "components/swank/quota-planner.tsx",
           "type": "registry:component",
           "target": "components/swank/quota-planner.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radar-chart",
+      "type": "registry:component",
+      "title": "Radar chart",
+      "description": "Compares things on several scores at once, as shapes on a web.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/radar-chart.tsx",
+          "type": "registry:component",
+          "target": "components/swank/radar-chart.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-bars",
+      "type": "registry:component",
+      "title": "Radial bars",
+      "description": "Rings that fill up, one for each goal or group, with the numbers beside them.",
+      "categories": [
+        "Charts"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/line-chart"
+      ],
+      "files": [
+        {
+          "path": "components/swank/radial-bars.tsx",
+          "type": "registry:component",
+          "target": "components/swank/radial-bars.tsx"
+        }
+      ]
+    },
+    {
+      "name": "radial-menu",
+      "type": "registry:component",
+      "title": "Radial menu",
+      "description": "A round menu that opens around the pointer on a right click or a long press, so every action is equally close.",
+      "categories": [
+        "Navigation"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/popover"
+      ],
+      "files": [
+        {
+          "path": "components/swank/radial-menu.tsx",
+          "type": "registry:component",
+          "target": "components/swank/radial-menu.tsx"
         }
       ]
     },
@@ -10637,6 +10797,27 @@
           "path": "components/swank/scroll-area.tsx",
           "type": "registry:component",
           "target": "components/swank/scroll-area.tsx"
+        }
+      ]
+    },
+    {
+      "name": "scroll-trace",
+      "type": "registry:component",
+      "title": "Scroll trace",
+      "description": "A line beside a story that fills as you scroll and lights up each part you reach.",
+      "categories": [
+        "Motion"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
+      ],
+      "files": [
+        {
+          "path": "components/swank/scroll-trace.tsx",
+          "type": "registry:component",
+          "target": "components/swank/scroll-trace.tsx"
         }
       ]
     },
@@ -13242,6 +13423,30 @@
       ]
     },
     {
+      "name": "turn-guide",
+      "type": "registry:component",
+      "title": "Turn guide",
+      "description": "Turn by turn directions on a tilted map that follows the road, with the next turn and the time of arrival.",
+      "categories": [
+        "Travel and hotels"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/turn-guide.tsx",
+          "type": "registry:component",
+          "target": "components/swank/turn-guide.tsx"
+        }
+      ]
+    },
+    {
       "name": "twin-nav",
       "type": "registry:component",
       "title": "Twin Nav",
@@ -13679,6 +13884,26 @@
           "path": "components/swank/week-slots.tsx",
           "type": "registry:component",
           "target": "components/swank/week-slots.tsx"
+        }
+      ]
+    },
+    {
+      "name": "wheel-picker",
+      "type": "registry:component",
+      "title": "Wheel picker",
+      "description": "Columns that spin like a wheel and settle on a value, for times, sizes and other short lists.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/swank/wheel-picker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/wheel-picker.tsx"
         }
       ]
     },

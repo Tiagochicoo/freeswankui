@@ -38,6 +38,19 @@ export const stages: Record<string, (root: HTMLElement) => unknown> = {
     area.dispatchEvent(new Event("input", { bubbles: true }))
   },
   "phone-field": press("[popovertarget]"),
+  "radial-menu": (root) => {
+    const open = () => {
+      const target = root.querySelector("[tabindex]")!
+      const box = target.getBoundingClientRect()
+      const [clientX, clientY] = [box.left + box.width / 2, box.top + box.height / 2]
+      target.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX, clientY }))
+      setTimeout(() => target.dispatchEvent(new PointerEvent("pointermove", { bubbles: true, clientX: clientX + 80, clientY: clientY - 40 })), 60)
+    }
+    open()
+    // The menu closes when the frame gets its final size, so open it once more.
+    const timer = setTimeout(open, 500)
+    return () => clearTimeout(timer)
+  },
   popover: press("[popovertarget]"),
   select: press("[popovertarget]"),
   "side-sheet": press("button"),
