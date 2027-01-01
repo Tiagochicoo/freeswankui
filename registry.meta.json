@@ -558,5 +558,11 @@
   "leader-board": { "title": "Leaderboard", "description": "A ranking that slides into its new order when scores change. Always shows where you are and how far the next place is.", "category": "Sport and fitness" },
   "workout-log": { "title": "Workout Log", "description": "Write down sets while you train. Ticking one starts a rest timer, and last time's numbers are ready to beat.", "category": "Sport and fitness" },
   "piano-roll": { "title": "Piano Roll", "description": "Write a tune on a grid. Click to add notes, drag to move them or make them longer, and hear it play while you edit.", "category": "Music and video", "wide": true },
-  "video-trimmer": { "title": "Video Trimmer", "description": "Cut a video down without leaving the page. Drag the ends, split it where you are, take parts out, and watch only what is left.", "category": "Music and video", "wide": true }
+  "video-trimmer": { "title": "Video Trimmer", "description": "Cut a video down without leaving the page. Drag the ends, split it where you are, take parts out, and watch only what is left.", "category": "Music and video", "wide": true },
+  "address-search": { "title": "Address search", "description": "Finds an address as you type, fills in every part, and lets people type it by hand.", "category": "Inputs" },
+  "service-status": { "title": "Service status", "description": "A public status page: what works right now, 90 days of history for each service, and what went wrong.", "category": "Data display", "wide": true },
+  "store-locator": { "title": "Store locator", "description": "A list of shops beside a map, with what is open right now and how far away it is.", "category": "Data display", "wide": true },
+  "survey-form": { "title": "Survey", "description": "Asks one question at a time, skips the ones that do not apply, and keeps every answer.", "category": "Inputs" },
+  "family-tree": { "title": "Family tree", "description": "Draws generations of a family, and lights up the line of anyone you pick.", "category": "Data display", "wide": true },
+  "recipe-scaler": { "title": "Recipe scaler", "description": "Changes a recipe to the number of people, in metric or cups, with amounts you can really measure.", "category": "Restaurants" }
 }

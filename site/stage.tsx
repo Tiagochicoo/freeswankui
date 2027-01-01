@@ -6,6 +6,11 @@ const point = (selector: string) => (root: HTMLElement) =>
 
 /** Pieces that show little until you use them. Their previews run this first, so the open state is what you see. */
 export const stages: Record<string, (root: HTMLElement) => unknown> = {
+  "address-search": (root) => {
+    const input = root.querySelector("input")!
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "lantern 8")
+    input.dispatchEvent(new Event("input", { bubbles: true }))
+  },
   combobox: press("input"),
   "context-menu": (root) => {
     const open = () => {

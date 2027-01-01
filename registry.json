@@ -124,6 +124,35 @@
       ]
     },
     {
+      "name": "address-search",
+      "type": "registry:component",
+      "title": "Address search",
+      "description": "Finds an address as you type, fills in every part, and lets people type it by hand.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/popover",
+        "Tiagochicoo/freeswankui/spinner",
+        "Tiagochicoo/freeswankui/text-field"
+      ],
+      "files": [
+        {
+          "path": "components/swank/address-search.tsx",
+          "type": "registry:component",
+          "target": "components/swank/address-search.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent-cluster",
       "type": "registry:component",
       "title": "Agent Cluster",
@@ -4455,6 +4484,29 @@
           "path": "components/swank/fact-chain.tsx",
           "type": "registry:component",
           "target": "components/swank/fact-chain.tsx"
+        }
+      ]
+    },
+    {
+      "name": "family-tree",
+      "type": "registry:component",
+      "title": "Family tree",
+      "description": "Draws generations of a family, and lights up the line of anyone you pick.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/time-lanes"
+      ],
+      "files": [
+        {
+          "path": "components/swank/family-tree.tsx",
+          "type": "registry:component",
+          "target": "components/swank/family-tree.tsx"
         }
       ]
     },
@@ -9603,6 +9655,30 @@
       ]
     },
     {
+      "name": "recipe-scaler",
+      "type": "registry:component",
+      "title": "Recipe scaler",
+      "description": "Changes a recipe to the number of people, in metric or cups, with amounts you can really measure.",
+      "categories": [
+        "Restaurants"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/icon-button",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/recipe-scaler.tsx",
+          "type": "registry:component",
+          "target": "components/swank/recipe-scaler.tsx"
+        }
+      ]
+    },
+    {
       "name": "record-shelf",
       "type": "registry:component",
       "title": "Record Shelf",
@@ -10636,6 +10712,30 @@
           "path": "components/swank/separator.tsx",
           "type": "registry:component",
           "target": "components/swank/separator.tsx"
+        }
+      ]
+    },
+    {
+      "name": "service-status",
+      "type": "registry:component",
+      "title": "Service status",
+      "description": "A public status page: what works right now, 90 days of history for each service, and what went wrong.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/collapse"
+      ],
+      "files": [
+        {
+          "path": "components/swank/service-status.tsx",
+          "type": "registry:component",
+          "target": "components/swank/service-status.tsx"
         }
       ]
     },
@@ -11776,6 +11876,34 @@
       ]
     },
     {
+      "name": "store-locator",
+      "type": "registry:component",
+      "title": "Store locator",
+      "description": "A list of shops beside a map, with what is open right now and how far away it is.",
+      "categories": [
+        "Data display"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/switch"
+      ],
+      "files": [
+        {
+          "path": "components/swank/store-locator.tsx",
+          "type": "registry:component",
+          "target": "components/swank/store-locator.tsx"
+        }
+      ]
+    },
+    {
       "name": "story-player",
       "type": "registry:component",
       "title": "Story Player",
@@ -11892,6 +12020,32 @@
           "path": "components/swank/summary-card.tsx",
           "type": "registry:component",
           "target": "components/swank/summary-card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "survey-form",
+      "type": "registry:component",
+      "title": "Survey",
+      "description": "Asks one question at a time, skips the ones that do not apply, and keeps every answer.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/rating",
+        "Tiagochicoo/freeswankui/text-area"
+      ],
+      "files": [
+        {
+          "path": "components/swank/survey-form.tsx",
+          "type": "registry:component",
+          "target": "components/swank/survey-form.tsx"
         }
       ]
     },
