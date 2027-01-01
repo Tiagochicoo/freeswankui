@@ -564,5 +564,11 @@
   "store-locator": { "title": "Store locator", "description": "A list of shops beside a map, with what is open right now and how far away it is.", "category": "Data display", "wide": true },
   "survey-form": { "title": "Survey", "description": "Asks one question at a time, skips the ones that do not apply, and keeps every answer.", "category": "Inputs" },
   "family-tree": { "title": "Family tree", "description": "Draws generations of a family, and lights up the line of anyone you pick.", "category": "Data display", "wide": true },
-  "recipe-scaler": { "title": "Recipe scaler", "description": "Changes a recipe to the number of people, in metric or cups, with amounts you can really measure.", "category": "Restaurants" }
+  "recipe-scaler": { "title": "Recipe scaler", "description": "Changes a recipe to the number of people, in metric or cups, with amounts you can really measure.", "category": "Restaurants" },
+  "bill-splitter": { "title": "Bill splitter", "description": "Shares a bill by who had what, adds the tip, and always adds up to the last cent.", "category": "Finance" },
+  "contrast-checker": { "title": "Contrast checker", "description": "Tells if text can be read on a background, and finds the nearest color that passes.", "category": "Inputs" },
+  "zone-planner": { "title": "Time zone planner", "description": "Lines up the day in several cities, and shows which hours suit everyone.", "category": "Inputs", "wide": true },
+  "habit-week": { "title": "Habit week", "description": "A week of habits to tick off, with a goal for each and the streak so far.", "category": "Sport and fitness" },
+  "budget-pots": { "title": "Budget pots", "description": "Money set aside for each purpose, what is left in it, and a quick way to move some across.", "category": "Finance" },
+  "quick-poll": { "title": "Quick poll", "description": "One question, one press to vote, and the result grows right inside the answers.", "category": "Feedback" }
 }

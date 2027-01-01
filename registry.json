@@ -775,6 +775,32 @@
       ]
     },
     {
+      "name": "bill-splitter",
+      "type": "registry:component",
+      "title": "Bill splitter",
+      "description": "Shares a bill by who had what, adds the tip, and always adds up to the last cent.",
+      "categories": [
+        "Finance"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/segmented-control"
+      ],
+      "files": [
+        {
+          "path": "components/swank/bill-splitter.tsx",
+          "type": "registry:component",
+          "target": "components/swank/bill-splitter.tsx"
+        }
+      ]
+    },
+    {
       "name": "aisle-tiles",
       "type": "registry:block",
       "title": "Aisle Tiles",
@@ -2286,6 +2312,33 @@
       ]
     },
     {
+      "name": "budget-pots",
+      "type": "registry:component",
+      "title": "Budget pots",
+      "description": "Money set aside for each purpose, what is left in it, and a quick way to move some across.",
+      "categories": [
+        "Finance"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/collapse",
+        "Tiagochicoo/freeswankui/slider"
+      ],
+      "files": [
+        {
+          "path": "components/swank/budget-pots.tsx",
+          "type": "registry:component",
+          "target": "components/swank/budget-pots.tsx"
+        }
+      ]
+    },
+    {
       "name": "button",
       "type": "registry:component",
       "title": "Button",
@@ -3406,6 +3459,32 @@
           "path": "components/swank/context-window.tsx",
           "type": "registry:component",
           "target": "components/swank/context-window.tsx"
+        }
+      ]
+    },
+    {
+      "name": "contrast-checker",
+      "type": "registry:component",
+      "title": "Contrast checker",
+      "description": "Tells if text can be read on a background, and finds the nearest color that passes.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button",
+        "Tiagochicoo/freeswankui/form-field",
+        "Tiagochicoo/freeswankui/icon-button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/contrast-checker.tsx",
+          "type": "registry:component",
+          "target": "components/swank/contrast-checker.tsx"
         }
       ]
     },
@@ -5207,6 +5286,29 @@
           "path": "components/swank/gyro-rings.tsx",
           "type": "registry:component",
           "target": "components/swank/gyro-rings.tsx"
+        }
+      ]
+    },
+    {
+      "name": "habit-week",
+      "type": "registry:component",
+      "title": "Habit week",
+      "description": "A week of habits to tick off, with a goal for each and the streak so far.",
+      "categories": [
+        "Sport and fitness"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors"
+      ],
+      "files": [
+        {
+          "path": "components/swank/habit-week.tsx",
+          "type": "registry:component",
+          "target": "components/swank/habit-week.tsx"
         }
       ]
     },
@@ -9510,6 +9612,31 @@
       ]
     },
     {
+      "name": "quick-poll",
+      "type": "registry:component",
+      "title": "Quick poll",
+      "description": "One question, one press to vote, and the result grows right inside the answers.",
+      "categories": [
+        "Feedback"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/brand-colors",
+        "Tiagochicoo/freeswankui/avatar",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/quick-poll.tsx",
+          "type": "registry:component",
+          "target": "components/swank/quick-poll.tsx"
+        }
+      ]
+    },
+    {
       "name": "quiz-player",
       "type": "registry:component",
       "title": "Quiz Player",
@@ -13764,6 +13891,30 @@
           "path": "components/swank/year-grid.tsx",
           "type": "registry:component",
           "target": "components/swank/year-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "zone-planner",
+      "type": "registry:component",
+      "title": "Time zone planner",
+      "description": "Lines up the day in several cities, and shows which hours suit everyone.",
+      "categories": [
+        "Inputs"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "Tiagochicoo/freeswankui/badge",
+        "Tiagochicoo/freeswankui/button"
+      ],
+      "files": [
+        {
+          "path": "components/swank/zone-planner.tsx",
+          "type": "registry:component",
+          "target": "components/swank/zone-planner.tsx"
         }
       ]
     },
